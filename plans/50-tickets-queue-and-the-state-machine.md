@@ -18,15 +18,15 @@ The core of the demo. Staff issue desk tickets, see the queue in calling order, 
 
 ## Done when
 
-- [ ] Staff create desk tickets (status `arrived`), with codes in the daily per-clinic format.
-- [ ] A phone has at most one active ticket per clinic across USSD, web and desk: a desk ticket for a phone already in the queue returns 409.
-- [ ] The queue endpoint returns tickets in calling order. `call-next` takes the first arrived ticket.
-- [ ] arrived, seen, no-show, cancel and override follow the v0.2 state machine. Illegal moves return 409; repeats return 200.
-- [ ] Every board write accepts `Idempotency-Key`, and replaying a key returns the first result.
-- [ ] Overrides record `actorId` and a reason.
-- [ ] The events feed (`/events?after=`) returns events in `seq` order.
-- [ ] Staff can set staff on duty.
-- [ ] Tests cover bad input, illegal moves, double taps, and two staff calling next at the same moment.
+- [x] Staff create desk tickets (status `arrived`), with codes in the daily per-clinic format.
+- [x] A phone has at most one active ticket per clinic across USSD, web and desk: a desk ticket for a phone already in the queue returns 409.
+- [x] The queue endpoint returns tickets in calling order. `call-next` takes the first arrived ticket.
+- [x] arrived, seen, no-show, cancel and override follow the v0.2 state machine. Illegal moves return 409; repeats return 200.
+- [x] Every board write accepts `Idempotency-Key`, and replaying a key returns the first result.
+- [x] Overrides record `actorId` and a reason.
+- [x] The events feed (`/events?after=`) returns events in `seq` order.
+- [x] Staff can set staff on duty.
+- [x] Tests cover bad input, illegal moves, double taps, and two staff calling next at the same moment.
 
 ## Inputs and outputs
 
