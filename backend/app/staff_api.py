@@ -1,0 +1,240 @@
+"""The staff board's routes (#50). Each one is an operation in docs/architecture/openapi.yaml.
+
+This file is the HTTP side only: who is asking (the staff token), Idempotency-Key, and turning answers into
+responses. The queue rules and the SQL live in app/queue.py.
+"""
+
+import hashlib
+import json
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from typing import Annotated, Literal
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, Header, Query, Request, Response
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from sqlalchemy import text
+from sqlalchemy.engine import Connection
+
+from app import queue
+from app.db import engine
+from app.queue import ApiError
+
+router = APIRouter()
+
+TravelBand = Literal["under_15", "15_30", "30_60", "over_60"]
+IdempotencyKey = Annotated[str | None, Header(alias="Idempotency-Key", min_length=1, max_length=128)]
+
+
+# --- Request bodies, as the contract's schemas ----------------------------------------------------------
+
+class DeskTicketInput(BaseModel):
+    phone: Annotated[str, StringConstraints(pattern=r"^\+[1-9][0-9]{7,14}$")] | None = None
+    travelBand: TravelBand | None = None
+    language: Literal["en", "tw"]
+    waitOffSite: bool = False
+
+
+class OverrideInput(BaseModel):
+    reason: Literal["pregnant", "older_person", "disability", "emergency", "correction"]
+    toPosition: int = Field(ge=1)
+    note: str | None = Field(default=None, max_length=200)
+
+    @model_validator(mode="after")
+    def correction_needs_a_note(self):
+        if self.reason == "correction" and not self.note:
+            raise ValueError("a correction needs a note")
+        return self
+
+
+class ClinicSettingsInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    # The default None is never validated, but an explicit null is refused: the contract says integer.
+    staffOnDuty: int = Field(default=None, ge=0, le=50)
+    graceMinutes: int = Field(default=None, ge=0, le=240)
+
+    @model_validator(mode="after")
+    def at_least_one_field(self):
+        if not self.model_fields_set:
+            raise ValueError("send staffOnDuty, graceMinutes or both")
+        return self
+
+
+# --- Who is asking --------------------------------------------------------------------------------------
+
+@dataclass
+class Staff:
+    id: str
+    clinic_id: str
+
+
+def staff_user(authorization: Annotated[str | None, Header()] = None) -> Staff:
+    """The staff user behind the bearer token. Only the token's SHA-256 is stored, so we look that up."""
+    scheme, _, token = (authorization or "").partition(" ")
+    if scheme.lower() != "bearer" or not token:
+        raise ApiError(401, "Missing or invalid staff token")
+    with engine.connect() as conn:
+        row = conn.execute(text("select id, clinic_id from staff_users where token_sha256 = :h and active"),
+                           {"h": hashlib.sha256(token.encode()).digest()}).first()
+    if row is None:
+        raise ApiError(401, "Missing or invalid staff token")
+    return Staff(row.id, row.clinic_id)
+
+
+StaffUser = Annotated[Staff, Depends(staff_user)]
+
+
+def own_clinic(clinic_id: str, staff: Staff) -> None:
+    """A token works for its own clinic only. Another clinic answers 404, so a token can't probe what exists."""
+    if clinic_id != staff.clinic_id:
+        raise ApiError(404, "Clinic not found")
+
+
+def ticket_uuid(ticketId: str) -> UUID:
+    """A malformed ticket id is not found, like an unknown one (the contract lists no 422 here)."""
+    try:
+        return UUID(ticketId)
+    except ValueError:
+        raise ApiError(404, "Ticket not found") from None
+
+
+TicketId = Annotated[UUID, Depends(ticket_uuid)]
+
+
+# --- Safe to repeat -------------------------------------------------------------------------------------
+
+def respond(status: int, body) -> Response:
+    if status == 204:
+        return Response(status_code=204)
+    media = "application/problem+json" if status >= 400 else "application/json"
+    return JSONResponse(body, status_code=status, media_type=media)
+
+
+def write(request: Request, staff: Staff, key: str | None, payload: BaseModel | None,
+          work: Callable[[Connection], tuple[int, object]]) -> Response:
+    """Run one staff write in one transaction, honouring Idempotency-Key (data model, Ticket moves and repeats).
+
+    With a key, the request first claims it. A repeat with the same request gets the stored answer; the same key
+    on a different request gets 422. Two copies at the same instant: the second waits on the first one's claim,
+    then replays its answer. A key older than 24 hours is claimed afresh, so no clean-up job is needed yet.
+    Any answer is stored, a 409 too, because a repeated key returns "the first response".
+    """
+    body = payload.model_dump_json(exclude_unset=True) if payload else ""
+    request_hash = hashlib.sha256(f"{request.method} {request.url.path}\n{body}".encode()).digest()
+    with engine.begin() as conn:
+        if key is not None:
+            claimed = conn.execute(text("""
+                insert into idempotency_keys as k (scope, key, request_hash) values (:scope, :key, :hash)
+                on conflict (scope, key) do update
+                  set request_hash = excluded.request_hash, status_code = null, response_body = null,
+                      created_at = now()
+                  where k.created_at < now() - interval '24 hours'
+                returning k.key
+            """), {"scope": staff.id, "key": key, "hash": request_hash}).first()
+            if claimed is None:
+                stored = conn.execute(text("""
+                    select request_hash, status_code, response_body from idempotency_keys
+                    where scope = :scope and key = :key
+                """), {"scope": staff.id, "key": key}).one()
+                if bytes(stored.request_hash) != request_hash:
+                    raise ApiError(422, "Idempotency-Key reused", "This key was already used for a different request.")
+                return respond(stored.status_code, stored.response_body)
+        try:
+            # A savepoint, so an answer like 409 undoes any half-done work but the key still records it.
+            with conn.begin_nested():
+                status, result = work(conn)
+        except ApiError as exc:
+            status, result = exc.status, exc.body
+        if key is not None:
+            conn.execute(text("""
+                update idempotency_keys set status_code = :status, response_body = cast(:body as jsonb)
+                where scope = :scope and key = :key
+            """), {"status": status, "body": None if result is None else json.dumps(result),
+                   "scope": staff.id, "key": key})
+    return respond(status, result)
+
+
+# --- Clinic ---------------------------------------------------------------------------------------------
+
+@router.get("/clinics/{clinicId}", operation_id="getClinic")
+def get_clinic(clinicId: str):
+    with engine.connect() as conn:
+        return queue.clinic(conn, clinicId)
+
+
+@router.patch("/clinics/{clinicId}", operation_id="updateClinicSettings")
+def update_clinic_settings(clinicId: str, body: ClinicSettingsInput, request: Request, staff: StaffUser,
+                           key: IdempotencyKey = None):
+    own_clinic(clinicId, staff)
+    changes = body.model_dump(exclude_unset=True)
+    return write(request, staff, key, body, lambda conn: (200, queue.update_settings(conn, clinicId, staff.id, changes)))
+
+
+# --- Tickets and the queue ------------------------------------------------------------------------------
+
+@router.post("/clinics/{clinicId}/tickets", operation_id="createTicket", status_code=201)
+def create_ticket(clinicId: str, body: DeskTicketInput, request: Request, staff: StaffUser,
+                  key: IdempotencyKey = None):
+    own_clinic(clinicId, staff)
+    return write(request, staff, key, body, lambda conn: (201, queue.create_desk_ticket(
+        conn, clinicId, staff.id, body.phone, body.travelBand, body.language, body.waitOffSite)))
+
+
+@router.get("/clinics/{clinicId}/queue", operation_id="getQueue")
+def get_queue(clinicId: str, staff: StaffUser, status: str | None = None):
+    own_clinic(clinicId, staff)
+    # The contract sends the filter comma-separated (style form, explode false): ?status=waiting,arrived
+    wanted = tuple(status.split(",")) if status else queue.ACTIVE
+    unknown = [s for s in wanted if s not in queue.STATUSES]
+    if unknown:
+        raise ApiError(422, "Validation failed", f"Unknown status: {', '.join(unknown)}.")
+    with engine.connect() as conn:
+        rows = queue.tickets(conn, clinicId, wanted)
+    return {"clinicId": clinicId, "generatedAt": queue.iso(datetime.now(UTC)), "tickets": rows}
+
+
+@router.post("/clinics/{clinicId}/queue/call-next", operation_id="callNext")
+def call_next(clinicId: str, request: Request, staff: StaffUser, key: IdempotencyKey = None):
+    own_clinic(clinicId, staff)
+
+    def work(conn):
+        called = queue.call_next(conn, clinicId, staff.id)
+        return (204, None) if called is None else (200, called)
+
+    return write(request, staff, key, None, work)
+
+
+@router.get("/clinics/{clinicId}/events", operation_id="listEvents")
+def list_events(clinicId: str, staff: StaffUser, after: Annotated[int | None, Query(ge=0)] = None,
+                limit: Annotated[int, Query(ge=1, le=500)] = 100):
+    own_clinic(clinicId, staff)
+    with engine.connect() as conn:
+        return {"events": queue.events(conn, clinicId, after, limit)}
+
+
+@router.get("/tickets/{ticketId}", operation_id="getTicket")
+def get_ticket(ticket_id: TicketId, staff: StaffUser):
+    with engine.connect() as conn:
+        return queue.ticket(conn, staff.clinic_id, ticket_id)
+
+
+def move_route(name: str):
+    def route(ticket_id: TicketId, request: Request, staff: StaffUser, key: IdempotencyKey = None):
+        return write(request, staff, key, None,
+                     lambda conn: (200, queue.move(conn, staff.clinic_id, staff.id, ticket_id, name)))
+    return route
+
+
+for path, name, operation in [("arrived", "arrived", "markArrived"), ("seen", "seen", "markSeen"),
+                              ("no-show", "no_show", "markNoShow"), ("recall", "recall", "recallTicket"),
+                              ("cancel", "cancel", "cancelTicket")]:
+    router.add_api_route(f"/tickets/{{ticketId}}/{path}", move_route(name), methods=["POST"], operation_id=operation)
+
+
+@router.post("/tickets/{ticketId}/override", operation_id="overridePosition")
+def override_position(ticket_id: TicketId, body: OverrideInput, request: Request, staff: StaffUser,
+                      key: IdempotencyKey = None):
+    return write(request, staff, key, body, lambda conn: (200, queue.override(
+        conn, staff.clinic_id, staff.id, ticket_id, body.reason, body.toPosition, body.note)))

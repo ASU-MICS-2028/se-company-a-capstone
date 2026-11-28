@@ -1,11 +1,19 @@
 """Shared test setup."""
 
 import os
+from dataclasses import dataclass
+from pathlib import Path
 
 import pytest
+from alembic import command
+from alembic.config import Config
+from fastapi.testclient import TestClient
+from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 
 from app.db import engine
+from app.main import app
+from app.seed import add_staff
 
 
 @pytest.fixture
@@ -23,3 +31,52 @@ def database():
             raise
         pytest.skip("PostgreSQL is not running (see backend/README.md)")
     return engine
+
+
+ALEMBIC_INI = Path(__file__).resolve().parents[1] / "alembic.ini"
+
+
+@dataclass
+class Board:
+    """The staff board, as a test sees it: one clinic, one signed-in nurse."""
+
+    client: TestClient
+    token: str
+    clinic: str = "demo-opd"
+
+    def add_staff(self, staff_id, clinic_id=None):
+        """Another staff user (of this clinic, or a new one). Returns their token."""
+        with engine.begin() as conn:
+            return add_staff(conn, clinic_id or self.clinic, staff_id)
+
+    def headers(self, key=None, token=None):
+        headers = {"Authorization": f"Bearer {token or self.token}"}
+        if key:
+            headers["Idempotency-Key"] = key
+        return headers
+
+    def post(self, path, json=None, key=None, token=None):
+        return self.client.post(path, json=json, headers=self.headers(key, token))
+
+    def get(self, path, token=None, **params):
+        return self.client.get(path, params=params, headers=self.headers(token=token))
+
+    def desk(self, phone=None, band=None, off_site=False, **kw):
+        body = {"phone": phone, "travelBand": band, "language": "en", "waitOffSite": off_site}
+        return self.post(f"/clinics/{self.clinic}/tickets", body, **kw)
+
+    def queue(self, **params):
+        return self.get(f"/clinics/{self.clinic}/queue", **params).json()["tickets"]
+
+    def events(self, **params):
+        return self.get(f"/clinics/{self.clinic}/events", **params).json()["events"]
+
+
+@pytest.fixture
+def board(database):
+    """Tables at head and empty, then one clinic (demo-opd, prefix B) and one nurse (staff-ama)."""
+    command.upgrade(Config(str(ALEMBIC_INI)), "head")
+    with database.begin() as conn:
+        conn.execute(text("truncate idempotency_keys, events, tickets, ticket_counters, staff_users, clinics"))
+        token = add_staff(conn, "demo-opd", "staff-ama")
+    return Board(TestClient(app), token)

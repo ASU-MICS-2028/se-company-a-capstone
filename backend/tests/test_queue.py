@@ -1,0 +1,361 @@
+"""Tickets, the queue and the state machine (#50), against the real database.
+
+The state-table test runs every cell of the table in plans/50-tickets-queue-and-the-state-machine.md.
+"""
+
+import threading
+import uuid
+
+import pytest
+from sqlalchemy import text
+
+from app import queue
+from app.db import engine
+
+PHONE = "+233244000111"
+PROBLEM = "application/problem+json"
+
+
+def make(board, status):
+    """A ticket in the given status, reached the way the board would (notified needs the worker, #52, so SQL)."""
+    if status in ("waiting", "notified"):
+        ticket_id = board.desk(PHONE, "15_30", off_site=True).json()["id"]
+        if status == "notified":
+            with engine.begin() as conn:
+                conn.execute(text("update tickets set status = 'notified', notified_at = now() where id = :id"),
+                             {"id": ticket_id})
+        return ticket_id
+    ticket_id = board.desk().json()["id"]
+    if status == "cancelled":
+        board.post(f"/tickets/{ticket_id}/cancel")
+    elif status != "arrived":
+        assert board.post(f"/clinics/{board.clinic}/queue/call-next").json()["id"] == ticket_id
+        if status in ("seen", "no_show"):
+            board.post(f"/tickets/{ticket_id}/{status.replace('_', '-')}")
+    return ticket_id
+
+
+STATES = ["waiting", "notified", "arrived", "called", "seen", "no_show", "cancelled"]
+# The plan's table: what each move does from each state. "move" changes it, "same" is 200 unchanged.
+TABLE = {
+    "arrived": ["move", "move", "same", "same", "same", 409, 409],
+    "seen": [409, 409, 409, "move", "same", 409, 409],
+    "no-show": [409, "move", 409, "move", 409, "same", 409],
+    "cancel": ["move", "move", "move", 409, 409, 409, "same"],
+    "recall": [409, 409, "same", "move", 409, 409, 409],
+    "override": ["move", "move", "move", 409, 409, 409, 409],
+}
+TARGET = {"arrived": "arrived", "seen": "seen", "no-show": "no_show", "cancel": "cancelled", "recall": "arrived"}
+EVENT = {"arrived": "arrived", "seen": "seen", "no-show": "no_show", "cancel": "cancelled", "recall": "recalled",
+         "override": "override"}
+CELLS = [(m, s, want) for m, row in TABLE.items() for s, want in zip(STATES, row, strict=True)]
+
+
+@pytest.mark.parametrize(("move", "status", "want"), CELLS, ids=[f"{m}-from-{s}" for m, s, _ in CELLS])
+def test_state_table(board, move, status, want):
+    ticket_id = make(board, status)
+    before = board.get(f"/tickets/{ticket_id}").json()
+    events_before = len(board.events(limit=500))
+    body = {"reason": "pregnant", "toPosition": 1} if move == "override" else None
+
+    response = board.post(f"/tickets/{ticket_id}/{move}", body)
+
+    events = board.events(limit=500)
+    if want == 409:
+        assert response.status_code == 409
+        assert response.headers["content-type"] == PROBLEM
+        assert response.json()["title"] == "Invalid transition"
+        assert len(events) == events_before
+    elif want == "same":
+        assert response.status_code == 200
+        assert response.json() == before
+        assert len(events) == events_before
+    else:
+        assert response.status_code == 200
+        assert response.json()["status"] == TARGET.get(move, status)
+        assert len(events) == events_before + 1
+        assert events[-1]["type"] == EVENT[move]
+        assert events[-1]["actor"] == "staff"
+        assert events[-1]["actorId"] == "staff-ama"
+
+
+def test_desk_tickets_get_daily_codes_and_start_arrived(board):
+    first = board.desk()
+    second = board.desk()
+    assert first.status_code == 201
+    assert [first.json()["code"], second.json()["code"]] == ["B-001", "B-002"]
+    assert first.json()["status"] == "arrived"
+    assert first.json()["arrivedAt"].endswith("Z")
+    assert [first.json()["position"], second.json()["position"]] == [1, 2]
+    assert board.events()[0]["type"] == "joined"
+
+
+def test_a_desk_ticket_can_wait_off_site_with_a_phone_and_a_band(board):
+    ticket = board.desk(PHONE, "30_60", off_site=True).json()
+    assert ticket["status"] == "waiting"
+    assert ticket["phoneMasked"] == "+233 24*****11"
+    assert ticket["arrivedAt"] is None
+
+
+@pytest.mark.parametrize("body", [
+    {"phone": None, "travelBand": "30_60", "language": "en", "waitOffSite": True},  # off site needs a phone
+    {"phone": PHONE, "travelBand": None, "language": "en", "waitOffSite": True},  # and a band
+    {"phone": "0244000111", "language": "en"},  # not E.164
+    {"phone": PHONE, "language": "fr"},
+    {"language": "en", "travelBand": "2_hours"},
+    {},
+])
+def test_bad_desk_input_is_422_problem(board, body):
+    response = board.post(f"/clinics/{board.clinic}/tickets", body)
+    assert response.status_code == 422
+    assert response.headers["content-type"] == PROBLEM
+    assert board.queue() == []
+
+
+def test_staff_endpoints_need_a_valid_token(board):
+    assert board.client.post(f"/clinics/{board.clinic}/tickets", json={"language": "en"}).status_code == 401
+    response = board.desk(token="not-a-real-token")
+    assert response.status_code == 401
+    assert response.headers["content-type"] == PROBLEM
+    assert response.headers["www-authenticate"] == "Bearer"
+
+
+def test_a_token_for_another_clinic_finds_nothing_here(board):
+    ticket_id = board.desk().json()["id"]
+    other = board.add_staff("staff-kofi", clinic_id="other-opd")
+    assert board.get(f"/tickets/{ticket_id}", token=other).status_code == 404
+    assert board.post(f"/tickets/{ticket_id}/cancel", token=other).status_code == 404
+    assert board.get(f"/clinics/{board.clinic}/queue", token=other).status_code == 404
+    assert board.get(f"/tickets/{ticket_id}").json()["status"] == "arrived"
+
+
+def test_a_malformed_or_unknown_ticket_id_is_404(board):
+    assert board.get("/tickets/not-a-uuid").status_code == 404
+    assert board.post(f"/tickets/{uuid.uuid4()}/seen").status_code == 404
+
+
+def test_one_active_ticket_per_phone(board):
+    first = board.desk(PHONE, "15_30", off_site=True).json()
+    second = board.desk(PHONE)
+    assert second.status_code == 409
+    assert second.json()["ticketId"] == first["id"]
+    assert second.json()["code"] == first["code"]
+    assert len(board.queue()) == 1
+    # The refused ticket rolled back its counter step too, so there is no gap in the codes.
+    board.post(f"/tickets/{first['id']}/cancel")
+    again = board.desk(PHONE)
+    assert again.status_code == 201
+    assert again.json()["code"] == "B-002"
+
+
+def test_queue_is_in_calling_order_and_call_next_skips_travellers(board):
+    traveller = board.desk(PHONE, "30_60", off_site=True).json()
+    here_1 = board.desk().json()
+    here_2 = board.desk().json()
+    assert [t["id"] for t in board.queue()] == [traveller["id"], here_1["id"], here_2["id"]]
+
+    called = board.post(f"/clinics/{board.clinic}/queue/call-next").json()
+    assert called["id"] == here_1["id"]
+    assert called["status"] == "called"
+    assert called["position"] is None
+    assert [(t["id"], t["position"]) for t in board.queue()] == [
+        (traveller["id"], 1), (here_1["id"], None), (here_2["id"], 2)]
+    assert board.post(f"/clinics/{board.clinic}/queue/call-next").json()["id"] == here_2["id"]
+    assert board.post(f"/clinics/{board.clinic}/queue/call-next").status_code == 204  # the traveller isn't here
+
+
+def test_queue_status_filter_keeps_positions_of_the_whole_line(board):
+    board.desk(PHONE, "30_60", off_site=True)
+    here = board.desk().json()
+    only_arrived = board.queue(status="arrived")
+    assert [(t["id"], t["position"]) for t in only_arrived] == [(here["id"], 2)]
+    assert board.get(f"/clinics/{board.clinic}/queue", status="arrived,lost").status_code == 422
+
+
+def test_override_moves_a_ticket_and_records_who_and_why(board):
+    tickets = [board.desk().json()["id"] for _ in range(3)]
+    moved = board.post(f"/tickets/{tickets[2]}/override", {"reason": "emergency", "toPosition": 1}).json()
+    assert moved["position"] == 1
+    assert moved["overridden"] is True
+    assert [t["id"] for t in board.queue()] == [tickets[2], tickets[0], tickets[1]]
+    event = board.events()[-1]
+    assert event["actorId"] == "staff-ama"
+    assert event["data"] == {"reason": "emergency", "fromPosition": 3, "toPosition": 1, "note": None}
+    # Into the middle, and past the end (it goes last).
+    board.post(f"/tickets/{tickets[2]}/override", {"reason": "pregnant", "toPosition": 2})
+    assert [t["id"] for t in board.queue()] == [tickets[0], tickets[2], tickets[1]]
+    board.post(f"/tickets/{tickets[0]}/override", {"reason": "older_person", "toPosition": 99})
+    assert [t["id"] for t in board.queue()] == [tickets[2], tickets[1], tickets[0]]
+
+
+def test_many_overrides_into_one_gap_stay_in_order(board):
+    first, last = board.desk().json()["id"], board.desk().json()["id"]
+    for _ in range(60):  # more than a float's 52 bits of halving
+        moved = board.desk().json()["id"]
+        board.post(f"/tickets/{moved}/override", {"reason": "disability", "toPosition": 2})
+    order = [t["id"] for t in board.queue()]
+    assert order[0] == first and order[-1] == last and len(set(order)) == 62
+    assert [t["position"] for t in board.queue()] == list(range(1, 63))
+
+
+@pytest.mark.parametrize(("body", "status"), [
+    ({"reason": "correction", "toPosition": 1}, 422),
+    ({"reason": "correction", "toPosition": 1, "note": ""}, 422),
+    ({"reason": "correction", "toPosition": 1, "note": "issued to the wrong patient"}, 200),
+    ({"reason": "other", "toPosition": 1}, 422),
+    ({"reason": "pregnant", "toPosition": 0}, 422),
+    ({"reason": "pregnant"}, 422),
+])
+def test_override_reasons(board, body, status):
+    ticket_id = board.desk().json()["id"]
+    assert board.post(f"/tickets/{ticket_id}/override", body).status_code == status
+
+
+def test_recall_goes_behind_everyone_who_is_here(board):
+    a, b, c = (board.desk().json()["id"] for _ in range(3))
+    traveller = board.desk(PHONE, "30_60", off_site=True).json()["id"]
+    board.post(f"/clinics/{board.clinic}/queue/call-next")  # calls a
+    recalled = board.post(f"/tickets/{a}/recall").json()
+    assert recalled["status"] == "arrived"
+    assert [t["id"] for t in board.queue()] == [b, c, a, traveller]
+    assert board.events()[-1]["data"] == {"toPosition": 3}
+    assert board.post(f"/clinics/{board.clinic}/queue/call-next").json()["id"] == b
+
+
+def test_recall_with_nobody_else_here_is_called_again_next(board):
+    a = board.desk().json()["id"]
+    board.desk(PHONE, "30_60", off_site=True)
+    board.post(f"/clinics/{board.clinic}/queue/call-next")
+    board.post(f"/tickets/{a}/recall")
+    assert board.post(f"/clinics/{board.clinic}/queue/call-next").json()["id"] == a
+
+
+def test_a_double_tap_without_a_key_moves_once(board):
+    ticket_id = make(board, "called")
+    first = board.post(f"/tickets/{ticket_id}/seen")
+    second = board.post(f"/tickets/{ticket_id}/seen")
+    assert first.status_code == second.status_code == 200
+    assert first.json() == second.json()
+    assert [e["type"] for e in board.events()].count("seen") == 1
+
+
+def test_a_repeated_key_returns_the_first_answer(board):
+    first = board.desk(key="k-1")
+    again = board.desk(key="k-1")
+    assert again.status_code == 201
+    assert again.json() == first.json()
+    assert len(board.queue()) == 1
+    # The same key on a different request is refused.
+    reused = board.desk(PHONE, key="k-1")
+    assert reused.status_code == 422
+    assert reused.headers["content-type"] == PROBLEM
+
+
+def test_call_next_retried_with_its_key_calls_one_patient(board):
+    board.desk(), board.desk()
+    first = board.post(f"/clinics/{board.clinic}/queue/call-next", key="tap-1")
+    retry = board.post(f"/clinics/{board.clinic}/queue/call-next", key="tap-1")
+    assert retry.json() == first.json()
+    assert [t["status"] for t in board.queue()] == ["called", "arrived"]
+    # Nobody left: the 204 is stored and replayed too.
+    board.post(f"/clinics/{board.clinic}/queue/call-next", key="tap-2")
+    assert board.post(f"/clinics/{board.clinic}/queue/call-next", key="tap-3").status_code == 204
+    assert board.post(f"/clinics/{board.clinic}/queue/call-next", key="tap-3").status_code == 204
+
+
+def test_a_stored_409_replays_as_409(board):
+    ticket_id = make(board, "seen")
+    assert board.post(f"/tickets/{ticket_id}/no-show", key="late").status_code == 409
+    assert board.post(f"/tickets/{ticket_id}/no-show", key="late").status_code == 409
+
+
+def test_a_key_is_scoped_to_its_staff_user(board):
+    other = board.add_staff("staff-esi")
+    mine = board.desk(key="same-key").json()
+    theirs = board.desk(key="same-key", token=other).json()
+    assert mine["id"] != theirs["id"]
+
+
+def test_an_old_key_is_claimed_afresh_after_24_hours(board):
+    board.desk(key="old")
+    with engine.begin() as conn:
+        conn.execute(text("update idempotency_keys set created_at = now() - interval '25 hours'"))
+    assert board.desk(PHONE, key="old").status_code == 201
+    assert len(board.queue()) == 2
+
+
+def test_staff_on_duty_and_grace_minutes(board):
+    response = board.client.patch(f"/clinics/{board.clinic}", json={"staffOnDuty": 3}, headers=board.headers())
+    assert response.status_code == 200
+    assert response.json()["staffOnDuty"] == 3
+    assert response.json()["graceMinutes"] == 20
+    event = board.events()[-1]
+    assert (event["type"], event["ticketId"], event["data"]) == ("settings_changed", None,
+                                                                {"staffOnDuty": {"from": 1, "to": 3}})
+    for bad in [{}, {"staffOnDuty": 51}, {"staffOnDuty": None}, {"graceMinutes": -1}, {"name": "x"}]:
+        answer = board.client.patch(f"/clinics/{board.clinic}", json=bad, headers=board.headers())
+        assert answer.status_code == 422, bad
+
+
+def test_the_clinic_is_public_and_counts_its_line(board):
+    make(board, "called")  # called: no longer counted
+    board.desk(), board.desk()
+    clinic = board.client.get(f"/clinics/{board.clinic}").json()
+    assert clinic["waitingCount"] == 2
+    assert clinic["meanServiceMinutes"] == 17.5  # nobody seen yet today
+    assert clinic["status"] is None
+    assert board.client.get("/clinics/no-such-clinic").status_code == 404
+
+
+def test_mean_service_minutes_comes_from_todays_consultations(board):
+    ticket_id = make(board, "seen")
+    with engine.begin() as conn:
+        conn.execute(text("update tickets set called_at = closed_at - interval '12 minutes' where id = :id"),
+                     {"id": ticket_id})
+    assert board.client.get(f"/clinics/{board.clinic}").json()["meanServiceMinutes"] == 12.0
+
+
+def test_events_come_in_seq_order_and_after_filters(board):
+    for _ in range(5):
+        board.desk()
+    events = board.events()
+    seqs = [e["seq"] for e in events]
+    assert seqs == sorted(seqs) == list(range(1, 6))
+    assert [e["seq"] for e in board.events(after=3)] == [4, 5]
+    assert [e["seq"] for e in board.events(limit=2)] == [4, 5]  # without after: the latest page, oldest first
+    assert [e["seq"] for e in board.events(after=1, limit=2)] == [2, 3]
+    assert board.get(f"/clinics/{board.clinic}/events", limit=501).status_code == 422
+
+
+def test_events_cannot_be_changed(board):
+    board.desk()
+    with pytest.raises(Exception, match="append-only"), engine.begin() as conn:
+        conn.execute(text("delete from events"))
+
+
+def test_two_nurses_calling_next_at_the_same_moment_call_different_patients(board):
+    """Nurse A's call-next has called the first arrived patient but not committed. Nurse B taps meanwhile.
+
+    B skips the ticket A holds (skip locked) and takes the next one. B then waits for A's commit, because each
+    event takes the clinic's next seq in turn. A plain read-then-update fails this test: B reads the same first
+    patient, waits for A, then calls that patient again.
+    """
+    first, second = board.desk().json()["id"], board.desk().json()["id"]
+    called = {}
+
+    def nurse_b():
+        with engine.begin() as conn:
+            called["b"] = queue.call_next(conn, board.clinic, "staff-ama")["id"]
+
+    with engine.connect() as nurse_a:
+        a = nurse_a.begin()
+        called["a"] = queue.call_next(nurse_a, board.clinic, "staff-ama")["id"]
+        b = threading.Thread(target=nurse_b)
+        b.start()
+        b.join(0.5)
+        assert b.is_alive(), "B should still be waiting on A's open transaction, so the two overlapped"
+        a.commit()
+    b.join(5)
+    assert {called["a"], called["b"]} == {first, second}
+    assert [t["status"] for t in board.queue()] == ["called", "called"]
+    assert [e["seq"] for e in board.events()] == [1, 2, 3, 4]
