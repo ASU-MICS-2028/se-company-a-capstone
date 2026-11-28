@@ -43,3 +43,4 @@ The intelligent or data-driven part the brief requires. Rubric: Intelligent/Data
 
 - 2026-11-14: Plan created with the repository setup.
 - 2026-11-28: Step 1 started: synthetic clinic-day generator in `intelligence/` (not yet validated against ref [1]).
+- 2026-11-28: Step 2: naive and M/M/c baselines scored (naive MAE 8.4 min, M/M/c 33.6 min). The simulation is too simple for a model to beat naive yet.
