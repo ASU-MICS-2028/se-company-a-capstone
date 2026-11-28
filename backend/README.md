@@ -49,6 +49,9 @@ python -m app.seed demo-opd "Demo District Hospital OPD" B staff-demo
 
 It prints a token once (the database keeps only its SHA-256). Send it as `Authorization: Bearer <token>`.
 Never commit a token or paste it into an issue.
+
+`pytest` empties these tables before each test, so after a test run the seeded clinic and token are gone: seed again,
+or give the board its own database by pointing `DATABASE_URL` at another database name.
 Stop the database (`docker compose stop`) and it answers 503 with `{"status":"ok","database":"down"}`.
 FastAPI also shows its own view of the API at http://localhost:8000/docs, but the contract file is the source of truth.
 
