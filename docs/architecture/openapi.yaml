@@ -176,6 +176,7 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/Ticket" }
         "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
         "409": { $ref: "#/components/responses/PhoneHasTicketAtDesk" }
         "422": { $ref: "#/components/responses/Invalid" }
 
@@ -210,6 +211,8 @@ paths:
                     type: array
                     items: { $ref: "#/components/schemas/Ticket" }
         "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/Invalid" }
 
   /clinics/{clinicId}/queue/call-next:
     parameters: [ { $ref: "#/components/parameters/clinicId" } ]
@@ -231,6 +234,7 @@ paths:
               schema: { $ref: "#/components/schemas/Ticket" }
         "204": { description: Nobody has arrived }
         "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
         "422": { $ref: "#/components/responses/Invalid" }
 
   /clinics/{clinicId}/events:
@@ -261,6 +265,8 @@ paths:
                     type: array
                     items: { $ref: "#/components/schemas/Event" }
         "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/Invalid" }
 
   /tickets/{ticketId}:
     parameters: [ { $ref: "#/components/parameters/ticketId" } ]
@@ -294,6 +300,7 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
         "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
 
   /tickets/{ticketId}/seen:
     parameters: [ { $ref: "#/components/parameters/ticketId" } ]
@@ -309,6 +316,7 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
         "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
 
   /tickets/{ticketId}/no-show:
     parameters: [ { $ref: "#/components/parameters/ticketId" } ]
@@ -327,6 +335,7 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
         "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
 
   /tickets/{ticketId}/recall:
     parameters: [ { $ref: "#/components/parameters/ticketId" } ]
@@ -348,6 +357,7 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
         "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
 
   /tickets/{ticketId}/override:
     parameters: [ { $ref: "#/components/parameters/ticketId" } ]
@@ -392,6 +402,7 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
         "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
 
   /clinics/{clinicId}/web-tickets:
     parameters: [ { $ref: "#/components/parameters/clinicId" } ]
@@ -545,7 +556,7 @@ components:
     staffToken:
       type: http
       scheme: bearer
-      description: A staff session token, tied to one staff user (recorded as `actorId` on events). Issuing tokens (login) is out of scope for the demo; seeded tokens are used.
+      description: A staff session token, tied to one staff user (recorded as `actorId` on events). It works only for that user's clinic; another clinic's tickets and endpoints answer 404, as if they did not exist. Issuing tokens (login) is out of scope for the demo; seeded tokens are used.
 
   parameters:
     clinicId:

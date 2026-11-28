@@ -34,6 +34,7 @@ ai_used: yes
   - The web join takes Ghana numbers only (`+233` and nine digits). The masking rule and the rate-limit keys are written down.
   - The desk 409 names the existing ticket (`ticketId`, `code`). The web 409 still says nothing.
   - A web ticket's page returns 404 from midnight after its day.
+- **From building the backend for these routes (#50, PR #70), 28 Nov:** the staff routes now list every answer the backend gives. `createTicket`, `getQueue`, `callNext` and `listEvents` gained 404 (a token only works for its own clinic, which the `staffToken` description now says). The five ticket moves gained 422 (a reused `Idempotency-Key`). `getQueue` and `listEvents` gained 422 (an unknown status, or a `limit` out of range).
 
 Also four decisions (arrival before calling; freezing at v0.2; web phone numbers are unverified; fixed priority reasons and recall) and one learning (the GSM alphabet).
 
@@ -56,6 +57,7 @@ Eric's review of #43 found that the draft would call patients who are still trav
 | Web booking endpoints | Claude Code | Wrote both endpoints from Joseph's outline. Chose: a 409 that reveals nothing about the existing ticket, `Idempotency-Key` on the join, 404 for non-web ids on the public read, rate limits kept out of the contract, and the one-ticket-per-phone rule across channels (so the desk endpoint can now return 409) | not yet checked |
 | Decision and learning files | Claude Code | Drafted them from Eric's review notes and the proposal | not yet checked |
 | Review changes (28 Nov) | Claude Code | Applied Joseph's review of #55: reason list, recall move and where a recalled ticket lands, `travelBand`, Ghana-only web phones, masking rule, rate-limit keys, desk 409 with the ticket id, 404 after the day. Checked the new rules with a schema validator (16 cases) | not yet checked |
+| Missing responses (28 Nov) | Claude Code | While building #50, compared each status code the backend can send with each operation's list, and added the 12 missing responses; Redocly: valid, no warnings | not yet checked |
 
 ## How to check it
 
