@@ -1,0 +1,98 @@
+---
+issue: 50
+title: "Tickets, queue and the state machine"
+workstream: backend
+owner: Eric Sunu
+status: in-progress
+milestone: M2 Core demo
+depends_on: "#44, #47, #49"
+---
+
+# Tickets, queue and the state machine
+
+Issue: [#50](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/50). Part of [#8](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/8).
+
+## Goal
+
+The core of the demo. Staff issue desk tickets, see the queue in calling order, call the next patient who is here, and move tickets through the states of contract v0.2. Every write is safe to repeat on a weak network, and every change lands in the event log the board polls.
+
+## Done when
+
+- [ ] Staff create desk tickets (status `arrived`), with codes in the daily per-clinic format.
+- [ ] A phone has at most one active ticket per clinic across USSD, web and desk: a desk ticket for a phone already in the queue returns 409.
+- [ ] The queue endpoint returns tickets in calling order. `call-next` takes the first arrived ticket.
+- [ ] arrived, seen, no-show, cancel and override follow the v0.2 state machine. Illegal moves return 409; repeats return 200.
+- [ ] Every board write accepts `Idempotency-Key`, and replaying a key returns the first result.
+- [ ] Overrides record `actorId` and a reason.
+- [ ] The events feed (`/events?after=`) returns events in `seq` order.
+- [ ] Staff can set staff on duty.
+- [ ] Tests cover bad input, illegal moves, double taps, and two staff calling next at the same moment.
+
+## Inputs and outputs
+
+- **Uses:** contract v0.2 (`docs/architecture/openapi.yaml`, PR #55), the data model and its checked SQL (`docs/architecture/data-model.md`, PR #62), the backend scaffold (PR #65).
+- **Produces:** migration `0002`, the staff endpoints below, their tests, one decision.
+
+## Dependencies are not merged yet
+
+#55, #62 and #65 are all open. So this branch starts from the scaffold branch (`49-backend-scaffold`) and merges in the contract branch (`44-contract-v0-2`): the contract-drift test fails if the app serves a route the contract doesn't list, and `recall` is only in v0.2. The pull request stays a draft until those three merge. If the data model changes in review, migration `0002` changes with it.
+
+## What this issue builds, and what it leaves
+
+| Operation | Built here |
+|---|---|
+| `getClinic`, `updateClinicSettings` (staff on duty, grace minutes) | yes |
+| `createTicket` (desk), `getTicket`, `getQueue`, `listEvents` | yes |
+| `callNext`, `markArrived`, `markSeen`, `markNoShow`, `recallTicket`, `overridePosition`, `cancelTicket` | yes |
+| `setServiceStatus` | no: #54 (a Should). `Clinic.status` is null until then |
+| `joinFromWeb`, `getWebTicket` | no: #59 |
+| USSD and SMS callbacks, the outbox | no: #53 and #52. `smsStatus` and `holdUntil` stay null until then |
+| `predictedWait` | no: #51. Null until the predictor port exists |
+
+Tables in migration `0002`: `clinics`, `staff_users`, `ticket_counters`, `tickets`, `events` (with its append-only trigger), `idempotency_keys`. `sms_outbox` comes with #52 and `service_status` with #54, so each lands with the code that uses it.
+
+## The state table, cell by cell
+
+The contract's rule: a move the ticket can make is made. If the ticket is already in the target state, or has passed it on the normal path (`waiting → notified → arrived → called → seen`), the answer is 200 with the ticket unchanged. Anything else is 409. Each cell below is a test.
+
+| Move (target) | waiting | notified | arrived | called | seen | no_show | cancelled |
+|---|---|---|---|---|---|---|---|
+| `arrived` (arrived) | **move** | **move** | 200 same | 200 same | 200 same | 409 | 409 |
+| `seen` (seen) | 409 | 409 | 409 | **move** | 200 same | 409 | 409 |
+| `no-show` (no_show) | 409 | **move** | 409 | **move** | 409 | 200 same | 409 |
+| `cancel` (cancelled) | **move** | **move** | **move** | 409 | 409 | 409 | 200 same |
+| `recall` (arrived) | 409 | 409 | 200 same | **move** | 409 | 409 | 409 |
+| `override` (no state change) | **place** | **place** | **place** | 409 | 409 | 409 | 409 |
+
+`call-next` is not about one ticket: it moves the first `arrived` ticket in calling order to `called`, or answers 204 if nobody has arrived.
+
+### Choices made where the contract is silent
+
+The contract doesn't settle these. Each is decided here, on the plain reading, so the work isn't blocked. Push back on the PR if you read it differently, and it changes.
+
+1. **`recall` uses only half of the repeat rule.** "Already in the target state" gives 200 (a double tap finds the ticket already back at `arrived`). "Passed it on the normal path" can't apply: `called` is past `arrived`, so the rule would turn every recall into a no-op. That was the reason recall isn't `/arrived`. So `recall` on `seen` is 409. One side effect: `recall` on an `arrived` ticket that was never called also answers 200 and changes nothing.
+2. **A 4xx answer is stored under its `Idempotency-Key`**, like a 2xx. The contract says a repeated key returns "the first response", so a 409 replays as the same 409. Only a 401 (we don't know who is asking yet) and a request that fails validation before it reaches the queue are not stored. Both give the same answer when repeated anyway.
+3. **`waitingCount` counts `waiting`, `notified` and `arrived`**, the same tickets as `position` (data model open question 4).
+4. **`meanServiceMinutes`** is the mean of `calledAt` to `closedAt` over the day's last 20 `seen` tickets, or 17.5 minutes before the first consultation ends (PR #56). #51 may change how many it averages.
+5. **A staff token only works for its own clinic.** A ticket or clinic of another clinic answers 404, so a token can't be used to learn what exists elsewhere.
+6. **A malformed ticket id** in the path answers 404, like an unknown one. The contract lists no 422 for those routes.
+
+## Steps
+
+1. **Migration `0002`** with the six tables, copied from the data model's checked SQL. The downgrade drops all of them and the trigger function, so `test_migrations` can go down to base and back.
+2. **Errors as `application/problem+json`** for our own errors and for FastAPI's validation errors, as the contract requires.
+3. **Staff auth:** the bearer token is hashed with SHA-256 and looked up in `staff_users`. Missing, wrong or inactive gives 401.
+4. **`Idempotency-Key`:** claim the key at the start of the transaction, store the answer at the end, replay it on a repeat, 422 on a reused key with a different request. Keys older than 24 hours count as new.
+5. **Desk tickets, the ticket and the queue reads, the events feed, the clinic read.**
+6. **The moves, `call-next`, `override`, `recall` and the settings PATCH.**
+7. **Tests** for every cell of the table, bad input, double taps, replayed keys, and two nurses calling next at the same moment.
+
+## How it is tested
+
+- `pytest -q` in `backend/` against PostgreSQL 16, the same as CI. Each test empties the tables and seeds one clinic and one staff user, with a token made at run time (no token is ever committed).
+- The race test holds the first arrived ticket in one transaction and checks that `call-next` in a second transaction calls the next one at once. It is also run once against a plain read-then-update, to show that this version fails.
+- `ruff check backend`, `python3 scripts/index.py --check`, `python3 -m unittest discover -s tests`.
+
+## Decisions
+
+- [Write the queue's SQL by hand, with no ORM models](../decisions/2026-11-28-write-the-queue-sql-by-hand-with-no-orm-models.md) (proposed).
