@@ -43,12 +43,12 @@ Step 5 of the #10 plan. The scope cut keeps one patient web page: join, then tic
 
 | Part of the change | Tool | What the AI did | What a person checked or changed |
 |---|---|---|---|
-| Join and ticket pages, styles | Claude Code | Built them from the P03, P05, P06 and P11 to P13 prototypes, cut to contract v0.2 | Not yet checked |
-| Leave-time rule | Claude Code | Proposed "start of the range minus the top of the band" | Not yet checked |
-| Mock patient endpoints | Claude Code | Wrote them from the contract's `joinFromWeb` and `getWebTicket` | Not yet checked |
-| Review fixes from Joseph's review | Claude Code | Focus now moves after the errors are drawn, and goes to the checkbox or the first travel choice when that is the only problem. Removed the hidden focus outline. The ticket page keeps the travel band on the phone, by ticket id, so a text-message link without `?band=` still shows the leave time. Only the band is kept, never the number. Polling stops after "not found". The status card is a polite live region, and the "Updated" line is no longer announced. Ticket numbers in the mock only go up. Test phone numbers use the contract's `+233244000111` style. Each fix has a test that fails without it. | Not yet checked |
-| Tests (45 new, 114 in all) | Claude Code | Wrote tests for phone parsing, the leave time, every ticket state, 409, 429, a lost answer and keyboard-only use | Not yet checked |
-| Contrast fix | Claude Code | Measured the contrast and picked the darker ember | Not yet checked |
+| Join and ticket pages, styles | Claude Code | Built them from the P03, P05, P06 and P11 to P13 prototypes, cut to contract v0.2 | Claude ran the join form and ticket page at phone size (three plain errors, then ticket B-015 with a leave time); Kobina reviewed the results and screenshots |
+| Leave-time rule | Claude Code | Proposed "start of the range minus the top of the band" | Claude ran two travel choices on the same queue and the times matched the rule; Kobina reviewed the results and screenshots |
+| Mock patient endpoints | Claude Code | Wrote them from the contract's `joinFromWeb` and `getWebTicket` | Claude ran the page and the mock: only the masked phone number shows, and no count of people ahead; Kobina reviewed the results and screenshots |
+| Review fixes from Joseph's review | Claude Code | Focus now moves after the errors are drawn, and goes to the checkbox or the first travel choice when that is the only problem. Removed the hidden focus outline. The ticket page keeps the travel band on the phone, by ticket id, so a text-message link without `?band=` still shows the leave time. Only the band is kept, never the number. Polling stops after "not found". The status card is a polite live region, and the "Updated" line is no longer announced. Ticket numbers in the mock only go up. Test phone numbers use the contract's `+233244000111` style. Each fix has a test that fails without it. | Claude ran each fix against Joseph's review in the browser and the code. The text-message link case was covered by its test only, since the mock resets on reload; Kobina reviewed the results and screenshots |
+| Tests (45 new, 114 in all) | Claude Code | Wrote tests for phone parsing, the leave time, every ticket state, 409, 429, a lost answer and keyboard-only use | Claude ran lint, typecheck, tests (114 passed, 4 skipped) and build, all clean; Kobina reviewed the results and screenshots |
+| Contrast fix | Claude Code | Measured the contrast and picked the darker ember | Claude ran the contrast numbers again: 4.30:1 for the old ember, 5.18:1 for the new one; Kobina reviewed the results and screenshots |
 
 ## How to check it
 
