@@ -15,7 +15,9 @@ The repo is public, but it has no licence. Without one, the default is "all righ
 
 ## Decision
 
-Use the MIT licence for the whole repo, added in its own small PR. The copyright line reads "Nyansapo Systems" unless the team prefers another holder.
+Use the MIT licence for the whole repo, added in its own small PR. The copyright line reads "Nyansapo Systems contributors": each person keeps the copyright on what they wrote, and no names go into the public repo (team decision, 29 Nov).
+
+**On hold (29 Nov):** Ashesi has an Intellectual Property and Copyright Policy (Student Handbook, May 2026, section 5.7). The full policy is held by the Office of Research & Innovation. We do not merge until we know it allows an open licence on coursework. Until then the repo has no licence, which means all rights are reserved.
 
 ## Options we rejected
 

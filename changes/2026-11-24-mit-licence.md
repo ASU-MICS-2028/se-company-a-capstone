@@ -12,7 +12,7 @@ ai_used: yes
 
 ## What changed
 
-- `LICENSE` at the repo root, with the standard MIT text and the copyright line "Nyansapo Systems".
+- `LICENSE` at the repo root, with the standard MIT text and the copyright line "Nyansapo Systems contributors".
 - A decision file: [License the repo under MIT](../decisions/2026-11-24-license-the-repo-under-mit.md).
 
 ## Why
