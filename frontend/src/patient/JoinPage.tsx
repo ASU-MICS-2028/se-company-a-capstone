@@ -5,7 +5,7 @@ import { ApiError } from '../api/types'
 import { useLanguage } from './language'
 import { PatientLayout } from './PatientLayout'
 import { toE164 } from './phone'
-import { BANDS, rememberBand, type Band } from './travel'
+import { BANDS, type Band } from './travel'
 
 /** Join today's queue from a phone browser (contract: joinFromWeb). No login, no symptoms asked. */
 export function JoinPage({ api = defaultApi }: { api?: TwenApi }) {
@@ -52,8 +52,7 @@ export function JoinPage({ api = defaultApi }: { api?: TwenApi }) {
     setBusy(true)
     try {
       const ticket = await api.joinFromWeb(CLINIC_ID, input, key.current.value)
-      rememberBand(ticket.id, band)
-      navigate(`/ticket/${ticket.id}?band=${band}`)
+      navigate(`/ticket/${ticket.id}`)
     } catch (err) {
       setErrors({ form: problemText(err) })
       setBusy(false)

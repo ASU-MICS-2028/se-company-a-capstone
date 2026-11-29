@@ -177,7 +177,7 @@ describe('join page focus', () => {
 })
 
 describe('ticket page', () => {
-  it('opened from a text-message link with no ?band=, still says when to leave', async () => {
+  it('opened from a text-message link, says when to leave from the ticket itself, and stores nothing on the phone', async () => {
     const user = userEvent.setup()
     const api = createMockApi({ delayMs: 0, now })
     const first = renderApp(api)
@@ -187,8 +187,8 @@ describe('ticket page', () => {
     const t = (await api.getQueue('demo-opd', ['waiting'])).tickets.find((x) => x.channel === 'web' && x.code === 'B-015')!
     renderApp(api, `/ticket/${t.id}`)
     expect(await screen.findByText('Leave home around')).toBeInTheDocument()
-    expect(localStorage.getItem(`twen.band.${t.id}`)).toBe('under_15')
-    expect(JSON.stringify(localStorage)).not.toContain('4000111')
+    expect(screen.getByText(/Based on under 15 min travel/)).toBeInTheDocument()
+    expect(Object.keys(localStorage).filter((k) => k.startsWith('twen.band'))).toEqual([])
   })
 
   it('stops asking once the ticket is not found', async () => {
@@ -255,9 +255,10 @@ describe('ticket page', () => {
     expect(await screen.findByRole('heading', { name: 'We can’t find this ticket' })).toBeInTheDocument()
   })
 
-  it('without a travel band, still tells the patient they are in the queue', async () => {
-    const api = createMockApi({ delayMs: 0, now })
-    const t = await api.joinFromWeb('demo-opd', { phone: '+233244000111', travelBand: '30_60', language: 'en' })
+  it('without a wait estimate yet, still tells the patient they are in the queue', async () => {
+    const base = createMockApi({ delayMs: 0, now })
+    const t = await base.joinFromWeb('demo-opd', { phone: '+233244000111', travelBand: '30_60', language: 'en' })
+    const api: TwenApi = { ...base, getWebTicket: async (id) => ({ ...(await base.getWebTicket(id)), predictedWait: null }) }
     renderApp(api, `/ticket/${t.id}`)
     expect(await screen.findByText('You’re in the queue')).toBeInTheDocument()
   })

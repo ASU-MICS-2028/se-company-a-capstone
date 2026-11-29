@@ -121,6 +121,8 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
     position: t.position,
     predictedWait: t.predictedWait,
     holdUntil: t.holdUntil,
+    // Every web ticket has a band: the join requires one (contract: never null for a web ticket).
+    travelBand: t.travelBand!,
     phoneMasked: t.phoneMasked ?? '',
   })
 
@@ -203,10 +205,27 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
       })
     },
 
+    recallTicket(ticketId, key) {
+      return once(key, `recall:${ticketId}`, () => {
+        const t = find(ticketId)
+        if (t.status !== 'called') throw cannot(t, 'recall')
+        // Back in line behind everyone who is here now, so staff call the people present first.
+        tickets.splice(tickets.indexOf(t), 1)
+        const lastHere = tickets.reduce((at, x, i) => (x.status === 'arrived' ? i : at), -1)
+        const firstInLine = tickets.findIndex((x) => IN_LINE.includes(x.status))
+        tickets.splice(lastHere >= 0 ? lastHere + 1 : Math.max(firstInLine, 0), 0, t)
+        t.status = 'arrived'
+        renumber()
+        log('recalled', t.id)
+        return t
+      })
+    },
+
     overridePosition(ticketId, input: OverrideInput, key) {
       return once(key, `override:${ticketId}:${JSON.stringify(input)}`, () => {
-        const reasons = ['priority', 'emergency', 'correction', 'other']
+        const reasons: OverrideInput['reason'][] = ['pregnant', 'older_person', 'disability', 'emergency', 'correction']
         if (!reasons.includes(input.reason)) throw problem(422, 'Invalid', 'A reason is required.')
+        if (input.reason === 'correction' && !input.note?.trim()) throw problem(422, 'Invalid', 'Say what the mistake was.')
         if (!Number.isInteger(input.toPosition) || input.toPosition < 1) throw problem(422, 'Invalid', 'The new place must be 1 or more.')
         if (input.note && input.note.length > 200) throw problem(422, 'Invalid', 'The note can be at most 200 characters.')
         const t = find(ticketId)
@@ -228,7 +247,8 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
       const missing = checkClinic(clinicId)
       if (missing) return missing
       return once(key, `join:${JSON.stringify(input)}`, () => {
-        if (!/^\+[1-9][0-9]{7,14}$/.test(input.phone)) throw problem(422, 'Invalid', 'The phone number must look like +233244000111.')
+        // The web join takes Ghana numbers only (contract). The desk still takes any E.164 number.
+        if (!/^\+233[0-9]{9}$/.test(input.phone)) throw problem(422, 'Invalid', 'The phone number must look like +233244000111.')
         if (!['under_15', '15_30', '30_60', 'over_60'].includes(input.travelBand)) throw problem(422, 'Invalid', 'Choose how long it takes you to get here.')
         if (input.language !== 'en' && input.language !== 'tw') throw problem(422, 'Invalid', 'Choose English or Twi.')
         const holder = tickets.find((t) => phones.get(t.id) === input.phone && ACTIVE_STATUSES.includes(t.status))

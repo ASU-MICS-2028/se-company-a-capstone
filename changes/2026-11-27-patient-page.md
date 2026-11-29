@@ -51,6 +51,7 @@ Step 5 of the #10 plan. The scope cut keeps one patient web page: join, then tic
 | Tests (45 new, 114 in all) | Claude Code | Wrote tests for phone parsing, the leave time, every ticket state, 409, 429, a lost answer and keyboard-only use | Claude ran lint, typecheck, tests (114 passed, 4 skipped) and build, all clean; Kobina reviewed the results and screenshots |
 | Contrast fix | Claude Code | Measured the contrast and picked the darker ember | Claude ran the contrast numbers again: 4.30:1 for the old ember, 5.18:1 for the new one; Kobina reviewed the results and screenshots |
 | "Leave soon" until the text goes out | Claude Code | Changed the waiting card and its test. Checked the test fails without the change | Kobina decided the behaviour (29 Nov). Claude ran lint, typecheck, tests (114 passed, 4 skipped) and build, all clean |
+| Travel band from the ticket, Ghana numbers only | Claude Code | Eric added `travelBand` to `PublicTicket` (f8cadd0 on #55), so the ticket page now reads it from the ticket. That replaces the band kept on the phone and the `?band=` link, so nothing is stored on the phone any more. The mock's web join takes `+233` numbers only, as the contract now says. The contract test now passes against #55. | Not yet checked |
 
 ## How to check it
 
@@ -61,4 +62,4 @@ npm run lint && npm run typecheck && npm test && npm run build
 npm run dev   # open http://localhost:5173/join on a phone-sized window
 ```
 
-Tests end with `114 passed | 4 skipped`. On the page: press "Get my ticket" with nothing filled in and three plain messages appear, with focus on the phone field. Fill it in, choose "Under 15 min", tick the box and send: you get a ticket like `B-015` and "Leave home around HH:MM".
+Tests end with `121 passed | 4 skipped`. On the page: press "Get my ticket" with nothing filled in and three plain messages appear, with focus on the phone field. Fill it in, choose "Under 15 min", tick the box and send: you get a ticket like `B-015` and "Leave home around HH:MM".

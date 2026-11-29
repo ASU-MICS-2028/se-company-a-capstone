@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
-import { useParams, useSearchParams } from 'react-router'
+import { useParams } from 'react-router'
 import { api as defaultApi, type TwenApi } from '../api/client'
 import { ApiError, type PublicTicket } from '../api/types'
 import { formatTime } from '../lib/format'
 import { PatientLayout } from './PatientLayout'
-import { BANDS, isBand, leaveAdvice, recallBand, rememberBand, type Band } from './travel'
+import { BANDS, leaveAdvice, type Band } from './travel'
 
 const CLOSED = ['seen', 'no_show', 'cancelled']
 
@@ -20,12 +20,6 @@ interface Props {
 /** The patient's ticket page. It refreshes itself, and stops once the visit is over. */
 export function TicketPage({ api = defaultApi, refreshMs = 30_000, now = Date.now }: Props) {
   const { ticketId = '' } = useParams()
-  const [params] = useSearchParams()
-  const bandParam = params.get('band')
-  const band = isBand(bandParam) ? bandParam : recallBand(ticketId)
-  useEffect(() => {
-    if (isBand(bandParam)) rememberBand(ticketId, bandParam)
-  }, [bandParam, ticketId])
   const [state, setState] = useState<State>({ kind: 'loading' })
 
   const load = useCallback(async () => {
@@ -70,7 +64,7 @@ export function TicketPage({ api = defaultApi, refreshMs = 30_000, now = Date.no
           </button>
         </div>
       )}
-      {state.kind === 'ready' && <TicketView ticket={state.ticket} band={band} now={now()} />}
+      {state.kind === 'ready' && <TicketView ticket={state.ticket} now={now()} />}
       {state.kind === 'ready' && (
         <p className="muted small">
           {state.stale ? 'No connection. Showing your ticket from ' : 'Updated '}
@@ -82,7 +76,9 @@ export function TicketPage({ api = defaultApi, refreshMs = 30_000, now = Date.no
   )
 }
 
-function TicketView({ ticket: t, band, now }: { ticket: PublicTicket; band: Band | null; now: number }) {
+function TicketView({ ticket: t, now }: { ticket: PublicTicket; now: number }) {
+  // The ticket carries the travel band (contract), so a text-message link works on any phone.
+  const band: Band = t.travelBand
   const bandLabel = BANDS.find((b) => b.value === band)?.label.toLowerCase()
   return (
     <>

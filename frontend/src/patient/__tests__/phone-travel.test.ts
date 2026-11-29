@@ -24,6 +24,7 @@ describe('when to leave home', () => {
     status: 'waiting',
     position: 5,
     holdUntil: null,
+    travelBand: '30_60',
     phoneMasked: '+233 24*****47',
     predictedWait: { lowMinutes: 60, highMinutes: 80, expectedFrom: from, expectedTo: from, method: 'mmc' },
   })

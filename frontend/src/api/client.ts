@@ -24,6 +24,8 @@ export interface TwenApi {
   markSeen(ticketId: string, idempotencyKey?: string): Promise<Ticket>
   /** POST /tickets/{ticketId}/no-show (missed). Always a staff decision. */
   markNoShow(ticketId: string, idempotencyKey?: string): Promise<Ticket>
+  /** At desk → Arrived, behind everyone who is here. Not repeatable: a fresh key per tap. */
+  recallTicket(ticketId: string, idempotencyKey?: string): Promise<Ticket>
   /** POST /tickets/{ticketId}/override (move up, with a reason that is logged) */
   overridePosition(ticketId: string, input: OverrideInput, idempotencyKey?: string): Promise<Ticket>
   /** POST /tickets/{ticketId}/cancel */

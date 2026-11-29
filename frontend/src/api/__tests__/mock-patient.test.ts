@@ -12,7 +12,8 @@ describe('mock patient web endpoints', () => {
     const a = api()
     const lineBefore = (await a.getQueue(C, ['waiting', 'notified', 'arrived'])).tickets.length
     const t = await a.joinFromWeb(C, input)
-    expect(Object.keys(t).sort()).toEqual(['code', 'holdUntil', 'id', 'phoneMasked', 'position', 'predictedWait', 'status'])
+    expect(Object.keys(t).sort()).toEqual(['code', 'holdUntil', 'id', 'phoneMasked', 'position', 'predictedWait', 'status', 'travelBand'])
+    expect(t.travelBand).toBe('30_60')
     expect(t.status).toBe('waiting')
     expect(t.position).toBe(lineBefore + 1)
     expect(t.phoneMasked).toBe('+233 24*****11')
@@ -47,6 +48,8 @@ describe('mock patient web endpoints', () => {
   it('refuses a badly formed request (422)', async () => {
     const a = api()
     await expect(a.joinFromWeb(C, { ...input, phone: '0244000111' })).rejects.toMatchObject({ status: 422 })
+    // Ghana numbers only on the web (contract).
+    await expect(a.joinFromWeb(C, { ...input, phone: '+447700900123' })).rejects.toMatchObject({ status: 422 })
     await expect(a.joinFromWeb(C, { ...input, travelBand: 'far' as never })).rejects.toMatchObject({ status: 422 })
   })
 

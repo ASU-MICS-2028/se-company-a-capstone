@@ -102,6 +102,8 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now }: Props
     )
   const checkIn = (t: Ticket) => run(t.id, (k) => api.markArrived(t.id, k), () => ({ text: `${t.code} checked in.`, urgent: false }))
   const markDone = (t: Ticket) => run(t.id, (k) => api.markSeen(t.id, k), () => ({ text: `${t.code} marked done.`, urgent: false }))
+  const recall = (t: Ticket) =>
+    run(t.id, (k) => api.recallTicket(t.id, k), () => ({ text: `${t.code} recalled. They’re back behind those who are here.`, urgent: false }))
   const markMissed = (t: Ticket) => run(t.id, (k) => api.markNoShow(t.id, k), () => ({ text: `${t.code} marked missed.`, urgent: false }))
 
   const openMove = (t: Ticket, button: HTMLElement) => {
@@ -241,6 +243,7 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now }: Props
                                     onCheckIn={() => void checkIn(t)}
                                     onDone={() => void markDone(t)}
                                     onMissed={() => setConfirmMissed(t.id)}
+                                    onRecall={() => void recall(t)}
                                     onMoveUp={(el) => openMove(t, el)}
                                   />
                                 ))
@@ -314,15 +317,24 @@ interface ActionProps {
   onCheckIn: () => void
   onDone: () => void
   onMissed: () => void
+  onRecall: () => void
   onMoveUp: (el: HTMLElement) => void
 }
 
 /** Each button names its ticket for screen readers ("Check in B-011"), since many rows share the same words. */
-function ActionButton({ action, ticket, disabled, onCheckIn, onDone, onMissed, onMoveUp }: ActionProps) {
-  const label = { checkIn: 'Check in', moveUp: 'Move up', done: 'Mark done', missed: 'Mark missed' }[action]
-  const kind = { checkIn: 'btn--ok', moveUp: 'btn--ghost', done: 'btn--ok', missed: 'btn--ghost' }[action]
+function ActionButton({ action, ticket, disabled, onCheckIn, onDone, onMissed, onRecall, onMoveUp }: ActionProps) {
+  const label = { checkIn: 'Check in', moveUp: 'Move up', done: 'Mark done', recall: 'Recall', missed: 'Mark missed' }[action]
+  const kind = { checkIn: 'btn--ok', moveUp: 'btn--ghost', done: 'btn--ok', recall: 'btn--ghost', missed: 'btn--ghost' }[action]
   const onClick = (el: HTMLButtonElement) =>
-    action === 'checkIn' ? onCheckIn() : action === 'done' ? onDone() : action === 'missed' ? onMissed() : onMoveUp(el)
+    action === 'checkIn'
+      ? onCheckIn()
+      : action === 'done'
+        ? onDone()
+        : action === 'recall'
+          ? onRecall()
+          : action === 'missed'
+            ? onMissed()
+            : onMoveUp(el)
   return (
     <button
       type="button"

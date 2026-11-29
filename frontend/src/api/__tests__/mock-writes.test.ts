@@ -30,7 +30,7 @@ describe('call next', () => {
   it('skips a waiting ticket ahead of an arrived one', async () => {
     const { api, byCode } = setup()
     // B-011 is waiting. Move it to place 1, ahead of the arrived tickets.
-    await api.overridePosition((await byCode('B-011')).id, { reason: 'priority', toPosition: 1 })
+    await api.overridePosition((await byCode('B-011')).id, { reason: 'older_person', toPosition: 1 })
     const called = await api.callNext(C)
     expect(called?.code).not.toBe('B-011')
     expect((await byCode('B-011')).position).toBe(1)
@@ -127,7 +127,7 @@ describe('move up', () => {
 
   it('moving past the end puts the ticket last', async () => {
     const { api, byCode, line } = setup()
-    await api.overridePosition((await byCode('B-006')).id, { reason: 'correction', toPosition: 99 })
+    await api.overridePosition((await byCode('B-006')).id, { reason: 'correction', toPosition: 99, note: 'Booked twice' })
     expect((await line()).at(-1)?.code).toBe('B-006')
   })
 
@@ -135,30 +135,30 @@ describe('move up', () => {
     const { api, byCode } = setup()
     const id = (await byCode('B-013')).id
     await expect(api.overridePosition(id, { reason: 'because' as never, toPosition: 1 })).rejects.toMatchObject({ status: 422 })
-    await expect(api.overridePosition(id, { reason: 'priority', toPosition: 0 })).rejects.toMatchObject({ status: 422 })
-    await expect(api.overridePosition(id, { reason: 'priority', toPosition: 1, note: 'x'.repeat(201) })).rejects.toMatchObject({ status: 422 })
+    await expect(api.overridePosition(id, { reason: 'older_person', toPosition: 0 })).rejects.toMatchObject({ status: 422 })
+    await expect(api.overridePosition(id, { reason: 'older_person', toPosition: 1, note: 'x'.repeat(201) })).rejects.toMatchObject({ status: 422 })
   })
 
   it('cannot move someone already at the desk or finished (409)', async () => {
     const { api, byCode } = setup()
-    await expect(api.overridePosition((await byCode('B-004')).id, { reason: 'priority', toPosition: 1 })).rejects.toMatchObject({ status: 409 })
-    await expect(api.overridePosition((await byCode('B-001')).id, { reason: 'priority', toPosition: 1 })).rejects.toMatchObject({ status: 409 })
+    await expect(api.overridePosition((await byCode('B-004')).id, { reason: 'older_person', toPosition: 1 })).rejects.toMatchObject({ status: 409 })
+    await expect(api.overridePosition((await byCode('B-001')).id, { reason: 'older_person', toPosition: 1 })).rejects.toMatchObject({ status: 409 })
   })
 
   it('logs who moved whom, why, and from where to where', async () => {
     const { api, byCode } = setup()
     const t = await byCode('B-013')
-    await api.overridePosition(t.id, { reason: 'priority', toPosition: 1, note: 'Elderly' })
+    await api.overridePosition(t.id, { reason: 'older_person', toPosition: 1, note: 'Elderly' })
     const [e] = await api.listEvents(C)
     expect(e).toMatchObject({ seq: 1, type: 'override', ticketId: t.id, actor: 'staff', actorId: 'staff-ama' })
-    expect(e.data).toEqual({ reason: 'priority', note: 'Elderly', fromPosition: t.position, toPosition: 1 })
+    expect(e.data).toEqual({ reason: 'older_person', note: 'Elderly', fromPosition: t.position, toPosition: 1 })
   })
 
   it('refuses a key reused for a different request (422)', async () => {
     const { api, byCode } = setup()
     const id = (await byCode('B-013')).id
-    await api.overridePosition(id, { reason: 'priority', toPosition: 1 }, 'k')
-    await expect(api.overridePosition(id, { reason: 'priority', toPosition: 3 }, 'k')).rejects.toMatchObject({ status: 422 })
+    await api.overridePosition(id, { reason: 'older_person', toPosition: 1 }, 'k')
+    await expect(api.overridePosition(id, { reason: 'older_person', toPosition: 3 }, 'k')).rejects.toMatchObject({ status: 422 })
   })
 })
 
@@ -174,5 +174,58 @@ describe('event log', () => {
     expect(events.map((e) => e.type)).toEqual(['arrived', 'called', 'cancelled'])
     expect(events.map((e) => e.seq)).toEqual([1, 2, 3])
     expect((await api.listEvents(C, 2)).map((e) => e.seq)).toEqual([3])
+  })
+})
+
+describe('recall', () => {
+  it('puts a called patient back behind everyone who is here, and logs it', async () => {
+    const { api, byCode, line } = setup()
+    const t = await byCode('B-004') // at the desk
+    const arrivedBefore = (await line()).filter((x) => x.status === 'arrived').map((x) => x.code)
+    const back = await api.recallTicket(t.id, 'r1')
+    expect(back.status).toBe('arrived')
+    const after = (await line()).map((x) => x.code)
+    // Everyone who was already here comes first, then B-004.
+    expect(after.indexOf('B-004')).toBeGreaterThan(Math.max(...arrivedBefore.map((c) => after.indexOf(c))))
+    expect(back.position).toBe(after.indexOf('B-004') + 1)
+    const events = await api.listEvents(C)
+    expect(events.at(-1)).toMatchObject({ type: 'recalled', ticketId: t.id })
+  })
+
+  it('is next to be called once the people who are here have been called', async () => {
+    const { api, byCode, line } = setup()
+    const t = await byCode('B-004')
+    await api.recallTicket(t.id)
+    const here = (await line()).filter((x) => x.status === 'arrived' && x.id !== t.id).length
+    for (let i = 0; i < here; i++) await api.callNext(C)
+    expect((await api.callNext(C))?.id).toBe(t.id)
+  })
+
+  it('a retry with the same key gives the same answer; a new tap on a ticket that is no longer at the desk is refused (409)', async () => {
+    const { api, byCode } = setup()
+    const t = await byCode('B-005')
+    const first = await api.recallTicket(t.id, 'same')
+    const again = await api.recallTicket(t.id, 'same')
+    expect(again).toEqual(first)
+    await expect(api.recallTicket(t.id, 'fresh')).rejects.toMatchObject({ status: 409 })
+    expect((await api.listEvents(C)).filter((e) => e.type === 'recalled')).toHaveLength(1)
+  })
+
+  it('refuses a ticket that is not at the desk (409)', async () => {
+    const { api, byCode } = setup()
+    await expect(api.recallTicket((await byCode('B-011')).id)).rejects.toMatchObject({ status: 409 })
+  })
+})
+
+describe('move up reasons (contract: fixed list)', () => {
+  it('accepts only the fixed reasons, and needs a note for a correction (422)', async () => {
+    const { api, byCode } = setup()
+    const id = (await byCode('B-013')).id
+    // @ts-expect-error: 'priority' is no longer a reason
+    await expect(api.overridePosition(id, { reason: 'priority', toPosition: 1 })).rejects.toMatchObject({ status: 422 })
+    await expect(api.overridePosition(id, { reason: 'correction', toPosition: 1 })).rejects.toMatchObject({ status: 422 })
+    await expect(api.overridePosition(id, { reason: 'correction', toPosition: 1, note: '  ' })).rejects.toMatchObject({ status: 422 })
+    for (const reason of ['pregnant', 'older_person', 'disability', 'emergency'] as const)
+      await expect(api.overridePosition(id, { reason, toPosition: 1 })).resolves.toMatchObject({ position: 1 })
   })
 })
