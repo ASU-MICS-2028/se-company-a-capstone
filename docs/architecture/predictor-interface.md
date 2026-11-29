@@ -12,7 +12,7 @@ The backend asks one question many times a minute: *how long will this ticket wa
 | M/M/c | `mmc` | the queueing formula (Erlang C) | #51 |
 | Learned model | `gbm` | Henry's gradient-boosting model, loaded from a file | #9 trains it, #51 loads it |
 
-The queue code never knows which one answered. That lets Henry's model replace M/M/c without touching the queue, and it lets the paper compare all three on the same inputs.
+The queue code never knows which one answered. That lets a better adapter replace the default without touching the queue, and it lets the paper compare all three on the same inputs.
 
 ## The port
 
@@ -66,7 +66,7 @@ The naive adapter's range: its point estimate is `w = position × mean_service_m
 - `predict` runs **in-process**: no network call and no disk read per call. Adapters load anything they need once, at start-up.
 - **Budget: under 50 ms at the 95th percentile** (95 calls in 100 finish within it). The budget is checked by a test over 1,000 snapshots (#51), run on the demo host too, before an adapter is switched on. A synchronous call can't be stopped halfway, so at run time a slow answer is still used, and the backend logs how long it took.
 - If an adapter raises an error or returns a bad range, the backend answers with the **naive** adapter instead, sets `method: naive`, and logs why. The naive rule is the fallback because it is plain arithmetic and cannot fail on valid input.
-- Which adapter is active is one setting: `PREDICTOR=mmc` (the default), `naive` or `gbm`.
+- Which adapter is active is one setting: `PREDICTOR=naive` (the default), `mmc` or `gbm`. Naive is the default because it is the baseline everything else is compared against, and it cannot fail on valid input. We switch the default only when the offline evaluation (#9) shows another adapter is more accurate.
 
 ## The learned model's file
 
