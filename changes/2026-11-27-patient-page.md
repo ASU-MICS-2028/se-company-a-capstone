@@ -22,6 +22,7 @@ ai_used: yes
   - while waiting, a big **"Leave home around HH:MM"**: the start of the expected range minus the top of the travel band, so a patient who follows it arrives early, not late. No count of people ahead (team decision, 27 Nov).
   - then "Leave now" (with the time the place is held), "You're checked in", "Go to the desk now", "You've been seen", "You missed your turn", or "Cancelled"
   - it refreshes every 30 s, as the contract asks, and stops once the visit is over. If a refresh fails, it keeps the last ticket and says so.
+- **"Leave now" waits for the text:** if the leave time has passed but the come-now text hasn't gone out yet, the page says "Leave soon" and "We'll text you the moment it's time to leave". "Leave now" shows only once the ticket is `notified`, so the page and the phone always say the same thing (Kobina's decision, 29 Nov, answering Joseph's review).
 - **Safe to retry:** one idempotency key per filled-in form. If the answer is lost, pressing the button again returns the same ticket, not a second one, and the error message says so.
 - **Errors in plain words:** the phone already has a ticket (409, using the contract's own wording), too many tries (429), no connection.
 - **Mock:** `joinFromWeb` and `getWebTicket`. Full phone numbers stay inside the mock and never appear on a ticket. A USSD or desk ticket id answers 404.
@@ -49,6 +50,7 @@ Step 5 of the #10 plan. The scope cut keeps one patient web page: join, then tic
 | Review fixes from Joseph's review | Claude Code | Focus now moves after the errors are drawn, and goes to the checkbox or the first travel choice when that is the only problem. Removed the hidden focus outline. The ticket page keeps the travel band on the phone, by ticket id, so a text-message link without `?band=` still shows the leave time. Only the band is kept, never the number. Polling stops after "not found". The status card is a polite live region, and the "Updated" line is no longer announced. Ticket numbers in the mock only go up. Test phone numbers use the contract's `+233244000111` style. Each fix has a test that fails without it. | Claude ran each fix against Joseph's review in the browser and the code. The text-message link case was covered by its test only, since the mock resets on reload; Kobina reviewed the results and screenshots |
 | Tests (45 new, 114 in all) | Claude Code | Wrote tests for phone parsing, the leave time, every ticket state, 409, 429, a lost answer and keyboard-only use | Claude ran lint, typecheck, tests (114 passed, 4 skipped) and build, all clean; Kobina reviewed the results and screenshots |
 | Contrast fix | Claude Code | Measured the contrast and picked the darker ember | Claude ran the contrast numbers again: 4.30:1 for the old ember, 5.18:1 for the new one; Kobina reviewed the results and screenshots |
+| "Leave soon" until the text goes out | Claude Code | Changed the waiting card and its test. Checked the test fails without the change | Kobina decided the behaviour (29 Nov). Claude ran lint, typecheck, tests (114 passed, 4 skipped) and build, all clean |
 
 ## How to check it
 

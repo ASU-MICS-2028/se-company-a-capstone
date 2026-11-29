@@ -113,7 +113,15 @@ function Status({ ticket: t, band, bandLabel, now }: { ticket: PublicTicket; ban
             <p>Based on {bandLabel} travel. We’ll text you if this changes, and again when it’s time to leave.</p>
           </section>
         )
-      if (advice.kind === 'leaveNow') return <LeaveNow />
+      // "Leave now" shows only once the come-now text has gone out (status `notified`), so the page and the phone never disagree.
+      if (advice.kind === 'leaveNow')
+        return (
+          <section className="card-p card-p--wash" aria-label="When to leave">
+            <p className="card-p__kicker">Get ready</p>
+            <p className="card-p__big card-p__big--md">Leave soon</p>
+            <p>Your turn is close. We’ll text you the moment it’s time to leave.</p>
+          </section>
+        )
       return (
         <section className="card-p card-p--wash" aria-label="When to leave">
           <p className="card-p__kicker">You’re in the queue</p>

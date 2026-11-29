@@ -234,11 +234,12 @@ describe('ticket page', () => {
     expect(await screen.findByText('Go to the desk now')).toBeInTheDocument()
   })
 
-  it('says leave now when the trip is longer than the wait', async () => {
+  it('says leave soon, not leave now, when the trip is longer than the wait but no text has gone out', async () => {
     const api = createMockApi({ delayMs: 0, now })
     const t = await api.joinFromWeb('demo-opd', { phone: '+233244000111', travelBand: 'over_60', language: 'en' })
     renderApp(api, `/ticket/${t.id}?band=over_60`)
-    expect(await screen.findByText('Leave now')).toBeInTheDocument()
+    expect(await screen.findByText('Leave soon')).toBeInTheDocument()
+    expect(screen.queryByText('Leave now')).not.toBeInTheDocument()
   })
 
   it('says leave now once the text has gone out, with the hold time', async () => {
