@@ -37,10 +37,10 @@ Step 4 of the #10 plan: "Add buttons to call the next patient, mark a no-show an
 
 | Part of the change | Tool | What the AI did | What a person checked or changed |
 |---|---|---|---|
-| Mock staff writes | Claude Code | Wrote the six actions from the contract's state table and "Safe to repeat" rules | Not yet checked |
-| Buttons, dialog, log | Claude Code | Built them from the S02, S04, S05 and S07 prototypes, within what the contract supports | Not yet checked |
-| Review fixes from Joseph's review | Claude Code | Focus now lands on "Yes, mark … missed" and returns to "Mark missed" after Keep. The double-tap guard uses a ref. The Move up dialog can't close while a move is on its way. The 15-second refresh asks only for new log events (`after=<last seq>`). Three new tests, each checked to fail without its fix. | Not yet checked |
-| Tests (36 new, 69 in all) | Claude Code | Wrote tests for every action, refusals, the retry with the same key, double taps, the dialog's keyboard use and focus. Checked that the retry and double-tap tests fail when their guards are removed. | Not yet checked |
+| Mock staff writes | Claude Code | Wrote the six actions from the contract's state table and "Safe to repeat" rules | Claude ran the actions on the board in a browser (call next only called a checked-in patient); Kobina reviewed the results and screenshots |
+| Buttons, dialog, log | Claude Code | Built them from the S02, S04, S05 and S07 prototypes, within what the contract supports | Claude ran call next, move up (refused without a reason) and mark missed (asks first) in a browser; Kobina reviewed the results and screenshots |
+| Review fixes from Joseph's review | Claude Code | Focus now lands on "Yes, mark … missed" and returns to "Mark missed" after Keep. The double-tap guard uses a ref. The Move up dialog can't close while a move is on its way. The 15-second refresh asks only for new log events (`after=<last seq>`). Three new tests, each checked to fail without its fix. | Claude ran each of Joseph's four follow-ups (focus after Mark missed and Keep, one action on a double tap) and read the code for the other two; Kobina reviewed the results and screenshots |
+| Tests (36 new, 69 in all) | Claude Code | Wrote tests for every action, refusals, the retry with the same key, double taps, the dialog's keyboard use and focus. Checked that the retry and double-tap tests fail when their guards are removed. | Claude ran lint, typecheck, tests (69 passed, 3 skipped) and build, all clean; Kobina reviewed the results and screenshots |
 
 ## How to check it
 
