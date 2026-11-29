@@ -79,6 +79,14 @@ describe('staff actions', () => {
     expect(feedback()).toHaveFocus()
   })
 
+  it('Recall sends a patient at the desk back behind those who are here, and logs it', async () => {
+    const { user } = await setup()
+    await user.click(screen.getByRole('button', { name: 'Recall B-004' }))
+    expect(feedback()).toHaveTextContent('B-004 recalled.')
+    expect(within(row('B-004')).getByText('Arrived')).toBeInTheDocument()
+    expect(log()).toHaveTextContent('B-004 recalled, back behind those who are here. By Ama B.')
+  })
+
   it('offers Mark missed for a booked patient only once they are late, never when the text failed', async () => {
     const tickets = seedTickets(NOW)
     const late = tickets.find((t) => t.code === 'B-009')!
@@ -147,11 +155,26 @@ describe('move up', () => {
     expect(log()).toHaveTextContent('B-013 moved from place 8 to 1. Reason: Emergency. By Ama B.')
   })
 
+  it('offers the clinic’s fixed reasons, and a correction needs a note', async () => {
+    const { user } = await setup()
+    await user.click(screen.getByRole('button', { name: 'Move up B-013' }))
+    const dialog = screen.getByRole('dialog')
+    const options = within(within(dialog).getByLabelText('Reason')).getAllByRole('option').map((o) => o.textContent)
+    expect(options).toEqual(['Choose a reason', 'Pregnant', 'Older person', 'Disability', 'Emergency', 'Correcting a mistake (say what in the note)'])
+    await user.selectOptions(within(dialog).getByLabelText('Reason'), 'correction')
+    await user.click(within(dialog).getByRole('button', { name: 'Move B-013' }))
+    expect(within(dialog).getByRole('alert')).toHaveTextContent('Say what the mistake was in the note.')
+    await user.type(within(dialog).getByLabelText(/^Note \(needed\)/), 'Booked under the wrong number')
+    await user.click(within(dialog).getByRole('button', { name: 'Move B-013' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(log()).toHaveTextContent('Reason: Correction')
+  })
+
   it('refuses a place that is not higher up', async () => {
     const { user } = await setup()
     await user.click(screen.getByRole('button', { name: 'Move up B-006' })) // already at place 1
     const dialog = screen.getByRole('dialog')
-    await user.selectOptions(within(dialog).getByLabelText('Reason'), 'priority')
+    await user.selectOptions(within(dialog).getByLabelText('Reason'), 'older_person')
     await user.click(within(dialog).getByRole('button', { name: 'Move B-006' }))
     expect(within(dialog).getByRole('alert')).toHaveTextContent('already at place 1')
   })

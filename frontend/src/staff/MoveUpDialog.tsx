@@ -32,6 +32,7 @@ export function MoveUpDialog({ ticket, lineLength, busy, onSubmit, onClose }: Pr
     if (!Number.isInteger(n) || n < 1 || n > lineLength) return setError(`Choose a place from 1 to ${lineLength}.`)
     if (n >= (ticket.position ?? Infinity)) return setError(`${ticket.code} is already at place ${ticket.position}. Choose a smaller number.`)
     if (!reason) return setError('Choose a reason. Every move is logged.')
+    if (reason === 'correction' && !note.trim()) return setError('Say what the mistake was in the note.')
     setError(null)
     onSubmit({ reason, toPosition: n, note: note.trim() || null })
   }
@@ -91,7 +92,7 @@ export function MoveUpDialog({ ticket, lineLength, busy, onSubmit, onClose }: Pr
             </select>
           </label>
           <label>
-            Note (optional)
+            {reason === 'correction' ? 'Note (needed)' : 'Note (optional)'}
             <input type="text" maxLength={200} value={note} onChange={(e) => setNote(e.target.value)} aria-describedby={noteHintId} />
             <small id={noteHintId} className="muted">
               Don’t write symptoms or a diagnosis.

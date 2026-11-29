@@ -2,14 +2,14 @@
 import type { OverrideInput, QueueEvent, Ticket } from '../api/types'
 import { ticketNote } from './status'
 
-export type RowAction = 'checkIn' | 'moveUp' | 'done' | 'missed'
+export type RowAction = 'checkIn' | 'moveUp' | 'done' | 'recall' | 'missed'
 
 /**
  * The buttons on one row. They follow the contract's state table, and the prototypes:
  * - Booked: Check in, Move up. Mark missed only once they are Late (the hold window has passed).
  *   Not when the text failed: then staff hold the place.
  * - Arrived: Move up.
- * - At desk: Mark done, Mark missed.
+ * - At desk: Mark done, Recall (they didn't come up; call them again later), Mark missed.
  */
 export function rowActions(t: Ticket, now: number): RowAction[] {
   switch (t.status) {
@@ -20,24 +20,26 @@ export function rowActions(t: Ticket, now: number): RowAction[] {
     case 'arrived':
       return ['moveUp']
     case 'called':
-      return ['done', 'missed']
+      return ['done', 'recall', 'missed']
     default:
       return []
   }
 }
 
 export const REASON_LABEL: Record<OverrideInput['reason'], string> = {
-  priority: 'Priority (elderly, pregnant, disabled)',
+  pregnant: 'Pregnant',
+  older_person: 'Older person',
+  disability: 'Disability',
   emergency: 'Emergency',
-  correction: 'Correcting a mistake',
-  other: 'Other',
+  correction: 'Correcting a mistake (say what in the note)',
 }
 
 const SHORT_REASON: Record<OverrideInput['reason'], string> = {
-  priority: 'Priority',
+  pregnant: 'Pregnant',
+  older_person: 'Older person',
+  disability: 'Disability',
   emergency: 'Emergency',
   correction: 'Correction',
-  other: 'Other',
 }
 
 /** The demo's staff users. The real names will come from the backend. */
@@ -54,6 +56,8 @@ export function describeEvent(e: QueueEvent, codeOf: (ticketId: string) => strin
       return `${code} checked in.${by}`
     case 'called':
       return `${code} called to the desk.${by}`
+    case 'recalled':
+      return `${code} recalled, back behind those who are here.${by}`
     case 'seen':
       return `${code} marked done.${by}`
     case 'no_show':
