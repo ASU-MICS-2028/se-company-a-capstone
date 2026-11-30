@@ -1,0 +1,31 @@
+import { useEffect, useMemo, useState } from 'react'
+import { api as defaultApi, CLINIC_ID, type TwenApi } from '../api/client'
+import type { BoardStore } from '../offline/store'
+import { indexedDbStore } from '../offline/store'
+import { BoardSync, type BoardView } from '../offline/sync'
+
+/**
+ * The staff board's data: the local copy, kept in step with the API (decision PR #77).
+ * Refreshes every `refreshMs`, and at once when the browser says the connection is back.
+ */
+export function useBoard(api: TwenApi = defaultApi, refreshMs = 15_000, store?: BoardStore, now: () => number = Date.now) {
+  // One sync engine per page. A test passes its own store; the app uses IndexedDB.
+  const sync = useMemo(() => new BoardSync(api, store ?? indexedDbStore(), CLINIC_ID, now), [api, store, now])
+  const [view, setView] = useState<BoardView>(sync.current)
+
+  useEffect(() => {
+    setView(sync.current)
+    const off = sync.subscribe(setView)
+    void sync.refresh()
+    const back = () => void sync.refresh()
+    window.addEventListener('online', back)
+    const id = refreshMs > 0 ? setInterval(back, refreshMs) : undefined
+    return () => {
+      off()
+      window.removeEventListener('online', back)
+      if (id) clearInterval(id)
+    }
+  }, [sync, refreshMs])
+
+  return { view, sync }
+}

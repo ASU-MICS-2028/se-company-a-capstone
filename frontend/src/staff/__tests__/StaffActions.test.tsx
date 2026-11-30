@@ -113,9 +113,10 @@ describe('staff actions', () => {
     const keys: (string | undefined)[] = []
     const dropsFirst: TwenApi = {
       ...good,
-      callNext: async (c, key) => {
+      // The board names who it calls (POST /tickets/{id}/call), so the same person is called on a resend.
+      callTicket: async (id, key, at) => {
         keys.push(key)
-        const result = await good.callNext(c, key)
+        const result = await good.callTicket(id, key, at)
         if (keys.length === 1) throw new TypeError('Failed to fetch') // done on the server, answer lost
         return result
       },
@@ -130,7 +131,7 @@ describe('staff actions', () => {
   it('ignores a second tap while the first is still running', async () => {
     const good = createMockApi({ delayMs: 50, now })
     let calls = 0
-    const counting: TwenApi = { ...good, callNext: (...a) => (calls++, good.callNext(...a)) }
+    const counting: TwenApi = { ...good, callTicket: (...a) => (calls++, good.callTicket(...a)) }
     const { user } = await setup(counting)
     const button = screen.getByRole('button', { name: 'Call next patient' })
     await user.dblClick(button)

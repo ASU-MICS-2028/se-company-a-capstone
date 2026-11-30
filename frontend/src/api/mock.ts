@@ -70,8 +70,9 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
     }
   }
 
-  const log = (type: QueueEvent['type'], ticketId: string, data?: Record<string, unknown>) => {
-    events.push({ seq: events.length + 1, type, ticketId, at: new Date(now()).toISOString(), actor: 'staff', actorId: MOCK_STAFF_ID, data })
+  /** `at` is when staff tapped (`occurredAt`), which is earlier than now for an action replayed after an outage. */
+  const log = (type: QueueEvent['type'], ticketId: string, data?: Record<string, unknown>, at = stamp()) => {
+    events.push({ seq: events.length + 1, type, ticketId, at, actor: 'staff', actorId: MOCK_STAFF_ID, data })
   }
 
   /**
@@ -167,45 +168,58 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
       })
     },
 
-    markArrived(ticketId, key) {
+    callTicket(ticketId, key, at) {
+      return once(key, `call:${ticketId}`, () => {
+        const t = find(ticketId)
+        if (alreadyThere(t, 'called')) return t
+        if (t.status !== 'arrived') throw cannot(t, 'call')
+        t.status = 'called'
+        t.calledAt = at ?? stamp()
+        renumber()
+        log('called', t.id, undefined, at)
+        return t
+      })
+    },
+
+    markArrived(ticketId, key, at) {
       return once(key, `arrived:${ticketId}`, () => {
         const t = find(ticketId)
         if (alreadyThere(t, 'arrived')) return t
         if (t.status !== 'waiting' && t.status !== 'notified') throw cannot(t, 'check in')
         t.status = 'arrived'
-        t.arrivedAt = stamp()
+        t.arrivedAt = at ?? stamp()
         renumber()
-        log('arrived', t.id)
+        log('arrived', t.id, undefined, at)
         return t
       })
     },
 
-    markSeen(ticketId, key) {
+    markSeen(ticketId, key, at) {
       return once(key, `seen:${ticketId}`, () => {
         const t = find(ticketId)
         if (t.status === 'seen') return t
         if (t.status !== 'called') throw cannot(t, 'mark done')
         t.status = 'seen'
-        t.closedAt = stamp()
-        log('seen', t.id)
+        t.closedAt = at ?? stamp()
+        log('seen', t.id, undefined, at)
         return t
       })
     },
 
-    markNoShow(ticketId, key) {
+    markNoShow(ticketId, key, at) {
       return once(key, `no-show:${ticketId}`, () => {
         const t = find(ticketId)
         if (t.status === 'no_show') return t
         if (t.status !== 'notified' && t.status !== 'called') throw cannot(t, 'mark missed')
         t.status = 'no_show'
-        t.closedAt = stamp()
+        t.closedAt = at ?? stamp()
         renumber()
-        log('no_show', t.id)
+        log('no_show', t.id, undefined, at)
         return t
       })
     },
 
-    recallTicket(ticketId, key) {
+    recallTicket(ticketId, key, at) {
       return once(key, `recall:${ticketId}`, () => {
         const t = find(ticketId)
         if (t.status !== 'called') throw cannot(t, 'recall')
@@ -216,12 +230,12 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
         tickets.splice(lastHere >= 0 ? lastHere + 1 : Math.max(firstInLine, 0), 0, t)
         t.status = 'arrived'
         renumber()
-        log('recalled', t.id)
+        log('recalled', t.id, undefined, at)
         return t
       })
     },
 
-    overridePosition(ticketId, input: OverrideInput, key) {
+    overridePosition(ticketId, input: OverrideInput, key, at) {
       return once(key, `override:${ticketId}:${JSON.stringify(input)}`, () => {
         const reasons: OverrideInput['reason'][] = ['pregnant', 'older_person', 'disability', 'emergency', 'correction']
         if (!reasons.includes(input.reason)) throw problem(422, 'Invalid', 'A reason is required.')
@@ -238,7 +252,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
         tickets.splice(target ? tickets.indexOf(target) : tickets.length, 0, t)
         t.overridden = true
         renumber()
-        log('override', t.id, { reason: input.reason, note: input.note ?? null, fromPosition, toPosition: t.position })
+        log('override', t.id, { reason: input.reason, note: input.note ?? null, fromPosition, toPosition: t.position }, at)
         return t
       })
     },
@@ -292,15 +306,15 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
       return reply(publicView(t))
     },
 
-    cancelTicket(ticketId, key) {
+    cancelTicket(ticketId, key, at) {
       return once(key, `cancel:${ticketId}`, () => {
         const t = find(ticketId)
         if (t.status === 'cancelled') return t
         if (!IN_LINE.includes(t.status)) throw cannot(t, 'cancel')
         t.status = 'cancelled'
-        t.closedAt = stamp()
+        t.closedAt = at ?? stamp()
         renumber()
-        log('cancelled', t.id)
+        log('cancelled', t.id, undefined, at)
         return t
       })
     },
