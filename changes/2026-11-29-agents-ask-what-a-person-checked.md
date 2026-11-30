@@ -13,9 +13,10 @@ ai_used: yes
 ## What changed
 
 AGENTS.md now tells coding assistants to:
-- ask the person what they personally ran, read or changed, and record that answer in the AI-use table;
-- if the person hasn't checked yet, write "not yet checked" and ask them to post a PR comment saying what they checked, which whoever merges copies into the table;
-- never merge a PR whose table still says "not yet checked".
+- ask the person "What did you check?" before committing, and record their answer in the AI-use table;
+- never commit "not yet checked", and never merge a PR whose table still says it.
+
+A new test, `tests/test_ai_use_checked.py`, fails the build if any AI-use row in `changes/` ends in "not yet checked", so the check is automatic.
 
 ## Why
 
@@ -31,7 +32,7 @@ On 28 Nov every open team PR still said "not yet checked". The old rule told ass
 
 | Part of the change | Tool | What the AI did | What a person checked or changed |
 |---|---|---|---|
-| AGENTS.md wording and this file | Claude Code | Drafted the new rule from Joseph's process | not yet checked |
+| AGENTS.md wording, the test and this file | Claude Code | Drafted the rule from Joseph's process and wrote the test | Joseph set the rule, read the summary and ran the tests |
 
 ## How to check it
 
