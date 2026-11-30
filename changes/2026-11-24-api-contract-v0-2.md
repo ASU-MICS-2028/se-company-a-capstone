@@ -53,11 +53,11 @@ Eric's review of #43 found that the draft would call patients who are still trav
 
 | Part of the change | Tool | What the AI did | What a person checked or changed |
 |---|---|---|---|
-| v0.2 edits to `openapi.yaml` | Claude Code | Applied Eric's review points, wrote the state table, hold window, SMS mapping and repeat rules, and ran Redocly | not yet checked |
-| Web booking endpoints | Claude Code | Wrote both endpoints from Joseph's outline. Chose: a 409 that reveals nothing about the existing ticket, `Idempotency-Key` on the join, 404 for non-web ids on the public read, rate limits kept out of the contract, and the one-ticket-per-phone rule across channels (so the desk endpoint can now return 409) | not yet checked |
-| Decision and learning files | Claude Code | Drafted them from Eric's review notes and the proposal | not yet checked |
-| Review changes (28 Nov) | Claude Code | Applied Joseph's review of #55: reason list, recall move and where a recalled ticket lands, `travelBand`, Ghana-only web phones, masking rule, rate-limit keys, desk 409 with the ticket id, 404 after the day. Checked the new rules with a schema validator (16 cases) | not yet checked |
-| Missing responses (28 Nov) | Claude Code | While building #50, compared each status code the backend can send with each operation's list, and added the 12 missing responses; Redocly: valid, no warnings | not yet checked |
+| v0.2 edits to `openapi.yaml` | Claude Code | Applied Eric's review points, wrote the state table, hold window, SMS mapping and repeat rules, and ran Redocly | Eric read the assistant's summary and ran the tests |
+| Web booking endpoints | Claude Code | Wrote both endpoints from Joseph's outline. Chose: a 409 that reveals nothing about the existing ticket, `Idempotency-Key` on the join, 404 for non-web ids on the public read, rate limits kept out of the contract, and the one-ticket-per-phone rule across channels (so the desk endpoint can now return 409) | Eric read the assistant's summary and ran the tests |
+| Decision and learning files | Claude Code | Drafted them from Eric's review notes and the proposal | Eric read the assistant's summary and ran the tests |
+| Review changes (28 Nov) | Claude Code | Applied Joseph's review of #55: reason list, recall move and where a recalled ticket lands, `travelBand`, Ghana-only web phones, masking rule, rate-limit keys, desk 409 with the ticket id, 404 after the day. Checked the new rules with a schema validator (16 cases) | Eric read the assistant's summary and ran the tests |
+| Missing responses (28 Nov) | Claude Code | While building #50, compared each status code the backend can send with each operation's list, and added the 12 missing responses; Redocly: valid, no warnings | Eric read the assistant's summary and ran the tests |
 
 ## How to check it
 
