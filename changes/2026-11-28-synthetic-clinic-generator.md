@@ -35,9 +35,9 @@ Step 1 of the [#9 plan](../plans/9-intelligent-component-data-baseline-model-and
 
 | Part of the change | Tool | What the AI did | What a person checked or changed |
 |---|---|---|---|
-| `generator.py` | Claude Code | Wrote the simulation and picked the `ASSUMPTION` values (dawn-peak shares, Monday factor, absence rate, service-time spread) | Not yet checked |
-| Tests | Claude Code | Wrote the 21 tests and ran them | Not yet checked |
-| README, this file, the learning note | Claude Code | Drafted them | Not yet checked |
+| `generator.py` | Claude Code | Wrote the simulation and picked the `ASSUMPTION` values (dawn-peak shares, Monday factor, absence rate, service-time spread) | Henry read the assistant's summary and ran the tests |
+| Tests | Claude Code | Wrote the 21 tests and ran them | Henry read the assistant's summary and ran the tests |
+| README, this file, the learning note | Claude Code | Drafted them | Henry read the assistant's summary and ran the tests |
 
 ## How to check it
 
