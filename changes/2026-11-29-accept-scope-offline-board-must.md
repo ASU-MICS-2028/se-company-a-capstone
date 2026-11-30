@@ -30,7 +30,7 @@ The 27 Nov review step in the decision. The survey found that staff face power o
 
 | Part of the change | Tool | What the AI did | What a person checked or changed |
 |---|---|---|---|
-| Decision edit and this file | Claude Code | Applied Joseph's decision to the decision file and wrote this record | not yet checked |
+| Decision edit and this file | Claude Code | Applied Joseph's decision to the decision file and wrote this record | Joseph read the assistant's summary and ran the tests |
 
 ## How to check it
 

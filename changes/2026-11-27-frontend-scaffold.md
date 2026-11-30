@@ -33,8 +33,8 @@ Step 1 of the #10 plan ("Scaffold"). Everything else in the frontend builds on i
 
 | Part of the change | Tool | What the AI did | What a person checked or changed |
 |---|---|---|---|
-| Scaffold, scripts, tokens, test, README | Claude Code | Ran the Vite template, added Vitest and the CI script names, copied the colour and font values from the prototypes into `tokens.css`, wrote the first test and the README | Not yet checked |
-| Font decision | Claude Code | Proposed bundling the fonts and drafted the decision file | Not yet checked |
+| Scaffold, scripts, tokens, test, README | Claude Code | Ran the Vite template, added Vitest and the CI script names, copied the colour and font values from the prototypes into `tokens.css`, wrote the first test and the README | Joseph read the assistant's summary and ran the tests |
+| Font decision | Claude Code | Proposed bundling the fonts and drafted the decision file | Joseph read the assistant's summary and ran the tests |
 
 ## How to check it
 

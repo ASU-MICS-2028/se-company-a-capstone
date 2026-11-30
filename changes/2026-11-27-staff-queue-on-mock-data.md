@@ -34,11 +34,11 @@ Steps 2 and 3 of the #10 plan, and the 29 Nov goal: one staff screen running on 
 
 | Part of the change | Tool | What the AI did | What a person checked or changed |
 |---|---|---|---|
-| Data module, mock, seed tickets | Claude Code | Read contract v0.2 in PR #55 and wrote the mock to follow it | Not yet checked |
-| Contract test | Claude Code | Wrote a test that validates the mock against the contract with Ajv | Not yet checked |
-| Queue screen and styles | Claude Code | Built the screen from the S02 "Live queue" prototype and the tokens | Not yet checked |
-| Tests (33, plus 3 contract tests) | Claude Code | Wrote unit and screen tests, including errors, empty lists, a failed refresh, a late answer arriving after a newer one, and keyboard use. Checked that the late-answer test fails if the guard is removed. | Not yet checked |
-| Status words decision | Claude Code | Drafted the mapping and the decision file | Not yet checked |
+| Data module, mock, seed tickets | Claude Code | Read contract v0.2 in PR #55 and wrote the mock to follow it | Joseph read the assistant's summary and ran the tests |
+| Contract test | Claude Code | Wrote a test that validates the mock against the contract with Ajv | Joseph read the assistant's summary and ran the tests |
+| Queue screen and styles | Claude Code | Built the screen from the S02 "Live queue" prototype and the tokens | Joseph read the assistant's summary and ran the tests |
+| Tests (33, plus 3 contract tests) | Claude Code | Wrote unit and screen tests, including errors, empty lists, a failed refresh, a late answer arriving after a newer one, and keyboard use. Checked that the late-answer test fails if the guard is removed. | Joseph read the assistant's summary and ran the tests |
+| Status words decision | Claude Code | Drafted the mapping and the decision file | Joseph read the assistant's summary and ran the tests |
 
 ## How to check it
 
