@@ -92,6 +92,10 @@ export interface paths {
          *     wants to leave and come back, staff set `waitOffSite: true` with a travel band: the ticket then starts as
          *     `waiting` and gets the "come now" SMS like a USSD ticket.
          *
+         *     If the phone already has an active ticket, the 409 names that ticket (`ticketId` and `code`), because staff
+         *     are signed in. If it is not the patient's ticket (someone typed their number on the web), staff cancel it and
+         *     issue the desk ticket again.
+         *
          */
         post: operations["createTicket"];
         delete?: never;
@@ -253,6 +257,34 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/tickets/{ticketId}/recall": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticketId: components["parameters"]["ticketId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The patient did not answer the call; call them again later
+         * @description Allowed from `called`. The ticket goes back to `arrived`, behind every ticket that is `arrived` at that moment,
+         *     so staff call the patients who are present first, then this patient again (survey results in #69, F13 and B6).
+         *     Staff can recall a ticket more than once, or mark it a no-show instead. `calledAt` keeps the latest call; the
+         *     event log keeps every call and recall.
+         *
+         *     Not repeatable by nature: send a fresh `Idempotency-Key` for each tap (see "Safe to repeat").
+         *
+         */
+        post: operations["recallTicket"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/tickets/{ticketId}/override": {
         parameters: {
             query?: never;
@@ -265,9 +297,14 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Staff move a patient ahead (priority or emergency). A reason is required, and it is logged.
+         * Staff move a patient ahead for a priority group or an emergency. A reason from a fixed list is required, and it is logged.
          * @description Priority is always a staff decision (proposal §3, §9). Emergencies use this to bypass the queue (finding F4).
          *     Allowed from `waiting`, `notified` or `arrived`. The `override` event records the staff user in `actorId`.
+         *
+         *     The reasons are a fixed list, so the clinic's priority rules apply the same way to everyone (survey results in
+         *     #69, F12). `correction` (fixing a mistake) needs a `note`, or the request is refused with 422. A reason is a
+         *     queue category, not a diagnosis: it appears only on staff endpoints and in the event log, never on the patient
+         *     page, USSD or SMS.
          *
          */
         post: operations["overridePosition"];
@@ -346,6 +383,10 @@ export interface paths {
          * @description No login. The ticket `id` is a random UUID (version 4, never sequential) and works as the key to this page:
          *     anyone with the link sees the fields of `PublicTicket` and nothing else (no full phone, no events, no other
          *     patients). Ids of USSD and desk tickets return 404, so only web tickets have a public page.
+         *
+         *     A ticket's page works on the day the ticket was issued. From midnight clinic time it returns 404, the same as
+         *     an unknown id, so an old link shows nothing, and an old code (the counter starts again each day) is never
+         *     mixed up with a new one.
          *
          *     The page polls at most every 30 seconds; the wait range changes slowly.
          *
@@ -454,11 +495,12 @@ export interface components {
          *     | `waiting` | `notified` (the "come now" SMS was queued), `arrived`, `cancelled` | system; staff; staff or patient |
          *     | `notified` | `arrived`, `no_show`, `cancelled` | staff; staff; staff or patient |
          *     | `arrived` | `called` (by call-next), `cancelled` | staff |
-         *     | `called` | `seen`, `no_show` | staff |
+         *     | `called` | `seen`, `no_show`, `arrived` (recall: did not answer, called again later) | staff |
          *     | `seen`, `no_show`, `cancelled` | nothing: the ticket is closed | |
          *
          *     Desk tickets start as `arrived`, unless issued with `waitOffSite: true`. A ticket keeps its place in calling
-         *     order while it is `waiting`, `notified` or `arrived`; only `arrived` tickets can be called.
+         *     order while it is `waiting`, `notified` or `arrived`; only `arrived` tickets can be called. A recalled ticket goes
+         *     back to `arrived`, behind every ticket that is `arrived` at that moment.
          *
          * @enum {string}
          */
@@ -533,12 +575,12 @@ export interface components {
             /** @enum {string} */
             channel: "ussd" | "web" | "desk";
             status: components["schemas"]["TicketStatus"];
-            /** @description 1 means first in calling order. Counts `waiting`, `notified` and `arrived` tickets. Null once the ticket is called or closed. */
+            /** @description 1 means first in calling order. Counts `waiting`, `notified` and `arrived` tickets. Null while the ticket is `called`, and once it is closed. */
             position?: number | null;
             phoneMasked?: string | null;
             travelBand?: components["schemas"]["TravelBand"];
             language: components["schemas"]["Language"];
-            /** @description Null when no staff are on duty, or once the ticket is called or closed. */
+            /** @description Null when no staff are on duty, while the ticket is `called`, and once it is closed. */
             predictedWait?: components["schemas"]["WaitRange"] | null;
             smsStatus: components["schemas"]["SmsStatus"];
             /** Format: date-time */
@@ -585,6 +627,7 @@ export interface components {
          *         "method": "mmc"
          *       },
          *       "holdUntil": null,
+         *       "travelBand": "30_60",
          *       "phoneMasked": "+233 24*****11"
          *     }
          */
@@ -599,10 +642,15 @@ export interface components {
             position: components["schemas"]["Ticket"]["position"];
             predictedWait: components["schemas"]["Ticket"]["predictedWait"];
             holdUntil: components["schemas"]["Ticket"]["holdUntil"];
+            /**
+             * @description The band the patient picked when joining, so the page can say when to leave. Never null for a web ticket.
+             * @enum {string}
+             */
+            travelBand: "under_15" | "15_30" | "30_60" | "over_60";
             phoneMasked: string;
         };
         WebTicketInput: {
-            /** @description E.164. Not verified (see joinFromWeb). */
+            /** @description A Ghana mobile number: +233 and nine digits. Not verified (see joinFromWeb). */
             phone: string;
             /**
              * @description The same bands as `TravelBand`, but required, so the hold window can be set.
@@ -623,10 +671,13 @@ export interface components {
             waitOffSite: boolean;
         };
         OverrideInput: {
-            /** @enum {string} */
-            reason: "priority" | "emergency" | "correction" | "other";
+            /**
+             * @description The clinic's fixed priority reasons, plus `correction` for fixing a mistake.
+             * @enum {string}
+             */
+            reason: "pregnant" | "older_person" | "disability" | "emergency" | "correction";
             toPosition: number;
-            /** @description Optional. Never record symptoms or diagnosis. */
+            /** @description Required for `correction`, optional otherwise. Never record symptoms or diagnosis. */
             note?: string | null;
         };
         ServiceStatus: {
@@ -678,7 +729,7 @@ export interface components {
         Event: {
             seq: number;
             /** @enum {string} */
-            type: "joined" | "notified" | "arrived" | "called" | "seen" | "no_show" | "cancelled" | "override" | "sms_updated" | "status_changed" | "settings_changed";
+            type: "joined" | "notified" | "arrived" | "called" | "recalled" | "seen" | "no_show" | "cancelled" | "override" | "sms_updated" | "status_changed" | "settings_changed";
             /**
              * Format: uuid
              * @description Null for status_changed and settings_changed
@@ -690,7 +741,7 @@ export interface components {
             actor: "patient" | "staff" | "system";
             /** @description The staff user who acted, from their token. Null when `actor` is patient or system. Makes every override attributable. */
             actorId: string | null;
-            /** @description Type-specific details, for example an override's `reason` and `fromPosition`/`toPosition`, or a setting's old and new value. */
+            /** @description Type-specific details, for example an override's `reason` and `fromPosition`/`toPosition`, a recall's `toPosition`, or a setting's old and new value. */
             data?: {
                 [key: string]: unknown;
             };
@@ -701,6 +752,12 @@ export interface components {
             title: string;
             status: number;
             detail?: string;
+        };
+        /** @description A `Problem` that also names the ticket the phone already holds. Only the desk endpoint (`createTicket`) uses it. */
+        PhoneHasTicketProblem: components["schemas"]["Problem"] & {
+            /** Format: uuid */
+            ticketId: string;
+            code: components["schemas"]["Ticket"]["code"];
         };
     };
     responses: {
@@ -759,6 +816,23 @@ export interface components {
                  *       "detail": "This number is already in the queue. Dial the USSD code and choose Check my ticket."
                  *     } */
                 "application/problem+json": components["schemas"]["Problem"];
+            };
+        };
+        /** @description This phone number already has an active ticket at this clinic. Staff are signed in, so the reply names it. */
+        PhoneHasTicketAtDesk: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /** @example {
+                 *       "type": "about:blank",
+                 *       "title": "Phone already has a ticket",
+                 *       "status": 409,
+                 *       "detail": "This number already holds ticket B-052.",
+                 *       "ticketId": "8b2e4f10-1c7d-4a9e-b3f2-5d6a7e8c9f01",
+                 *       "code": "B-052"
+                 *     } */
+                "application/problem+json": components["schemas"]["PhoneHasTicketProblem"];
             };
         };
         /** @description Too many requests from this client. Try again after `Retry-After` seconds. */
@@ -968,7 +1042,8 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
-            409: components["responses"]["PhoneHasTicket"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["PhoneHasTicketAtDesk"];
             422: components["responses"]["Invalid"];
         };
     };
@@ -1001,6 +1076,8 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Invalid"];
         };
     };
     callNext: {
@@ -1034,6 +1111,7 @@ export interface operations {
                 content?: never;
             };
             401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
             422: components["responses"]["Invalid"];
         };
     };
@@ -1064,6 +1142,8 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Invalid"];
         };
     };
     getTicket: {
@@ -1108,6 +1188,7 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
+            422: components["responses"]["Invalid"];
         };
     };
     markSeen: {
@@ -1128,6 +1209,7 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
+            422: components["responses"]["Invalid"];
         };
     };
     markNoShow: {
@@ -1148,6 +1230,28 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
+            422: components["responses"]["Invalid"];
+        };
+    };
+    recallTicket: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Any unique string, such as a UUID made by the board or the patient page. Repeating it with the same request returns the first response instead of acting twice. Reusing it for a different request returns 422. Kept for 24 hours. */
+                "Idempotency-Key"?: components["parameters"]["idempotencyKey"];
+            };
+            path: {
+                ticketId: components["parameters"]["ticketId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["TicketOk"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["Invalid"];
         };
     };
     overridePosition: {
@@ -1165,7 +1269,7 @@ export interface operations {
         requestBody: {
             content: {
                 /** @example {
-                 *       "reason": "priority",
+                 *       "reason": "pregnant",
                  *       "toPosition": 1,
                  *       "note": null
                  *     } */
@@ -1198,6 +1302,7 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
+            422: components["responses"]["Invalid"];
         };
     };
     joinFromWeb: {
