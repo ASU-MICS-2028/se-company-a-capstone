@@ -31,7 +31,7 @@ Joseph chose atomic files to avoid merge conflicts entirely. The generated index
 
 | Part | Tool | What the AI did | What a person checked |
 |---|---|---|---|
-| Workflow, script, tests and rules | Claude Code | Found the conflict sources, wrote the bot workflow and the CI guard, changed the check mode, and rewrote the rules | Not yet checked |
+| Workflow, script, tests and rules | Claude Code | Found the conflict sources, wrote the bot workflow and the CI guard, changed the check mode, and rewrote the rules | Eric read the assistant's summary and ran the tests |
 
 ## How to check it
 
