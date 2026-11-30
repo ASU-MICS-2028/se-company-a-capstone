@@ -34,7 +34,8 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
   // The array order of in-line tickets IS the calling order. Moving a ticket up moves it in the array.
   const tickets: Ticket[] = structuredClone(options.tickets ?? seedTickets(now()))
   const events: QueueEvent[] = []
-  const answered = new Map<string, { request: string; result: unknown }>()
+  // Refusals (4xx) are kept under their key too, as the backend does (#70): repeating a refused request gets the same refusal.
+  const answered = new Map<string, { request: string; result?: unknown; error?: ApiError }>()
   // Full phone numbers live only here, never on a ticket, as the contract says (`phoneMasked` only).
   const phones = new Map<string, string>()
   // Ticket numbers only go up. Counting the list would reuse a number if a ticket were ever removed.
@@ -84,6 +85,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
       const seen = answered.get(key)
       if (seen) {
         if (seen.request !== request) return fail(problem(422, 'Key reused', 'This Idempotency-Key was used for a different request.'))
+        if (seen.error) return fail(seen.error)
         return reply(seen.result as T)
       }
     }
@@ -92,7 +94,10 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
       if (key) answered.set(key, { request, result: structuredClone(result) })
       return reply(result)
     } catch (e) {
-      if (e instanceof ApiError) return fail(e)
+      if (e instanceof ApiError) {
+        if (key && e.status < 500) answered.set(key, { request, error: e })
+        return fail(e)
+      }
       throw e
     }
   }
@@ -222,6 +227,9 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
     recallTicket(ticketId, key, at) {
       return once(key, `recall:${ticketId}`, () => {
         const t = find(ticketId)
+        // Already recalled: answer with the ticket unchanged, like the backend (#70). A replay after an
+        // outage, or a second tap, then does no harm. Recall from any other state is still refused.
+        if (t.status === 'arrived') return t
         if (t.status !== 'called') throw cannot(t, 'recall')
         // Back in line behind everyone who is here now, so staff call the people present first.
         tickets.splice(tickets.indexOf(t), 1)

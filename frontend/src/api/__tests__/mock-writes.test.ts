@@ -201,14 +201,26 @@ describe('recall', () => {
     expect((await api.callNext(C))?.id).toBe(t.id)
   })
 
-  it('a retry with the same key gives the same answer; a new tap on a ticket that is no longer at the desk is refused (409)', async () => {
+  it('a retry with the same key gives the same answer; a new tap on a ticket already recalled changes nothing (200, as in #70)', async () => {
     const { api, byCode } = setup()
     const t = await byCode('B-005')
     const first = await api.recallTicket(t.id, 'same')
     const again = await api.recallTicket(t.id, 'same')
     expect(again).toEqual(first)
-    await expect(api.recallTicket(t.id, 'fresh')).rejects.toMatchObject({ status: 409 })
+    const fresh = await api.recallTicket(t.id, 'fresh')
+    expect(fresh.status).toBe('arrived')
+    expect(fresh.position).toBe(first.position)
     expect((await api.listEvents(C)).filter((e) => e.type === 'recalled')).toHaveLength(1)
+  })
+
+  it('a refused request repeated with the same key gets the same refusal, even after the ticket changes (as in #70)', async () => {
+    const { api, byCode } = setup()
+    const t = await byCode('B-011')
+    await expect(api.markSeen(t.id, 'k')).rejects.toMatchObject({ status: 409 })
+    await api.markArrived(t.id)
+    await api.callTicket(t.id)
+    await expect(api.markSeen(t.id, 'k')).rejects.toMatchObject({ status: 409 })
+    expect((await api.markSeen(t.id, 'other')).status).toBe('seen')
   })
 
   it('refuses a ticket that is not at the desk (409)', async () => {
