@@ -61,4 +61,4 @@ All of these are additions. None changes how v0.2 behaves for a client that does
 
 ## AI use
 
-Claude Code drafted this decision from the scope decision, the survey findings and the contract, for Kobina to check and change. Kobina has not yet confirmed it.
+Claude Code drafted this decision from the scope decision, the survey findings and the contract. Kobina read it, asked which board point 7 means and whether the board carries on from where staff left off once the internet is back, and agreed with it on 30 Nov. The status stays "proposed" until Eric agrees the contract additions.
