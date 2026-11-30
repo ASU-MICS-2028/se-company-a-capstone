@@ -3,7 +3,7 @@ issue: 9
 title: Intelligent component: data, baseline model and evaluation
 workstream: intelligence
 owner: Henry Kofi Brandoh
-status: todo
+status: in-progress
 milestone: M2 Core demo
 depends_on: #1
 ---
@@ -42,3 +42,4 @@ The intelligent or data-driven part the brief requires. Rubric: Intelligent/Data
 ## Log
 
 - 2026-11-14: Plan created with the repository setup.
+- 2026-11-28: Step 1 started: synthetic clinic-day generator in `intelligence/` (not yet validated against ref [1]).
