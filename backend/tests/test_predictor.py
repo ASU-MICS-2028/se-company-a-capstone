@@ -168,9 +168,11 @@ def test_the_snapshot_counts_arrivals_ahead_and_the_last_hour(board, monkeypatch
         board.post(f"/clinics/{board.clinic}/queue/call-next")
         board.post(f"/tickets/{ticket}/seen")
         with engine.begin() as conn:  # a closed ticket, so the midnight close leaves it alone whatever the hour
+            # issued_at moves only for the old one: moving it near midnight would make the ticket yesterday's
             conn.execute(text("""
-                update tickets set issued_at = now() - make_interval(mins => :m + 10),
-                  called_at = now() - make_interval(mins => :m + 10), closed_at = now() - make_interval(mins => :m)
+                update tickets set called_at = now() - make_interval(mins => :m + 10),
+                  closed_at = now() - make_interval(mins => :m),
+                  issued_at = case when :m > 60 then now() - make_interval(mins => :m + 10) else issued_at end
                 where id = :id"""), {"id": ticket, "m": minutes_ago})
 
     see(5)    # seen and issued within the hour: counts in both hourly figures
