@@ -30,14 +30,16 @@ MOVES = {
 # PR #56: before the day's first consultation ends, the mean service time is 17.5 minutes (survey F9: 10 to 25).
 DEFAULT_SERVICE_MINUTES = float(os.environ.get("TWEN_DEFAULT_SERVICE_MINUTES", "17.5"))
 MEAN_OVER_LAST = 20  # consultations averaged for meanServiceMinutes; #51 may change it
+WEB_TICKETS_PER_DAY = int(os.environ.get("TWEN_WEB_TICKETS_PER_DAY", "300"))  # per clinic; desk and USSD still work
 
 
 class ApiError(Exception):
     """An answer the contract defines, sent as application/problem+json (RFC 9457)."""
 
-    def __init__(self, status: int, title: str, detail: str | None = None, **extra):
+    def __init__(self, status: int, title: str, detail: str | None = None, headers: dict | None = None, **extra):
         super().__init__(title)
         self.status = status
+        self.headers = headers or {}
         self.body = {"type": "about:blank", "title": title, "status": status}
         if detail:
             self.body["detail"] = detail
@@ -172,10 +174,11 @@ def iso(moment: datetime | None) -> str | None:
 
 # --- Writing ---------------------------------------------------------------------------------------------
 
-def append_event(conn: Connection, clinic_id: str, type_: str, ticket_id, staff_id: str | None, data: dict) -> None:
+def append_event(conn: Connection, clinic_id: str, type_: str, ticket_id, staff_id: str | None, data: dict,
+                 actor: str | None = None) -> None:
     """Take the clinic's next seq and log the event. The counter row stays locked until commit, so a higher seq
     always commits after a lower one and the board's `after=` poll never skips an event (data model, Event seq).
-    With no staff user, the actor is the system (the midnight close)."""
+    With no staff user, the actor is the system (the midnight close), unless the caller says patient (a web join)."""
     conn.execute(text("""
         with s as (
           update clinics set last_event_seq = last_event_seq + 1
@@ -186,7 +189,7 @@ def append_event(conn: Connection, clinic_id: str, type_: str, ticket_id, staff_
         select s.id, s.last_event_seq, :type, cast(:ticket_id as uuid), :actor, :actor_id, cast(:data as jsonb)
         from s
     """), {"clinic_id": clinic_id, "type": type_, "ticket_id": ticket_id, "actor_id": staff_id,
-           "actor": "staff" if staff_id else "system", "data": json.dumps(data)})
+           "actor": actor or ("staff" if staff_id else "system"), "data": json.dumps(data)})
 
 
 def lock_clinic(conn: Connection, clinic_id: str) -> None:
@@ -233,7 +236,34 @@ def create_desk_ticket(conn: Connection, clinic_id: str, staff_id: str, phone: s
                        travel_band: str | None, language: str, wait_off_site: bool) -> dict:
     if wait_off_site and not (phone and travel_band):
         raise ApiError(422, "Validation failed", "waitOffSite needs a phone and a travelBand.")
-    status = "waiting" if wait_off_site else "arrived"
+    return issue_ticket(conn, clinic_id, "desk", "waiting" if wait_off_site else "arrived", phone, travel_band,
+                        language, staff_id)
+
+
+def create_web_ticket(conn: Connection, clinic_id: str, phone: str, travel_band: str, language: str) -> dict:
+    """A patient joins from the web page (#59): like a USSD ticket, it waits off site for the "come now" SMS.
+    The number isn't verified, so a 409 says nothing about the ticket it already holds."""
+    lock_clinic(conn, clinic_id)
+    issued = conn.execute(text("""
+        select count(*) from tickets
+        where clinic_id = :c and channel = 'web' and service_day = (now() at time zone 'Africa/Accra')::date
+    """), {"c": clinic_id}).scalar_one()
+    if issued >= WEB_TICKETS_PER_DAY:
+        raise ApiError(429, "Too many requests", "The clinic has taken all its web tickets for today. Dial the USSD "
+                       "code or come to the desk.", headers={"Retry-After": str(seconds_to_accra_midnight(conn))})
+    return public_json(issue_ticket(conn, clinic_id, "web", "waiting", phone, travel_band, language, None))
+
+
+def seconds_to_accra_midnight(conn: Connection) -> int:
+    return conn.execute(text("""
+        select ceil(extract(epoch from
+          (((now() at time zone 'Africa/Accra')::date + 1)::timestamp at time zone 'Africa/Accra') - now()))::int
+    """)).scalar_one()
+
+
+def issue_ticket(conn: Connection, clinic_id: str, channel: str, status: str, phone: str | None,
+                 travel_band: str | None, language: str, staff_id: str | None) -> dict:
+    """Take the day's next number and insert the ticket. Desk, web (and later USSD, #53) all come through here."""
     lock_clinic(conn, clinic_id)
     try:
         # A savepoint: if the phone already has a ticket, only this insert (and its counter step) rolls back.
@@ -246,16 +276,19 @@ def create_desk_ticket(conn: Connection, clinic_id: str, staff_id: str, phone: s
                   returning last_number
                 )
                 insert into tickets (clinic_id, number, channel, status, phone, travel_band, language, arrived_at)
-                select :clinic_id, n.last_number, 'desk', :status, :phone, :travel_band, :language,
+                select :clinic_id, n.last_number, :channel, :status, :phone, :travel_band, :language,
                        case when :arrived then now() end
                 from n
                 returning id
-            """), {"clinic_id": clinic_id, "status": status, "phone": phone, "travel_band": travel_band,
-                   "language": language, "arrived": status == "arrived"}).scalar_one()
+            """), {"clinic_id": clinic_id, "channel": channel, "status": status, "phone": phone,
+                   "travel_band": travel_band, "language": language, "arrived": status == "arrived"}).scalar_one()
     except IntegrityError as exc:
         # ponytail: ticket 1000 of the day also lands here and goes out as a 500 (data model open question 2)
         if getattr(exc.orig.diag, "constraint_name", None) != "tickets_one_active_per_phone":
             raise
+        if channel != "desk":  # staff aren't signed in, so say nothing about the ticket the number holds
+            raise ApiError(409, "Phone already has a ticket", "This number is already in the queue. Dial the USSD "
+                           "code and choose Check my ticket.") from None
         # The unique index caught it, whether the other ticket was made long ago or a moment ago by a parallel join.
         held = conn.execute(text("""
             select t.id, c.ticket_prefix || '-' || lpad(t.number::text, 3, '0') as code
@@ -265,8 +298,29 @@ def create_desk_ticket(conn: Connection, clinic_id: str, staff_id: str, phone: s
         """), {"clinic_id": clinic_id, "phone": phone}).one()
         raise ApiError(409, "Phone already has a ticket", f"This number already holds ticket {held.code}.",
                        ticketId=str(held.id), code=held.code) from None
-    append_event(conn, clinic_id, "joined", ticket_id, staff_id, {"channel": "desk"})
+    append_event(conn, clinic_id, "joined", ticket_id, staff_id, {"channel": channel},
+                 actor=None if staff_id else "patient")
     return ticket(conn, clinic_id, ticket_id)
+
+
+def web_ticket(conn: Connection, ticket_id) -> dict:
+    """The patient's view of today's web ticket. Desk and USSD tickets, and any earlier day's, are not found."""
+    clinic_id = conn.execute(text("""
+        select clinic_id from tickets
+        where id = :id and channel = 'web' and service_day = (now() at time zone 'Africa/Accra')::date
+    """), {"id": ticket_id}).scalar()
+    if clinic_id is None:
+        raise ApiError(404, "Ticket not found")
+    close_if_stale(conn, clinic_id)  # so yesterday's leftovers don't count in the position
+    return public_json(ticket(conn, clinic_id, ticket_id))
+
+
+PUBLIC_FIELDS = ("id", "code", "status", "position", "predictedWait", "holdUntil", "travelBand", "phoneMasked")
+
+
+def public_json(t: dict) -> dict:
+    """Only the contract's PublicTicket fields, picked by name, so a field added to Ticket later stays private."""
+    return {name: t[name] for name in PUBLIC_FIELDS}
 
 
 def lock_ticket(conn: Connection, clinic_id: str, ticket_id) -> Row:

@@ -1,0 +1,163 @@
+"""The patient web page's endpoints (#59): join from the web, then follow the ticket."""
+
+import threading
+import time
+import uuid
+
+import pytest
+from sqlalchemy import text
+
+from app import limits, queue
+from app.db import engine
+
+PHONE = "+233244000111"
+OTHER = "+233244000222"
+PROBLEM = "application/problem+json"
+PUBLIC = {"id", "code", "status", "position", "predictedWait", "holdUntil", "travelBand", "phoneMasked"}
+
+
+@pytest.fixture(autouse=True)
+def fresh_limits():
+    for window in (limits.JOINS_PER_ADDRESS, limits.JOINS_PER_PHONE, limits.READS_PER_ADDRESS):
+        window.clear()
+
+
+def join(board, phone=PHONE, band="30_60", key=None, clinic=None, **extra):
+    body = {"phone": phone, "travelBand": band, "language": "tw", **extra}
+    headers = {"Idempotency-Key": key} if key else {}
+    return board.client.post(f"/clinics/{clinic or board.clinic}/web-tickets", json=body, headers=headers)
+
+
+def web(board, ticket_id):
+    return board.client.get(f"/web-tickets/{ticket_id}")
+
+
+def test_a_web_join_waits_in_the_same_queue_as_everyone(board):
+    board.desk()
+    response = join(board)
+    assert response.status_code == 201
+    ticket = response.json()
+    assert set(ticket) == PUBLIC  # nothing else, not even the channel
+    assert (ticket["code"], ticket["status"], ticket["position"]) == ("B-002", "waiting", 2)
+    assert (ticket["travelBand"], ticket["phoneMasked"]) == ("30_60", "+233 24*****11")
+    assert uuid.UUID(ticket["id"]).version == 4
+    assert [t["channel"] for t in board.queue()] == ["desk", "web"]
+    joined = board.events()[-1]
+    assert (joined["type"], joined["actor"], joined["actorId"], joined["data"]) == ("joined", "patient", None,
+                                                                                    {"channel": "web"})
+    assert PHONE not in str(board.events())
+
+
+@pytest.mark.parametrize("change", [
+    {"phone": "+15555550100"},    # not a Ghana number
+    {"phone": "+2330244000111"},  # local 0 kept
+    {"phone": "0244000111"},
+    {"travelBand": None},
+    {"travelBand": "5_10"},
+    {"language": "fr"},
+    {"name": "Ama"},              # no extra fields
+])
+def test_bad_input_is_refused(board, change):
+    body = {"phone": PHONE, "travelBand": "30_60", "language": "tw", **change}
+    response = board.client.post(f"/clinics/{board.clinic}/web-tickets", json=body)
+    assert response.status_code == 422
+    assert response.headers["content-type"] == PROBLEM
+
+
+def test_a_phone_with_a_ticket_gets_a_409_that_names_nothing(board):
+    desk = board.desk(PHONE).json()
+    response = join(board, key="k-409")
+    assert response.status_code == 409
+    assert set(response.json()) == {"type", "title", "status", "detail"}
+    assert desk["code"] not in response.text and desk["id"] not in response.text
+    with engine.begin() as conn:  # the copy stored under the key names nothing either
+        stored = conn.execute(text("select response_body from idempotency_keys where scope = 'web'")).scalar_one()
+    assert set(stored) == {"type", "title", "status", "detail"}
+
+
+def test_a_lost_reply_retried_with_its_key_returns_the_same_ticket(board):
+    first = join(board, key="form-1")
+    again = join(board, key="form-1")
+    assert (first.status_code, again.status_code) == (201, 201)
+    assert again.json() == first.json()
+    assert join(board, key="form-2").status_code == 409  # a new submission is a second join
+    assert len(board.queue()) == 1
+
+
+def test_two_joins_for_one_phone_at_once_give_one_ticket(board):
+    answers = []
+    with engine.connect() as hold:
+        hold.execute(text("select from clinics where id = :c for no key update"), {"c": board.clinic})
+        threads = [threading.Thread(target=lambda: answers.append(join(board).status_code)) for _ in range(2)]
+        for t in threads:
+            t.start()
+        time.sleep(0.3)  # both wait at the clinic lock
+        hold.rollback()
+    for t in threads:
+        t.join(5)
+    assert sorted(answers) == [201, 409]
+
+
+def test_an_unknown_clinic_is_404_and_leaves_no_key(board):
+    assert join(board, clinic="nowhere", key="k-404").status_code == 404
+    with engine.begin() as conn:
+        assert conn.execute(text("select count(*) from idempotency_keys")).scalar_one() == 0
+
+
+def test_the_status_page_shows_only_public_fields(board):
+    ticket = join(board).json()
+    response = web(board, ticket["id"])
+    assert response.status_code == 200
+    assert response.json() == ticket
+
+
+def test_only_todays_web_tickets_have_a_page(board):
+    desk = board.desk().json()["id"]
+    assert web(board, desk).status_code == 404  # desk and USSD tickets have no public page
+    assert web(board, uuid.uuid4()).status_code == 404
+    assert web(board, "not-a-uuid").status_code == 404
+    old = join(board).json()["id"]
+    with engine.begin() as conn:
+        conn.execute(text("update tickets set issued_at = issued_at - interval '1 day' where id = :id"), {"id": old})
+    assert web(board, old).status_code == 404
+
+
+def test_joins_per_phone_are_limited(board, monkeypatch):
+    monkeypatch.setattr(limits, "JOINS_PER_PHONE", limits.Window(1, 3600))
+    assert join(board).status_code == 201
+    over = join(board)
+    assert over.status_code == 429
+    assert over.headers["content-type"] == PROBLEM
+    assert 0 < int(over.headers["retry-after"]) <= 3600
+    assert join(board, OTHER).status_code == 201  # another phone isn't affected
+
+
+def test_joins_and_reads_per_address_are_limited(board, monkeypatch):
+    monkeypatch.setattr(limits, "JOINS_PER_ADDRESS", limits.Window(1, 3600))
+    monkeypatch.setattr(limits, "READS_PER_ADDRESS", limits.Window(1, 60))
+    ticket = join(board).json()
+    assert join(board, OTHER).status_code == 429
+    assert web(board, ticket["id"]).status_code == 200
+    read_again = web(board, ticket["id"])
+    assert read_again.status_code == 429
+    assert 0 < int(read_again.headers["retry-after"]) <= 60
+
+
+def test_a_rate_limited_join_leaves_its_key_free(board, monkeypatch):
+    monkeypatch.setattr(limits, "JOINS_PER_ADDRESS", limits.Window(1, 3600))
+    join(board)
+    assert join(board, OTHER, key="after-wait").status_code == 429
+    limits.JOINS_PER_ADDRESS.clear()  # the wait is over
+    assert join(board, OTHER, key="after-wait").status_code == 201
+
+
+def test_the_daily_web_cap_sends_patients_to_ussd_or_the_desk(board, monkeypatch):
+    monkeypatch.setattr(queue, "WEB_TICKETS_PER_DAY", 1)
+    assert join(board).status_code == 201
+    full = join(board, OTHER, key="k-full")
+    assert full.status_code == 429
+    assert 0 < int(full.headers["retry-after"]) <= 86400  # until midnight in Accra
+    assert "USSD" in full.json()["detail"]
+    assert board.desk("+233244000333").status_code == 201  # the desk still issues tickets
+    monkeypatch.setattr(queue, "WEB_TICKETS_PER_DAY", 2)  # the cap passed under this key, so its 429 must not replay
+    assert join(board, OTHER, key="k-full").status_code == 201

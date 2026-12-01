@@ -1,0 +1,47 @@
+"""The patient web page's two endpoints (#59): join the queue, then follow the ticket. No login."""
+
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, Request
+from pydantic import BaseModel, ConfigDict, StringConstraints
+
+from app import limits, queue
+from app.db import engine
+from app.queue import ApiError
+from app.staff_api import ClinicId, IdempotencyKey, TicketId, write
+
+router = APIRouter()
+
+
+class WebTicketInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    phone: Annotated[str, StringConstraints(pattern=r"^\+233[0-9]{9}$")]  # Ghana mobiles only: every one gets texted
+    travelBand: Literal["under_15", "15_30", "30_60", "over_60"]
+    language: Literal["en", "tw"]
+
+
+def limited(window: limits.Window, key: str) -> None:
+    wait = window.wait(key)
+    if wait:
+        raise ApiError(429, "Too many requests", "Please try again later.", headers={"Retry-After": str(wait)})
+
+
+def address(request: Request) -> str:
+    return request.client.host if request.client else "unknown"
+
+
+@router.post("/clinics/{clinicId}/web-tickets", operation_id="joinFromWeb")
+def join_from_web(clinicId: ClinicId, body: WebTicketInput, request: Request,
+                  key: IdempotencyKey = None):
+    # Limits first, before the key is claimed, so a 429 is never stored and replayed.
+    limited(limits.JOINS_PER_ADDRESS, address(request))
+    limited(limits.JOINS_PER_PHONE, limits.phone_key(body.phone))
+    return write(request, "web", clinicId, key, body, lambda conn: (201, queue.create_web_ticket(
+        conn, clinicId, body.phone, body.travelBand, body.language)))
+
+
+@router.get("/web-tickets/{ticketId}", operation_id="getWebTicket")
+def get_web_ticket(ticketId: TicketId, request: Request):
+    limited(limits.READS_PER_ADDRESS, address(request))
+    with engine.begin() as conn:
+        return queue.web_ticket(conn, ticketId)
