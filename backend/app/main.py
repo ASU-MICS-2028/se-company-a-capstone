@@ -1,11 +1,13 @@
 """The Twɛn API. Each route matches an operation in docs/architecture/openapi.yaml."""
 
 import logging
+from http import HTTPStatus
 
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
+from starlette.exceptions import HTTPException
 
 from app import staff_api
 from app.db import engine
@@ -28,9 +30,17 @@ def api_error(request: Request, exc: ApiError):
 def server_error(request: Request, exc: Exception):
     """Anything unexpected (a database error, ticket 1000 of the day) still answers in problem+json.
     The details go to the log, never to the client."""
-    log.exception("unhandled error on %s %s", request.method, request.scope.get("route").path
-                  if request.scope.get("route") else "?")
+    log.error("unhandled error on %s %s", request.method, request.scope.get("route").path
+              if request.scope.get("route") else "?", exc_info=exc)
     return staff_api.respond(500, ApiError(500, "Internal error").body)
+
+
+@app.exception_handler(HTTPException)
+def framework_error(request: Request, exc: HTTPException):
+    """The framework's own errors (an unknown route, a method the route doesn't take) in problem+json too."""
+    response = staff_api.respond(exc.status_code, ApiError(exc.status_code, HTTPStatus(exc.status_code).phrase).body)
+    response.headers.update(exc.headers or {})
+    return response
 
 
 @app.exception_handler(RequestValidationError)

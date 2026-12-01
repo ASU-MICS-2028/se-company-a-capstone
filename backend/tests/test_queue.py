@@ -262,13 +262,23 @@ def test_call_next_retried_with_its_key_calls_one_patient(board):
     # Nobody left: the 204 is stored and replayed too.
     board.post(f"/clinics/{board.clinic}/queue/call-next", key="tap-2")
     assert board.post(f"/clinics/{board.clinic}/queue/call-next", key="tap-3").status_code == 204
+    walk_in = board.desk().json()["id"]  # someone arrives before the retry
     assert board.post(f"/clinics/{board.clinic}/queue/call-next", key="tap-3").status_code == 204
+    assert board.get(f"/tickets/{walk_in}").json()["status"] == "arrived"  # the retry called nobody
 
 
 def test_a_stored_409_replays_as_409(board):
     ticket_id = make(board, "seen")
     assert board.post(f"/tickets/{ticket_id}/no-show", key="late").status_code == 409
     assert board.post(f"/tickets/{ticket_id}/no-show", key="late").status_code == 409
+
+
+def test_a_stored_409_replays_even_after_the_move_became_possible(board):
+    ticket_id = make(board, "arrived")
+    assert board.post(f"/tickets/{ticket_id}/seen", key="early").status_code == 409  # not called yet
+    board.post(f"/clinics/{board.clinic}/queue/call-next")
+    assert board.post(f"/tickets/{ticket_id}/seen", key="early").status_code == 409  # the first answer
+    assert board.get(f"/tickets/{ticket_id}").json()["status"] == "called"
 
 
 def test_a_key_is_scoped_to_its_staff_user(board):
@@ -438,3 +448,65 @@ def test_an_unexpected_error_answers_500_in_problem_format(board, monkeypatch):
     assert response.status_code == 500
     assert response.headers["content-type"] == PROBLEM
     assert "boom" not in response.text
+
+
+def test_a_refused_move_after_midnight_still_keeps_the_close(board):
+    ticket_id = board.desk().json()["id"]
+    board.post(f"/clinics/{board.clinic}/queue/call-next")
+    back_a_day(ticket_id)
+    assert board.post(f"/tickets/{ticket_id}/no-show", key="late-tap").status_code == 409  # closed first
+    with engine.begin() as conn:  # read the rows directly: a request would close the day itself
+        status = conn.execute(text("select status from tickets where id = :id"), {"id": ticket_id}).scalar_one()
+        closes = conn.execute(text("select count(*) from events where data->>'reason' = 'end_of_day'")).scalar_one()
+    assert (status, closes) == ("cancelled", 1)
+
+
+@pytest.mark.parametrize("value", [True, "1", 1.0])
+def test_to_position_must_be_a_json_integer(board, value):
+    ticket_id = board.desk().json()["id"]
+    response = board.post(f"/tickets/{ticket_id}/override", {"reason": "pregnant", "toPosition": value})
+    assert response.status_code == 422
+
+
+@pytest.mark.parametrize("body", [{"staffOnDuty": True}, {"staffOnDuty": "2"}, {"graceMinutes": 20.0}])
+def test_settings_must_be_json_integers(board, body):
+    response = board.client.patch(f"/clinics/{board.clinic}", json=body, headers=board.headers())
+    assert response.status_code == 422
+
+
+def test_a_nul_character_is_refused_not_a_500(board):
+    ticket_id = board.desk().json()["id"]
+    note = board.post(f"/tickets/{ticket_id}/override", {"reason": "correction", "toPosition": 1, "note": "a\u0000b"})
+    assert note.status_code == 422
+    assert board.get("/clinics/a%00b").status_code == 404
+
+
+def test_the_same_request_spelled_differently_replays(board):
+    first = board.post(f"/clinics/{board.clinic}/tickets", {"language": "en"}, key="k-spell")
+    again = board.post(f"/clinics/{board.clinic}/tickets", {"language": "en", "phone": None}, key="k-spell")
+    assert (first.status_code, again.status_code) == (201, 201)
+    assert again.json()["id"] == first.json()["id"]
+
+
+def test_framework_errors_are_problems_too(board):
+    response = board.post(f"/tickets/{uuid.uuid4()}")  # no such route for POST: 405
+    assert response.status_code == 405
+    assert response.headers["content-type"] == PROBLEM
+    assert "allow" in response.headers
+
+
+def test_a_database_error_never_logs_the_phone(board, caplog):
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    board.desk()
+    with engine.begin() as conn:
+        conn.execute(text("update ticket_counters set last_number = 999"))  # ticket 1000 breaks a check
+    caplog.set_level("ERROR", logger="app.main")
+    response = TestClient(app, raise_server_exceptions=False).post(
+        f"/clinics/{board.clinic}/tickets", json={"phone": "+233209998877", "language": "en"},
+        headers=board.headers())
+    assert response.status_code == 500
+    assert "ticket_counters_last_number_check" in caplog.text  # the error is logged, with its traceback
+    assert "+233209998877" not in caplog.text

@@ -89,6 +89,18 @@ From Joseph's and Kobina's reviews of PR #70:
 - **An unexpected error answers 500 in `application/problem+json`**, with the details in the log only.
 - Still true, and now said in the PR: a recall on an `arrived` ticket that was never called answers 200 and does nothing (choice 1).
 
+## Changed after an independent check (1 Dec)
+
+Eric asked for the PRs to be checked. A separate review agent read the code cold, ran a 25-second stress test against a live server (about 12,000 mixed requests, the midnight close forced every 1.5 s: no 5xx, no deadlock, no gaps in `seq`, nobody called twice) and found seven smaller faults. Each now has a test that failed first:
+
+- **A database error logged the patient's phone.** SQLAlchemy puts the query's values in its error text. The engine now hides them, and the 500 handler logs the traceback ([learning](../learnings/2026-12-01-database-errors-carry-query-values-into-the-log.md)).
+- **A refused move after midnight undid the midnight close it had just done**, because the close ran inside the move's savepoint. The clinic is now locked, and the old day closed, before the savepoint.
+- **Stored 204 and 409 answers had no real test**: the old tests passed even with storing removed. The new ones fail that way.
+- **`toPosition`, `staffOnDuty` and `graceMinutes` accepted `true`, `"1"` and `1.0`.** They are strict integers now, as the contract says.
+- **A NUL character gave 500**: in a note it is now 422, and in a clinic id 404.
+- **The same request spelled two ways** (a field left out, or sent as null) counted as two requests under one key. The key now hashes every field.
+- **The framework's own errors** (405, unknown route) now answer in problem+json.
+
 ## Steps
 
 1. **Migration `0002`** with the six tables, copied from the data model's checked SQL. The downgrade drops all of them and the trigger function, so `test_migrations` can go down to base and back.

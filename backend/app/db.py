@@ -25,4 +25,5 @@ def database_url(raw: str | None = None) -> URL:
 
 # pool_pre_ping: test a pooled connection before use, so a database restart doesn't break the next request.
 # connect_timeout=2 s keeps /health quick when the database is gone. Raise it if a remote host is slow to connect.
-engine = create_engine(database_url(), pool_pre_ping=True, connect_args={"connect_timeout": 2})
+# hide_parameters: a database error's text leaves out the query's values, so a phone number never reaches the log.
+engine = create_engine(database_url(), pool_pre_ping=True, hide_parameters=True, connect_args={"connect_timeout": 2})

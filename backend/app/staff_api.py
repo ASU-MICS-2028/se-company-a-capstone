@@ -14,7 +14,14 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Header, Query, Request, Response
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StrictInt,
+    StringConstraints,
+    model_validator,
+)
 from sqlalchemy import text
 from sqlalchemy.engine import Connection
 
@@ -47,21 +54,23 @@ class DeskTicketInput(BaseModel):
 
 class OverrideInput(BaseModel):
     reason: Literal["pregnant", "older_person", "disability", "emergency", "correction"]
-    toPosition: int = Field(ge=1)
+    toPosition: StrictInt = Field(ge=1)  # strict: true, "1" and 1.0 are not integers in the contract
     note: str | None = Field(default=None, max_length=200)
 
     @model_validator(mode="after")
     def correction_needs_a_note(self):
         if self.reason == "correction" and not (self.note or "").strip():
             raise ValueError("a correction needs a note")
+        if "\x00" in (self.note or ""):  # PostgreSQL text can't hold it
+            raise ValueError("the note contains a NUL character")
         return self
 
 
 class ClinicSettingsInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     # The default None is never validated, but an explicit null is refused: the contract says integer.
-    staffOnDuty: int = Field(default=None, ge=0, le=50)
-    graceMinutes: int = Field(default=None, ge=0, le=240)
+    staffOnDuty: StrictInt = Field(default=None, ge=0, le=50)
+    graceMinutes: StrictInt = Field(default=None, ge=0, le=240)
 
     @model_validator(mode="after")
     def at_least_one_field(self):
@@ -111,6 +120,16 @@ def ticket_uuid(ticketId: str) -> UUID:
 TicketId = Annotated[UUID, Depends(ticket_uuid)]
 
 
+def clinic_path(clinicId: str) -> str:
+    """A clinic id PostgreSQL can't even compare (it has a NUL) is simply not found."""
+    if "\x00" in clinicId:
+        raise ApiError(404, "Clinic not found")
+    return clinicId
+
+
+ClinicId = Annotated[str, Depends(clinic_path)]
+
+
 # --- Safe to repeat -------------------------------------------------------------------------------------
 
 def respond(status: int, body) -> Response:
@@ -129,7 +148,8 @@ def write(request: Request, staff: Staff, key: str | None, payload: BaseModel | 
     then replays its answer. A key older than 24 hours is claimed afresh, so no clean-up job is needed yet.
     Any answer is stored, a 409 too, because a repeated key returns "the first response".
     """
-    body = payload.model_dump_json(exclude_unset=True) if payload else ""
+    # Every field, set or defaulted, so {"language": "en"} and {"language": "en", "phone": null} are one request.
+    body = payload.model_dump_json() if payload else ""
     request_hash = hashlib.sha256(f"{request.method} {request.url.path}\n{body}".encode()).digest()
     with engine.begin() as conn:
         if key is not None:
@@ -149,6 +169,8 @@ def write(request: Request, staff: Staff, key: str | None, payload: BaseModel | 
                 if bytes(stored.request_hash) != request_hash:
                     raise ApiError(422, "Idempotency-Key reused", "This key was already used for a different request.")
                 return respond(stored.status_code, stored.response_body)
+        # Lock the clinic (and close an earlier day) before the savepoint, so a 409 below can't undo the close.
+        queue.lock_clinic(conn, staff.clinic_id)
         try:
             # A savepoint, so an answer like 409 undoes any half-done work but the key still records it.
             with conn.begin_nested():
@@ -167,14 +189,14 @@ def write(request: Request, staff: Staff, key: str | None, payload: BaseModel | 
 # --- Clinic ---------------------------------------------------------------------------------------------
 
 @router.get("/clinics/{clinicId}", operation_id="getClinic")
-def get_clinic(clinicId: str):
+def get_clinic(clinicId: ClinicId):
     with engine.begin() as conn:
         queue.close_if_stale(conn, clinicId)
         return queue.clinic(conn, clinicId)
 
 
 @router.patch("/clinics/{clinicId}", operation_id="updateClinicSettings")
-def update_clinic_settings(clinicId: str, body: ClinicSettingsInput, request: Request, staff: StaffUser,
+def update_clinic_settings(clinicId: ClinicId, body: ClinicSettingsInput, request: Request, staff: StaffUser,
                            key: IdempotencyKey = None):
     own_clinic(clinicId, staff)
     changes = body.model_dump(exclude_unset=True)
@@ -184,7 +206,7 @@ def update_clinic_settings(clinicId: str, body: ClinicSettingsInput, request: Re
 # --- Tickets and the queue ------------------------------------------------------------------------------
 
 @router.post("/clinics/{clinicId}/tickets", operation_id="createTicket", status_code=201)
-def create_ticket(clinicId: str, body: DeskTicketInput, request: Request, staff: StaffUser,
+def create_ticket(clinicId: ClinicId, body: DeskTicketInput, request: Request, staff: StaffUser,
                   key: IdempotencyKey = None):
     own_clinic(clinicId, staff)
     return write(request, staff, key, body, lambda conn: (201, queue.create_desk_ticket(
@@ -192,7 +214,7 @@ def create_ticket(clinicId: str, body: DeskTicketInput, request: Request, staff:
 
 
 @router.get("/clinics/{clinicId}/queue", operation_id="getQueue")
-def get_queue(clinicId: str, staff: StaffUser, status: str | None = None):
+def get_queue(clinicId: ClinicId, staff: StaffUser, status: str | None = None):
     own_clinic(clinicId, staff)
     # The contract sends the filter comma-separated (style form, explode false): ?status=waiting,arrived
     wanted = tuple(status.split(",")) if status else queue.ACTIVE
@@ -206,7 +228,7 @@ def get_queue(clinicId: str, staff: StaffUser, status: str | None = None):
 
 
 @router.post("/clinics/{clinicId}/queue/call-next", operation_id="callNext")
-def call_next(clinicId: str, request: Request, staff: StaffUser, key: IdempotencyKey = None):
+def call_next(clinicId: ClinicId, request: Request, staff: StaffUser, key: IdempotencyKey = None):
     own_clinic(clinicId, staff)
 
     def work(conn):
@@ -217,7 +239,7 @@ def call_next(clinicId: str, request: Request, staff: StaffUser, key: Idempotenc
 
 
 @router.get("/clinics/{clinicId}/events", operation_id="listEvents")
-def list_events(clinicId: str, staff: StaffUser, after: Annotated[int | None, Query(ge=0)] = None,
+def list_events(clinicId: ClinicId, staff: StaffUser, after: Annotated[int | None, Query(ge=0)] = None,
                 limit: Annotated[int, Query(ge=1, le=500)] = 100):
     own_clinic(clinicId, staff)
     with engine.begin() as conn:
