@@ -247,10 +247,28 @@ describe('occurredAt (decision #77)', () => {
     const api = createMockApi({ delayMs: 0, now: () => NOW })
     const [t] = (await api.getQueue(C)).tickets.filter((x) => x.code === 'B-011')
     const before = new Date(Date.parse(t.issuedAt) - 60_000).toISOString()
-    const future = new Date(NOW + 2 * 60_000).toISOString()
+    const future = new Date(NOW + 6 * 60_000).toISOString()
     await expect(api.markArrived(t.id, undefined, future)).rejects.toMatchObject({ status: 422 })
     await expect(api.markArrived(t.id, undefined, before)).rejects.toMatchObject({ status: 422 })
-    const soon = new Date(NOW + 30_000).toISOString() // within the minute of leeway
+    const soon = new Date(NOW + 4 * 60_000).toISOString() // within the 5 minutes of leeway
     expect((await api.markArrived(t.id, undefined, soon)).arrivedAt).toBe(soon)
+  })
+
+  it('refuses an action dated before today’s midnight close with 409', async () => {
+    const issuedYesterday = seedTickets(NOW - 24 * 60 * 60_000)
+    const api = createMockApi({ delayMs: 0, now: () => NOW, tickets: issuedYesterday })
+    const [t] = (await api.getQueue(C)).tickets.filter((x) => x.status === 'waiting')
+    const yesterday = new Date(NOW - 20 * 60 * 60_000).toISOString()
+    await expect(api.markArrived(t.id, undefined, yesterday)).rejects.toMatchObject({ status: 409 })
+  })
+
+  it('call: a repeat answers 200, anything but arrived is a conflict (409)', async () => {
+    const api = createMockApi({ delayMs: 0, now: () => NOW })
+    const all = (await api.getQueue(C, ['waiting', 'arrived', 'called', 'seen'])).tickets
+    const arrived = all.find((x) => x.status === 'arrived')!
+    expect((await api.callTicket(arrived.id)).status).toBe('called')
+    expect((await api.callTicket(arrived.id)).status).toBe('called')
+    await expect(api.callTicket(all.find((x) => x.status === 'seen')!.id)).rejects.toMatchObject({ status: 409 })
+    await expect(api.callTicket(all.find((x) => x.status === 'waiting')!.id)).rejects.toMatchObject({ status: 409 })
   })
 })

@@ -120,15 +120,20 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
   const stamp = () => new Date(now()).toISOString()
 
   /**
-   * An `occurredAt` must be a real time for this ticket (decision #77, 1 Dec): not in the future
-   * (a minute of leeway for clocks that differ), and not before the ticket was issued.
+   * An `occurredAt` must be a real time for this ticket (decision #77, as Eric agreed on 1 Dec):
+   * - not more than 5 minutes in the future (leeway for clocks that differ): 422;
+   * - not before the ticket was issued: 422;
+   * - not before today's midnight close (a replay from a closed day): 409.
    */
   const checkWhen = (t: Ticket, at: string | undefined) => {
     if (at === undefined) return
     const when = Date.parse(at)
     if (Number.isNaN(when)) throw problem(422, 'Invalid', 'occurredAt is not a date-time.')
-    if (when > now() + 60_000) throw problem(422, 'Invalid time', `The time given for ${t.code} is in the future.`)
+    if (when > now() + 5 * 60_000) throw problem(422, 'Invalid time', `The time given for ${t.code} is in the future.`)
     if (when < Date.parse(t.issuedAt)) throw problem(422, 'Invalid time', `The time given for ${t.code} is before the ticket was issued.`)
+    const midnight = new Date(now())
+    midnight.setHours(0, 0, 0, 0)
+    if (when < midnight.getTime()) throw problem(409, 'Day closed', `That action on ${t.code} is from a day that has closed.`)
   }
 
   /** The fields the patient's page may see (contract: PublicTicket). */
@@ -189,7 +194,8 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
       return once(key, `call:${ticketId}`, () => {
         const t = find(ticketId)
         checkWhen(t, at)
-        if (alreadyThere(t, 'called')) return t
+        // A repeat (already called) answers 200; anything but arrived is a conflict (Eric, #77).
+        if (t.status === 'called') return t
         if (t.status !== 'arrived') throw cannot(t, 'call')
         t.status = 'called'
         t.calledAt = at ?? stamp()
