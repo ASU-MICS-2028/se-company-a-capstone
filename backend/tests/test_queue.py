@@ -101,6 +101,7 @@ def test_a_desk_ticket_can_wait_off_site_with_a_phone_and_a_band(board):
     {"phone": None, "travelBand": "30_60", "language": "en", "waitOffSite": True},  # off site needs a phone
     {"phone": PHONE, "travelBand": None, "language": "en", "waitOffSite": True},  # and a band
     {"phone": "0244000111", "language": "en"},  # not E.164
+    {"phone": "+2330244000111", "language": "en"},  # the local 0 kept after +233
     {"phone": PHONE, "language": "fr"},
     {"language": "en", "travelBand": "2_hours"},
     {},
@@ -201,6 +202,7 @@ def test_many_overrides_into_one_gap_stay_in_order(board):
 @pytest.mark.parametrize(("body", "status"), [
     ({"reason": "correction", "toPosition": 1}, 422),
     ({"reason": "correction", "toPosition": 1, "note": ""}, 422),
+    ({"reason": "correction", "toPosition": 1, "note": "   "}, 422),
     ({"reason": "correction", "toPosition": 1, "note": "issued to the wrong patient"}, 200),
     ({"reason": "other", "toPosition": 1}, 422),
     ({"reason": "pregnant", "toPosition": 0}, 422),
@@ -333,29 +335,106 @@ def test_events_cannot_be_changed(board):
         conn.execute(text("delete from events"))
 
 
-def test_two_nurses_calling_next_at_the_same_moment_call_different_patients(board):
-    """Nurse A's call-next has called the first arrived patient but not committed. Nurse B taps meanwhile.
+def in_parallel(board, hold, then):
+    """Run `hold(conn)` in a transaction left open, start `then(conn)` in a second thread, check that the second
+    is still waiting after half a second (so the two really overlapped), then commit the first. Returns both results."""
+    result = {}
 
-    B skips the ticket A holds (skip locked) and takes the next one. B then waits for A's commit, because each
-    event takes the clinic's next seq in turn. A plain read-then-update fails this test: B reads the same first
-    patient, waits for A, then calls that patient again.
-    """
-    first, second = board.desk().json()["id"], board.desk().json()["id"]
-    called = {}
-
-    def nurse_b():
+    def second():
         with engine.begin() as conn:
-            called["b"] = queue.call_next(conn, board.clinic, "staff-ama")["id"]
+            result["second"] = then(conn)
 
-    with engine.connect() as nurse_a:
-        a = nurse_a.begin()
-        called["a"] = queue.call_next(nurse_a, board.clinic, "staff-ama")["id"]
-        b = threading.Thread(target=nurse_b)
-        b.start()
-        b.join(0.5)
-        assert b.is_alive(), "B should still be waiting on A's open transaction, so the two overlapped"
-        a.commit()
-    b.join(5)
-    assert {called["a"], called["b"]} == {first, second}
+    with engine.connect() as first:
+        tx = first.begin()
+        result["first"] = hold(first)
+        thread = threading.Thread(target=second)
+        thread.start()
+        thread.join(0.5)
+        assert thread.is_alive(), "the second write should wait for the first one's commit"
+        tx.commit()
+    thread.join(5)
+    return result
+
+
+def test_two_nurses_calling_next_at_the_same_moment_call_different_patients(board):
+    """Nurse A has called the first patient but not committed. Nurse B's tap waits for A's commit at the clinic lock,
+    then sees the first patient called and takes the second. A plain read-then-update fails this test: B reads the
+    same first patient, waits for A, then calls that patient again."""
+    first, second = board.desk().json()["id"], board.desk().json()["id"]
+    called = in_parallel(board, lambda c: queue.call_next(c, board.clinic, "staff-ama")["id"],
+                         lambda c: queue.call_next(c, board.clinic, "staff-ama")["id"])
+    assert (called["first"], called["second"]) == (first, second)
     assert [t["status"] for t in board.queue()] == ["called", "called"]
     assert [e["seq"] for e in board.events()] == [1, 2, 3, 4]
+
+
+def test_call_next_never_skips_a_patient_another_write_holds(board):
+    """Found in review: a repeat tap on patient 1 (it changes nothing) holds patient 1's row. Call-next at that
+    moment must still call patient 1, not jump to patient 2. With `skip locked` it called patient 2."""
+    first = board.desk().json()["id"]
+    board.desk()  # patient 2, who must not be called first
+    result = in_parallel(board, lambda c: queue.move(c, board.clinic, "staff-ama", uuid.UUID(first), "arrived"),
+                         lambda c: queue.call_next(c, board.clinic, "staff-ama")["id"])
+    assert result["first"]["status"] == "arrived"  # the repeat changed nothing
+    assert result["second"] == first
+
+
+def back_a_day(*ticket_ids):
+    """Make these tickets (and the day's ticket counter) look as if they were issued yesterday."""
+    with engine.begin() as conn:
+        conn.execute(text("""
+            update tickets set issued_at = issued_at - interval '1 day', queue_key = queue_key - 86400,
+              arrived_at = arrived_at - interval '1 day', called_at = called_at - interval '1 day',
+              closed_at = closed_at - interval '1 day'
+            where id = any(:ids)
+        """), {"ids": [uuid.UUID(t) for t in ticket_ids]})
+        conn.execute(text("update ticket_counters set service_day = service_day - 1"))  # their numbers were yesterday's
+
+
+def test_open_tickets_close_at_midnight_and_the_phone_can_join_again(board):
+    """Decision #75: every ticket still open from an earlier day is cancelled by the system, reason end_of_day."""
+    traveller = board.desk(PHONE, "30_60", off_site=True).json()["id"]
+    here = board.desk().json()["id"]
+    back_a_day(traveller, here)
+
+    assert board.queue() == []  # the first request after midnight closes them, a read included
+    closes = [e for e in board.events() if e["type"] == "cancelled"]
+    assert {e["ticketId"] for e in closes} == {traveller, here}
+    assert {(e["actor"], e["actorId"], e["data"]["reason"]) for e in closes} == {("system", None, "end_of_day")}
+    assert board.get(f"/tickets/{here}").json()["status"] == "cancelled"
+
+    again = board.desk(PHONE)
+    assert again.status_code == 201
+    assert again.json()["code"] == "B-001"  # a new day's counter
+    assert board.post(f"/clinics/{board.clinic}/queue/call-next").json()["id"] == again.json()["id"]
+
+
+def test_a_write_also_closes_the_old_day_first(board):
+    here = board.desk().json()["id"]
+    back_a_day(here)
+    assert board.post(f"/clinics/{board.clinic}/queue/call-next").status_code == 204  # not yesterday's patient
+    assert board.get(f"/tickets/{here}").json()["status"] == "cancelled"
+    assert len([e for e in board.events() if e["data"].get("reason") == "end_of_day"]) == 1  # closed once
+
+
+def test_the_board_lists_only_todays_closed_tickets(board):
+    old = make(board, "seen")
+    back_a_day(old)
+    today = board.desk().json()["id"]
+    every_status = ",".join(STATES)
+    assert [t["id"] for t in board.queue(status=every_status)] == [today]
+
+
+def test_an_unexpected_error_answers_500_in_problem_format(board, monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    def broken(*args):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(queue, "clinic", broken)
+    response = TestClient(app, raise_server_exceptions=False).get(f"/clinics/{board.clinic}")
+    assert response.status_code == 500
+    assert response.headers["content-type"] == PROBLEM
+    assert "boom" not in response.text

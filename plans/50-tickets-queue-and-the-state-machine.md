@@ -77,6 +77,18 @@ The contract doesn't settle these. Each is decided here, on the plain reading, s
 5. **A staff token only works for its own clinic.** A ticket or clinic of another clinic answers 404, so a token can't be used to learn what exists elsewhere.
 6. **A malformed ticket id** in the path answers 404, like an unknown one. The contract lists no 422 for those routes.
 
+## Changed after review (1 Dec)
+
+From Joseph's and Kobina's reviews of PR #70:
+
+- **Every write locks the clinic first, and call-next waits instead of skipping.** With `skip locked`, a repeat tap on patient 1 made call-next call patient 2 first ([decision](../decisions/2026-12-01-every-write-locks-the-clinic-first.md)).
+- **Tickets close at midnight** (team decision #75). The first request after midnight, a read or a write, cancels every ticket still open from an earlier day, as a `system` event with reason `end_of_day`. So the queue, call-next and the one-phone rule only ever see today's tickets.
+- **The board's list shows today's tickets only**, so asking for `seen`, `no_show` or `cancelled` doesn't return every past day (Kobina).
+- **The desk refuses `+2330...`**: a Ghana number with its local 0 kept. The web join stores the same patient as `+233...`, so accepting it would allow two tickets for one person. This is stricter than the contract's E.164 rule; a 0.2.x contract note can say so.
+- **A correction note of only spaces is refused** (Kobina).
+- **An unexpected error answers 500 in `application/problem+json`**, with the details in the log only.
+- Still true, and now said in the PR: a recall on an `arrived` ticket that was never called answers 200 and does nothing (choice 1).
+
 ## Steps
 
 1. **Migration `0002`** with the six tables, copied from the data model's checked SQL. The downgrade drops all of them and the trigger function, so `test_migrations` can go down to base and back.
@@ -90,7 +102,7 @@ The contract doesn't settle these. Each is decided here, on the plain reading, s
 ## How it is tested
 
 - `pytest -q` in `backend/` against PostgreSQL 16, the same as CI. Each test empties the tables and seeds one clinic and one staff user, with a token made at run time (no token is ever committed).
-- The race test holds the first arrived ticket in one transaction and checks that `call-next` in a second transaction calls the next one at once. It is also run once against a plain read-then-update, to show that this version fails.
+- Two race tests run the second write in its own thread and check it is still waiting while the first is open. Two nurses tapping call-next get patients 1 and 2, in that order. Call-next waits for a ticket another write holds instead of skipping it. Each was run once against the old code to show it fails: with no lock both nurses called the same patient, and with `skip locked` patient 2 was called first.
 - `ruff check backend`, `python3 scripts/index.py --check`, `python3 -m unittest discover -s tests`.
 
 ## Decisions

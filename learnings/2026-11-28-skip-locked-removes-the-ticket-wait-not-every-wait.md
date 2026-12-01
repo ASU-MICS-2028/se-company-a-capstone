@@ -18,9 +18,9 @@ Before it ran, a second read of the event code showed the flaw. B would skip A's
 
 Every event takes the clinic's next `seq` from one counter row (`clinics.last_event_seq`), and that row stays locked until the transaction commits. That is on purpose: it makes a higher `seq` always commit after a lower one, so the board's `after=` poll never skips an event (data model, "Event seq equals commit order"). So any two writes that log an event for the same clinic take turns at that row, whatever lock the ticket query uses.
 
-`skip locked` only means: don't wait for the *ticket* another nurse holds. It still matters. Without it, B would wait for A's ticket, and without any lock at all, B calls the same patient as A (the test shows this). But B still waits a few milliseconds for A's commit at the event counter.
+`skip locked` only means: don't wait for the *ticket* another nurse holds. We first thought it still mattered. Some lock is needed: without any, B calls the same patient as A, as the test shows. But B still waits a few milliseconds for A's commit at the event counter, so skipping saved nothing (see the update below).
 
 ## What we do now
 
 - Race tests run the second nurse in its own thread and check that it is still waiting while the first transaction is open, so the test proves the two really overlapped.
-- When we say writes for one clinic happen one at a time, we mean the event append, which is held from the append to the commit. Keep work after the append short.
+- **Update, 1 Dec (Joseph's review of #70):** `skip locked` was worse than useless here. It skips a ticket locked by *any* write, even a repeat tap that changes nothing, so call-next could call patient 2 before patient 1. Since every write waited at the clinic row anyway, every write now locks the clinic row **first**, and call-next waits instead of skipping ([decision](../decisions/2026-12-01-every-write-locks-the-clinic-first.md)). The lesson: before adding `skip locked`, check what else can hold the row, and whether something later in the transaction makes everyone wait anyway.

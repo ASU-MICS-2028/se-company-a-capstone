@@ -36,6 +36,14 @@ class DeskTicketInput(BaseModel):
     language: Literal["en", "tw"]
     waitOffSite: bool = False
 
+    @model_validator(mode="after")
+    def no_local_zero_after_233(self):
+        # +2330244000111 fits E.164 but is a Ghana number with its local 0 kept. The web join (+233 and nine digits)
+        # stores the same patient as +233244000111, so accepting it would let one patient hold two tickets.
+        if self.phone and self.phone.startswith("+2330"):
+            raise ValueError("drop the 0 after +233")
+        return self
+
 
 class OverrideInput(BaseModel):
     reason: Literal["pregnant", "older_person", "disability", "emergency", "correction"]
@@ -44,7 +52,7 @@ class OverrideInput(BaseModel):
 
     @model_validator(mode="after")
     def correction_needs_a_note(self):
-        if self.reason == "correction" and not self.note:
+        if self.reason == "correction" and not (self.note or "").strip():
             raise ValueError("a correction needs a note")
         return self
 
@@ -160,7 +168,8 @@ def write(request: Request, staff: Staff, key: str | None, payload: BaseModel | 
 
 @router.get("/clinics/{clinicId}", operation_id="getClinic")
 def get_clinic(clinicId: str):
-    with engine.connect() as conn:
+    with engine.begin() as conn:
+        queue.close_if_stale(conn, clinicId)
         return queue.clinic(conn, clinicId)
 
 
@@ -190,7 +199,8 @@ def get_queue(clinicId: str, staff: StaffUser, status: str | None = None):
     unknown = [s for s in wanted if s not in queue.STATUSES]
     if unknown:
         raise ApiError(422, "Validation failed", f"Unknown status: {', '.join(unknown)}.")
-    with engine.connect() as conn:
+    with engine.begin() as conn:
+        queue.close_if_stale(conn, clinicId)
         rows = queue.tickets(conn, clinicId, wanted)
     return {"clinicId": clinicId, "generatedAt": queue.iso(datetime.now(UTC)), "tickets": rows}
 
@@ -210,13 +220,15 @@ def call_next(clinicId: str, request: Request, staff: StaffUser, key: Idempotenc
 def list_events(clinicId: str, staff: StaffUser, after: Annotated[int | None, Query(ge=0)] = None,
                 limit: Annotated[int, Query(ge=1, le=500)] = 100):
     own_clinic(clinicId, staff)
-    with engine.connect() as conn:
+    with engine.begin() as conn:
+        queue.close_if_stale(conn, clinicId)
         return {"events": queue.events(conn, clinicId, after, limit)}
 
 
 @router.get("/tickets/{ticketId}", operation_id="getTicket")
 def get_ticket(ticket_id: TicketId, staff: StaffUser):
-    with engine.connect() as conn:
+    with engine.begin() as conn:
+        queue.close_if_stale(conn, staff.clinic_id)
         return queue.ticket(conn, staff.clinic_id, ticket_id)
 
 

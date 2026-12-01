@@ -24,6 +24,15 @@ def api_error(request: Request, exc: ApiError):
     return response
 
 
+@app.exception_handler(Exception)
+def server_error(request: Request, exc: Exception):
+    """Anything unexpected (a database error, ticket 1000 of the day) still answers in problem+json.
+    The details go to the log, never to the client."""
+    log.exception("unhandled error on %s %s", request.method, request.scope.get("route").path
+                  if request.scope.get("route") else "?")
+    return staff_api.respond(500, ApiError(500, "Internal error").body)
+
+
 @app.exception_handler(RequestValidationError)
 def invalid_request(request: Request, exc: RequestValidationError):
     """The contract sends every error as application/problem+json, FastAPI's own 422 included."""

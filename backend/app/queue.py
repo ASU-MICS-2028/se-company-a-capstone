@@ -77,8 +77,10 @@ order by t.queue_key, t.id
 
 def tickets(conn: Connection, clinic_id: str, statuses: tuple[str, ...] = ACTIVE) -> list[dict]:
     """Tickets in calling order. Positions are counted over the whole line first, then the filter applies."""
-    # ponytail: a closed status returns that status's tickets from every day; add a day filter when the board needs one
-    sql = TICKETS_SQL.format(where="t.status = any(:statuses)")
+    # Today's tickets only (Accra), so a closed status lists today's, not every day's. Open tickets are all today's
+    # anyway: the midnight close (#75) has cancelled the rest.
+    sql = TICKETS_SQL.format(
+        where="t.status = any(:statuses) and t.service_day = (now() at time zone 'Africa/Accra')::date")
     rows = conn.execute(text(sql), {"clinic_id": clinic_id, "statuses": list(statuses)}).all()
     return [ticket_json(r) for r in rows]
 
@@ -170,9 +172,10 @@ def iso(moment: datetime | None) -> str | None:
 
 # --- Writing ---------------------------------------------------------------------------------------------
 
-def append_event(conn: Connection, clinic_id: str, type_: str, ticket_id, staff_id: str, data: dict) -> None:
+def append_event(conn: Connection, clinic_id: str, type_: str, ticket_id, staff_id: str | None, data: dict) -> None:
     """Take the clinic's next seq and log the event. The counter row stays locked until commit, so a higher seq
-    always commits after a lower one and the board's `after=` poll never skips an event (data model, Event seq)."""
+    always commits after a lower one and the board's `after=` poll never skips an event (data model, Event seq).
+    With no staff user, the actor is the system (the midnight close)."""
     conn.execute(text("""
         with s as (
           update clinics set last_event_seq = last_event_seq + 1
@@ -180,10 +183,50 @@ def append_event(conn: Connection, clinic_id: str, type_: str, ticket_id, staff_
           returning id, last_event_seq
         )
         insert into events (clinic_id, seq, type, ticket_id, actor, actor_id, data)
-        select s.id, s.last_event_seq, :type, cast(:ticket_id as uuid), 'staff', :actor_id, cast(:data as jsonb)
+        select s.id, s.last_event_seq, :type, cast(:ticket_id as uuid), :actor, :actor_id, cast(:data as jsonb)
         from s
     """), {"clinic_id": clinic_id, "type": type_, "ticket_id": ticket_id, "actor_id": staff_id,
-           "data": json.dumps(data)})
+           "actor": "staff" if staff_id else "system", "data": json.dumps(data)})
+
+
+def lock_clinic(conn: Connection, clinic_id: str) -> None:
+    """Every write starts here: lock the clinic's row, then close any ticket left open from an earlier day.
+
+    One lock order everywhere, clinic first and then the ticket, so two writes can't deadlock. Writes for one
+    clinic take turns from here to their commit. Every write already waited at the clinic row to log its event,
+    so this costs nothing new, and it means call-next never meets a ticket another write has locked
+    (decisions/2026-12-01-every-write-locks-the-clinic-first.md).
+    """
+    if conn.execute(text("select 1 from clinics where id = :c for no key update"), {"c": clinic_id}).first() is None:
+        raise ApiError(404, "Clinic not found")
+    close_previous_days(conn, clinic_id)
+
+
+def close_previous_days(conn: Connection, clinic_id: str) -> None:
+    """Cancel every ticket still open from an earlier day, as a system event with reason end_of_day (#75).
+
+    It runs at the start of the first write (or read) after midnight, so no request ever sees yesterday's queue.
+    Needs the clinic lock (lock_clinic).
+    """
+    closed = conn.execute(text("""
+        update tickets set status = 'cancelled', closed_at = now()
+        where clinic_id = :c and status in ('waiting', 'notified', 'arrived', 'called')
+          and service_day < (now() at time zone 'Africa/Accra')::date
+        returning id
+    """), {"c": clinic_id}).scalars().all()
+    for ticket_id in closed:
+        append_event(conn, clinic_id, "cancelled", ticket_id, None, {"reason": "end_of_day"})
+
+
+def close_if_stale(conn: Connection, clinic_id: str) -> None:
+    """For reads: take the clinic lock and close the old tickets only if an earlier day's ticket is still open."""
+    stale = conn.execute(text("""
+        select exists (select 1 from tickets
+          where clinic_id = :c and status in ('waiting', 'notified', 'arrived', 'called')
+            and service_day < (now() at time zone 'Africa/Accra')::date)
+    """), {"c": clinic_id}).scalar()
+    if stale:
+        lock_clinic(conn, clinic_id)
 
 
 def create_desk_ticket(conn: Connection, clinic_id: str, staff_id: str, phone: str | None,
@@ -191,6 +234,7 @@ def create_desk_ticket(conn: Connection, clinic_id: str, staff_id: str, phone: s
     if wait_off_site and not (phone and travel_band):
         raise ApiError(422, "Validation failed", "waitOffSite needs a phone and a travelBand.")
     status = "waiting" if wait_off_site else "arrived"
+    lock_clinic(conn, clinic_id)
     try:
         # A savepoint: if the phone already has a ticket, only this insert (and its counter step) rolls back.
         with conn.begin_nested():
@@ -240,6 +284,7 @@ def lock_ticket(conn: Connection, clinic_id: str, ticket_id) -> Row:
 def move(conn: Connection, clinic_id: str, staff_id: str, ticket_id, name: str) -> dict:
     """arrived, seen, no_show, cancel or recall, by the state table."""
     leaves_from, target, event_type = MOVES[name]
+    lock_clinic(conn, clinic_id)
     t = lock_ticket(conn, clinic_id, ticket_id)
     if t.status not in leaves_from:
         if is_repeat(name, t.status):
@@ -265,9 +310,11 @@ def move(conn: Connection, clinic_id: str, staff_id: str, ticket_id, name: str) 
 def call_next(conn: Connection, clinic_id: str, staff_id: str) -> dict | None:
     """Call the first arrived ticket in calling order, or None if nobody has arrived.
 
-    `skip locked`: if another nurse's call-next holds the first arrived ticket right now, take the next one instead
-    of waiting. `for no key update`, not `for update`, so an event being saved about that ticket doesn't block it.
+    The clinic lock makes a second nurse's tap wait until the first commits, and it then sees the first patient as
+    called and takes the next. No `skip locked`: it would also skip a ticket some other write has locked, even a
+    repeat tap that changes nothing, and call the second patient before the first.
     """
+    lock_clinic(conn, clinic_id)
     called = conn.execute(text("""
         update tickets t
         set status = 'called', called_at = now()
@@ -276,7 +323,7 @@ def call_next(conn: Connection, clinic_id: str, staff_id: str) -> dict | None:
           where clinic_id = :clinic_id and status = 'arrived'
           order by queue_key, id
           limit 1
-          for no key update skip locked
+          for no key update
         )
         returning t.id
     """), {"clinic_id": clinic_id}).scalar_one_or_none()
@@ -325,6 +372,7 @@ def recall_place(conn: Connection, clinic_id: str, t: Row) -> None:
 
 def override(conn: Connection, clinic_id: str, staff_id: str, ticket_id, reason: str, to_position: int,
              note: str | None) -> dict:
+    lock_clinic(conn, clinic_id)
     t = lock_ticket(conn, clinic_id, ticket_id)
     if t.status not in IN_LINE:
         code = ticket(conn, clinic_id, ticket_id)["code"]
@@ -345,10 +393,8 @@ def override(conn: Connection, clinic_id: str, staff_id: str, ticket_id, reason:
 def update_settings(conn: Connection, clinic_id: str, staff_id: str, changes: dict) -> dict:
     """Set staffOnDuty and/or graceMinutes, and log old and new values in one settings_changed event."""
     columns = {"staffOnDuty": "staff_on_duty", "graceMinutes": "grace_minutes"}
-    old = conn.execute(text("select staff_on_duty, grace_minutes from clinics where id = :c for no key update"),
-                       {"c": clinic_id}).first()
-    if old is None:
-        raise ApiError(404, "Clinic not found")
+    lock_clinic(conn, clinic_id)
+    old = conn.execute(text("select staff_on_duty, grace_minutes from clinics where id = :c"), {"c": clinic_id}).one()
     for field, value in changes.items():
         # The column name comes from the fixed map above, never from the request.
         conn.execute(text(f"update clinics set {columns[field]} = :v where id = :c"), {"v": value, "c": clinic_id})
