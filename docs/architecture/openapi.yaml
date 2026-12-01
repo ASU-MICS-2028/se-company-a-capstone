@@ -1,10 +1,12 @@
 openapi: 3.1.0
 info:
   title: Twɛn Queue API
-  version: 0.2.0
+  version: 0.2.1
   summary: Virtual OPD queue for one clinic. USSD, web and desk tickets, a staff board, and "come now" SMS.
   description: |
     **Status:** v0.2 (#44). It is frozen once Kobina (#10), Henry (#9) and Joseph (#12) approve its pull request.
+    v0.2.1 (#76) adds optional fields, one endpoint and two event types for the offline staff board (see "Offline
+    staff board" below). A client that doesn't use them sees no change, apart from the cloud's daily ceiling of 900.
     After that, any change needs a `decisions/` file and a version bump. It follows the proposed scope cut
     (decisions/2026-11-23-cut-scope-to-fit-milestone-2.md, with web booking kept by #58): one clinic, USSD, web
     and desk tickets, an online staff board, an SMS outbox, and predicted waits from the baselines.
@@ -26,7 +28,25 @@ info:
     - A ticket move is also safe without a key. If the ticket is already in the requested state, or has passed it on the normal path (for example, `arrived` on a ticket that is now `called`), the response is 200 with the ticket unchanged. Only a move the state table forbids returns 409.
     - `call-next` and `recall` are the exceptions: they are not repeatable by nature (a repeat could call or recall a second time), so the board sends a fresh key for each tap and reuses it only when retrying that tap.
 
-    **Ticket codes** look like `B-047`: the clinic's one-letter prefix and a three-digit counter. The counter starts at 001 each day at midnight in the clinic's time zone (Africa/Accra, UTC+0), so a code is unique within one clinic and one day. The ceiling is 999 tickets per clinic per day.
+    **Ticket codes** look like `B-047`: the clinic's one-letter prefix and a three-digit counter. The counter starts at 001 each day at midnight in the clinic's time zone (Africa/Accra, UTC+0), so a code is unique within one clinic and one day. The cloud issues 001 to 900. Since v0.2.1, 901 to 999 are reserved for desk tickets the staff board makes while it is offline.
+
+    **Offline staff board (v0.2.1, #76).** The board keeps working through an outage and replays its taps in order
+    when the connection is back (decision on PR #77, backend rules in decisions/2026-12-01-offline-replay-backend-rules.md):
+    - **When it happened.** Every staff write except `call-next` and the settings PATCH accepts an optional `occurredAt`:
+      when staff tapped. The server keeps its own time in `Event.at` and uses `occurredAt` for the ticket's step times
+      (`calledAt`, `closedAt`, and so on). An `occurredAt` more than one minute in the future, or before the ticket was
+      issued, is refused with 422. A write whose `occurredAt` is before today's service day (midnight in Accra) is
+      refused with 409, so a replay can't reopen a ticket the midnight close ended.
+    - **Call this ticket.** Offline, the board chooses whom to call. It replays that with `POST /tickets/{ticketId}/call`,
+      not `call-next`, so the same patient is called in the system as in the room.
+    - **Walk-ins offline.** The board makes the ticket's `id` (a UUID) and `code` (901 to 999). Only the front desk's
+      board issues tickets offline, so two devices can't hand out the same code.
+    - **Refused replays.** A move the state table refuses answers 409 with type `urn:twen:problem:ticket-conflict` and
+      the ticket as it is now, so the board can list it for staff.
+    - **Holding texts.** The board reports how many taps it still has to send, with `pending` on its events poll. If
+      the board was seen today and then goes quiet for two minutes, or reports `pending` above 0, the cloud sends no
+      new "come now" texts: it no longer knows who has been called. Held messages stay `queued`. Texts start again on
+      the first poll with `pending=0`. Each hold appends `texts_held` and `texts_resumed` events.
 
     **Items marked `x-scope: should`** are designed now so the contract doesn't change later. They are built only if time allows.
 servers:
@@ -159,6 +179,11 @@ paths:
         If the phone already has an active ticket, the 409 names that ticket (`ticketId` and `code`), because staff
         are signed in. If it is not the patient's ticket (someone typed their number on the web), staff cancel it and
         issue the desk ticket again.
+
+        **Offline walk-ins (v0.2.1).** A ticket the board made offline carries its own `id` and `code` (901 to 999,
+        with the clinic's prefix) and `occurredAt`, the time it was issued. If a ticket with that `id` already exists
+        at this clinic, the answer is 200 with that ticket, so a replay is harmless even without its key. If another
+        ticket already has the code today, the answer is 409 with type `urn:twen:problem:code-taken`.
       security: [ { staffToken: [] } ]
       parameters: [ { $ref: "#/components/parameters/idempotencyKey" } ]
       requestBody:
@@ -169,15 +194,32 @@ paths:
             examples:
               staysAtClinic: { value: { phone: null, travelBand: null, language: en, waitOffSite: false } }
               comesBackLater: { value: { phone: "+233244000111", travelBand: "15_30", language: tw, waitOffSite: true } }
+              madeOffline: { value: { id: 6d0f3b2a-91c4-4e8b-a7d5-2f1e9c8b7a60, code: B-901, occurredAt: "2026-11-30T10:42:00Z", phone: null, travelBand: null, language: en, waitOffSite: false } }
       responses:
         "201":
           description: Ticket issued
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Ticket" }
+        "200":
+          description: A ticket with this `id` already exists (a replayed offline walk-in). It is returned unchanged.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Ticket" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "409": { $ref: "#/components/responses/PhoneHasTicketAtDesk" }
+        "409":
+          description: |
+            The phone already has an active ticket (a `PhoneHasTicketProblem` that names it), the offline
+            `code` is already taken today (type `urn:twen:problem:code-taken`), or `occurredAt` is before today's
+            service day (type `urn:twen:problem:day-closed`).
+          content:
+            application/problem+json:
+              schema:
+                anyOf:
+                  - $ref: "#/components/schemas/PhoneHasTicketProblem"
+                  - $ref: "#/components/schemas/Problem"
+              example: { type: "about:blank", title: Phone already has a ticket, status: 409, detail: "This number already holds ticket B-052.", ticketId: 8b2e4f10-1c7d-4a9e-b3f2-5d6a7e8c9f01, code: B-052 }
         "422": { $ref: "#/components/responses/Invalid" }
 
   /clinics/{clinicId}/queue:
@@ -252,6 +294,13 @@ paths:
         - name: limit
           in: query
           schema: { type: integer, minimum: 1, maximum: 500, default: 100 }
+        - name: pending
+          in: query
+          description: |
+            Sent only by the front desk's staff board (v0.2.1): how many taps it still has to send. A poll that carries
+            `pending` records the board as seen (`Clinic.boardLastSeenAt`). Above 0, the cloud holds new "come now"
+            texts until a poll reports 0 (see "Offline staff board").
+          schema: { type: integer, minimum: 0 }
       responses:
         "200":
           description: Events in sequence order
@@ -284,6 +333,30 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
 
+  /tickets/{ticketId}/call:
+    parameters: [ { $ref: "#/components/parameters/ticketId" } ]
+    post:
+      tags: [board]
+      operationId: callTicket
+      summary: Call this patient (the offline board's replay of a call)
+      description: |
+        Allowed from `arrived`, like `call-next`, but on the ticket the board chose. The board uses it to replay a
+        call made offline, so the system calls the same patient staff called in the room. A repeat on a ticket that is
+        already `called` answers 200 unchanged. Online, the board keeps using `call-next`. Added in v0.2.1 (#76).
+      security: [ { staffToken: [] } ]
+      parameters: [ { $ref: "#/components/parameters/idempotencyKey" } ]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MoveInput" }
+      responses:
+        "200": { $ref: "#/components/responses/TicketOk" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
+
   /tickets/{ticketId}/arrived:
     parameters: [ { $ref: "#/components/parameters/ticketId" } ]
     post:
@@ -295,6 +368,11 @@ paths:
         The time between the SMS and check-in is recorded for learned travel time later (a Could).
       security: [ { staffToken: [] } ]
       parameters: [ { $ref: "#/components/parameters/idempotencyKey" } ]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MoveInput" }
       responses:
         "200": { $ref: "#/components/responses/TicketOk" }
         "401": { $ref: "#/components/responses/Unauthorized" }
@@ -311,6 +389,11 @@ paths:
       description: Allowed from `called`.
       security: [ { staffToken: [] } ]
       parameters: [ { $ref: "#/components/parameters/idempotencyKey" } ]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MoveInput" }
       responses:
         "200": { $ref: "#/components/responses/TicketOk" }
         "401": { $ref: "#/components/responses/Unauthorized" }
@@ -330,6 +413,11 @@ paths:
         instead (proposal use case, step 6).
       security: [ { staffToken: [] } ]
       parameters: [ { $ref: "#/components/parameters/idempotencyKey" } ]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MoveInput" }
       responses:
         "200": { $ref: "#/components/responses/TicketOk" }
         "401": { $ref: "#/components/responses/Unauthorized" }
@@ -352,6 +440,11 @@ paths:
         Not repeatable by nature: send a fresh `Idempotency-Key` for each tap (see "Safe to repeat").
       security: [ { staffToken: [] } ]
       parameters: [ { $ref: "#/components/parameters/idempotencyKey" } ]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MoveInput" }
       responses:
         "200": { $ref: "#/components/responses/TicketOk" }
         "401": { $ref: "#/components/responses/Unauthorized" }
@@ -397,6 +490,11 @@ paths:
       description: Allowed from `waiting`, `notified` or `arrived`. Patients can also cancel from the USSD menu.
       security: [ { staffToken: [] } ]
       parameters: [ { $ref: "#/components/parameters/idempotencyKey" } ]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MoveInput" }
       responses:
         "200": { $ref: "#/components/responses/TicketOk" }
         "401": { $ref: "#/components/responses/Unauthorized" }
@@ -599,23 +697,25 @@ components:
         application/problem+json:
           schema: { $ref: "#/components/schemas/Problem" }
     Conflict:
-      description: The state table does not allow this move from the ticket's current status (for example, marking a `seen` ticket as a no-show)
+      description: |
+        The state table does not allow this move from the ticket's current status (for example, marking a `seen` ticket
+        as a no-show), or `occurredAt` is before today's service day. Since v0.2.1 the problem carries the ticket as it
+        is now, so the offline board can show staff what changed.
       content:
         application/problem+json:
-          schema: { $ref: "#/components/schemas/Problem" }
-          example: { type: "about:blank", title: Invalid transition, status: 409, detail: "Ticket B-047 is 'seen'; cannot mark no-show." }
+          schema: { $ref: "#/components/schemas/TicketConflictProblem" }
+          example:
+            type: "urn:twen:problem:ticket-conflict"
+            title: Invalid transition
+            status: 409
+            detail: "Ticket B-047 is 'seen'; cannot mark no-show."
+            ticket: { id: 3f1c2a9e-6a3b-4f1e-9d2a-7c1e8b0a4d55, code: B-047, clinicId: demo-opd, channel: ussd, status: seen, position: null, phoneMasked: "+233 24*****11", travelBand: "30_60", language: tw, predictedWait: null, smsStatus: delivered, smsUpdatedAt: "2026-11-30T09:41:00Z", holdUntil: "2026-11-30T11:00:00Z", issuedAt: "2026-11-30T08:25:00Z", notifiedAt: "2026-11-30T09:40:00Z", arrivedAt: "2026-11-30T10:20:00Z", calledAt: "2026-11-30T10:31:00Z", closedAt: "2026-11-30T10:44:00Z", overridden: false }
     PhoneHasTicket:
       description: This phone number already has an active ticket at this clinic. The reply does not say which one.
       content:
         application/problem+json:
           schema: { $ref: "#/components/schemas/Problem" }
           example: { type: "about:blank", title: Phone already has a ticket, status: 409, detail: "This number is already in the queue. Dial the USSD code and choose Check my ticket." }
-    PhoneHasTicketAtDesk:
-      description: This phone number already has an active ticket at this clinic. Staff are signed in, so the reply names it.
-      content:
-        application/problem+json:
-          schema: { $ref: "#/components/schemas/PhoneHasTicketProblem" }
-          example: { type: "about:blank", title: Phone already has a ticket, status: 409, detail: "This number already holds ticket B-052.", ticketId: 8b2e4f10-1c7d-4a9e-b3f2-5d6a7e8c9f01, code: B-052 }
     TooManyRequests:
       description: Too many requests from this client. Try again after `Retry-After` seconds.
       headers:
@@ -801,6 +901,16 @@ components:
           type: boolean
           default: false
           description: True if the patient will leave and come back when texted. Needs `phone` and `travelBand`, or the request is refused with 422.
+        id: { type: string, format: uuid, description: "v0.2.1. Made by the board for a ticket issued offline. Sent together with `code`." }
+        code:
+          type: string
+          pattern: "^[A-Z]-9(0[1-9]|[1-9][0-9])$"
+          description: "v0.2.1. The offline ticket's code, from the reserved block 901 to 999, with this clinic's prefix (or 422)."
+          examples: ["B-901"]
+        occurredAt: { $ref: "#/components/schemas/OccurredAt" }
+      dependentRequired:
+        id: [code]
+        code: [id]
 
     OverrideInput:
       type: object
@@ -812,8 +922,24 @@ components:
           description: The clinic's fixed priority reasons, plus `correction` for fixing a mistake.
         toPosition: { type: integer, minimum: 1 }
         note: { type: [string, "null"], maxLength: 200, description: "Required for `correction`, optional otherwise. Never record symptoms or diagnosis." }
+        occurredAt: { $ref: "#/components/schemas/OccurredAt" }
       if: { required: [reason], properties: { reason: { const: correction } } }
       then: { required: [note], properties: { note: { type: string, minLength: 1 } } }
+
+    OccurredAt:
+      type: string
+      format: date-time
+      description: |
+        v0.2.1, optional. When staff tapped, from the device's clock. Used for the ticket's step times; `Event.at` stays
+        the server's time. Refused with 422 if more than one minute in the future or before the ticket was issued, and
+        with 409 if before today's service day.
+
+    MoveInput:
+      type: object
+      description: The optional body of a ticket move (v0.2.1). Omit it, or send `{}`, when the move happens now.
+      additionalProperties: false
+      properties:
+        occurredAt: { $ref: "#/components/schemas/OccurredAt" }
 
     ServiceStatus:
       type: object
@@ -853,6 +979,14 @@ components:
           oneOf:
             - $ref: "#/components/schemas/ServiceStatus"
             - type: "null"
+        boardLastSeenAt:
+          type: [string, "null"]
+          format: date-time
+          description: v0.2.1. The front desk board's last events poll that carried `pending`. Null if it hasn't polled today.
+        textsHeldSince:
+          type: [string, "null"]
+          format: date-time
+          description: v0.2.1. Since when new "come now" texts are held because the board went quiet or has taps to send. Null when texts are going out.
 
     Event:
       type: object
@@ -862,8 +996,9 @@ components:
         seq: { type: integer, minimum: 1 }
         type:
           type: string
-          enum: [joined, notified, arrived, called, recalled, seen, no_show, cancelled, override, sms_updated, status_changed, settings_changed]
-        ticketId: { type: [string, "null"], format: uuid, description: Null for status_changed and settings_changed }
+          enum: [joined, notified, arrived, called, recalled, seen, no_show, cancelled, override, sms_updated, status_changed, settings_changed, texts_held, texts_resumed]
+          description: "`texts_held` and `texts_resumed` (v0.2.1) mark the start and end of a hold on new \"come now\" texts."
+        ticketId: { type: [string, "null"], format: uuid, description: "Null for status_changed, settings_changed, texts_held and texts_resumed" }
         at: { type: string, format: date-time }
         actor: { type: string, enum: [patient, staff, system] }
         actorId:
@@ -901,3 +1036,12 @@ components:
           properties:
             ticketId: { type: string, format: uuid }
             code: { $ref: "#/components/schemas/Ticket/properties/code" }
+
+    TicketConflictProblem:
+      description: v0.2.1. A `Problem` from a refused ticket move, with the ticket as it is now.
+      allOf:
+        - $ref: "#/components/schemas/Problem"
+        - type: object
+          required: [ticket]
+          properties:
+            ticket: { $ref: "#/components/schemas/Ticket" }
