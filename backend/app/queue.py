@@ -7,11 +7,13 @@ its event and its stored Idempotency-Key answer commit together or not at all.
 
 import json
 import os
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import text
 from sqlalchemy.engine import Connection, Row
 from sqlalchemy.exc import IntegrityError
+
+from app import predictor
 
 ACTIVE = ("waiting", "notified", "arrived", "called")
 IN_LINE = ("waiting", "notified", "arrived")  # the tickets that have a position
@@ -30,6 +32,9 @@ MOVES = {
 # PR #56: before the day's first consultation ends, the mean service time is 17.5 minutes (survey F9: 10 to 25).
 DEFAULT_SERVICE_MINUTES = float(os.environ.get("TWEN_DEFAULT_SERVICE_MINUTES", "17.5"))
 MEAN_OVER_LAST = 20  # consultations averaged for meanServiceMinutes; #51 may change it
+# The port promises a mean above 0, but a consultation closed seconds after the call (a demo tap-through) averages to
+# 0.0. Below one minute is not a real consultation, so the predictor never sees less (#51).
+MIN_SERVICE_MINUTES = 1.0
 WEB_TICKETS_PER_DAY = int(os.environ.get("TWEN_WEB_TICKETS_PER_DAY", "300"))  # per clinic; desk and USSD still work
 
 
@@ -64,11 +69,13 @@ def is_repeat(move: str, current: str) -> bool:
 
 TICKETS_SQL = """
 with line as (
-  select id, row_number() over (order by queue_key, id) as position
+  select id, row_number() over w as position,
+    count(*) filter (where status = 'arrived') over (w rows between unbounded preceding and 1 preceding) as arrived_ahead
   from tickets
   where clinic_id = :clinic_id and status in ('waiting', 'notified', 'arrived')
+  window w as (order by queue_key, id)
 )
-select t.*, c.ticket_prefix, line.position
+select t.*, c.ticket_prefix, line.position, line.arrived_ahead
 from tickets t
 join clinics c on c.id = t.clinic_id
 left join line on line.id = t.id
@@ -84,7 +91,8 @@ def tickets(conn: Connection, clinic_id: str, statuses: tuple[str, ...] = ACTIVE
     sql = TICKETS_SQL.format(
         where="t.status = any(:statuses) and t.service_day = (now() at time zone 'Africa/Accra')::date")
     rows = conn.execute(text(sql), {"clinic_id": clinic_id, "statuses": list(statuses)}).all()
-    return [ticket_json(r) for r in rows]
+    stats = rates(conn, clinic_id)
+    return [ticket_json(r, stats) for r in rows]
 
 
 def ticket(conn: Connection, clinic_id: str, ticket_id) -> dict:
@@ -93,24 +101,61 @@ def ticket(conn: Connection, clinic_id: str, ticket_id) -> dict:
                        {"clinic_id": clinic_id, "ticket_id": ticket_id}).first()
     if row is None:
         raise ApiError(404, "Ticket not found")
-    return ticket_json(row)
+    return ticket_json(row, rates(conn, clinic_id))
+
+
+MEAN_MINUTES_SQL = """
+  (select avg(extract(epoch from s.closed_at - s.called_at)) / 60 from (
+     select closed_at, called_at from tickets t
+     where t.clinic_id = c.id and t.status = 'seen' and t.service_day = (now() at time zone 'Africa/Accra')::date
+     order by closed_at desc limit :n) s) as mean_minutes"""
+
+
+def mean_minutes(row: Row) -> float:
+    return DEFAULT_SERVICE_MINUTES if row.mean_minutes is None else round(float(row.mean_minutes), 1)
+
+
+def rates(conn: Connection, clinic_id: str) -> dict:
+    """The clinic's half of a predictor snapshot, read once per request and shared by every ticket in it.
+
+    The two hourly counts come from tickets, not events: a ticket issued is a `joined` event and a ticket closed as
+    seen is a `seen` event, one for one, and the tickets table has indexes for both.
+    """
+    row = conn.execute(text(f"""
+        select c.staff_on_duty, {MEAN_MINUTES_SQL},
+          (select count(*) from tickets t where t.clinic_id = c.id and t.status = 'seen'
+             and t.closed_at > now() - interval '60 minutes') as seen_last_hour,
+          (select count(*) from tickets t where t.clinic_id = c.id
+             and t.service_day = (now() at time zone 'Africa/Accra')::date
+             and t.issued_at > now() - interval '60 minutes') as joined_last_hour
+        from clinics c where c.id = :clinic_id
+    """), {"clinic_id": clinic_id, "n": MEAN_OVER_LAST}).one()
+    return {"staff": row.staff_on_duty, "mean": max(mean_minutes(row), MIN_SERVICE_MINUTES), "seen": row.seen_last_hour,
+            "joined": row.joined_last_hour, "at": predictor.now()}
+
+
+def predicted_wait(r: Row, stats: dict) -> dict | None:
+    """The contract's WaitRange, or null when no staff are on duty or the ticket has no place in line."""
+    if r.position is None or stats["staff"] == 0:
+        return None
+    w = predictor.predict(predictor.QueueSnapshot(
+        r.position, r.arrived_ahead, stats["staff"], stats["mean"], stats["seen"], stats["joined"], stats["at"]))
+    return {"lowMinutes": w.low_minutes, "highMinutes": w.high_minutes,
+            "expectedFrom": iso(stats["at"] + timedelta(minutes=w.low_minutes)),
+            "expectedTo": iso(stats["at"] + timedelta(minutes=w.high_minutes)), "method": w.method}
 
 
 def clinic(conn: Connection, clinic_id: str) -> dict:
-    row = conn.execute(text("""
+    row = conn.execute(text(f"""
         select c.*,
           (select count(*) from tickets t
              where t.clinic_id = c.id and t.status in ('waiting', 'notified', 'arrived')) as waiting_count,
-          (select avg(extract(epoch from s.closed_at - s.called_at)) / 60 from (
-             select closed_at, called_at from tickets t
-             where t.clinic_id = c.id and t.status = 'seen'
-               and t.service_day = (now() at time zone 'Africa/Accra')::date
-             order by closed_at desc limit :n) s) as mean_minutes
+          {MEAN_MINUTES_SQL}
         from clinics c where c.id = :clinic_id
     """), {"clinic_id": clinic_id, "n": MEAN_OVER_LAST}).first()
     if row is None:
         raise ApiError(404, "Clinic not found")
-    mean = DEFAULT_SERVICE_MINUTES if row.mean_minutes is None else round(float(row.mean_minutes), 1)
+    mean = mean_minutes(row)
     return {
         "id": row.id,
         "name": row.name,
@@ -137,7 +182,7 @@ def events(conn: Connection, clinic_id: str, after: int | None, limit: int) -> l
     ]
 
 
-def ticket_json(r: Row) -> dict:
+def ticket_json(r: Row, stats: dict) -> dict:
     return {
         "id": str(r.id),
         "code": f"{r.ticket_prefix}-{r.number:03d}",
@@ -148,7 +193,7 @@ def ticket_json(r: Row) -> dict:
         "phoneMasked": mask(r.phone),
         "travelBand": r.travel_band,
         "language": r.language,
-        "predictedWait": None,  # ponytail: the predictor port is #51; null until then
+        "predictedWait": predicted_wait(r, stats),
         "smsStatus": None,  # ponytail: the outbox is #52; no ticket has an SMS until then
         "smsUpdatedAt": None,
         "holdUntil": iso(r.hold_until),
