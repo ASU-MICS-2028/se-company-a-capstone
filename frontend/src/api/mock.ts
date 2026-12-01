@@ -119,6 +119,18 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
 
   const stamp = () => new Date(now()).toISOString()
 
+  /**
+   * An `occurredAt` must be a real time for this ticket (decision #77, 1 Dec): not in the future
+   * (a minute of leeway for clocks that differ), and not before the ticket was issued.
+   */
+  const checkWhen = (t: Ticket, at: string | undefined) => {
+    if (at === undefined) return
+    const when = Date.parse(at)
+    if (Number.isNaN(when)) throw problem(422, 'Invalid', 'occurredAt is not a date-time.')
+    if (when > now() + 60_000) throw problem(422, 'Invalid time', `The time given for ${t.code} is in the future.`)
+    if (when < Date.parse(t.issuedAt)) throw problem(422, 'Invalid time', `The time given for ${t.code} is before the ticket was issued.`)
+  }
+
   /** The fields the patient's page may see (contract: PublicTicket). */
   const publicView = (t: Ticket): PublicTicket => ({
     id: t.id,
@@ -176,6 +188,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
     callTicket(ticketId, key, at) {
       return once(key, `call:${ticketId}`, () => {
         const t = find(ticketId)
+        checkWhen(t, at)
         if (alreadyThere(t, 'called')) return t
         if (t.status !== 'arrived') throw cannot(t, 'call')
         t.status = 'called'
@@ -189,6 +202,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
     markArrived(ticketId, key, at) {
       return once(key, `arrived:${ticketId}`, () => {
         const t = find(ticketId)
+        checkWhen(t, at)
         if (alreadyThere(t, 'arrived')) return t
         if (t.status !== 'waiting' && t.status !== 'notified') throw cannot(t, 'check in')
         t.status = 'arrived'
@@ -202,6 +216,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
     markSeen(ticketId, key, at) {
       return once(key, `seen:${ticketId}`, () => {
         const t = find(ticketId)
+        checkWhen(t, at)
         if (t.status === 'seen') return t
         if (t.status !== 'called') throw cannot(t, 'mark done')
         t.status = 'seen'
@@ -214,6 +229,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
     markNoShow(ticketId, key, at) {
       return once(key, `no-show:${ticketId}`, () => {
         const t = find(ticketId)
+        checkWhen(t, at)
         if (t.status === 'no_show') return t
         if (t.status !== 'notified' && t.status !== 'called') throw cannot(t, 'mark missed')
         t.status = 'no_show'
@@ -227,6 +243,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
     recallTicket(ticketId, key, at) {
       return once(key, `recall:${ticketId}`, () => {
         const t = find(ticketId)
+        checkWhen(t, at)
         // Already recalled: answer with the ticket unchanged, like the backend (#70). A replay after an
         // outage, or a second tap, then does no harm. Recall from any other state is still refused.
         if (t.status === 'arrived') return t
@@ -251,6 +268,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
         if (!Number.isInteger(input.toPosition) || input.toPosition < 1) throw problem(422, 'Invalid', 'The new place must be 1 or more.')
         if (input.note && input.note.length > 200) throw problem(422, 'Invalid', 'The note can be at most 200 characters.')
         const t = find(ticketId)
+        checkWhen(t, at)
         if (!IN_LINE.includes(t.status)) throw cannot(t, 'move')
         const fromPosition = t.position!
         // Take it out, then put it back before whoever now holds the requested place.
@@ -317,6 +335,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
     cancelTicket(ticketId, key, at) {
       return once(key, `cancel:${ticketId}`, () => {
         const t = find(ticketId)
+        checkWhen(t, at)
         if (t.status === 'cancelled') return t
         if (!IN_LINE.includes(t.status)) throw cannot(t, 'cancel')
         t.status = 'cancelled'

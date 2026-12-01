@@ -38,6 +38,8 @@ const isTemporary = (e: unknown) => !(e instanceof ApiError) || e.status >= 500 
 const reasonOf = (e: unknown) =>
   e instanceof ApiError ? (e.problem.detail ?? e.problem.title) : e instanceof Error ? e.message : 'Unknown error.'
 
+export const FROM_YESTERDAY = 'From yesterday. Not sent, because that day’s queue closed at midnight.'
+
 /** Local calendar day, so yesterday's saved queue is never shown as today's. */
 const dayOf = (iso: string) => new Date(iso).toDateString()
 
@@ -108,11 +110,17 @@ export class BoardSync {
   start(): Promise<void> {
     return (this.startPromise ??= (async () => {
       const saved = await this.store.load()
-      // Yesterday's queue is closed at midnight (decision #75), so only today's copy is shown.
-      // Unsent actions are kept whatever the day: they still need to reach the API.
+      // Yesterday's queue closed at midnight (decision #75). The first time the board opens on a new
+      // day it clears yesterday's copy, and does not replay yesterday's unsent actions: each is listed
+      // once under "Couldn't apply after the outage", marked as from yesterday (decision #77, 1 Dec).
       const today = dayOf(new Date(this.now()).toISOString())
-      const snapshot = saved.snapshot && dayOf(saved.snapshot.savedAt) === today ? saved.snapshot : null
-      this.set({ started: true, snapshot, outbox: saved.outbox, refusals: saved.refusals })
+      const stale = saved.snapshot !== null && dayOf(saved.snapshot.savedAt) !== today
+      const old = saved.outbox.filter((c) => dayOf(c.occurredAt) !== today)
+      const snapshot = stale ? null : saved.snapshot
+      const outbox = saved.outbox.filter((c) => !old.includes(c))
+      const refusals = [...saved.refusals, ...old.map((command) => ({ command, reason: FROM_YESTERDAY }))]
+      this.set({ started: true, snapshot, outbox, refusals })
+      if (stale || old.length > 0) await this.store.save({ snapshot, outbox, refusals })
     })())
   }
 

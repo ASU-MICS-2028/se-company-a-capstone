@@ -241,3 +241,16 @@ describe('move up reasons (contract: fixed list)', () => {
       await expect(api.overridePosition(id, { reason, toPosition: 1 })).resolves.toMatchObject({ position: 1 })
   })
 })
+
+describe('occurredAt (decision #77)', () => {
+  it('keeps a past time staff tapped, but refuses one in the future or before the ticket was issued (422)', async () => {
+    const api = createMockApi({ delayMs: 0, now: () => NOW })
+    const [t] = (await api.getQueue(C)).tickets.filter((x) => x.code === 'B-011')
+    const before = new Date(Date.parse(t.issuedAt) - 60_000).toISOString()
+    const future = new Date(NOW + 2 * 60_000).toISOString()
+    await expect(api.markArrived(t.id, undefined, future)).rejects.toMatchObject({ status: 422 })
+    await expect(api.markArrived(t.id, undefined, before)).rejects.toMatchObject({ status: 422 })
+    const soon = new Date(NOW + 30_000).toISOString() // within the minute of leeway
+    expect((await api.markArrived(t.id, undefined, soon)).arrivedAt).toBe(soon)
+  })
+})

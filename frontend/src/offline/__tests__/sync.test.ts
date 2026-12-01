@@ -6,7 +6,7 @@ import { ApiError } from '../../api/types'
 import type { Command } from '../commands'
 import { failWhenOffline } from '../failWhenOffline'
 import { indexedDbStore, memoryStore } from '../store'
-import { BoardSync } from '../sync'
+import { BoardSync, FROM_YESTERDAY } from '../sync'
 
 const NOW = Date.parse('2026-11-30T10:00:00Z')
 let clock = NOW
@@ -220,17 +220,29 @@ describe('the copy on the laptop', () => {
     expect(after.current.tickets.find((x) => x.code === 'B-011')!.status).toBe('arrived')
   })
 
-  it('does not show yesterday’s queue, but still sends yesterday’s unsent actions', async () => {
+  it('on a new day, clears yesterday’s copy and lists yesterday’s unsent actions once instead of sending them', async () => {
     const store = memoryStore()
     const s = setup(store)
     const t = await ready(s)
     s.net.up = false
     await s.sync.perform(act('arrived', t('B-011').id, 'B-011'))
     clock += 24 * 60 * 60_000
+    s.net.up = true
     const tomorrow = new BoardSync(s.api, store, 'demo-opd', now)
     await tomorrow.start()
     expect(tomorrow.current.snapshot).toBeNull()
-    expect(tomorrow.current.outbox).toHaveLength(1)
+    expect(tomorrow.current.outbox).toHaveLength(0)
+    expect(tomorrow.current.refusals.map((r) => [r.command.code, r.reason])).toEqual([['B-011', FROM_YESTERDAY]])
+    // Cleared on the laptop too, so it is listed once, not again on every reload.
+    const saved = await store.load()
+    expect(saved.snapshot).toBeNull()
+    expect(saved.outbox).toHaveLength(0)
+    expect(saved.refusals).toHaveLength(1)
+    await tomorrow.refresh()
+    expect(await serverStatus(s.server, 'B-011')).toBe('waiting') // never replayed
+    const again = new BoardSync(s.api, store, 'demo-opd', now)
+    await again.start()
+    expect(again.current.refusals).toHaveLength(1)
   })
 
   it('works with the browser’s real storage (IndexedDB)', async () => {
