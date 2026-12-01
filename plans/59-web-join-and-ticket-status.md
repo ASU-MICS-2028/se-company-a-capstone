@@ -27,7 +27,7 @@ The two public endpoints that contract v0.2 adds for the patient web page (#58),
 
 ## The branch starts from #50
 
-#70 (#50) is not merged, and the web join reuses its tables, its key handling and its ticket insert. So branch `59-web-join` starts from `50-tickets-queue-state-machine`, and its pull request targets that branch. When #70 merges, GitHub moves this pull request onto `main` by itself.
+#70 (#50) is not merged, and the web join reuses its tables, its key handling and its ticket insert. So branch `59-web-join` starts from `50-tickets-queue-state-machine`, and its pull request targets that branch. The repository keeps branches after a merge, so GitHub will not move this pull request by itself: after #70 merges, merge `main` into `59-web-join` and run `gh pr edit 81 --base main`.
 
 ## What it builds
 
