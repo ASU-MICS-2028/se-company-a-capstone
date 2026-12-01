@@ -4,7 +4,7 @@ date: 2026-12-01
 owner: Joseph Etse
 contributors: Micheal Boadi (literature search)
 issue: "#13"
-pr: "#<PR number, once open>"
+pr: "#79"
 ai_used: yes
 ---
 
