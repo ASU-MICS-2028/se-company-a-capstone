@@ -19,7 +19,7 @@ A unique `(clinic_id, seq)` is not enough for that. With an ordinary counter (an
 
 - Each clinic row holds `last_event_seq`. Appending an event adds 1 to it and inserts the event with the new value, in the same transaction as the change it records.
 - That `update` locks the clinic row until the transaction commits, so a second append waits. A higher seq is always committed after a lower one, and seqs have no gaps.
-- Appending the event is the last write of every transaction (with any outbox row), so the clinic row is locked for the shortest time and the lock order stays the same everywhere (see Lock order in the data model).
+- Appending the event is the last write of every transaction (with any outbox row). *Changed 1 Dec:* every write now locks the clinic row first, not last, so that `call-next` is fair ([decision](2026-12-01-every-write-locks-the-clinic-first.md)). The append then updates a row the transaction already holds.
 
 ## Options we rejected
 
@@ -31,9 +31,9 @@ A unique `(clinic_id, seq)` is not enough for that. With an ordinary counter (an
 
 ## Consequences
 
-- Event appends for one clinic happen one at a time, for the few milliseconds between the append and the commit. At a few writes a second for one clinic, nobody will notice.
+- **Every write for one clinic is serialised**: since 1 Dec from its first statement to its commit (before that, from the event append to the commit). At a few writes a second for one clinic, nobody will notice. That holds only if no transaction keeps the clinic row while it waits on something slow, such as the SMS provider, so the outbox worker sends outside the transaction that records the result.
 - The ceiling: hundreds of writes a second for one clinic would queue behind this lock. Then we would switch the poll to a method that is safe without serialising writes, for example polling by transaction snapshot. Several clinics don't hit the ceiling, because each has its own counter.
-- #49's migration creates `clinics.last_event_seq`. #50 appends events only through one function that does the `update` and the `insert` together.
+- Migration `0002` (#50) creates `clinics.last_event_seq`. #50 appends events only through one function that does the `update` and the `insert` together.
 
 ## AI use
 

@@ -17,11 +17,12 @@ ai_used: yes
   - a Mermaid ERD
   - how the database enforces each queue rule
   - a map from every contract field to a column, or to how it is derived
-  - ten open questions, each with a proposed answer
+  - twelve open questions, each with a proposed answer or a decision
 - **`docs/architecture/data-model-check.sh`** (new) loads the doc's SQL into PostgreSQL 16 and runs 40 checks, including two-session races.
 - A decision: each clinic's events take their `seq` from a counter row, so a higher seq never commits before a lower one.
 - A learning about `call-next`. `SKIP LOCKED` removes the wait, and a plain lock already prevents calling a patient twice. The lock should be `FOR NO KEY UPDATE`: `FOR UPDATE` skipped a ticket only because an event about it was being saved. PR #57 says `FOR UPDATE SKIP LOCKED`, so this refines its wording without changing the choice.
 - The plan for #47.
+- **After Joseph's review (1 Dec):** the lock order now takes the clinic row first, and `call-next` waits instead of using `skip locked` ([decision](../decisions/2026-12-01-every-write-locks-the-clinic-first.md), added in #70). The check script's call-next races were rewritten to match, with their timing given slack so a slow container doesn't fail them (still 40 checks). Open question 1 is answered by #75; new questions on the offline merge (11) and on erasing an override note (12); 7 days proposed for phone retention (8). Stale pointers to #49 and to the contract being under review are fixed. #62 merges before #70.
 
 ## Why
 

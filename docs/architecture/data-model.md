@@ -1,8 +1,8 @@
 # Data model: tables, keys and the ERD
 
-**Status:** draft for [#47](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/47), part of [#7](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/7). It follows API contract v0.2 in [PR #55](https://github.com/ASU-MICS-2028/se-company-a-capstone/pull/55), which is still under review. If that review changes the contract, this file changes with it. The stack is PostgreSQL 16 with SQLAlchemy 2 and Alembic, as proposed in [PR #57](https://github.com/ASU-MICS-2028/se-company-a-capstone/pull/57). There is no database port: the queue code talks to these tables directly.
+**Status:** draft for [#47](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/47), part of [#7](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/7). It follows API contract v0.2 ([`openapi.yaml`](openapi.yaml), merged in #55). The stack is PostgreSQL 16 with SQLAlchemy 2 and Alembic, as proposed in the [backend stack decision](../../decisions/2026-11-24-backend-stack-sync-fastapi-and-postgres.md). There is no database port: the queue code talks to these tables directly.
 
-**What this gives the backend.** Eight tables, and the database rules that keep the queue honest even when two nurses tap at once or a weak network repeats a request. The SQL in each table section is the real schema: [`data-model-check.sh`](data-model-check.sh) reads it from this file, loads it into PostgreSQL 16 and proves each rule (40 checks). #49 turns it into the first Alembic migration.
+**What this gives the backend.** Eight tables, and the database rules that keep the queue honest even when two nurses tap at once or a weak network repeats a request. The SQL in each table section is the real schema: [`data-model-check.sh`](data-model-check.sh) reads it from this file, loads it into PostgreSQL 16 and proves each rule (40 checks). Migration `0002` (#50, PR #70) copies the six tables the queue needs; `sms_outbox` and `service_status` come with #52 and #54. **Once a table is in a migration, the migration is the source of truth**, and a change to it lands in a new migration and in this file in the same pull request.
 
 ## The ERD
 
@@ -429,22 +429,26 @@ select s.id, s.last_event_seq, :type, :ticket_id, :actor, :actor_id, :data from 
 
 The `update` locks the clinic's row until the transaction commits. A second transaction that wants a seq waits for the first to finish. So a higher seq is always committed after a lower one, and the board can't skip one. The check script shows both sides: with the counter, B waits and gets the next seq; with an identity column, a poll after B's commit sees only B's row.
 
-The cost: event appends for one clinic happen one at a time, for the few milliseconds between the append and the commit. At a few writes a second for one clinic that doesn't show. This choice is recorded in [its own decision](../../decisions/2026-11-27-event-seq-comes-from-a-per-clinic-counter.md).
+The cost: writes for one clinic take turns. Since every write now locks the clinic row first ([decision](../../decisions/2026-12-01-every-write-locks-the-clinic-first.md)), they take turns from their first statement to their commit, not only from the append. At a few writes a second for one clinic that doesn't show, as long as no transaction holds the clinic row while it waits on something slow, such as the SMS provider. This choice is recorded in [its own decision](../../decisions/2026-11-27-event-seq-comes-from-a-per-clinic-counter.md).
 
 ### Lock order, so nothing deadlocks
 
-A deadlock is two transactions each waiting for a row the other holds ([note](../../knowledge/deadlock.md)). Every write takes its locks in the same order, and touches at most one ticket:
+A deadlock is two transactions each waiting for a row the other holds ([note](../../knowledge/deadlock.md)). Every write takes its locks in the same order, and touches at most one ticket ([decision](../../decisions/2026-12-01-every-write-locks-the-clinic-first.md)):
 
 1. the `idempotency_keys` row (first, so a repeated request waits before doing anything)
-2. the one other row the request is about: the `ticket_counters` row when issuing a ticket, the `sms_outbox` row in the worker or a delivery report, or the `service_status` row
-3. the ticket
-4. the clinic row, by appending the event. This is always the last write, together with any outbox insert.
+2. **the clinic row**, with `select from clinics where id = :clinic_id for no key update`. The same first step closes any ticket left open from an earlier day ([close at midnight](../../decisions/2026-11-30-close-open-tickets-at-midnight.md)).
+3. the one other row the request is about: the `ticket_counters` row when issuing a ticket, the `sms_outbox` row in the worker or a delivery report, or the `service_status` row
+4. the ticket
 
-The clinic row comes last, so it is held for the shortest time. PostgreSQL also detects a deadlock if one ever happens and cancels one side, which the backend retries.
+The event append at the end updates the clinic row the transaction already holds, so it never waits there. PostgreSQL also detects a deadlock if one ever happens and cancels one side, which the backend retries.
+
+This order changed on 1 Dec. The first draft locked the clinic last, at the event append, so that it was held for the shortest time, and `call-next` used `skip locked`. Joseph's review of #70 showed why that was wrong (next section).
 
 ### `call-next` with two nurses at once
 
 ```sql
+select from clinics where id = :clinic_id for no key update;
+
 update tickets t
 set status = 'called', called_at = now()
 where t.id = (
@@ -452,23 +456,22 @@ where t.id = (
   where clinic_id = :clinic_id and status = 'arrived'
   order by queue_key, id
   limit 1
-  for no key update skip locked
+  for no key update
 )
 returning t.*;
 ```
 
-The inner `select` finds the first **arrived** ticket in calling order and locks it. `skip locked` means: if another transaction already holds that row, take the next one instead of waiting.
+The first statement waits for any other write for this clinic to commit. The `update` then finds the first **arrived** ticket in calling order and locks it. The lock is `for no key update`, the same lock an ordinary `update` takes. In the same transaction, the event is appended and the idempotency response is stored.
 
-The lock is `for no key update`, the same lock an ordinary `update` takes, not the stronger `for update`. The difference matters here. Inserting an event or an outbox row that points at a ticket puts a light lock on that ticket (PostgreSQL checks the foreign key that way). `for update` conflicts with that light lock, so `call-next` would skip a ticket just because, say, a delivery report for it was being saved. `for no key update` doesn't conflict with it. The check script shows both. Then, in the same transaction, the event is appended and the idempotency response is stored.
+What the check script measured on PostgreSQL 16, with transaction A held open for 2 seconds and nurse B tapping call-next half a second later:
 
-What the check script measured on PostgreSQL 16, with nurse A holding her transaction open for 2 seconds and nurse B tapping half a second later:
-
-| Lock | Nurse A calls | Nurse B calls | B waited |
+| A is doing | B's call-next | B calls | B waited |
 |---|---|---|---|
-| `for no key update skip locked` | the first arrived | the next arrived | no |
-| `for no key update` (no skip) | the first arrived | the next arrived | until A committed |
+| its own call-next | clinic first, no skip | the next arrived | until A committed |
+| a repeat tap on the first arrived ticket | clinic first, no skip | the first arrived | until A committed |
+| a repeat tap on the first arrived ticket (old way, no clinic lock) | `for no key update skip locked` | **the second** | no |
 
-Both are safe: neither calls the same patient twice. When A commits, PostgreSQL re-checks B's row, sees it is no longer `arrived`, and moves to the next one. `skip locked` (the choice in PR #57) only removes the wait. Its cost is a small unfairness: if another short write that changes the first arrived ticket (a cancel, an override) holds it at that instant, `call-next` calls the next patient instead. The first stays first in line for the next tap. The window is a few milliseconds.
+Nobody is called twice either way: when A commits, PostgreSQL re-checks B's row, sees it is no longer `arrived`, and moves to the next one. The last row is why `skip locked` went. It skips a ticket held by **any** write, even a repeat tap that changes nothing, so patient 2 was called before patient 1. And it saved almost nothing: when A makes a real change, A appends an event, so B waited for A at the clinic row anyway, to take the next event seq.
 
 If no one has arrived, the update changes no rows and the API answers 204.
 
@@ -494,7 +497,7 @@ limit 1
 for no key update of o skip locked;
 ```
 
-Two workers take two different messages (shown by the check script). The worker sends, then updates the message, sets `hold_until` on first send, and appends an `sms_updated` event. The remaining gap is the one PR #57 states: a message can go out twice if the worker crashes after the provider accepts it but before our commit, or if the call times out and the worker can't tell whether it was sent. It uses `for no key update`, like `call-next`, so the code has one lock mode.
+Two workers take two different messages (shown by the check script). The outbox has no ticket to be fair about, so `skip locked` is right here. The worker must not hold the clinic row while it waits on the provider. So it claims a message in one short transaction (pushing `next_attempt_at` ahead, so no other worker takes it meanwhile), sends with no transaction open, and records the result in a second transaction in the lock order above: the clinic, the message, then the ticket's `hold_until` on first send and the `sms_updated` event. #52 builds it. The remaining gap is the one PR #57 states: a message can go out twice if the worker crashes after the provider accepts it but before our commit, or if the call times out and the worker can't tell whether it was sent. It uses `for no key update`, like `call-next`.
 
 ### Ticket moves and repeats
 
@@ -556,17 +559,22 @@ Every field the contract returns, and where it comes from. *Derived* means compu
 
 The contract leaves these open. Each has a proposed answer for the review.
 
-1. **Who closes the day?** A no-show is never automatic, so a ticket left `waiting` or `notified` at closing stays active overnight. It then stays in the queue, ahead of the next day's tickets, and its phone can't join again. *Proposed:* staff close the day from the board, which cancels the rest with one `cancelled` event each. This needs a contract addition (an endpoint), so it is not designed here.
+1. **Who closes the day?** A no-show is never automatic, so a ticket left `waiting` or `notified` at closing would stay active overnight, ahead of the next day's tickets, and its phone couldn't join again. *Decided in #75* ([decision](../../decisions/2026-11-30-close-open-tickets-at-midnight.md)): the first request after midnight, a read or a write, cancels every ticket still open from an earlier day, with one `cancelled` event each (`actor` system, `data.reason = "end_of_day"`). So the one-active-ticket-per-phone index stays per clinic, not per day.
 2. **What does the API answer for ticket 1000?** The counter refuses it, but the contract has no response for a clinic that is full for the day. *Proposed:* 409 with a problem saying the clinic has issued its 999 tickets for today.
 3. **Where does `staffOnDuty` start for a new clinic?** The contract says nothing. This draft uses 1, so predictions work from the first ticket. With 0, every predicted wait is null until staff set it.
 4. **Which tickets does `waitingCount` count?** *Proposed:* the same as `position`: `waiting`, `notified` and `arrived`.
 5. **`meanServiceMinutes` before the day's first consultation.** *Answered in PR #56:* until a consultation has finished today, the backend uses a default of 17.5 minutes, the middle of the 10 to 25 minutes staff reported (survey F9, #69). It is a backend setting. How many consultations to average is still #51's call.
 6. **Does yesterday's service status still show today?** The contract calls it today's status. *Proposed:* show it only if `updated_at` is today in Accra, otherwise null.
 7. **Who deletes idempotency keys after 24 hours, and is one `web` scope enough?** *Proposed:* the outbox worker deletes old keys once an hour. All anonymous joins share the `web` scope. That is safe as long as the page makes random keys (the contract suggests a UUID), and a mismatched request gets 422, not someone else's ticket.
-8. **How long do we keep phone numbers?** Closed tickets keep the phone, which the evaluation doesn't need. *Proposed:* blank `tickets.phone` some days after a ticket closes, and state that in the ethics section (#14). The team should pick the number of days.
+8. **How long do we keep phone numbers?** Closed tickets keep the phone, which the evaluation doesn't need. *Proposed:* blank `tickets.phone` 7 days after the ticket's day. That covers a late delivery report and a patient's complaint in the same week, and the evaluation never needs the number. The outbox worker's hourly clean-up (question 7) does it, and the ethics section (#14) states it. The team can change the number.
 9. **Is the phone always E.164?** The rule compares phone numbers as exact text, so the USSD gateway and the web page must send the same format. The web input only accepts Ghana numbers (`+233` and nine digits, contract v0.2). Whether Africa's Talking always sends the `+` should be checked in the sandbox (#53), and the backend should normalise if it doesn't.
-
 10. **What happens to a queued SMS whose ticket has moved on?** If the patient arrives early or is cancelled before the message goes out (or before a retry), the worker query above would still send "come now". The contract's `smsStatus` has no value for a message that was dropped. *Proposed:* the worker only sends while the ticket is `notified`, and otherwise marks the message `failed` with no retry and `last_error` saying the ticket moved on. The contract review decides whether `smsStatus` needs its own value for that.
+11. **How does the offline board merge back?** Offline is a Must since the scope decision of 29 Nov, after this file was drafted. Pulling works: the event log is the sync channel. Pushing offline writes back has four gaps, for the offline issue to design:
+    - **Ticket numbers.** `ticket_counters` is on the server, and USSD and web keep issuing tickets during a clinic outage, so a code made offline would collide on `unique (clinic_id, service_day, number)`. It needs a reserved range or prefix per device, or a provisional code renumbered on sync.
+    - **Times.** `events.at` and the moves' `called_at` and `closed_at` are `now()`, so a replayed action would log the sync time, which spoils `meanServiceMinutes` and the evaluation's ground truth. Keep the device's time apart from the time it was recorded.
+    - **Conflicts.** A client-made ticket id already fits (`tickets.id` is a uuid). But a replayed move on a ticket that changed online gets a 409, and an offline desk ticket for a phone that joined by USSD meanwhile hits `tickets_one_active_per_phone`. *Proposed:* the server wins, and the board shows the conflict to the nurse.
+    - **Keys last 24 hours**, so a replay after a longer outage counts as new requests. The repeat rule (a move already made answers 200) still makes most replays harmless.
+12. **Can a wrong override note be erased?** The note is free text and goes into `events.data`, which the trigger never lets change. The contract says never to record symptoms, but if a nurse types one, only `truncate` removes it. *Proposed:* accept it for the demo (synthetic data only), say so in the ethics section (#14), and before real use let the trigger allow one narrow scrub, `data = data - 'note'`.
 
 ## How to check it
 
@@ -580,4 +588,4 @@ docker run -d --rm --name twen-pg16 -e POSTGRES_PASSWORD=postgres -p 55432:5432 
 DATABASE_URL=postgresql://postgres:postgres@localhost:55432/postgres sh docs/architecture/data-model-check.sh
 ```
 
-Every line should start with PASS, and the last line should read `--- 0 failed`. It needs `psql` on the path. CI does not run it. Once #49 adds the migration, its pytest suite takes over.
+Every line should start with PASS, and the last line should read `--- 0 failed`. It needs `psql` on the path. CI does not run it. The backend's pytest suite (`backend/tests`, PR #70) runs the same rules through the API.

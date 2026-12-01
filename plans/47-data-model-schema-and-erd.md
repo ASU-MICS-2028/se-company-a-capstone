@@ -21,11 +21,11 @@ Design the PostgreSQL tables behind API contract v0.2, with the rules the databa
 - [x] Tables for clinic, ticket, event (append-only, `seq` per clinic), outbox and staff user, plus whatever idempotency needs.
 - [x] Keys, constraints and indexes stated, including the daily ticket counter per clinic and a unique idempotency key.
 - [x] An ERD in `docs/architecture/`, kept as editable source (Mermaid, in `data-model.md`).
-- [ ] Matches contract v0.2 field for field. The field map in `data-model.md` matches v0.2 as it stood in PR #55 on 27 Nov. Tick this once the contract is frozen and the map is rechecked.
+- [ ] Matches contract v0.2 field for field. The field map in `data-model.md` matches v0.2 as it stood in PR #55 on 27 Nov. #55 merged on 29 Nov; tick this once the freeze decision is accepted and the map is rechecked.
 
 ## Inputs and outputs
 
-- **Uses:** contract v0.2 (PR #55, not yet frozen), the stack and outbox decisions (PR #57), the predictor interface (PR #56).
+- **Uses:** contract v0.2 (`docs/architecture/openapi.yaml`, merged in #55; the freeze decision is still open), the stack and outbox decisions (#57), the predictor interface (#56).
 - **Produces:** `docs/architecture/data-model.md` (tables, ERD, rules, field map, open questions), `docs/architecture/data-model-check.sh` (40 checks on PostgreSQL 16), one decision (event seq) and one learning (`SKIP LOCKED`).
 
 ## Steps
@@ -38,7 +38,7 @@ Design the PostgreSQL tables behind API contract v0.2, with the rules the databa
 
 ## Out of scope
 
-- The Alembic migration and the SQLAlchemy models (#49).
+- The Alembic migration (`0002`, in #50) and the queue code.
 - The endpoints and the state table in code (#50), and the worker (#52).
 - New contract fields, such as an endpoint to close the day (open question 1).
 

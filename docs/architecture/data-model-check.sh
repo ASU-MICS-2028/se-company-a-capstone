@@ -46,10 +46,30 @@ append_sql() {  # append_sql <type> <ticket uuid or null>
 }
 # Seconds since this transaction began (it includes B's 0.5 s head start).
 ELAPSED="select round(extract(epoch from clock_timestamp() - now())::numeric, 1);"
-CALL_NEXT="update tickets t set status = 'called', called_at = now()
+# call-next as the backend runs it: lock the clinic first, then take the first arrived ticket,
+# waiting if another write holds it (decision 2026-12-01, every write locks the clinic first).
+LOCK_CLINIC="select from clinics where id = 'demo-opd' for no key update;"
+call_next() {  # call_next <lock clause for the ticket>
+  echo "update tickets t set status = 'called', called_at = now()
   where t.id = (select id from tickets where clinic_id = 'demo-opd' and status = 'arrived'
-                order by queue_key, id limit 1 for no key update skip locked)
+                order by queue_key, id limit 1 $1)
   returning t.number;"
+}
+CALL_NEXT="$LOCK_CLINIC $(call_next 'for no key update')"
+# race <A's statements> <B's statements>: A holds its transaction open for 2 s, B starts 0.5 s later.
+# Sets a (A's first output line) and b (B's output lines, then the seconds B took).
+race() {
+  ( p -t -A -c "begin; $1 select pg_sleep(2); commit;" > "$tmp" 2>&1 ) &
+  b=$(p -t -A -c "begin; select pg_sleep(0.5); $2 $ELAPSED commit;" | grep . | tr '\n' ' ')
+  wait
+  a=$(grep . "$tmp" | head -1)
+}
+# expect_call <name> <B's output> <number B should call> <waited|no wait>. Timing has slack: a cold container is slow.
+expect_call() {
+  set -- "$1" "$3" "$4" $2
+  if [ "$3" = waited ]; then ok=$(awk -v s="$5" 'BEGIN { print (s >= 1.9) }'); else ok=$(awk -v s="$5" 'BEGIN { print (s < 1.0) }'); fi
+  [ "$4" = "$2" ] && [ "$ok" = 1 ] && pass "$1" || fail "$1" "called [$4] after [$5] s, want [$2], $3"
+}
 
 q "insert into clinics (id, name, ticket_prefix) values ('demo-opd', 'Demo District Hospital OPD', 'B');
    insert into staff_users (id, clinic_id, display_name, token_sha256)
@@ -125,31 +145,18 @@ echo "--- race: two nurses tap call-next at once"
 q "update tickets set status = 'arrived', arrived_at = now() where status = 'waiting'" >/dev/null
 order=$(q "select string_agg(number::text, ',' order by queue_key, id) from tickets where status = 'arrived'")
 first=$(echo "$order" | cut -d, -f1); second=$(echo "$order" | cut -d, -f2)
-( p -t -A -c "begin; $CALL_NEXT select pg_sleep(2); commit;" > "$tmp" 2>&1 ) &
-b=$(p -t -A -c "begin; select pg_sleep(0.5); $CALL_NEXT $ELAPSED commit;" | grep . | tr '\n' ' ')
-wait
-a=$(head -1 "$tmp")
-expect_eq "SKIP LOCKED: A calls the first arrived ($first); B calls the next ($second) without waiting" "$a | $b" "$first | $second 0.5 "
-# Contrast: plain FOR UPDATE. B waits for A, then finds its row is no longer arrived.
-q "update tickets set status = 'arrived', called_at = null where number in ($first, $second)" >/dev/null
-PLAIN=$(echo "$CALL_NEXT" | sed 's/ skip locked//')
-( p -t -A -c "begin; $PLAIN select pg_sleep(2); commit;" > "$tmp" 2>&1 ) &
-b=$(p -t -A -c "begin; select pg_sleep(0.5); $PLAIN $ELAPSED commit;" | grep . | tr '\n' ' ')
-wait
-expect_eq "without SKIP LOCKED: B also calls $second, but only after waiting for A to commit" "$b" "$second 2.0 "
-# An uncommitted event about the first arrived ticket (say, a delivery report) puts a light
-# foreign-key lock on it. FOR UPDATE would skip that ticket; FOR NO KEY UPDATE does not.
-q "update tickets set status = 'arrived', called_at = null where number in ($first, $second)" >/dev/null
-for lock in "for update skip locked" "for no key update skip locked"; do
-  ( p -t -A -c "begin; $(append_sql sms_updated "(select id from tickets where number = $first)") select pg_sleep(2); commit;" > "$tmp" 2>&1 ) &
-  got=$(p -t -A -c "select pg_sleep(0.5); $(echo "$CALL_NEXT" | sed "s/for no key update skip locked/$lock/")" | grep .)
-  wait
-  q "update tickets set status = 'arrived', called_at = null where number in ($first, $second)" >/dev/null
-  case "$lock" in
-    "for update skip locked") expect_eq "FOR UPDATE skips the first ticket while an event about it is being saved" "$got" "$second" ;;
-    *) expect_eq "FOR NO KEY UPDATE still calls the first ticket ($first) while an event about it is being saved" "$got" "$first" ;;
-  esac
-done
+again() { q "update tickets set status = 'arrived', called_at = null where number in ($first, $second)" >/dev/null; }
+race "$CALL_NEXT $(append_sql status_changed null)" "$CALL_NEXT"
+expect_eq "A calls the first arrived ($first)" "$a" "$first"
+expect_call "B waits for A to commit, then calls the next ($second)" "$b" "$second" waited
+# Joseph's case on #70: a repeat tap on the first ticket holds it for a moment.
+again
+race "$LOCK_CLINIC select from tickets where number = $first for no key update;" "$CALL_NEXT"
+expect_call "while a repeat tap holds the first ticket, call-next waits and still calls it ($first)" "$b" "$first" waited
+again
+race "select from tickets where number = $first for no key update;" "$(call_next 'for no key update skip locked')"
+expect_call "the old way (skip locked, no clinic lock) skips it and calls $second first" "$b" "$second" "no wait"
+again
 
 expect_eq "a closed web ticket may have its phone blanked" \
   "$(q "update tickets set phone = null where channel = 'web' and status = 'cancelled' returning 'ok'" ; q "insert into tickets (clinic_id, number, channel, status, travel_band, language, closed_at) values ('demo-opd', 901, 'web', 'cancelled', 'under_15', 'en', now()) returning 'ok'")" "ok"
