@@ -25,6 +25,7 @@ The offline staff board became a Must on 29 Nov ([scope decision](../decisions/2
 | Person | Part |
 |---|---|
 | Kobina Opei Jr. | Chose to do offline first, questioned the plan, agreed it |
+| Joseph Etse | Reviewed the plan as the design for #76 and asked for the fixes above |
 | Eric Sunu | To agree the contract additions (review requested) |
 
 ## AI use
@@ -32,6 +33,7 @@ The offline staff board became a Must on 29 Nov ([scope decision](../decisions/2
 | Part of the change | Tool | What the AI did | What a person checked or changed |
 |---|---|---|---|
 | The decision and this file | Claude Code | Drafted the design from the scope decision, the survey findings and contract v0.2, and listed the contract additions | Kobina read the plan, asked which board point 7 means and whether the board carries on from where staff left off after an outage, and agreed with it; Claude made point 7 say "staff board" after that question |
+| Fixes after Joseph's review (1 Dec) | Claude Code | Added keys until the end of the service day, no replay of yesterday's commands, the cloud stopping at 900, one device taking walk-ins offline, when texts are held, device clock checks and masked numbers in the local copy | Kobina chose "only the front-desk board" takes walk-ins offline, and read the draft |
 
 ## How to check it
 
