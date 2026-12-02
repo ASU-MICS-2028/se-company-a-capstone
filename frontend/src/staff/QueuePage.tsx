@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { api as defaultApi, newIdempotencyKey, type TwenApi } from '../api/client'
-import type { Channel, OverrideInput, Ticket } from '../api/types'
+import { api as defaultApi, CLINIC_ID, newIdempotencyKey, type TwenApi } from '../api/client'
+import type { Channel, DeskTicketInput, OverrideInput, Ticket } from '../api/types'
 import { formatDay, formatRange, formatTime } from '../lib/format'
-import { describeCommand, nextToCall, type Command } from '../offline/commands'
+import { describeCommand, nextOfflineCode, nextToCall, type Command } from '../offline/commands'
 import type { BoardStore } from '../offline/store'
 import { describeEvent, rowActions } from './actions'
 import { MoveUpDialog } from './MoveUpDialog'
@@ -10,6 +10,7 @@ import { OfflineBar, Refusals } from './OfflineBar'
 import { boardOrder, CHANNEL_LABEL, STATUS_FILTERS, STATUS_LABEL, ticketNote } from './status'
 import { StaffLayout } from './StaffLayout'
 import { useBoard } from './useBoard'
+import { WalkInDialog } from './WalkInDialog'
 
 type FilterLabel = (typeof STATUS_FILTERS)[number]['label']
 
@@ -56,6 +57,8 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const [confirmMissed, setConfirmMissed] = useState<string | null>(null)
   const [moving, setMoving] = useState<Ticket | null>(null)
+  const [walkIn, setWalkIn] = useState(false)
+  const walkInOpener = useRef<HTMLButtonElement>(null)
   const opener = useRef<HTMLElement | null>(null)
   const feedbackRef = useRef<HTMLParagraphElement>(null)
   // True while an action is on its way. A ref, not state, so two taps in the same moment both see it.
@@ -86,7 +89,7 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
    * Runs one staff action through the outbox (decision PR #77): it is saved on this laptop with its
    * own idempotency key, shown at once, and sent. Offline, it waits and is sent when the connection is back.
    */
-  async function run(action: Action, done: () => string) {
+  async function run(action: Action, done: () => string | Promise<string>) {
     // Buttons stay focusable while busy (aria-disabled), so a second tap is ignored here instead.
     if (inFlight.current) return false
     inFlight.current = true
@@ -98,7 +101,12 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
         setFeedback({ text: `That didn’t work. ${outcome.reason}`, urgent: true })
         return false
       }
-      const text = done()
+      if (outcome.kind === 'saved' && action.kind === 'create' && !action.input.code) {
+        // Rare: the board thought it was online, but the connection dropped as the walk-in was sent.
+        setFeedback({ text: 'Walk-in saved on this laptop. Its number comes when the connection is back.', urgent: true })
+        return true
+      }
+      const text = await done()
       setFeedback(outcome.kind === 'saved' ? { text: `${text} Saved on this laptop. It will be sent when the connection is back.`, urgent: false } : { text, urgent: false })
       return true
     } finally {
@@ -107,7 +115,7 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
       setConfirmMissed(null)
       if (view.online) void reload()
       // The button that was pressed may be gone now, so keyboard users continue from the result message.
-      if (!moving) feedbackRef.current?.focus()
+      if (!moving && !walkIn) feedbackRef.current?.focus()
     }
   }
 
@@ -142,6 +150,31 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
       return `${t.code} moved to place ${place}.`
     })
     if (ok) closeMove()
+  }
+
+  // Walk-ins. Offline (or with changes still waiting), the board numbers the ticket itself from the
+  // reserved block B-901 to B-999 (decision #77). Online, the cloud gives the next number.
+  const browserOffline = typeof navigator !== 'undefined' && navigator.onLine === false
+  const numberOffline = !view.online || view.outbox.length > 0 || browserOffline
+  const prefix = state.kind === 'ready' ? state.clinic.ticketPrefix : 'B'
+  const offlineCode = numberOffline ? nextOfflineCode(view.tickets, prefix) : null
+  const closeWalkIn = () => {
+    setWalkIn(false)
+    walkInOpener.current?.focus()
+  }
+  const issueWalkIn = async (input: DeskTicketInput) => {
+    const id = crypto.randomUUID()
+    const code = offlineCode ?? 'New walk-in'
+    const ok = await run(
+      { kind: 'create', ticketId: id, code, clinicId: CLINIC_ID, input: offlineCode ? { ...input, id, code: offlineCode } : { ...input, id } },
+      async () => {
+        if (offlineCode) return `${offlineCode} issued. Give the patient this number.`
+        await sync.refresh() // the cloud chose the number: show it
+        const issued = sync.current.tickets.find((t) => t.id === id)?.code
+        return issued && issued !== code ? `${issued} issued. Give the patient this number.` : 'Ticket issued.'
+      },
+    )
+    if (ok) closeWalkIn()
   }
 
   const codeOf = (id: string) => all.find((t) => t.id === id)?.code
@@ -182,9 +215,15 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
               <p>
                 <span className="mono call__count">{arrivedCount}</span> checked in and waiting
               </p>
-              <button type="button" className="btn btn--primary btn--big" onClick={() => void callNext()} aria-disabled={busy !== null}>
-                Call next patient
-              </button>
+              <div className="call__buttons">
+                {/* Call next first: it is the main action, and the first one the keyboard reaches. */}
+                <button type="button" className="btn btn--primary btn--big" onClick={() => void callNext()} aria-disabled={busy !== null}>
+                  Call next patient
+                </button>
+                <button ref={walkInOpener} type="button" className="btn btn--ghost btn--big" onClick={() => setWalkIn(true)}>
+                  New walk-in
+                </button>
+              </div>
             </section>
 
             <section className="card queue" aria-labelledby="queue-title">
@@ -310,6 +349,15 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
         </div>
       )}
 
+      {walkIn && (
+        <WalkInDialog
+          offlineCode={offlineCode}
+          noNumbersLeft={numberOffline && offlineCode === null}
+          busy={busy !== null}
+          onSubmit={(i) => void issueWalkIn(i)}
+          onClose={closeWalkIn}
+        />
+      )}
       {moving && <MoveUpDialog ticket={moving} lineLength={lineLength} busy={busy !== null} onSubmit={(i) => void submitMove(i)} onClose={closeMove} />}
     </StaffLayout>
   )

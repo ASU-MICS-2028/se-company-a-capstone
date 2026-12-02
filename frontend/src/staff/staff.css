@@ -495,3 +495,20 @@ small.muted,
   align-items: center;
   justify-content: space-between;
 }
+
+/* New walk-in (step 3 of the offline board) */
+.call__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.form label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.form label.check input {
+  min-height: 0;
+  width: 18px;
+  height: 18px;
+}

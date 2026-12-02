@@ -6,7 +6,7 @@
 // goes the same way: save it, show it, send it. Offline, sending just waits.
 import type { TwenApi } from '../api/client'
 import { ApiError, type TicketStatus } from '../api/types'
-import { applyCommand, sendCommand, type Command } from './commands'
+import { applyCommand, sendCommand, withoutPhone, type Command } from './commands'
 import type { BoardStore, Refusal, Saved, Snapshot } from './store'
 
 // Every status, so the log can name a ticket even after it was cancelled. The filters choose what is shown.
@@ -118,7 +118,7 @@ export class BoardSync {
       const old = saved.outbox.filter((c) => dayOf(c.occurredAt) !== today)
       const snapshot = stale ? null : saved.snapshot
       const outbox = saved.outbox.filter((c) => !old.includes(c))
-      const refusals = [...saved.refusals, ...old.map((command) => ({ command, reason: FROM_YESTERDAY }))]
+      const refusals = [...saved.refusals, ...old.map((command) => ({ command: withoutPhone(command), reason: FROM_YESTERDAY }))]
       this.set({ started: true, snapshot, outbox, refusals })
       if (stale || old.length > 0) await this.store.save({ snapshot, outbox, refusals })
     })())
@@ -191,7 +191,8 @@ export class BoardSync {
       await this.commit({
         outbox: this.view.outbox.filter((x) => x.key !== c.key),
         snapshot,
-        refusals: error ? [...this.view.refusals, { command: c, reason: reasonOf(error) }] : this.view.refusals,
+        // Kept for staff to sort out, without the full phone number (decision #77: masked numbers only).
+        refusals: error ? [...this.view.refusals, { command: withoutPhone(c), reason: reasonOf(error) }] : this.view.refusals,
       })
     }
     // Something got through, so the connection is back.

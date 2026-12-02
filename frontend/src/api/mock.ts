@@ -2,6 +2,7 @@
 // will, so the screens can be built and tested before the backend exists.
 import type { TwenApi } from './client'
 import { CLINIC, seedTickets, waitRange } from './mockData'
+import { maskPhone } from '../lib/format'
 import { ApiError, type Clinic, type OverrideInput, type PublicTicket, type QueueEvent, type Ticket, type TicketStatus } from './types'
 
 /** The statuses `GET /queue` returns when no filter is given (contract: "all active tickets"). */
@@ -289,6 +290,65 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
       })
     },
 
+    createTicket(clinicId, input, key, at) {
+      const missing = checkClinic(clinicId)
+      if (missing) return missing
+      return once(key, `create:${JSON.stringify(input)}`, () => {
+        // A replay of a ticket the board already issued (same device id): answer with that ticket (#77).
+        if (input.id) {
+          const same = tickets.find((t) => t.id === input.id)
+          if (same) return same
+        }
+        if (input.phone != null && !/^\+[1-9][0-9]{7,14}$/.test(input.phone)) throw problem(422, 'Invalid', 'The phone number must be in the form +233244000111.')
+        if (input.language !== 'en' && input.language !== 'tw') throw problem(422, 'Invalid', 'Choose English or Twi.')
+        if (input.waitOffSite && (!input.phone || !input.travelBand)) throw problem(422, 'Invalid', 'To wait away from the clinic, the patient needs a phone and a travel time.')
+        if (input.phone && tickets.some((t) => phones.get(t.id) === input.phone && ACTIVE_STATUSES.includes(t.status))) {
+          throw problem(409, 'Phone already has a ticket', 'This number is already in the queue.')
+        }
+        // Offline tickets bring their own number from the reserved block (#77). It must not be taken.
+        let code: string
+        if (input.code !== undefined) {
+          const n = Number(input.code.split('-').at(-1))
+          if (!input.code.startsWith(`${CLINIC.ticketPrefix}-`) || !(n >= 901 && n <= 999)) throw problem(422, 'Invalid', 'An offline ticket number must be from 901 to 999.')
+          if (tickets.some((t) => t.code === input.code)) throw problem(409, 'Number in use', `${input.code} is already used today.`)
+          code = input.code
+        } else {
+          code = `${CLINIC.ticketPrefix}-${String(++lastNumber).padStart(3, '0')}`
+        }
+        const when = at ?? stamp()
+        const offSite = input.waitOffSite === true
+        const t: Ticket = {
+          id: input.id ?? crypto.randomUUID(),
+          code,
+          clinicId,
+          channel: 'desk',
+          // The patient is standing at the desk, unless they'll come back when texted (contract).
+          status: offSite ? 'waiting' : 'arrived',
+          position: null,
+          phoneMasked: input.phone ? maskPhone(input.phone) : null,
+          travelBand: input.travelBand ?? null,
+          language: input.language,
+          predictedWait: null,
+          smsStatus: null,
+          smsUpdatedAt: null,
+          holdUntil: null,
+          issuedAt: when,
+          notifiedAt: null,
+          arrivedAt: offSite ? null : when,
+          calledAt: null,
+          closedAt: null,
+          overridden: false,
+        }
+        // One queue in issue order: a ticket issued offline at 10:05 goes ahead of one that joined at 10:10.
+        const later = tickets.findIndex((x) => IN_LINE.includes(x.status) && !x.overridden && x.issuedAt > when)
+        tickets.splice(later === -1 ? tickets.length : later, 0, t)
+        if (input.phone) phones.set(t.id, input.phone)
+        renumber()
+        log('joined', t.id, undefined, when)
+        return t
+      })
+    },
+
     joinFromWeb(clinicId, input, key) {
       const missing = checkClinic(clinicId)
       if (missing) return missing
@@ -309,7 +369,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
           channel: 'web',
           status: 'waiting',
           position: null,
-          phoneMasked: `${input.phone.slice(0, 4)} ${input.phone.slice(4, 6)}*****${input.phone.slice(-2)}`,
+          phoneMasked: maskPhone(input.phone),
           travelBand: input.travelBand,
           language: input.language,
           predictedWait: null,
