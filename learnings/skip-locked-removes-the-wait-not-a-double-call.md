@@ -1,12 +1,12 @@
 ---
 date: 2026-11-27
-title: For call-next, SKIP LOCKED removes the wait, and the lock should be FOR NO KEY UPDATE
+title: A plain lock already stops a double call, and SKIP LOCKED can skip a patient
 owner: Eric Sunu
 tags: [architecture, concurrency, data]
 issue: "#47"
 ---
 
-# For call-next, SKIP LOCKED removes the wait, and the lock should be FOR NO KEY UPDATE
+# A plain lock already stops a double call, and SKIP LOCKED can skip a patient
 
 ## What happened
 
@@ -20,7 +20,7 @@ While testing the data model (#47), we expected that without `SKIP LOCKED`, the 
 
 ## What to do
 
-- At ASERC, defend `SKIP LOCKED` as the reason no nurse waits on another, not as the only way to avoid calling a patient twice.
-- Use `FOR NO KEY UPDATE SKIP LOCKED` in `call-next` (#50).
-- **Update, 1 Dec:** `skip locked` is gone from `call-next`. It skips a ticket held by *any* write, even a repeat tap, so patient 2 could be called before patient 1, and the wait it removed came back at the clinic's event counter anyway ([learning](2026-11-28-skip-locked-removes-the-ticket-wait-not-every-wait.md), [decision](../decisions/2026-12-01-every-write-locks-the-clinic-first.md)). Every write now locks the clinic first and call-next waits. The `FOR UPDATE` point above no longer changes the result, because a write holding that light lock also holds the clinic, and its check was removed from the script.
+- Don't use `SKIP LOCKED` in `call-next`. Lock the clinic first and wait your turn, as `call-next` does now (#50).
+- At ASERC: a plain lock is enough to avoid calling a patient twice. We tried `SKIP LOCKED` to save the second nurse a wait, and dropped it because it could call patients out of order.
+- **What changed on 1 Dec:** our first advice here was `FOR NO KEY UPDATE SKIP LOCKED`. But it skips a ticket held by *any* write, even a repeat tap, so patient 2 could be called before patient 1, and the wait it removed came back at the clinic's event counter anyway (see the learning of 28 Nov in #70, and the [decision](../decisions/2026-12-01-every-write-locks-the-clinic-first.md)). Every write now locks the clinic first and call-next waits. The `FOR UPDATE` point above no longer changes the result, because a write holding that light lock also holds the clinic, and its check was removed from the script.
 - The tests are in [the data model check](../docs/architecture/data-model-check.sh). The measured table is in [data-model.md](../docs/architecture/data-model.md).
