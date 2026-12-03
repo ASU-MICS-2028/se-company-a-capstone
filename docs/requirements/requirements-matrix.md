@@ -1,6 +1,6 @@
 # Twɛn requirements matrix
 
-**Status:** draft for Liza Aikins (#5) to review, correct and own. Joseph Etse drafted it because #5 was overdue.
+**Status:** drafted by Joseph Etse; reviewed and extended by Liza Aikins on 3 Dec. Liza agreed with most of the draft, changed it where she disagreed, and added FR31, US15, US16, CON15 and the scenarios (see [what was resolved](traceability.md#resolved-on-3-dec-by-liza)).
 **Format:** the team's Prosit 1 format ([six classes](../../knowledge/akornor-requirements-matrix-in-six-classes.md), [IDs](../../knowledge/labelling-requirements-with-ids.md), [MoSCoW](../../knowledge/moscow-prioritisation.md)). Accessibility is judged against WCAG 2.2 AA.
 **Used by:** [user stories](user-stories.md), [traceability](traceability.md), the test plan (#11), the diagrams (#7) and the paper (#13).
 
@@ -8,7 +8,7 @@ Each row has the ID, the need in the user's words, the requirement ("The system 
 
 ## Where the priorities come from
 
-The [scope cut](../../decisions/2026-11-23-cut-scope-to-fit-milestone-2.md) (accepted 29 Nov) sets Must, Should, Could and Won't. A requirement it doesn't name takes the priority of the Must item it serves, and the row says so ("Must, part of board v1"). Nothing here changes a priority the scope cut set, except Twi: Joseph moved it to Won't on 3 Dec ([English only](../../decisions/2026-12-03-english-only-twi-is-a-future-feature.md), proposed).
+The [scope cut](../../decisions/2026-11-23-cut-scope-to-fit-milestone-2.md) (accepted 29 Nov) sets Must, Should, Could and Won't. A requirement it doesn't name takes the priority of the Must item it serves, and the row says so ("Must, part of board v1"). Nothing here changes a priority the scope cut set, except Twi: Joseph moved it to Won't on 3 Dec ([English only](../../decisions/2026-12-03-english-only-twi-is-a-future-feature.md), proposed). Liza added two things the scope cut does not mention: update texts when the expected time moves (FR31, Should) and the purpose notice as a Must (SEC12).
 
 ## Source key
 
@@ -33,6 +33,11 @@ The [scope cut](../../decisions/2026-11-23-cut-scope-to-fit-milestone-2.md) (acc
 | LOGIN | [Role-based staff login with seeded accounts](../../decisions/2026-12-03-role-based-staff-login-with-seeded-accounts.md) (proposed) |
 | ENGLISH | [English only; Twi is a future feature](../../decisions/2026-12-03-english-only-twi-is-a-future-feature.md) (proposed) |
 | JOSEPH | Joseph's answers to the open questions, 3 Dec |
+| LIZA | Liza's review of this draft, 3 Dec (see [traceability](traceability.md#resolved-on-3-dec-by-liza)) |
+| UPDATE | [Text patients when their expected time moves by 15 minutes or more](../../decisions/2026-12-03-text-patients-when-their-time-moves-15-minutes.md) (proposed) |
+| NOTICE | [Purpose notice on the web join page and in the first text](../../decisions/2026-12-03-purpose-notice-on-the-web-page-and-in-the-first-text.md) (proposed) |
+| PARITY | [Button phones get everything smartphones get](../../decisions/2026-12-03-button-phones-get-everything-smartphones-get.md) (proposed) |
+| NOHASH | [Remove phone numbers instead of hashing them](../../decisions/2026-12-03-remove-phone-numbers-instead-of-hashing-them.md) (proposed) |
 
 ## Functional (FR): what must the system do?
 
@@ -68,6 +73,7 @@ The [scope cut](../../decisions/2026-11-23-cut-scope-to-fit-milestone-2.md) (acc
 | FR28 | "Learn how long I take to get here." | The system shall learn each patient's or area's travel lead time from the gap between SMS and check-in (EWMA). | Could | SCOPE, PROP §3 | Background |
 | FR29 | "Give me three numbers, not a report." | The system shall show the administrator the day's average wait, patients seen per hour, and staff on duty against demand. | Could | SCOPE (admin report), F15, C2–C3 | Staff board: admin view |
 | FR30 | "Log me in as what I am." | The system shall let staff log in with a role account (for example nurse, records, administrator), seed one account per role for the demo, store only password hashes, and let each role do only its own actions. | Must, part of board v1 (SEC06) | LOGIN, PROP §7 | Staff board: login |
+| FR31 | "If my time changes, tell me, so I don't waste the morning." | The system shall send an update text with the new time range whenever a waiting patient's expected start time moves by 15 minutes or more, earlier or later, from the time in the last message they got. It sends none after the "come now" text, none while texts are held (FR24), and uses the same outbox and worker as FR09. | Should | UPDATE, PROP §4 step 4, LIZA | SMS |
 
 ## Non-functional (NFR): how well must it work?
 
@@ -116,9 +122,9 @@ Every target is a number we can test. The targets marked *proposed* are this dra
 |---|---|---|---|---|---|
 | USE01 | "I do every job; I have no time for data entry." | Each staff action (check in, call next, done, missed, recall) shall take 2 taps or fewer and add no new data entry. | Must | F5 | Staff board |
 | USE02 | "Use the words we use." | The board shall show the statuses as Booked, Arrived, At desk, Done and Missed. | Must | WORDS | Staff board |
-| USE03 | "Quick to dial, quick to finish." | Joining by USSD shall take at most four screens: language, (service status), travel band, ticket. | Must | API `ussdCallback` menu | USSD |
+| USE03 | "Quick to dial, quick to finish." | Joining by USSD shall take at most three screens: (service status), travel band, ticket. With English only, the contract's language screen asks nothing useful; dropping it is the backend owner's call (ENGLISH). | Must | API `ussdCallback` menu, ENGLISH, LIZA | USSD |
 | USE04 | "Time and place first." | Every message shall put the time range and position first, as clock times ("10:30-11:00"), never a single time. | Must | PROP §5 | USSD, SMS, web ticket page |
-| USE05 | "Just tell me when to leave home." | The web ticket page shall say when to leave (start of the range minus the top of the travel band), and "leave now" once the text has gone out. | Must | F10, SCOPE (travel band) | Web ticket page |
+| USE05 | "Just tell me when to leave home." | The web ticket page, the USSD ticket screen and the USSD "Check my ticket" screen shall say when to leave home (start of the range minus the top of the travel band), and the web page shall say "leave now" once the text has gone out. | Must | F10, SCOPE (travel band), PARITY | Web ticket page, USSD |
 | USE06 | "Ask me before I lose a patient." | Marking a patient missed shall ask for confirmation first, and "Keep" shall change nothing. | Should | ARRIVE (no-show is a staff decision) | Staff board |
 | USE07 | "Don't make me type my number twice." | No page shall ask for the same information twice in one visit. | Should | WCAG 2.2 | Web join page; 3.3.7 |
 
@@ -137,7 +143,7 @@ Every target is a number we can test. The targets marked *proposed* are this dra
 | SEC09 | "Don't text strangers on our bill." | The web join shall accept Ghana mobile numbers only (`+233` and nine digits). | Must | WEBPHONE | Web join page |
 | SEC10 | (security) | All traffic between browsers, the gateway and the API shall use HTTPS; the database shall not be reachable from the internet. | Must | HOST, c4.md | All channels |
 | SEC11 | (security) | The backend shall load only the team's own model file, never one from an upload or a URL. | Should, with FR27 | PORT | API (background) |
-| SEC12 | "Tell me why you want my number." | The first USSD screen and the web join page shall say what the number is used for (a purpose notice). | Should | PROP §9 (Act 843) | USSD, web join page |
+| SEC12 | "Tell me why you want my number." | The web join page shall say, before the patient sends, what the number is used for and when it is removed (a purpose notice). The first text each patient receives shall say it in one short sentence, so USSD and desk patients get it too, without an extra USSD screen. | Must | PROP §9 (Act 843), NOTICE | Web join page, SMS |
 
 ## User-specific (UST): what particularly serves our users?
 
@@ -169,21 +175,22 @@ Every target is a number we can test. The targets marked *proposed* are this dra
 | CON12 | Health data is "special personal data" under Ghana's Data Protection Act, 2012 (Act 843). A real deployment needs the hospital registered with the Data Protection Commission. | PROP §9 |
 | CON13 | SMS is outbound only: the system sends notifications, and patients cannot join, check, cancel or reply by SMS. Patients use USSD, the web page or the desk instead. | JOSEPH, SCOPE, API (no inbound SMS route) |
 | CON14 | Accessibility: no participant had a visual impairment, so no story rests on one. The general WCAG 2.2 AA features (ACC03–ACC10: labels, contrast, text size, screen-reader-friendly markup) stay, because such users exist whether or not we met them. | JOSEPH, PROP §5 |
+| CON15 | No hashed phone numbers. Numbers are removed 30 days after the service day (NFR17), and the statistics use ticket history with no numbers, so the proposal's hashing (§7) is dropped. The paper says why. | NOHASH, RETAIN, PROP §7 |
 
 ## Counts
 
 | Class | Must | Should | Could | Total |
 |---|---|---|---|---|
-| FR | 26 | 2 | 2 | 30 |
+| FR | 26 | 3 | 2 | 31 |
 | NFR | 10 | 9 | 0 | 19 |
 | ACC | 9 | 1 | 0 | 10 |
 | USE | 5 | 2 | 0 | 7 |
-| SEC | 10 | 2 | 0 | 12 |
+| SEC | 11 | 1 | 0 | 12 |
 | UST | 5 | 1 | 0 | 6 |
-| **All** | **65** | **17** | **2** | **84** |
+| **All** | **66** | **17** | **2** | **85** |
 
-Plus 14 constraints (CON01–CON14). UST05 (Twi) is Won't and not counted.
+Plus 15 constraints (CON01–CON15). UST05 (Twi) is Won't and not counted.
 
 ## Open questions for Liza
 
-See the PR description and [traceability](traceability.md#open-questions). Joseph answered several on 3 Dec; the rest list the requirements with weak evidence and the places where the sources disagree.
+See [traceability](traceability.md#open-questions). Joseph answered several on 3 Dec and Liza settled the rest the same day, except the daily ticket ceiling and the start-of-day service time, which are not requirements decisions.

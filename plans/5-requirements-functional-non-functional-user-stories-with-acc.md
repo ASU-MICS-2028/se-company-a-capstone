@@ -42,3 +42,4 @@ The requirements documentation the docs package needs. Rubric: Requirements and 
 
 - 2026-11-14: Plan created with the repository setup.
 - 2026-12-03: Joseph (SM) drafted `docs/requirements/` (matrix in six classes plus constraints, 14 user stories, traceability) because #5 was overdue. A draft for Liza to review, correct and own; the open questions are in `traceability.md`.
+- 2026-12-03: Liza reviewed Joseph's draft, agreed with most of it and changed it where she disagreed. She added update texts (FR31, US15, Should), made the purpose notice a Must, dropped hashing (CON15), and settled the open questions in `traceability.md`.

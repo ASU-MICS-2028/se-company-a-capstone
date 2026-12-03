@@ -1,8 +1,8 @@
 # Twɛn user stories
 
-**Status:** draft for Liza Aikins (#5) to review, correct and own. Joseph Etse drafted it because #5 was overdue.
+**Status:** drafted by Joseph Etse; reviewed and extended by Liza Aikins on 3 Dec. Liza agreed with most of the draft, changed it where she disagreed, and added FR31, US15, US16, CON15 and the scenarios (see [what was resolved](traceability.md#resolved-on-3-dec-by-liza)).
 
-Fourteen stories, one per need. Each has a MoSCoW priority, the requirement IDs it covers ([matrix](requirements-matrix.md)), and acceptance criteria as Given / When / Then. Each criterion is short and can be ticked off ([acceptance criteria](../../knowledge/acceptance-criteria-specific-and-simple.md)). People are named by user role; the personas are #6's work.
+Sixteen stories, one per need. Each has a MoSCoW priority, the requirement IDs it covers ([matrix](requirements-matrix.md)), and acceptance criteria as Given / When / Then. Each criterion is short and can be ticked off ([acceptance criteria](../../knowledge/acceptance-criteria-specific-and-simple.md)). People are named by user role; the personas are #6's work.
 
 | ID | User role | Story | Priority |
 |---|---|---|---|
@@ -20,6 +20,8 @@ Fourteen stories, one per need. Each has a MoSCoW priority, the requirement IDs 
 | US12 | Patient, SMS | Get texts that name my clinic | Should |
 | US13 | Nurse | Tell patients the prescriber is away today | Should |
 | US14 | Administrator | See three numbers about today | Could |
+| US15 | Patient, SMS | Get a text if my expected time changes | Should |
+| US16 | Any staff member | Log in as my role and do only my role's actions | Must |
 
 ---
 
@@ -29,7 +31,7 @@ Fourteen stories, one per need. Each has a MoSCoW priority, the requirement IDs 
 
 **Requirements:** FR01, FR06, FR07, FR08, UST01, USE03, NFR01, ACC01
 
-- **Given** I dial the clinic's code, **when** I pick "Join the queue" and "30-60 min", **then** the session ends with my code, my position and a time range such as "10:30-11:00".
+- **Given** I dial the clinic's code, **when** I pick "Join the queue" and "30-60 min", **then** the session ends with my code, my position, a time range such as "10:30-11:00" and when to leave home, in 160 characters or fewer.
 - **Given** I already have an active ticket, **when** I dial again, **then** I see that ticket and no second one is made.
 - **Given** the network repeats my last step, **when** the step arrives twice, **then** only one ticket exists.
 - **Given** any step, **when** the reply is measured, **then** it never arrives after 10 s. The 95th-percentile target is to be measured (TBD).
@@ -39,9 +41,9 @@ Fourteen stories, one per need. Each has a MoSCoW priority, the requirement IDs 
 
 **As a** patient, **I want** to check my place or cancel by USSD, **so that** I know when to plan to leave, and free my place if I can't come.
 
-**Requirements:** FR02, FR06, SEC04
+**Requirements:** FR02, FR06, SEC04, USE05
 
-- **Given** I have an active ticket from any channel, **when** I choose "Check my ticket", **then** I see the code, position and time range.
+- **Given** I have an active ticket from any channel, **when** I choose "Check my ticket", **then** I see the code, position, time range and when to leave home.
 - **Given** I chose "Check my ticket", **when** I press 1 (Cancel), **then** my ticket is cancelled and the event log records it.
 - **Given** I have no active ticket, **when** I choose "Check my ticket", **then** I am told I have none and offered "Join".
 
@@ -49,8 +51,9 @@ Fourteen stories, one per need. Each has a MoSCoW priority, the requirement IDs 
 
 **As a** patient or a companion with a smartphone, **I want** to join on a web page and see my ticket, **so that** I don't have to dial or stand in line.
 
-**Requirements:** FR03, FR04, FR06, FR07, USE05, SEC04, SEC05, SEC09, NFR05, NFR08, NFR19
+**Requirements:** FR03, FR04, FR06, FR07, USE05, SEC04, SEC05, SEC09, SEC12, NFR05, NFR08, NFR19
 
+- **Given** the join page, **when** I open it, **then** it says what my number is used for and when it is removed, before I send anything.
 - **Given** the join page, **when** I enter a Ghana mobile number and a travel band and send, **then** I get a ticket code and a private link to my ticket page.
 - **Given** my answer was lost on a weak network, **when** the page retries with the same key, **then** I get the same ticket, not an error.
 - **Given** the number already has an active ticket, **when** I send, **then** I am told to check by USSD, and nothing about that ticket is shown.
@@ -62,8 +65,9 @@ Fourteen stories, one per need. Each has a MoSCoW priority, the requirement IDs 
 
 **As a** patient waiting at home or at work, **I want** a text telling me when to leave, **so that** I arrive just before my turn and don't lose it on a slow trotro.
 
-**Requirements:** FR09, FR10, FR20, UST01, UST07, USE04, NFR04, NFR09, NFR14
+**Requirements:** FR09, FR10, FR20, UST01, UST07, USE04, NFR04, NFR09, NFR14, SEC12
 
+- **Given** this is the first text I get about my ticket, **when** I read it, **then** one short sentence says what my number is used for.
 - **Given** I chose "30-60 min", **when** my predicted wait falls to 60 minutes plus the buffer, **then** one "come now" text is queued for me.
 - **Given** the text was queued, **when** the provider is up, **then** it is handed over within 10 s.
 - **Given** the provider was down for 20 minutes, **when** the text finally goes, **then** my hold window counts from the send time, not the queue time.
@@ -185,3 +189,30 @@ Messages are in English only. Twi (UST05) is a possible future feature, not part
 - **Given** the admin view, **when** I open it, **then** I see exactly those three numbers for today.
 - **Given** staff change the number on duty, **when** I refresh, **then** "staff on duty against demand" changes.
 - **Given** the numbers, **when** compared with the event log, **then** each is computed from it and matches.
+
+## US15. Get a text if my expected time changes (Should)
+
+**As a** patient waiting at home or at work, **I want** a text when my expected time moves a lot, **so that** I can plan my morning around the new time instead of finding out at the clinic.
+
+**Requirements:** FR31, FR19, FR24, USE04, UST06, SEC03
+
+- **Given** my last message said "10:30-11:00", **when** fewer staff come on duty and my expected start moves to 10:45 or later, **then** I get one text with the new range.
+- **Given** my expected start moves earlier by 15 minutes or more (for example, people ahead cancelled), **when** the time is recomputed, **then** I get one text with the new range.
+- **Given** my expected start moves by less than 15 minutes, **when** the time is recomputed, **then** no text is sent.
+- **Given** my time moves twice by 15 minutes or more, **when** each move happens, **then** I get a text each time, and each counts from the time in my last message.
+- **Given** my "come now" text has gone, **when** my time changes, **then** no update text is sent.
+- **Given** the front-desk board is offline or replaying, **when** my time changes, **then** the update waits until texts resume (FR24).
+- **Given** I was moved behind a priority patient, **when** I read the update, **then** it gives no reason for the change.
+
+## US16. Log in as my role and do only my role's actions (Must)
+
+**As a** member of staff (nurse, records staff or administrator), **I want** to log in with my role's account, **so that** the log shows which role did what, and nobody outside the clinic can change the queue.
+
+**Requirements:** FR30, SEC06, SEC07, CON09
+
+- **Given** the board's login page, **when** I enter my role account's name and password, **then** I see the board with only my role's actions.
+- **Given** a wrong password, **when** I try to log in, **then** I am told it failed, without saying whether the name or the password was wrong.
+- **Given** I am not logged in, **when** anything calls a staff action, **then** it is refused and the queue does not change.
+- **Given** I am logged in as records staff, **when** I try an action only a nurse may do, **then** it is refused (403) and the board says why.
+- **Given** I check in a patient, **when** the event log is read, **then** it records my staff account as the one who did it.
+- **Given** the database, **when** the staff accounts table is read, **then** it holds password hashes only, never a password.

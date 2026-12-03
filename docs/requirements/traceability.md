@@ -1,6 +1,6 @@
 # Twɛn traceability matrix
 
-**Status:** draft for Liza Aikins (#5) to review, correct and own. Joseph Etse drafted it because #5 was overdue.
+**Status:** drafted by Joseph Etse; reviewed and extended by Liza Aikins on 3 Dec. Liza agreed with most of the draft, changed it where she disagreed, and added FR31, US15, US16, CON15 and the scenarios (see [what was resolved](#resolved-on-3-dec-by-liza)).
 
 One row per requirement ID in the [matrix](requirements-matrix.md), following the [design traceability chain](../../knowledge/design-traceability-chain.md): need → requirement → screen or channel → API operation → test → diagram. The source codes are explained in the matrix's source key.
 
@@ -30,7 +30,7 @@ One row per requirement ID in the [matrix](requirements-matrix.md), following th
 | FR14 | US08 | SCOPE, ARRIVE | Staff board | `markNoShow` | frontend (mock): `marks missed only from notified or called` | TBD, Eric's diagrams issue |
 | FR15 | US08 | PRIORITY, B6, F13 | Staff board | `recallTicket` | frontend (mock): `puts a called patient back behind everyone who is here, and logs it` | TBD, Eric's diagrams issue |
 | FR16 | US09 | SCOPE, F4, F12, PRIORITY | Staff board: move-up dialog | `overridePosition` | frontend (mock): `accepts only the fixed reasons, and needs a note for a correction (422)` | TBD, Eric's diagrams issue |
-| FR17 | US02 | API, WEBPHONE | Staff board | `cancelTicket` | TBD, #11 | TBD, Eric's diagrams issue |
+| FR17 | — | API, WEBPHONE | Staff board | `cancelTicket` | TBD, #11 | TBD, Eric's diagrams issue |
 | FR18 | US07, US09 | API, PROP §6 | Staff board | `listEvents` | frontend (mock): `records every staff action once, in order` | TBD, Eric's diagrams issue |
 | FR19 | US14 | API, PROP §4 | Staff board: settings | `updateClinicSettings` | TBD, #11 | TBD, Eric's diagrams issue |
 | FR20 | US04 | API, ARRIVE, WORDS | Staff board, SMS | `smsDeliveryReport` | frontend (mock): `warns when a "come now" text failed` | TBD, Eric's diagrams issue |
@@ -43,7 +43,8 @@ One row per requirement ID in the [matrix](requirements-matrix.md), following th
 | FR27 | — | SCOPE, PORT | API (background) | predictor port (no route) | TBD, #11 | TBD, Eric's diagrams issue |
 | FR28 | — | SCOPE, PROP §3 | Background | `markArrived` (records SMS-to-check-in time) | TBD, #11 | TBD, Eric's diagrams issue |
 | FR29 | US14 | SCOPE, F15, C2–C3 | Staff board: admin view | `listEvents`, `getClinic` | TBD, #11 | TBD, Eric's diagrams issue |
-| FR30 | — | LOGIN, PROP §7 | Staff board: login | not in v0.2; login addition in #91 | TBD, #91 | TBD, Eric's diagrams issue |
+| FR30 | US16 | LOGIN, PROP §7 | Staff board: login | not in v0.2; login addition in #91 | TBD, #91 | TBD, Eric's diagrams issue |
+| FR31 | US15 | UPDATE, PROP §4 step 4 | SMS | worker (no new route) | TBD, #11 | TBD, Eric's diagrams issue |
 
 ## Non-functional
 
@@ -90,9 +91,9 @@ One row per requirement ID in the [matrix](requirements-matrix.md), following th
 |---|---|---|---|---|---|---|
 | USE01 | US07, US13 | F5 | Staff board | all `board` operations | TBD, #11 | TBD, Eric's diagrams issue |
 | USE02 | US07 | WORDS | Staff board | board (`status.ts`) | frontend (mock): `uses the five agreed words for the normal path` | TBD, Eric's diagrams issue |
-| USE03 | US01, US05 | API | USSD | `ussdCallback` | TBD, #11 | TBD, Eric's diagrams issue |
+| USE03 | US01, US05 | API, ENGLISH | USSD | `ussdCallback` | TBD, #11 | TBD, Eric's diagrams issue |
 | USE04 | US04, US05 | PROP §5 | USSD, SMS, web | `ussdCallback`, worker, `getWebTicket` | TBD, #11 | TBD, Eric's diagrams issue |
-| USE05 | US03 | F10, SCOPE | Web ticket page | `getWebTicket` | frontend (mock): `is the start of the expected range minus the top of the travel band`; `says leave now once the text has gone out, with the hold time` | TBD, Eric's diagrams issue |
+| USE05 | US01, US02, US03 | F10, SCOPE, PARITY | Web ticket page, USSD | `getWebTicket`, `ussdCallback` | frontend (mock): `is the start of the expected range minus the top of the travel band`; `says leave now once the text has gone out, with the hold time` | TBD, Eric's diagrams issue |
 | USE06 | US08 | ARRIVE | Staff board | `markNoShow` | frontend (mock): `Mark missed asks first, and Keep changes nothing` | TBD, Eric's diagrams issue |
 | USE07 | — | WCAG 2.2; 3.3.7 | Web join page | `joinFromWeb` | TBD, #11 | TBD, Eric's diagrams issue |
 
@@ -105,13 +106,13 @@ One row per requirement ID in the [matrix](requirements-matrix.md), following th
 | SEC03 | US09 | PRIORITY | Staff board only | `overridePosition`, `listEvents` | frontend (mock): `a web ticket is a valid PublicTicket, with no extra fields` | TBD, Eric's diagrams issue |
 | SEC04 | US03 | WEBPHONE | Web join page | `joinFromWeb` (409) | frontend (mock): `refuses a second active ticket for the same phone (409) and says nothing about the first` | TBD, Eric's diagrams issue |
 | SEC05 | US03 | WEBPHONE | Web ticket page | `getWebTicket` | frontend (mock): `answers 404 for USSD and desk tickets, so only web tickets have a public page` | TBD, Eric's diagrams issue |
-| SEC06 | — | API, LOGIN | Staff board | all `staffToken` operations | TBD, #91 | TBD, Eric's diagrams issue |
+| SEC06 | US16 | API, LOGIN | Staff board | all `staffToken` operations | TBD, #91 | TBD, Eric's diagrams issue |
 | SEC07 | US09 | SCOPE, F12 | Board, event log | `listEvents` | frontend (mock): `logs who moved whom, why, and from where to where` | TBD, Eric's diagrams issue |
 | SEC08 | — | API | Gateway | `ussdCallback`, `smsDeliveryReport` | TBD, #11 | TBD, Eric's diagrams issue |
 | SEC09 | US03 | WEBPHONE | Web join page | `joinFromWeb` | frontend (mock): `refuses a badly formed request (422)` | TBD, Eric's diagrams issue |
 | SEC10 | — | HOST | All channels | all | TBD, #11 | TBD, Eric's diagrams issue |
 | SEC11 | — | PORT | API (background) | predictor port | TBD, #11 | TBD, Eric's diagrams issue |
-| SEC12 | — | PROP §9 | USSD, web join page | `ussdCallback`, join page | TBD, #11 | TBD, Eric's diagrams issue |
+| SEC12 | US03, US04 | PROP §9, NOTICE | Web join page, SMS | join page, worker | TBD, #11 | TBD, Eric's diagrams issue |
 
 ## User-specific
 
@@ -145,7 +146,25 @@ For Liza to settle. "Weak evidence" means the requirement rests on one or two pe
 5. **Screen-reader nurse (US11).** No participant had a visual impairment, so no story claims one. US11 is now a general accessibility story. The WCAG 2.2 AA basics stay (ACC03–ACC10, CON14), because such users exist whether or not we met them.
 6. **The 2 s USSD target (NFR01).** To be measured (TBD), not a committed target. The 10 s provider limit stays.
 
+### Resolved on 3 Dec by Liza
+
+1. **Purpose notice (SEC12).** Must. The web join page says what the number is for and when it is removed, and the first text each patient gets says it in one sentence. No extra USSD screen. See the [purpose notice decision](../../decisions/2026-12-03-purpose-notice-on-the-web-page-and-in-the-first-text.md) (proposed).
+2. **The "Called" step.** Follow the contract: `called` means at the desk, and the board shows five words. A called patient who doesn't come is handled by Recall (FR15) or Mark missed (FR14), so no grace timer is needed.
+3. **Re-prediction texts (FR31, US15).** Kept, as a Should. A patient gets an update text whenever their expected start moves by 15 minutes or more, from any cause, and none after the "come now" text. Every small change would mean 20 to 40 texts per patient, because the time is recomputed after every consultation. See the [update text decision](../../decisions/2026-12-03-text-patients-when-their-time-moves-15-minutes.md) (proposed).
+4. **Hashed numbers (CON15).** Dropped. Numbers are removed after 30 days (NFR17), and the statistics need no numbers. See the [decision](../../decisions/2026-12-03-remove-phone-numbers-instead-of-hashing-them.md) (proposed).
+5. **USSD and button phones (FR01, ACC01, US05).** Stay Must. Not finding button-phone users in an online survey does not mean the clinic has none: an online form can only reach people with a smartphone and data. Button-phone users get everything smartphone users get; the one gap (the leave-home time, web only) is closed in USE05. See the [parity decision](../../decisions/2026-12-03-button-phones-get-everything-smartphones-get.md) (proposed). The case rests on the literature and the proposal as well, and the paper says so.
+6. **Other weak evidence.** Service status (FR26), the admin numbers (FR29), the chit code (UST02) and desktop-first (UST04) keep their priorities. Each rests on few people, and the "Weak evidence" list below stays so the paper can say so.
+7. **The USSD language screen (USE03).** With English only, the contract's first screen ("1 English, 2 Twi") asks nothing useful. USE03 now counts three screens. Dropping the screen changes the contract, so it is the backend owner's decision (#8).
+8. **FR17 (staff cancel)** was linked to US02, which is the patient cancelling by USSD. It now has no story, like FR21.
+
+### Still open (not requirements decisions)
+
+- **The daily ticket ceiling** (999, 900 or 9999): Joseph decides; see "Where the sources disagree", item 5.
+- **The start-of-day service time** (17.5 or 5 minutes): the predictor and data owners decide; item 6.
+
 ### Where the sources disagree
+
+Items 1–4 were settled on 3 Dec; see above.
 
 1. **Purpose notice.** The proposal (§9, Act 843) promises a purpose notice on the first USSD screen. The contract's USSD menu has none, and adding a screen costs characters. SEC12 is a Should until decided.
 2. **The "Called" step.** The prototypes show a separate "Called" step with a grace timer; the contract has none ([status words decision](../../decisions/2026-11-27-staff-board-status-words.md)). USE02 follows the contract.
