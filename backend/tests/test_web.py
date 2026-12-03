@@ -5,10 +5,11 @@ import time
 import uuid
 
 import pytest
-from sqlalchemy import text
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine, text
 
-from app import limits, queue
-from app.db import engine
+from app import limits, main, queue, staff_api, web_api
+from app.db import database_url, engine
 
 PHONE = "+233244000111"
 OTHER = "+233244000222"
@@ -161,3 +162,41 @@ def test_the_daily_web_cap_sends_patients_to_ussd_or_the_desk(board, monkeypatch
     assert board.desk("+233244000333").status_code == 201  # the desk still issues tickets
     monkeypatch.setattr(queue, "WEB_TICKETS_PER_DAY", 2)  # the cap passed under this key, so its 429 must not replay
     assert join(board, OTHER, key="k-full").status_code == 201
+
+
+def test_a_request_answers_503_while_the_database_is_unreachable(board, monkeypatch):
+    # Port 1 on this machine is closed, so the connection is refused at once.
+    dead = create_engine(database_url("postgresql://postgres:postgres@127.0.0.1:1/twen_test"))
+    for module in (staff_api, web_api):
+        monkeypatch.setattr(module, "engine", dead)
+    for response in (join(board), web(board, uuid.uuid4()), board.client.get(f"/clinics/{board.clinic}")):
+        assert response.status_code == 503
+        assert response.headers["content-type"].startswith(PROBLEM)
+        assert response.json()["status"] == 503
+        assert "127.0.0.1" not in response.text  # nothing about the server
+
+
+def test_a_join_cut_off_mid_way_answers_503_and_its_retry_gets_one_ticket(board, monkeypatch):
+    real = queue.issue_ticket
+
+    def cut(conn, *args, **kwargs):
+        real(conn, *args, **kwargs)
+        conn.execute(text("select pg_terminate_backend(pg_backend_pid())"))  # what a database restart does
+
+    monkeypatch.setattr(queue, "issue_ticket", cut)
+    assert join(board, key="k-503").status_code == 503
+    monkeypatch.setattr(queue, "issue_ticket", real)
+    assert join(board, key="k-503").status_code == 201
+    assert len(board.queue()) == 1
+
+
+def test_a_cancelled_query_is_still_a_500_because_the_database_is_up(board, monkeypatch):
+    def slow(conn, *args, **kwargs):
+        conn.execute(text("set local statement_timeout = '10ms'"))
+        conn.execute(text("select pg_sleep(1)"))
+
+    monkeypatch.setattr(queue, "issue_ticket", slow)
+    client = TestClient(main.app, raise_server_exceptions=False)
+    response = client.post(f"/clinics/{board.clinic}/web-tickets",
+                           json={"phone": PHONE, "travelBand": "30_60", "language": "tw"})
+    assert response.status_code == 500

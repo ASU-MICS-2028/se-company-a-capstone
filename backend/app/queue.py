@@ -240,6 +240,10 @@ def append_event(conn: Connection, clinic_id: str, type_: str, ticket_id, staff_
 def lock_clinic(conn: Connection, clinic_id: str) -> None:
     """Every write starts here: lock the clinic's row, then close any ticket left open from an earlier day.
 
+    That includes the patient channels (web #59, USSD #53) and the worker. A path that skips it would refuse a
+    patient whose ticket from yesterday is still open (#75). So each function below locks for itself. staff_api.write
+    locks too, because the close has to happen before its savepoint; locking twice in one transaction is harmless.
+
     One lock order everywhere, clinic first and then the ticket, so two writes can't deadlock. Writes for one
     clinic take turns from here to their commit. Every write already waited at the clinic row to log its event,
     so this costs nothing new, and it means call-next never meets a ticket another write has locked
@@ -254,10 +258,12 @@ def close_previous_days(conn: Connection, clinic_id: str) -> None:
     """Cancel every ticket still open from an earlier day, as a system event with reason end_of_day (#75).
 
     It runs at the start of the first write (or read) after midnight, so no request ever sees yesterday's queue.
-    Needs the clinic lock (lock_clinic).
+    closed_at is the end of the ticket's own day, not the moment of that request, which may be hours later. The
+    event's `at` is still the server's time, like every event's. Needs the clinic lock (lock_clinic).
     """
     closed = conn.execute(text("""
-        update tickets set status = 'cancelled', closed_at = now()
+        update tickets set status = 'cancelled',
+          closed_at = (service_day + 1)::timestamp at time zone 'Africa/Accra'
         where clinic_id = :c and status in ('waiting', 'notified', 'arrived', 'called')
           and service_day < (now() at time zone 'Africa/Accra')::date
         returning id
