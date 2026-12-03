@@ -4,7 +4,7 @@ date: 2026-12-03
 owner: Joseph Etse
 contributors: none
 issue: "none (the lecturer asked for a budget; no issue owns it)"
-pr: "#<PR number, once open>"
+pr: "#89"
 ai_used: yes
 ---
 
