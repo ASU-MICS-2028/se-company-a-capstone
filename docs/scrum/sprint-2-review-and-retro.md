@@ -1,8 +1,8 @@
 # Sprint 2 review and retrospective (23–29 Nov 2026)
 
 **Written:** 3 Dec 2026, by Joseph Etse (Scrum Master), from GitHub evidence: merged PR dates, closed issues and commits on `main`.
-**Review meeting with the Product Owner:** unknown — Joseph to fill (date, who attended, what the PO accepted). The only dated record from 29 Nov is the scope review, recorded in the [scope decision](../../decisions/2026-11-23-cut-scope-to-fit-milestone-2.md).
-**Retrospective meeting:** unknown — Joseph to fill (whether it was held, date, who attended). The "went well / didn't / actions" below come from the evidence, not from a team vote.
+**Review:** held by the team without the Product Owner. So far every sprint review and retro has been team-only. The PO has not accepted any Sprint 2 work; "Done" below means the item's Done-when is met in the repo, nothing more. The only dated record from 29 Nov is the scope review, recorded in the [scope decision](../../decisions/2026-11-23-cut-scope-to-fit-milestone-2.md).
+**Retrospective:** held by the team, without the PO. Date and attendees: Joseph to confirm. The "went well / didn't / actions" below come from the evidence, not from a team vote.
 
 **Sprint goal:** turn the research into requirements, and get a walking skeleton running end to end (API contract, backend health endpoint, frontend on a mock, wait-time baseline).
 **Goal met?** Partly. The contract, the backend `/health`, the frontend on mock data and CI all landed. The requirements (#5) and the wait-time baseline (#9) did not.
@@ -13,7 +13,7 @@ Counting rule, from the backlog: an item is done when its Done-when is met, whic
 
 | # | Item | Issue | Owner | Pts | Result | Evidence |
 |---|---|---|---|---|---|---|
-| 1 | Research write-up and synthesis | #29 | Liza | 3 | **Done** 23 Nov | `findings.md` merged in PR #37 (23 Nov), survey results added in PR #69 (30 Nov). Both PRs were written by Joseph. No record of a synthesis session in the repo — Joseph to confirm whether one was held. |
+| 1 | Research write-up and synthesis | #29 | Liza | 3 | **Done** 23 Nov | `findings.md` merged in PR #37 (23 Nov), survey results added in PR #69 (30 Nov). Both PRs were written by Joseph. The synthesis was not one session: it was a back-and-forth between Joseph and Micheal. |
 | 2 | Personas and as-is journey map | #6 | Liza | 3 | **Not done** | No personas or journey map in the repo, and no PR for #6. |
 | 3 | At least 8 user stories with acceptance criteria | #5 | Liza | 5 | **Not done** | No user stories in the repo, and no PR for #5. |
 | 4 | Architecture style decision | #7 | Eric | 2 | **Done** 30 Nov, 02:01 | PR #57 (opened 24 Nov, merged after the sprint end). Closed #45. |
@@ -86,3 +86,4 @@ Proposed from the evidence. The team should confirm or replace them; Joseph to r
 | Review every non-draft PR within 24 hours, and merge as soon as it has one approval, not in a batch | Joseph | Each stand-up |
 | Each item over 3 points shows a first PR (even a draft) by the Wednesday of the sprint | each owner | Mid-sprint stand-up (Sprint 4: Tue 8 Dec) |
 | Rerun `burndown.py` every evening and commit the chart with the Scrum records | Joseph | Daily |
+| Hold the review with the PO from Sprint 3 on, because the brief says the PO accepts work at the review ([sprint review](../../knowledge/sprint-review.md)) | Joseph | Sprint 3 review |

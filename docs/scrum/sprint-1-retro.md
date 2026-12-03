@@ -1,8 +1,9 @@
 # Sprint 1 retrospective (16–22 Nov 2026)
 
 **Facilitator:** Joseph Etse (Scrum Master)
-**Date held:** unknown — Joseph to fill. No retro meeting is recorded in the repo. The next team meeting on record is the Sprint 2 kick-off on 23 Nov ([notes](2026-11-23-team-meeting-1.md)), and its notes don't mention a retro.
-**Present:** unknown — Joseph to fill
+**How it was held:** with the whole team, on WhatsApp, without the Product Owner. Each person gave an update, and Joseph wrapped up with a summary.
+**Date held:** Joseph to confirm. The repo has no date for it.
+**Present:** the whole team; names Joseph to confirm.
 
 ## What Sprint 1 delivered (from the repo)
 
@@ -27,19 +28,21 @@ These are facts to discuss, not blame. The point is to find out why and fix the 
 
 ## Discussion
 
-Run this round by round. Each person gives one sticky note per column, then the team votes on the top two or three.
+The retro ran on WhatsApp, not as a sticky-note round. Each person posted an update on their work, and Joseph closed with a summary. There was no vote, so the points below are not ranked.
+
+The WhatsApp updates and Joseph's summary are not copied into the repo, so the three columns below are not filled from them. Joseph to add the main points of his summary.
 
 ### What went well
 
-- unknown — Joseph to fill
+- Joseph to add, from his summary.
 
 ### What didn't go well
 
-- unknown — Joseph to fill
+- Joseph to add, from his summary.
 
 ### What puzzled us
 
-- unknown — Joseph to fill
+- Joseph to add, from his summary.
 
 ## Prompts if the room goes quiet
 
@@ -56,6 +59,5 @@ Give each action an owner. No more than three.
 |---|---|---|
 | Everyone opens at least one PR by Wed 25 Nov. Pair with Joseph if Git is the blocker. | each member | Wed stand-up |
 | Record the backlog at planning and update the burndown every evening | Joseph | Daily |
-| unknown — Joseph to fill (from the vote) | | |
 
 The outcome of these actions is checked in the [Sprint 2 review](sprint-2-review-and-retro.md#sprint-1-actions-checked).

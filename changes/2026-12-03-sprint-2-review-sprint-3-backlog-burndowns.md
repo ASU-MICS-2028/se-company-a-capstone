@@ -21,7 +21,13 @@ New files in `docs/scrum/`:
 
 Edited:
 
-- `sprint-1-retro.md`: placeholders now say "unknown — Joseph to fill" where the repo has no evidence, and link the rebuilt Sprint 1 burndown.
+- `sprint-1-retro.md`: records that the retro was held with the whole team on WhatsApp (updates, then Joseph's summary); date and attendees are left for Joseph to confirm; links the rebuilt Sprint 1 burndown.
+
+On 3 Dec, from Joseph's answers:
+
+- The Sprint 2 review and retros so far were team-only, without the PO. The review no longer implies the PO accepted work.
+- The #29 synthesis is recorded as a back-and-forth between Joseph and Micheal, not one session.
+- New Sprint 3 action: hold the review with the PO, because the brief says the PO accepts work at the review.
 - `plans/15-…` and `plans/3-…`: log lines; #3's "roles recorded" box ticked.
 
 ## Why
@@ -38,7 +44,7 @@ Edited:
 
 | Part of the change | Tool | What the AI did | What a person checked or changed |
 |---|---|---|---|
-| All files in this PR | Claude Code | Pulled merged PR dates, closed issues, commits and the project board with `gh`; judged each Sprint 2 item against its Done-when; wrote the review, the Sprint 3 backlog (and estimated its points), the board export, and the burndown script and charts; filled the Sprint 1 retro placeholders only where evidence exists | Waiting for Joseph: what did you check? |
+| All files in this PR | Claude Code | Pulled merged PR dates, closed issues, commits and the project board with `gh`; judged each Sprint 2 item against its Done-when; wrote the review, the Sprint 3 backlog (and estimated its points), the board export, and the burndown script and charts; filled the Sprint 1 retro placeholders only where evidence exists | Joseph skimmed the draft; the changes on 3 Dec follow his answers on the PO's absence from reviews, the #29 synthesis and the Sprint 1 retro |
 
 ## How to check it
 
