@@ -16,7 +16,7 @@
 | Patient visits a year | 39,000 | **D:** 150 × 260 |
 | Share who give a phone and wait off-site | 70 % | **A:** 40 % USSD, 20 % web, 10 % desk tickets with a phone. The other 30 % are desk tickets who stay. |
 | Share who use USSD | 40 % | **A:** USSD reaches button phones, so it is the main channel. |
-| Texts per phone patient | 1.2 | **D/A:** the contract sends one "come now" SMS per ticket (`ussdCallback`, outbox). We add 0.2 for resends, failed deliveries and two-part Twi messages. |
+| Texts per phone patient | 1.2 | **D/A:** the contract sends one "come now" SMS per ticket (`ussdCallback`, outbox). We add 0.2 for resends, failed deliveries and two-part messages. Messages are English only, so there is no translation cost. |
 | USSD sessions per USSD patient | 1.5 | **A:** one session to join, and one "check my ticket" for every second patient. |
 | SMS a year | 32,760 | **D:** 39,000 × 70 % × 1.2 |
 | USSD sessions a year | 23,400 | **D:** 39,000 × 40 % × 1.5 |

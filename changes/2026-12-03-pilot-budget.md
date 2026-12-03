@@ -30,7 +30,7 @@ The lecturer asked for "a budget, in case the idea gets implemented". It also co
 
 | Part of the change | Tool | What the AI did | What a person checked or changed |
 |---|---|---|---|
-| Budget and sources | Claude Code | Found the prices by web search (Africa's Talking rates through third-party pages, because its own pricing page refused automated reads; DigitalOcean; Jumia and Aedkit; cedi rate). Set the volume and salary assumptions, did the arithmetic, and marked each figure | Waiting for Joseph: what did you check? |
+| Budget and sources | Claude Code | Found the prices by web search (Africa's Talking rates through third-party pages, because its own pricing page refused automated reads; DigitalOcean; Jumia and Aedkit; cedi rate). Set the volume and salary assumptions, did the arithmetic, and marked each figure | Joseph skimmed the draft; the changes on 3 Dec follow his answers |
 
 ## How to check it
 
