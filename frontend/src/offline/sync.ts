@@ -77,8 +77,11 @@ export class BoardSync {
   private readonly store: BoardStore
   private readonly clinicId: string
   private readonly now: () => number
+  /** True on the front desk's laptop (its one-time switch). Only that board reports `pending`. */
+  private readonly frontDesk: () => boolean
 
-  constructor(api: TwenApi, store: BoardStore, clinicId: string, now: () => number = Date.now) {
+  constructor(api: TwenApi, store: BoardStore, clinicId: string, now: () => number = Date.now, frontDesk: () => boolean = () => false) {
+    this.frontDesk = frontDesk
     this.api = api
     this.store = store
     this.clinicId = clinicId
@@ -244,8 +247,9 @@ export class BoardSync {
         const [clinic, queue, fresh] = await Promise.all([
           this.api.getClinic(this.clinicId),
           this.api.getQueue(this.clinicId, ALL),
-          // `pending`: taps still to send (contract v0.2.1). Above 0, the cloud holds "come now" texts.
-          this.api.listEvents(this.clinicId, lastSeq, this.view.outbox.length),
+          // `pending`: taps still to send (contract v0.2.1), from the front desk's board only. Above 0,
+          // the cloud holds "come now" texts. Other laptops leave it out, so they don't count as the board.
+          this.api.listEvents(this.clinicId, lastSeq, this.frontDesk() ? this.view.outbox.length : undefined),
         ])
         // A newer refresh already answered, so this older answer is out of date.
         if (mine < this.newestApplied) return

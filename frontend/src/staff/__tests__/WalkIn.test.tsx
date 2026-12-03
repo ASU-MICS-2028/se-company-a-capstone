@@ -4,11 +4,16 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { createMockApi } from '../../api/mock'
 import { failWhenOffline } from '../../offline/failWhenOffline'
+import { setFrontDesk } from '../../offline/frontDesk'
 import { memoryStore } from '../../offline/store'
 import { QueuePage } from '../QueuePage'
 
 const NOW = Date.parse('2026-11-30T10:00:00Z')
 const now = () => NOW
+
+// These run on the front desk's laptop unless a test says otherwise.
+beforeEach(() => setFrontDesk(true))
+afterEach(() => localStorage.clear())
 
 async function setup() {
   const server = createMockApi({ delayMs: 0, now })
@@ -61,6 +66,18 @@ describe('new walk-in', () => {
     window.dispatchEvent(new Event('online'))
     expect(await screen.findByText('Back online. 2 changes sent.')).toBeInTheDocument()
     expect((await server.getQueue('demo-opd')).tickets.map((t) => t.code)).toContain('B-901')
+  })
+
+  it('offline on a laptop that isn’t the front desk: no number is issued, and staff are told where to go', async () => {
+    setFrontDesk(false)
+    const { user, net, server } = await setup()
+    net.up = false
+    await user.click(screen.getByRole('button', { name: 'Check in B-011' })) // the board finds out it is offline
+    await user.click(screen.getByRole('button', { name: 'New walk-in' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(feedback()).toHaveTextContent('Offline, only the front desk’s laptop can issue walk-in numbers. Send the patient there.')
+    net.up = true
+    expect((await server.listEvents('demo-opd')).filter((e) => e.type === 'joined')).toHaveLength(0)
   })
 
   it('checks the form: a bad phone, and waiting away needs a phone and a travel time', async () => {

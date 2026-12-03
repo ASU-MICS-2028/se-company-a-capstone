@@ -5,6 +5,8 @@ import { formatDay, formatRange, formatTime } from '../lib/format'
 import { describeCommand, nextOfflineCode, nextToCall, type Command } from '../offline/commands'
 import type { BoardStore } from '../offline/store'
 import { describeEvent, rowActions } from './actions'
+import { FrontDeskSwitch } from './FrontDeskSwitch'
+import { isFrontDesk } from '../offline/frontDesk'
 import { MoveUpDialog } from './MoveUpDialog'
 import { OfflineBar, Refusals } from './OfflineBar'
 import { boardOrder, CHANNEL_LABEL, STATUS_FILTERS, STATUS_LABEL, ticketNote } from './status'
@@ -66,6 +68,7 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
   const confirmRef = useRef<HTMLButtonElement>(null)
   // After "Keep", focus goes back to that row's "Mark missed" button instead of being lost.
   const [returnTo, setReturnTo] = useState<string | null>(null)
+  const [frontDesk, setFrontDesk] = useState(isFrontDesk)
 
   useEffect(() => {
     if (confirmMissed) confirmRef.current?.focus()
@@ -158,12 +161,23 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
   const browserOffline = typeof navigator !== 'undefined' && navigator.onLine === false
   const numberOffline = !view.online || view.outbox.length > 0 || browserOffline
   const prefix = state.kind === 'ready' ? state.clinic.ticketPrefix : 'B'
-  const offlineCode = numberOffline ? nextOfflineCode(view.tickets, prefix) : null
+  const offlineCode = numberOffline && frontDesk ? nextOfflineCode(view.tickets, prefix) : null
+  // Offline numbers come only from the front desk's laptop (decision #77), so two laptops never give the same one.
+  const notFrontDesk = () => {
+    setFeedback({ text: 'Offline, only the front desk’s laptop can issue walk-in numbers. Send the patient there.', urgent: true })
+    feedbackRef.current?.focus()
+  }
+  const openWalkIn = () => (numberOffline && !frontDesk ? notFrontDesk() : setWalkIn(true))
   const closeWalkIn = () => {
     setWalkIn(false)
     walkInOpener.current?.focus()
   }
   const issueWalkIn = async (input: DeskTicketInput) => {
+    if (numberOffline && !frontDesk) {
+      // The connection dropped while the form was open, on a laptop that isn't the front desk.
+      closeWalkIn()
+      return notFrontDesk()
+    }
     const id = crypto.randomUUID()
     const code = offlineCode ?? 'New walk-in'
     const ok = await run(
@@ -234,7 +248,7 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
                 <button type="button" className="btn btn--primary btn--big" onClick={() => void callNext()} aria-disabled={busy !== null}>
                   Call next patient
                 </button>
-                <button ref={walkInOpener} type="button" className="btn btn--ghost btn--big" onClick={() => setWalkIn(true)}>
+                <button ref={walkInOpener} type="button" className="btn btn--ghost btn--big" onClick={openWalkIn}>
                   New walk-in
                 </button>
               </div>
@@ -366,13 +380,14 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
       {walkIn && (
         <WalkInDialog
           offlineCode={offlineCode}
-          noNumbersLeft={numberOffline && offlineCode === null}
+          noNumbersLeft={numberOffline && frontDesk && offlineCode === null}
           busy={busy !== null}
           onSubmit={(i) => void issueWalkIn(i)}
           onClose={closeWalkIn}
         />
       )}
       {moving && <MoveUpDialog ticket={moving} lineLength={lineLength} busy={busy !== null} onSubmit={(i) => void submitMove(i)} onClose={closeMove} />}
+      <FrontDeskSwitch onChange={setFrontDesk} />
     </StaffLayout>
   )
 }
