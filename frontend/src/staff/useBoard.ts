@@ -3,6 +3,7 @@ import { api as defaultApi, CLINIC_ID, type TwenApi } from '../api/client'
 import type { BoardStore } from '../offline/store'
 import { indexedDbStore } from '../offline/store'
 import { BoardSync, type BoardView } from '../offline/sync'
+import { isFrontDesk } from '../offline/frontDesk'
 import { firstTabState, holdBoard, type TabState } from '../offline/oneTab'
 
 /**
@@ -11,7 +12,7 @@ import { firstTabState, holdBoard, type TabState } from '../offline/oneTab'
  */
 export function useBoard(api: TwenApi = defaultApi, refreshMs = 15_000, store?: BoardStore, now: () => number = Date.now) {
   // One sync engine per page. A test passes its own store; the app uses IndexedDB.
-  const sync = useMemo(() => new BoardSync(api, store ?? indexedDbStore(), CLINIC_ID, now), [api, store, now])
+  const sync = useMemo(() => new BoardSync(api, store ?? indexedDbStore(), CLINIC_ID, now, isFrontDesk), [api, store, now])
   const [view, setView] = useState<BoardView>(sync.current)
   // Only one tab runs the board, so two outboxes never send at once.
   const [tab, setTab] = useState<TabState>(firstTabState)
