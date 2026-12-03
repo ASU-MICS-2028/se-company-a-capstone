@@ -19,9 +19,10 @@ The backend now runs the staff board's side of contract v0.2, against PostgreSQL
 - **Safe to repeat:** every staff write takes `Idempotency-Key`. A repeat returns the first answer, a reused key on a different request gets 422, and keys older than 24 hours are claimed afresh. A move the ticket already made returns 200 unchanged, even without a key.
 - **Staff tokens** are checked by their SHA-256, and only work for their own clinic. `python -m app.seed` makes a clinic and a staff user and prints the token once.
 - **Errors** use `application/problem+json`, including FastAPI's own validation errors.
-- **Tests:** 97 new ones in `tests/test_queue.py`, 106 in total. They include all 42 cells of the state table.
+- **Tests:** 99 new ones in `tests/test_queue.py`, 108 in total. They include all 42 cells of the state table.
 - **After review (1 Dec):** every write locks the clinic first and call-next no longer skips a locked ticket ([decision](../decisions/2026-12-01-every-write-locks-the-clinic-first.md)); tickets still open from an earlier day are closed by the first request after midnight (decision #75); the board's list shows today's tickets only; the desk refuses `+2330...`; a correction note of only spaces is refused; unexpected errors answer 500 in problem+json. Details in the plan's "Changed after review" section.
 - **After an independent check (1 Dec):** the engine hides query values so a phone never reaches the log; a refused move after midnight keeps the midnight close; stored 204 and 409 answers have real tests; strict integers; NUL characters refused; the key hashes every field; the framework's own errors are problem+json. Details in the plan's "Changed after an independent check" section.
+- **After the second review (3 Dec):** every database error is cleaned where it is raised, so a refused row's phone reaches no log (`app/db.py`, `compose.yaml`); the midnight close is stamped with the end of the ticket's own day; `lock_clinic` says every write path must call it. Details in the plan's "Changed after the second review" section.
 - Migration `0002` copies the SQL in `docs/architecture/data-model.md`, which arrives with #62. #62 merges first, as Joseph's review asks.
 
 `predictedWait`, `smsStatus`, `holdUntil` and `Clinic.status` are null until #51, #52 and #54 exist.
@@ -64,7 +65,7 @@ From `backend/`, with the database from `compose.yaml` running (see `backend/REA
 pytest -q
 ```
 
-Expect `106 passed`. To see one move by hand, make a token with `python -m app.seed demo-opd "Demo OPD" B staff-demo`, start `uvicorn app.main:app`, and post a desk ticket:
+Expect `108 passed`. To see one move by hand, make a token with `python -m app.seed demo-opd "Demo OPD" B staff-demo`, start `uvicorn app.main:app`, and post a desk ticket:
 
 ```bash
 curl -s -X POST localhost:8000/clinics/demo-opd/tickets -H "Authorization: Bearer <token>" -H 'Content-Type: application/json' -d '{"language":"en"}'

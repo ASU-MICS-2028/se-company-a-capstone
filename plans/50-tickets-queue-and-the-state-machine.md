@@ -101,6 +101,16 @@ Eric asked for the PRs to be checked. A separate review agent read the code cold
 - **The same request spelled two ways** (a field left out, or sent as null) counted as two requests under one key. The key now hashes every field.
 - **The framework's own errors** (405, unknown route) now answer in problem+json.
 
+## Changed after the second review (3 Dec)
+
+From Joseph's second review of PR #70:
+
+- **A phone could still reach the log.** PostgreSQL's message lists a refused row. Every database error is now cleaned where it is raised (`hide_row_values` in `app/db.py`), and PostgreSQL's own log is set to its short form ([learning](../learnings/2026-12-01-database-errors-carry-query-values-into-the-log.md)).
+- **The midnight close is stamped with the end of the ticket's own day**, not the moment of the first request next morning. The event's `at` is still the server's time, like every event's, so the paper should take the closing time from `closedAt`.
+- **Every write path must call `lock_clinic` first**, the patient channels (web #59, USSD #53) and the worker included. Otherwise yesterday's open ticket would block a patient who dials in before staff arrive. `lock_clinic` says so.
+- **Two locks are kept on purpose.** `staff_api.write` locks before its savepoint, so a refused move can't undo the midnight close. Each queue function also locks, to protect a caller that doesn't go through `write`.
+- The clinic-first decision file moved to PR #62, which merges first and describes the same lock order.
+
 ## Steps
 
 1. **Migration `0002`** with the six tables, copied from the data model's checked SQL. The downgrade drops all of them and the trigger function, so `test_migrations` can go down to base and back.
