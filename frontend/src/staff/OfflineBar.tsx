@@ -13,7 +13,15 @@ const changes = (n: number) => (n === 1 ? '1 change' : `${n} changes`)
 export function OfflineBar({ view }: { view: BoardView }) {
   let text: string | null = null
   let offline = false
-  if (!view.online && view.offlineSince) {
+  if (view.online && view.signedOut) {
+    // The API answered 401 or 403. Taps are kept, in order, until staff sign in again.
+    offline = true
+    const waiting = view.outbox.length
+    text =
+      waiting === 0
+        ? 'Signed out. Sign in again to keep the board up to date.'
+        : `Signed out. Sign in again to send ${changes(waiting)}. They are saved on this laptop.`
+  } else if (!view.online && view.offlineSince) {
     offline = true
     const waiting = view.outbox.length
     text = `Offline since ${formatTime(view.offlineSince)}. You can keep working: changes are saved on this laptop. ${

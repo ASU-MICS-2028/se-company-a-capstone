@@ -18,6 +18,8 @@ ai_used: yes
 - On a new day the board clears yesterday's copy. Yesterday's unsent taps are not sent; they are listed once as "from yesterday".
 - "Call next patient" now picks the patient from the board's own copy and calls that ticket, so a replay calls the same person.
 - The mock follows the contract additions Eric agreed on #77 (`POST /tickets/{id}/call`, `occurredAt` rules) and backend #70's repeat rules, and fails like a real network call when the browser is offline.
+- After Joseph's review: if the login runs out (401 or 403), taps stay on the laptop, in order, and the bar says "Signed out. Sign in again to send 2 changes." The midnight check also runs before every send and refresh, so a board left open overnight does it too, and "today" is Accra's day (UTC), not the laptop's time zone. The mock now matches contract v0.2.1 (#80): one minute of clock leeway, log entries keep the API's own time, refused moves answer `urn:twen:problem:ticket-conflict` with the ticket, and the events poll sends `pending`.
+- Only one tab runs the board. A second tab says "The board is open in another tab" and takes over when the first one closes, so two outboxes never send at once.
 
 Not yet: the app opening with no internet after a reload (service worker), and offline walk-ins (B-901 to B-999).
 
@@ -39,6 +41,6 @@ Staff face power or internet cuts every week ([F11](../docs/ux/research/findings
 
 ## How to check it
 
-1. In `frontend/`: `npm ci`, then `npm test`. All 161 tests should pass.
+1. In `frontend/`: `npm ci`, then `npm test`. All 173 tests should pass (one more runs once contract v0.2.1 is on `main`).
 2. `npm run dev`, open `/staff`. In the browser's developer tools, Network tab, tick "Offline", then tap Check in on a patient: the red bar appears with "1 change waiting to send".
 3. Untick "Offline": the bar says "Back online. 1 change sent." and the log shows the check-in.

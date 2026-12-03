@@ -7,6 +7,7 @@ import Ajv2020 from 'ajv/dist/2020'
 import addFormats from 'ajv-formats'
 import { parse } from 'yaml'
 import { createMockApi } from '../mock'
+import { ApiError } from '../types'
 
 // TWEN_CONTRACT lets you check the mock against a contract file that is not on main yet.
 const contractPath = process.env.TWEN_CONTRACT ?? resolve(__dirname, '../../../../docs/architecture/openapi.yaml')
@@ -45,6 +46,17 @@ describe.skipIf(!isV02)(`mock matches the API contract (v${version})`, () => {
     const t = await api.joinFromWeb('demo-opd', { phone: '+233244000199', travelBand: '15_30', language: 'en' })
     expect(check(t), JSON.stringify(check.errors)).toBe(true)
     expect(Object.keys(t).sort()).toEqual(Object.keys(contract.components.schemas.PublicTicket.properties).sort())
+  })
+
+  // v0.2.1 (PR #80): a refused move answers with the ticket as it is now.
+  it.skipIf(!contract.components.schemas.TicketConflictProblem)('a refused move is a valid TicketConflictProblem', async () => {
+    const check = validator('TicketConflictProblem')
+    const waiting = (await api.getQueue('demo-opd', ['waiting'])).tickets[0]
+    const error = await api.callTicket(waiting.id).catch((e: unknown) => e)
+    expect(error).toBeInstanceOf(ApiError)
+    const body = (error as ApiError).problem
+    expect(body.type).toBe('urn:twen:problem:ticket-conflict')
+    expect(check(body), JSON.stringify(check.errors)).toBe(true)
   })
 
   it('the validator really rejects a bad ticket', async () => {

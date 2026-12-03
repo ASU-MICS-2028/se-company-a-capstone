@@ -18,8 +18,11 @@ export interface TwenApi {
   getClinic(clinicId: string): Promise<Clinic>
   /** GET /clinics/{clinicId}/queue. Defaults to the active tickets, in calling order. */
   getQueue(clinicId: string, statuses?: TicketStatus[]): Promise<QueueResponse>
-  /** GET /clinics/{clinicId}/events?after= */
-  listEvents(clinicId: string, after?: number): Promise<QueueEvent[]>
+  /**
+   * GET /clinics/{clinicId}/events?after=&pending=. `pending` is sent only by the front desk's board:
+   * how many taps it still has to send (contract v0.2.1). Above 0, the cloud holds "come now" texts.
+   */
+  listEvents(clinicId: string, after?: number, pending?: number): Promise<QueueEvent[]>
   /** POST /clinics/{clinicId}/queue/call-next. Null means 204: nobody has checked in. */
   callNext(clinicId: string, idempotencyKey?: string): Promise<Ticket | null>
   /**

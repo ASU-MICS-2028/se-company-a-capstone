@@ -43,7 +43,10 @@ describe('the mock issues desk tickets like the contract says', () => {
     const api = createMockApi({ delayMs: 0, now })
     await expect(api.createTicket(C, { language: 'en', phone: null, waitOffSite: true })).rejects.toMatchObject({ status: 422 })
     await api.createTicket(C, { waitOffSite: false, language: 'en', phone: '+233244000177' })
-    await expect(api.createTicket(C, { waitOffSite: false, language: 'en', phone: '+233244000177' })).rejects.toMatchObject({ status: 409 })
+    await expect(api.createTicket(C, { waitOffSite: false, language: 'en', phone: '+233244000177' })).rejects.toMatchObject({
+      status: 409,
+      problem: { ticketId: expect.any(String), code: expect.stringMatching(/^B-/) }, // names the ticket (PhoneHasTicketProblem)
+    })
   })
 
   it('an offline number: kept as given, a replay of the same id answers with that ticket, a number in use is 409', async () => {
@@ -54,8 +57,18 @@ describe('the mock issues desk tickets like the contract says', () => {
     const replay = await api.createTicket(C, { waitOffSite: false, language: 'en', id, code: 'B-901' }, 'k2', at) // new key, same id
     expect(replay.id).toBe(first.id)
     expect((await api.getQueue(C)).tickets.filter((t) => t.code === 'B-901')).toHaveLength(1)
-    await expect(api.createTicket(C, { waitOffSite: false, language: 'en', id: crypto.randomUUID(), code: 'B-901' })).rejects.toMatchObject({ status: 409 })
+    await expect(api.createTicket(C, { waitOffSite: false, language: 'en', id: crypto.randomUUID(), code: 'B-901' })).rejects.toMatchObject({
+      status: 409,
+      problem: { type: 'urn:twen:problem:code-taken' },
+    })
     await expect(api.createTicket(C, { waitOffSite: false, language: 'en', code: 'B-900' })).rejects.toMatchObject({ status: 422 })
+  })
+
+  it('an offline walk-in dated before today, or more than a minute ahead, is refused (contract v0.2.1)', async () => {
+    const api = createMockApi({ delayMs: 0, now })
+    const walkIn = (code: string, when: string) => api.createTicket(C, { waitOffSite: false, language: 'en', id: crypto.randomUUID(), code }, undefined, when)
+    await expect(walkIn('B-950', '2026-11-29T23:59:00Z')).rejects.toMatchObject({ status: 409, problem: { type: 'urn:twen:problem:day-closed' } })
+    await expect(walkIn('B-951', new Date(NOW + 2 * 60_000).toISOString())).rejects.toMatchObject({ status: 422 })
   })
 
   it('a ticket issued offline takes its place in issue order, ahead of one that joined later in the cloud', async () => {

@@ -3,7 +3,7 @@
 import type { TwenApi } from './client'
 import { CLINIC, seedTickets, waitRange } from './mockData'
 import { maskPhone } from '../lib/format'
-import { ApiError, type Clinic, type OverrideInput, type PublicTicket, type QueueEvent, type Ticket, type TicketStatus } from './types'
+import { ApiError, type Clinic, type OverrideInput, type Problem, type PublicTicket, type QueueEvent, type Ticket, type TicketStatus } from './types'
 
 /** The statuses `GET /queue` returns when no filter is given (contract: "all active tickets"). */
 export const ACTIVE_STATUSES: TicketStatus[] = ['waiting', 'notified', 'arrived', 'called']
@@ -26,8 +26,8 @@ export interface MockOptions {
   tickets?: Ticket[]
 }
 
-const problem = (status: number, title: string, detail: string) =>
-  new ApiError({ type: 'about:blank', title, status, detail })
+const problem = (status: number, title: string, detail: string, type = 'about:blank', extra: Record<string, unknown> = {}) =>
+  new ApiError({ type, title, status, detail, ...extra } as Problem)
 
 export function createMockApi(options: MockOptions = {}): TwenApi {
   const delayMs = options.delayMs ?? 250
@@ -72,9 +72,12 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
     }
   }
 
-  /** `at` is when staff tapped (`occurredAt`), which is earlier than now for an action replayed after an outage. */
-  const log = (type: QueueEvent['type'], ticketId: string, data?: Record<string, unknown>, at = stamp()) => {
-    events.push({ seq: events.length + 1, type, ticketId, at, actor: 'staff', actorId: MOCK_STAFF_ID, data })
+  /**
+   * An event's `at` is always when the API wrote it (contract v0.2.1). When staff tapped (`occurredAt`)
+   * sets the ticket's step times instead, such as `arrivedAt`.
+   */
+  const log = (type: QueueEvent['type'], ticketId: string, data?: Record<string, unknown>) => {
+    events.push({ seq: events.length + 1, type, ticketId, at: stamp(), actor: 'staff', actorId: MOCK_STAFF_ID, data })
   }
 
   /**
@@ -109,8 +112,11 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
     return t
   }
 
+  /** A refused move: 409 with the ticket as it is now (contract v0.2.1, TicketConflictProblem). */
   const cannot = (t: Ticket, what: string) =>
-    problem(409, 'Invalid transition', `Ticket ${t.code} is '${t.status}'; cannot ${what}.`)
+    problem(409, 'Invalid transition', `Ticket ${t.code} is '${t.status}'; cannot ${what}.`, 'urn:twen:problem:ticket-conflict', {
+      ticket: structuredClone(t),
+    })
 
   /** True if the ticket is already at `target`, or has passed it on the normal path. */
   const alreadyThere = (t: Ticket, target: TicketStatus) => {
@@ -122,19 +128,20 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
 
   /**
    * An `occurredAt` must be a real time for this ticket (decision #77, as Eric agreed on 1 Dec):
-   * - not more than 5 minutes in the future (leeway for clocks that differ): 422;
+   * - not more than 1 minute in the future (leeway for clocks that differ, contract v0.2.1): 422;
    * - not before the ticket was issued: 422;
-   * - not before today's midnight close (a replay from a closed day): 409.
+   * - not before today's service day, which starts at midnight in Accra (= UTC): 409, day closed.
    */
   const checkWhen = (t: Ticket, at: string | undefined) => {
     if (at === undefined) return
     const when = Date.parse(at)
     if (Number.isNaN(when)) throw problem(422, 'Invalid', 'occurredAt is not a date-time.')
-    if (when > now() + 5 * 60_000) throw problem(422, 'Invalid time', `The time given for ${t.code} is in the future.`)
+    if (when > now() + 60_000) throw problem(422, 'Invalid time', `The time given for ${t.code} is in the future.`)
     if (when < Date.parse(t.issuedAt)) throw problem(422, 'Invalid time', `The time given for ${t.code} is before the ticket was issued.`)
     const midnight = new Date(now())
-    midnight.setHours(0, 0, 0, 0)
-    if (when < midnight.getTime()) throw problem(409, 'Day closed', `That action on ${t.code} is from a day that has closed.`)
+    midnight.setUTCHours(0, 0, 0, 0)
+    if (when < midnight.getTime())
+      throw problem(409, 'Day closed', `That action on ${t.code} is from a day that has closed.`, 'urn:twen:problem:day-closed')
   }
 
   /** The fields the patient's page may see (contract: PublicTicket). */
@@ -170,9 +177,10 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
       return reply({ clinicId, generatedAt: stamp(), tickets: list })
     },
 
-    listEvents(clinicId, after = 0) {
+    listEvents(clinicId, after = 0, pending) {
       const missing = checkClinic(clinicId)
       if (missing) return missing
+      if (pending !== undefined && (!Number.isInteger(pending) || pending < 0)) return fail(problem(422, 'Invalid', 'pending must be 0 or more.'))
       return reply(events.filter((e) => e.seq > after))
     },
 
@@ -201,7 +209,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
         t.status = 'called'
         t.calledAt = at ?? stamp()
         renumber()
-        log('called', t.id, undefined, at)
+        log('called', t.id)
         return t
       })
     },
@@ -215,7 +223,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
         t.status = 'arrived'
         t.arrivedAt = at ?? stamp()
         renumber()
-        log('arrived', t.id, undefined, at)
+        log('arrived', t.id)
         return t
       })
     },
@@ -228,7 +236,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
         if (t.status !== 'called') throw cannot(t, 'mark done')
         t.status = 'seen'
         t.closedAt = at ?? stamp()
-        log('seen', t.id, undefined, at)
+        log('seen', t.id)
         return t
       })
     },
@@ -242,7 +250,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
         t.status = 'no_show'
         t.closedAt = at ?? stamp()
         renumber()
-        log('no_show', t.id, undefined, at)
+        log('no_show', t.id)
         return t
       })
     },
@@ -262,7 +270,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
         tickets.splice(lastHere >= 0 ? lastHere + 1 : Math.max(firstInLine, 0), 0, t)
         t.status = 'arrived'
         renumber()
-        log('recalled', t.id, undefined, at)
+        log('recalled', t.id)
         return t
       })
     },
@@ -285,7 +293,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
         tickets.splice(target ? tickets.indexOf(target) : tickets.length, 0, t)
         t.overridden = true
         renumber()
-        log('override', t.id, { reason: input.reason, note: input.note ?? null, fromPosition, toPosition: t.position }, at)
+        log('override', t.id, { reason: input.reason, note: input.note ?? null, fromPosition, toPosition: t.position })
         return t
       })
     },
@@ -302,15 +310,16 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
         if (input.phone != null && !/^\+[1-9][0-9]{7,14}$/.test(input.phone)) throw problem(422, 'Invalid', 'The phone number must be in the form +233244000111.')
         if (input.language !== 'en' && input.language !== 'tw') throw problem(422, 'Invalid', 'Choose English or Twi.')
         if (input.waitOffSite && (!input.phone || !input.travelBand)) throw problem(422, 'Invalid', 'To wait away from the clinic, the patient needs a phone and a travel time.')
-        if (input.phone && tickets.some((t) => phones.get(t.id) === input.phone && ACTIVE_STATUSES.includes(t.status))) {
-          throw problem(409, 'Phone already has a ticket', 'This number is already in the queue.')
-        }
+        const holder = input.phone ? tickets.find((t) => phones.get(t.id) === input.phone && ACTIVE_STATUSES.includes(t.status)) : undefined
+        // Staff are signed in, so the answer names the ticket (contract: PhoneHasTicketProblem).
+        if (holder) throw problem(409, 'Phone already has a ticket', `This number is already in the queue as ${holder.code}.`, 'about:blank', { ticketId: holder.id, code: holder.code })
+        if (at !== undefined) checkWhen({ code: input.code ?? 'the new ticket', issuedAt: at } as Ticket, at)
         // Offline tickets bring their own number from the reserved block (#77). It must not be taken.
         let code: string
         if (input.code !== undefined) {
           const n = Number(input.code.split('-').at(-1))
           if (!input.code.startsWith(`${CLINIC.ticketPrefix}-`) || !(n >= 901 && n <= 999)) throw problem(422, 'Invalid', 'An offline ticket number must be from 901 to 999.')
-          if (tickets.some((t) => t.code === input.code)) throw problem(409, 'Number in use', `${input.code} is already used today.`)
+          if (tickets.some((t) => t.code === input.code)) throw problem(409, 'Number in use', `${input.code} is already used today.`, 'urn:twen:problem:code-taken')
           code = input.code
         } else {
           code = `${CLINIC.ticketPrefix}-${String(++lastNumber).padStart(3, '0')}`
@@ -344,7 +353,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
         tickets.splice(later === -1 ? tickets.length : later, 0, t)
         if (input.phone) phones.set(t.id, input.phone)
         renumber()
-        log('joined', t.id, undefined, when)
+        log('joined', t.id)
         return t
       })
     },
@@ -407,7 +416,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
         t.status = 'cancelled'
         t.closedAt = at ?? stamp()
         renumber()
-        log('cancelled', t.id, undefined, at)
+        log('cancelled', t.id)
         return t
       })
     },

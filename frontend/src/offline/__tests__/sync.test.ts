@@ -112,8 +112,10 @@ describe('offline', () => {
     clock += 30 * 60_000 // back online half an hour later
     s.net.up = true
     await s.sync.refresh()
-    const logged = s.sync.current.snapshot!.events.find((e) => e.type === 'arrived')!
-    expect(logged.at).toBe(tapped)
+    // The step time is when staff tapped. The log entry's own time is when the API wrote it (contract v0.2.1).
+    expect(t('B-011').arrivedAt).toBe(tapped)
+    const onServer = (await s.server.getQueue('demo-opd', ['arrived'])).tickets.find((x) => x.code === 'B-011')!
+    expect(onServer.arrivedAt).toBe(tapped)
   })
 
   it('lists an action the API refuses after the outage, and still sends the rest', async () => {
@@ -154,6 +156,50 @@ describe('offline', () => {
     await sync.refresh()
     expect(sync.current.outbox).toHaveLength(0)
     expect(await serverStatus(s.server, 'B-011')).toBe('arrived')
+  })
+})
+
+describe('signed out', () => {
+  const signedOut = () => Promise.reject(new ApiError({ type: 'about:blank', title: 'Unauthorized', status: 401, detail: 'Sign in again.' }))
+
+  it('a 401 on replay keeps that tap and everything after it, in order, until a send works', async () => {
+    const s = setup()
+    const t = await ready(s)
+    let expired = true
+    const api: TwenApi = {
+      ...s.api,
+      markArrived: (...a) => (expired ? signedOut() : s.api.markArrived(...a)),
+      getQueue: (...a) => (expired ? signedOut() : s.api.getQueue(...a)),
+    }
+    const sync = new BoardSync(api, memoryStore(), 'demo-opd', now)
+    await sync.refresh()
+    expect(sync.current.signedOut).toBe(true)
+    expect(await sync.perform(act('arrived', t('B-011').id, 'B-011'))).toEqual({ kind: 'saved' })
+    expect(await sync.perform(act('arrived', t('B-012').id, 'B-012'))).toEqual({ kind: 'saved' })
+    expect(sync.current.outbox.map((c) => c.code)).toEqual(['B-011', 'B-012'])
+    expect(sync.current.refusals).toHaveLength(0)
+    expect(sync.current.online).toBe(true) // the API answered: this is not an outage
+
+    expired = false // staff sign in again
+    await sync.refresh()
+    expect(sync.current.signedOut).toBe(false)
+    expect(sync.current.outbox).toHaveLength(0)
+    expect(await serverStatus(s.server, 'B-011')).toBe('arrived')
+    expect(await serverStatus(s.server, 'B-012')).toBe('arrived')
+  })
+
+  it('a 403 is kept the same way', async () => {
+    const s = setup()
+    const t = await ready(s)
+    const api: TwenApi = {
+      ...s.api,
+      callTicket: () => Promise.reject(new ApiError({ type: 'about:blank', title: 'Forbidden', status: 403 })),
+    }
+    const sync = new BoardSync(api, memoryStore(), 'demo-opd', now)
+    await sync.refresh()
+    expect(await sync.perform(act('call', t('B-006').id, 'B-006'))).toEqual({ kind: 'saved' })
+    expect(sync.current.signedOut).toBe(true)
+    expect(sync.current.refusals).toHaveLength(0)
   })
 })
 
@@ -243,6 +289,30 @@ describe('the copy on the laptop', () => {
     const again = new BoardSync(s.api, store, 'demo-opd', now)
     await again.start()
     expect(again.current.refusals).toHaveLength(1)
+  })
+
+  it('at midnight, with the page still open, it drops yesterday’s copy and lists yesterday’s taps without sending them', async () => {
+    clock = Date.parse('2026-11-30T23:50:00Z')
+    const s = setup()
+    const t = await ready(s)
+    s.net.up = false
+    await s.sync.perform(act('arrived', t('B-011').id, 'B-011'))
+    clock = Date.parse('2026-12-01T00:10:00Z') // past midnight in Accra; start() is not called again
+    s.net.up = true
+    await s.sync.refresh()
+    expect(s.sync.current.outbox).toHaveLength(0)
+    expect(s.sync.current.refusals.map((r) => [r.command.code, r.reason])).toEqual([['B-011', FROM_YESTERDAY]])
+    expect(await serverStatus(s.server, 'B-011')).toBe('waiting') // never replayed
+    expect(s.sync.current.snapshot?.savedAt.slice(0, 10)).toBe('2026-12-01') // today's queue, fetched fresh
+  })
+
+  it('tells the API how many taps are still to send when it polls for events', async () => {
+    const s = setup()
+    const asked: (number | undefined)[] = []
+    const api: TwenApi = { ...s.api, listEvents: (id, after, pending) => (asked.push(pending), s.api.listEvents(id, after, pending)) }
+    const sync = new BoardSync(api, memoryStore(), 'demo-opd', now)
+    await sync.refresh()
+    expect(asked).toEqual([0])
   })
 
   it('works with the browser’s real storage (IndexedDB)', async () => {
