@@ -6,7 +6,8 @@ info:
   description: |
     **Status:** v0.2 (#44). It is frozen once Kobina (#10), Henry (#9) and Joseph (#12) approve its pull request.
     v0.2.1 (#76) adds optional fields, one endpoint and two event types for the offline staff board (see "Offline
-    staff board" below). A client that doesn't use them sees no change, apart from the cloud's daily ceiling of 900.
+    staff board" below). A client that doesn't use them sees no change, apart from the cloud's daily ceiling of 900
+    and a 503 (it was a 500) when the database is down.
     After that, any change needs a `decisions/` file and a version bump. It follows the proposed scope cut
     (decisions/2026-11-23-cut-scope-to-fit-milestone-2.md, with web booking kept by #58): one clinic, USSD, web
     and desk tickets, an online staff board, an SMS outbox, and predicted waits from the baselines.
@@ -18,13 +19,14 @@ info:
     - A phone number has at most one active ticket (`waiting`, `notified`, `arrived` or `called`) per clinic, whichever channel issued it. So the USSD menu's "Check my ticket" also finds a web or desk ticket.
     - Every state change appends an event to the clinic's event log. The board polls `GET /clinics/{clinicId}/events?after=`.
     - Errors use `application/problem+json` (RFC 9457).
+    - While the database can't be reached, a request that needs it answers 503. A retry is safe: a write repeated with the same `Idempotency-Key` happens once.
     - Staff endpoints need a bearer token with the `staff` role. The USSD and SMS callbacks are authenticated by a shared secret in the URL path, configured with the gateway.
     - The two patient web endpoints (tag `patient`) need no login. They are rate-limited, with the numbers set in backend configuration (#59) rather than in this contract, so tuning them is not a contract change. Over a limit they answer 429 with `Retry-After`:
       - `joinFromWeb` counts per client IP address and per phone number, and has a daily cap on web tickets per clinic. Once the cap is reached it answers 429 until midnight clinic time. USSD and desk tickets still work.
       - `getWebTicket` counts per client IP address.
 
     **Safe to repeat.** Clinics have weak networks, so every staff write can be retried without harm:
-    - Every staff write accepts an `Idempotency-Key` header. Repeating a key with the same request returns the first response. Reusing a key for a different request returns 422. Keys are kept for 24 hours.
+    - Every staff write accepts an `Idempotency-Key` header. Repeating a key with the same request returns the first response. Reusing a key for a different request returns 422. Keys are kept for 24 hours. A stored key's answer is returned before any `occurredAt` check, so a tap that was applied at 23:59 and sent again at 00:01 gets its first answer, not a 409.
     - A ticket move is also safe without a key. If the ticket is already in the requested state, or has passed it on the normal path (for example, `arrived` on a ticket that is now `called`), the response is 200 with the ticket unchanged. Only a move the state table forbids returns 409.
     - `call-next` and `recall` are the exceptions: they are not repeatable by nature (a repeat could call or recall a second time), so the board sends a fresh key for each tap and reuses it only when retrying that tap.
 
@@ -36,13 +38,15 @@ info:
       when staff tapped. The server keeps its own time in `Event.at` and uses `occurredAt` for the ticket's step times
       (`calledAt`, `closedAt`, and so on). An `occurredAt` more than one minute in the future, or before the ticket was
       issued, is refused with 422. A write whose `occurredAt` is before today's service day (midnight in Accra) is
-      refused with 409, so a replay can't reopen a ticket the midnight close ended.
+      refused with 409 and type `urn:twen:problem:day-closed`, so a replay can't reopen a ticket the midnight close
+      ended.
     - **Call this ticket.** Offline, the board chooses whom to call. It replays that with `POST /tickets/{ticketId}/call`,
       not `call-next`, so the same patient is called in the system as in the room.
     - **Walk-ins offline.** The board makes the ticket's `id` (a UUID) and `code` (901 to 999). Only the front desk's
       board issues tickets offline, so two devices can't hand out the same code.
-    - **Refused replays.** A move the state table refuses answers 409 with type `urn:twen:problem:ticket-conflict` and
-      the ticket as it is now, so the board can list it for staff.
+    - **Refused replays.** A move the state table refuses answers 409 with type `urn:twen:problem:ticket-conflict`. A
+      move from a day that has closed answers 409 with type `urn:twen:problem:day-closed`. Both carry the ticket as it
+      is now, so the board can list it for staff.
     - **Holding texts.** The board reports how many taps it still has to send, with `pending` on its events poll. If
       the board was seen today and then goes quiet for two minutes, or reports `pending` above 0, the cloud sends no
       new "come now" texts: it no longer knows who has been called. Held messages stay `queued`. Texts start again on
@@ -219,7 +223,10 @@ paths:
                 anyOf:
                   - $ref: "#/components/schemas/PhoneHasTicketProblem"
                   - $ref: "#/components/schemas/Problem"
-              example: { type: "about:blank", title: Phone already has a ticket, status: 409, detail: "This number already holds ticket B-052.", ticketId: 8b2e4f10-1c7d-4a9e-b3f2-5d6a7e8c9f01, code: B-052 }
+              examples:
+                phoneHasTicket: { value: { type: "about:blank", title: Phone already has a ticket, status: 409, detail: "This number already holds ticket B-052.", ticketId: 8b2e4f10-1c7d-4a9e-b3f2-5d6a7e8c9f01, code: B-052 } }
+                codeTaken: { value: { type: "urn:twen:problem:code-taken", title: Code already taken, status: 409, detail: "Another ticket already has code B-901 today." } }
+                dayClosed: { value: { type: "urn:twen:problem:day-closed", title: Day has closed, status: 409, detail: "This ticket was made before today." } }
         "422": { $ref: "#/components/responses/Invalid" }
 
   /clinics/{clinicId}/queue:
@@ -342,7 +349,7 @@ paths:
       description: |
         Allowed from `arrived`, like `call-next`, but on the ticket the board chose. The board uses it to replay a
         call made offline, so the system calls the same patient staff called in the room. A repeat on a ticket that is
-        already `called` answers 200 unchanged. Online, the board keeps using `call-next`. Added in v0.2.1 (#76).
+        already `called` answers 200 unchanged. Added in v0.2.1 (#76).
       security: [ { staffToken: [] } ]
       parameters: [ { $ref: "#/components/parameters/idempotencyKey" } ]
       requestBody:
@@ -699,8 +706,9 @@ components:
     Conflict:
       description: |
         The state table does not allow this move from the ticket's current status (for example, marking a `seen` ticket
-        as a no-show), or `occurredAt` is before today's service day. Since v0.2.1 the problem carries the ticket as it
-        is now, so the offline board can show staff what changed.
+        as a no-show): type `urn:twen:problem:ticket-conflict`. Or `occurredAt` is before today's service day: type
+        `urn:twen:problem:day-closed`. Since v0.2.1 the problem carries the ticket as it is now in both cases, so the
+        offline board can show staff what changed.
       content:
         application/problem+json:
           schema: { $ref: "#/components/schemas/TicketConflictProblem" }
@@ -932,7 +940,7 @@ components:
       description: |
         v0.2.1, optional. When staff tapped, from the device's clock. Used for the ticket's step times; `Event.at` stays
         the server's time. Refused with 422 if more than one minute in the future or before the ticket was issued, and
-        with 409 if before today's service day.
+        with 409 (type `urn:twen:problem:day-closed`) if before today's service day.
 
     MoveInput:
       type: object
@@ -997,7 +1005,7 @@ components:
         type:
           type: string
           enum: [joined, notified, arrived, called, recalled, seen, no_show, cancelled, override, sms_updated, status_changed, settings_changed, texts_held, texts_resumed]
-          description: "`texts_held` and `texts_resumed` (v0.2.1) mark the start and end of a hold on new \"come now\" texts."
+          description: "`texts_held` and `texts_resumed` (v0.2.1) mark the start and end of a hold on new \"come now\" texts. Types are added over time: a client skips a type it doesn't know."
         ticketId: { type: [string, "null"], format: uuid, description: "Null for status_changed, settings_changed, texts_held and texts_resumed" }
         at: { type: string, format: date-time }
         actor: { type: string, enum: [patient, staff, system] }
