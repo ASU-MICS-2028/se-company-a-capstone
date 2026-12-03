@@ -16,9 +16,9 @@ This plan says what we test, at which level, with which tools, who runs it, and 
 - The midnight close
 - The synthetic data generator
 
-Shoulds (service status, the live learned model, Twi, fault injection) are tested if they are built.
+Shoulds (service status, the live learned model, fault injection) are tested if they are built. Twi is not built: Joseph set English only on 3 Dec, so there is no Twi test.
 
-**Out of scope:** real handsets on live networks, real patient data, more than one clinic, and load beyond the pilot sizes in §7. **There is no SMS join.** Contract v0.2 has no inbound-SMS operation, and the scope decision names USSD, web and desk as the ways to join. SMS is outbound only (the "come now" text, AT-05). If the team adds SMS join, it gets an acceptance test here.
+**Out of scope:** real handsets on live networks, real patient data, more than one clinic, and load beyond the pilot sizes in §7. **There is no SMS join.** Contract v0.2 has no inbound-SMS operation, and the scope decision names USSD, web and desk as the ways to join. SMS is outbound only (the "come now" text, AT-05). Joseph confirmed this on 3 Dec: patients cannot join, check, cancel or reply by SMS.
 
 ## 2. Test levels
 
@@ -90,7 +90,7 @@ Each scenario is run by a person against the demo, and automated where the "Auto
 - **Then** the last screen is an `END` reply of at most 160 characters with a code like `B-047`, the position and a time range, ending "We will SMS you when to leave."
 - **And** a `waiting` ticket with channel `ussd` and travel band `15_30` is in the queue, with a `joined` event
 - **And when** the same phone dials again, or the provider retries a step, **then** the same ticket is shown and no second ticket exists
-- **And** each step answers within 2 s (the provider's limit is 10 s)
+- **And** each step answers within 10 s, the provider's limit. The 95th-percentile time is measured and recorded; its target is to be measured (TBD)
 - *Automated by:* #53 (to come). The one-ticket-per-phone rule is covered by `test_one_active_ticket_per_phone` (#70).
 
 ### AT-02 Join from the web page (`joinFromWeb`, `getWebTicket`, F10, F14)
@@ -180,7 +180,7 @@ The requirements matrix for #5 is being drafted in parallel in `docs/requirement
 
 | Requirement (source) | Unit / integration tests | Acceptance | Non-functional check (§7) |
 |---|---|---|---|
-| Join from any phone, no smartphone needed (`ussdCallback`; proposal, scope decision) | #53 (to come); `test_one_active_ticket_per_phone` | AT-01 | USSD step ≤ 2 s; 160-character GSM-7 screens |
+| Join from any phone, no smartphone needed (`ussdCallback`; proposal, scope decision) | #53 (to come); `test_one_active_ticket_per_phone` | AT-01 | USSD step ≤ 10 s, 95th percentile to be measured; 160-character GSM-7 screens |
 | Join from a smartphone (`joinFromWeb`, `getWebTicket`; F14) | `test_web.py`; `patient-pages`, `phone-travel`, `mock-patient` | AT-02 | Rate limits (429); public fields only |
 | Patients with no phone join at the desk with a chit code (`createTicket`; F4, F13) | `test_desk_tickets_…`, `test_bad_desk_input_is_422_problem`; `StaffActions` | AT-03 | Accessibility: words, not colour |
 | One shared queue in issue order, whatever the channel (F12, A11) | `test_a_web_join_waits_in_the_same_queue_as_everyone`, `test_state_table` | AT-02, AT-04 | Fairness: order does not depend on channel |
@@ -205,7 +205,7 @@ These follow the draft NFRs in #5, so they are re-keyed with the rest when #5 me
 
 | What | Target | How measured |
 |---|---|---|
-| USSD step | ≤ 2 s at the 95th percentile, never over 10 s (Africa's Talking's limit) | locust against `/gateway/{secret}/ussd` once #53 lands; sandbox timing |
+| USSD step | Never over 10 s (Africa's Talking's limit). 95th percentile: to be measured (TBD), not a committed target | locust against `/gateway/{secret}/ussd` once #53 lands; sandbox timing |
 | Staff actions (desk ticket, call next, seen) | ≤ 500 ms at the 95th percentile | locust, `Staff` user |
 | Web join and status page | ≤ 2 s at the 95th percentile on the API | locust, `Patient` user |
 | Predictor | ≤ 50 ms at the 95th percentile over 1,000 snapshots | pytest timing in #51 |
@@ -235,13 +235,14 @@ These follow the draft NFRs in #5, so they are re-keyed with the rest when #5 me
   - Every status is in words, never colour alone ("Arrived", "Late", "Text failed"; [status words decision](../../decisions/2026-11-27-staff-board-status-words.md)).
   - 200 % zoom with no lost content.
   - A screen-reader pass with VoiceOver or NVDA on join and call next.
-- **USSD and SMS:** every screen and message is at most 160 characters, in English GSM-7. Check every Twi screen in the sandbox (contract note on `ussdCallback`).
+- **USSD and SMS:** every screen and message is at most 160 characters, in English GSM-7. English only: no Twi screens (3 Dec).
 - **Inclusion:** walk-ins with no phone get the same queue (AT-03). The board is tested on a desktop browser first (F14).
 - **Usability:** expert review, walkthrough and SUS tests in #30. Target: mean SUS at least 68.
 
 ### Security
 
 - Staff endpoints need a valid token, and one clinic's token can't see another clinic (`test_staff_endpoints_need_a_valid_token`, `test_a_token_for_another_clinic_finds_nothing_here`).
+- Staff login: Joseph set role-based login with one seeded account per role on 3 Dec (#91). When it lands, test a good login, a wrong password, a role doing an action it may not do (403), and that passwords are stored only as hashes.
 - Gateway callbacks: the secret is compared in constant time and never written to an access log. Add a test with #53 that greps the logs for the secret.
 - Input validation: bad input answers 422 in problem format, and a NUL character is refused rather than causing a 500 (`test_bad_input_is_refused`, `test_a_nul_character_is_refused_not_a_500`).
 - Abuse: rate limits on the public web routes (`test_joins_per_phone_are_limited` and two more).
@@ -253,7 +254,7 @@ These follow the draft NFRs in #5, so they are re-keyed with the rest when #5 me
 
 - **Minimum data:** a ticket holds a phone number, travel band, language and timestamps. No name, no symptoms (the override note says "Never record symptoms or diagnosis").
 - **No phone number in logs or public responses:** `test_a_database_error_never_logs_the_phone`, `test_the_status_page_shows_only_public_fields`, `test_a_phone_with_a_ticket_gets_a_409_that_names_nothing`. Add an automated scan of the API logs from a load-test run for `+233` numbers: 0 found.
-- **Retention:** check that closed tickets lose their phone number on schedule. The draft requirement says 7 days, and risk R10 says purge after 30 days. **The team must pick one.** Then add the test.
+- **Retention:** check that every ticket loses its phone number 30 days after its service day, and that the ticket and its events stay, with no phone number. Joseph set 30 days on 3 Dec (proposed decision in PR #86, citing Act 843 s.24; matches risk R10). Add the test with the clean-up job (#8).
 - **Test data:** synthetic only, with the source documented (R9).
 
 ### Availability and reliability
