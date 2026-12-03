@@ -43,12 +43,13 @@ One row per requirement ID in the [matrix](requirements-matrix.md), following th
 | FR27 | — | SCOPE, PORT | API (background) | predictor port (no route) | TBD, #11 | TBD, Eric's diagrams issue |
 | FR28 | — | SCOPE, PROP §3 | Background | `markArrived` (records SMS-to-check-in time) | TBD, #11 | TBD, Eric's diagrams issue |
 | FR29 | US14 | SCOPE, F15, C2–C3 | Staff board: admin view | `listEvents`, `getClinic` | TBD, #11 | TBD, Eric's diagrams issue |
+| FR30 | — | LOGIN, PROP §7 | Staff board: login | not in v0.2; login addition in #91 | TBD, #91 | TBD, Eric's diagrams issue |
 
 ## Non-functional
 
 | ID | Story | Source | Screen or channel | API operation | Test | Diagram |
 |---|---|---|---|---|---|---|
-| NFR01 | US01 | API, HOST | USSD | `ussdCallback` | TBD, #11 | TBD, Eric's diagrams issue |
+| NFR01 | US01 | API, HOST; 95th percentile TBD | USSD | `ussdCallback` | TBD, #11 | TBD, Eric's diagrams issue |
 | NFR02 | US07 | F5, PROP §7 | Staff board | all `board` operations | TBD, #11 | TBD, Eric's diagrams issue |
 | NFR03 | — | PORT | API (background) | predictor port | TBD, #11 (speed test planned in #51) | TBD, Eric's diagrams issue |
 | NFR04 | US04 | OUTBOX | SMS | worker | TBD, #11 | TBD, Eric's diagrams issue |
@@ -64,7 +65,7 @@ One row per requirement ID in the [matrix](requirements-matrix.md), following th
 | NFR14 | US04 | PROP §5, PORT | USSD, web, SMS | `predictedWait` on `Ticket` | TBD, #11 | TBD, Eric's diagrams issue |
 | NFR15 | — | RQ | Paper | none (simulation, #9 and #13) | TBD, #11 | TBD, Eric's diagrams issue |
 | NFR16 | — | Plan #30 | Board, web | none | TBD, #11 (SUS sheet in #30) | TBD, Eric's diagrams issue |
-| NFR17 | — | DM OQ8 | Database | none (worker clean-up) | TBD, #11 | TBD, Eric's diagrams issue |
+| NFR17 | — | RETAIN (Act 843 s.24), PROP §7 | Database | none (worker clean-up) | TBD, #11 | TBD, Eric's diagrams issue |
 | NFR18 | — | API | All channels | every response; `ussdCallback` logging | frontend (mock): `never hold a full phone number` | TBD, Eric's diagrams issue |
 | NFR19 | US03 | WEBPHONE | Web: join page | `joinFromWeb` (429) | frontend (mock): `says so when there are too many tries (429)` | TBD, Eric's diagrams issue |
 
@@ -104,7 +105,7 @@ One row per requirement ID in the [matrix](requirements-matrix.md), following th
 | SEC03 | US09 | PRIORITY | Staff board only | `overridePosition`, `listEvents` | frontend (mock): `a web ticket is a valid PublicTicket, with no extra fields` | TBD, Eric's diagrams issue |
 | SEC04 | US03 | WEBPHONE | Web join page | `joinFromWeb` (409) | frontend (mock): `refuses a second active ticket for the same phone (409) and says nothing about the first` | TBD, Eric's diagrams issue |
 | SEC05 | US03 | WEBPHONE | Web ticket page | `getWebTicket` | frontend (mock): `answers 404 for USSD and desk tickets, so only web tickets have a public page` | TBD, Eric's diagrams issue |
-| SEC06 | — | API | Staff board | all `staffToken` operations | TBD, #11 | TBD, Eric's diagrams issue |
+| SEC06 | — | API, LOGIN | Staff board | all `staffToken` operations | TBD, #91 | TBD, Eric's diagrams issue |
 | SEC07 | US09 | SCOPE, F12 | Board, event log | `listEvents` | frontend (mock): `logs who moved whom, why, and from where to where` | TBD, Eric's diagrams issue |
 | SEC08 | — | API | Gateway | `ussdCallback`, `smsDeliveryReport` | TBD, #11 | TBD, Eric's diagrams issue |
 | SEC09 | US03 | WEBPHONE | Web join page | `joinFromWeb` | frontend (mock): `refuses a badly formed request (422)` | TBD, Eric's diagrams issue |
@@ -120,7 +121,7 @@ One row per requirement ID in the [matrix](requirements-matrix.md), following th
 | UST02 | US06 | F13, B9 | Staff board | `createTicket` | frontend (mock): `have unique codes like B-001` | TBD, Eric's diagrams issue |
 | UST03 | US06, US09 | F4 | Staff board | `createTicket`, `overridePosition` | TBD, #11 | TBD, Eric's diagrams issue |
 | UST04 | US11 | F14, B8 | Staff board | board | TBD, #11 | TBD, Eric's diagrams issue |
-| UST05 | US12 | SCOPE, PROP §5 | USSD, SMS | `ussdCallback`, worker | TBD, #11 | TBD, Eric's diagrams issue |
+| UST05 | — (retired, Won't) | ENGLISH, A14 | USSD, SMS | none | none | TBD, Eric's diagrams issue |
 | UST06 | US12 | F8 | SMS | worker | TBD, #11 | TBD, Eric's diagrams issue |
 | UST07 | US04, US08 | ARRIVE, WORDS | Board, SMS | `smsDeliveryReport`, `getQueue` | frontend (mock): `set no hold window when the text failed (it counts from sending)` | TBD, Eric's diagrams issue |
 
@@ -129,32 +130,37 @@ One row per requirement ID in the [matrix](requirements-matrix.md), following th
 | ID | Checked by |
 |---|---|
 | CON06 | backend: `test_app_serves_only_routes_the_contract_lists` |
-| CON01–CON05, CON07–CON12 | Review, not tests. TBD, #11 |
+| CON01–CON05, CON07–CON14 | Review, not tests. TBD, #11 |
 
 ## Open questions
 
 For Liza to settle. "Weak evidence" means the requirement rests on one or two people, or on our own design goal.
 
+### Resolved on 3 Dec by Joseph
+
+1. **Joining by SMS.** No. SMS is outbound notifications only; patients cannot interact with the platform by SMS (CON13, CON11). No new contract route.
+2. **Phone retention.** Delete or null phone numbers 30 days after the ticket's service day. Keep ticket and event history without phone numbers, behind access control (NFR17). Act 843 s.24 forbids keeping the number longer than the purpose needs, and the purpose ends with the visit. See the [retention decision](../../decisions/2026-12-03-keep-phone-numbers-30-days-then-remove-them.md) (proposed). Tell #14 (ethics) and PR #62 (OQ8 said 7 days).
+3. **Staff login.** Role-based, with one seeded account per role instead of pre-made tokens (FR30, SEC06, CON09). See the [login decision](../../decisions/2026-12-03-role-based-staff-login-with-seeded-accounts.md) (proposed) and [#91](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/91). The API shape is the backend owner's choice.
+4. **Twi (UST05, US12).** English only. No survey patient chose Twi (A14), so it is a possible future feature, not a Should (CON11). See the [English-only decision](../../decisions/2026-12-03-english-only-twi-is-a-future-feature.md) (proposed). US12 now covers only the clinic's name in texts.
+5. **Screen-reader nurse (US11).** No participant had a visual impairment, so no story claims one. US11 is now a general accessibility story. The WCAG 2.2 AA basics stay (ACC03–ACC10, CON14), because such users exist whether or not we met them.
+6. **The 2 s USSD target (NFR01).** To be measured (TBD), not a committed target. The 10 s provider limit stays.
+
 ### Where the sources disagree
 
-1. **Joining by SMS.** The proposal (§3, §8) and the product summary say patients join by USSD, SMS or web. The scope cut and contract v0.2 have no SMS join: SMS only carries the "come now" text. This draft follows the scope cut (CON11). Confirm, or the contract needs a new route.
-2. **Phone retention.** The proposal (§7) says 30-day deletion; the data model (PR #62, OQ8) proposes 7 days. NFR17 uses 7 days. Pick one and tell #14 (ethics).
-3. **Purpose notice.** The proposal (§9, Act 843) promises a purpose notice on the first USSD screen. The contract's USSD menu has none, and adding a screen costs characters. SEC12 is a Should until decided.
-4. **The "Called" step.** The prototypes show a separate "Called" step with a grace timer; the contract has none ([status words decision](../../decisions/2026-11-27-staff-board-status-words.md)). USE02 follows the contract.
-5. **Re-prediction texts.** The proposal's use case (§4, step 4) texts a new estimate when staff numbers change. The scope cut doesn't list it, so this draft leaves it out.
-6. **Staff login and hashed numbers.** The proposal (§7) promises role-based staff login and hashed numbers for analytics; the contract uses seeded tokens (CON09) and says nothing about hashing.
-7. **The daily ticket ceiling.** v0.2 allows 999 cloud codes; v0.2.1 (PR #80, open) cuts it to 900. CON10 assumes #80 merges.
-8. **The start-of-day service time.** The backend default is 17.5 minutes (F9); the generator uses Obuasi's 5 minutes (PR #72's open question). It changes the predictions behind FR08 and NFR14.
-9. **Where the bottleneck is.** Techiman says records (literature); our staff say the doctor (F9, n = 3). No requirement changes, but the paper should say which it models.
-10. **Proposed, not accepted.** FR10, FR15, FR16, SEC03–SEC05 and UST07 rest on decisions still marked *proposed* (arrival order, web phones, priority and recall, status words). FR22–FR25 rest on PR #80, and NFR15 on PR #79, both open.
+1. **Purpose notice.** The proposal (§9, Act 843) promises a purpose notice on the first USSD screen. The contract's USSD menu has none, and adding a screen costs characters. SEC12 is a Should until decided.
+2. **The "Called" step.** The prototypes show a separate "Called" step with a grace timer; the contract has none ([status words decision](../../decisions/2026-11-27-staff-board-status-words.md)). USE02 follows the contract.
+3. **Re-prediction texts.** The proposal's use case (§4, step 4) texts a new estimate when staff numbers change. The scope cut doesn't list it, so this draft leaves it out.
+4. **Hashed numbers.** The proposal (§7) promises hashed numbers for analytics. The contract says nothing about hashing. (The login half of this question is resolved above.)
+5. **The daily ticket ceiling.** Not decided. v0.2 allows 999 cloud codes; v0.2.1 (PR #80, open) cuts it to 900. CON10 assumes #80 merges. Joseph is considering 9999 a day. That would change the code format (now 3 digits) and the offline range B-901–999 in #77, #80 and #84. Nothing here changes until he decides.
+6. **The start-of-day service time.** The backend default is 17.5 minutes (F9); the generator uses Obuasi's 5 minutes (PR #72's open question). It changes the predictions behind FR08 and NFR14.
+7. **Where the bottleneck is.** Techiman says records (literature); our staff say the doctor (F9, n = 3). No requirement changes, but the paper should say which it models.
+8. **Proposed, not accepted.** FR10, FR15, FR16, SEC03–SEC05 and UST07 rest on decisions still marked *proposed* (arrival order, web phones, priority and recall, status words). FR30, SEC06, CON09, NFR17 and UST05 rest on the three proposed decisions of 3 Dec. FR22–FR25 rest on PR #80, and NFR15 on PR #79, both open.
 
 ### Weak evidence
 
 1. **USSD and button phones (FR01, ACC01, US05).** All three survey patients had smartphones and answered online; none were read aloud. The case for USSD rests on the literature and the proposal, not our research.
-2. **Twi (UST05, US12).** All three patients chose English (A14). Twi rests on the proposal's fictional primary user.
-3. **Service status (FR26).** Two interviews at one low-volume health centre (F1).
-4. **Admin numbers (FR29, US14).** One administrator (F15).
-5. **Chit code and desktop-first (UST02, UST04).** Three staff each (F13, F14).
-6. **Screen-reader nurse (US11).** No participant had a visual impairment. The story comes from our accessibility goal and WCAG 2.2 AA, not from research.
-7. **Numbers this draft proposed.** The 2 s USSD target (NFR01), 500 ms board target (NFR02), 10 s SMS hand-over (NFR04), 75% inside the range (NFR14) and the 99.8% and 96% availability figures (NFR06, NFR07) are suggestions. The availability figures come from the proposal's assumed component values; #12 will measure them.
-8. **The "come now" buffer (FR09).** The scope cut says "a fixed buffer", but no source sets its value.
+2. **Service status (FR26).** Two interviews at one low-volume health centre (F1).
+3. **Admin numbers (FR29, US14).** One administrator (F15).
+4. **Chit code and desktop-first (UST02, UST04).** Three staff each (F13, F14).
+5. **Numbers this draft proposed.** The 500 ms board target (NFR02), 10 s SMS hand-over (NFR04), 75% inside the range (NFR14) and the 99.8% and 96% availability figures (NFR06, NFR07) are suggestions. The availability figures come from the proposal's assumed component values; #12 will measure them.
+6. **The "come now" buffer (FR09).** The scope cut says "a fixed buffer", but no source sets its value.

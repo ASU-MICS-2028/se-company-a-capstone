@@ -8,7 +8,7 @@ Each row has the ID, the need in the user's words, the requirement ("The system 
 
 ## Where the priorities come from
 
-The [scope cut](../../decisions/2026-11-23-cut-scope-to-fit-milestone-2.md) (accepted 29 Nov) sets Must, Should, Could and Won't. A requirement it doesn't name takes the priority of the Must item it serves, and the row says so ("Must, part of board v1"). Nothing here changes a priority the scope cut set.
+The [scope cut](../../decisions/2026-11-23-cut-scope-to-fit-milestone-2.md) (accepted 29 Nov) sets Must, Should, Could and Won't. A requirement it doesn't name takes the priority of the Must item it serves, and the row says so ("Must, part of board v1"). Nothing here changes a priority the scope cut set, except Twi: Joseph moved it to Won't on 3 Dec ([English only](../../decisions/2026-12-03-english-only-twi-is-a-future-feature.md), proposed).
 
 ## Source key
 
@@ -29,12 +29,16 @@ The [scope cut](../../decisions/2026-11-23-cut-scope-to-fit-milestone-2.md) (acc
 | PORT | [Predictor interface](../architecture/predictor-interface.md) |
 | DM | Data model draft, [PR #62](https://github.com/ASU-MICS-2028/se-company-a-capstone/pull/62) (open), by open question (OQ) |
 | HOST | [Hosting decision](../../decisions/2026-11-24-dev-tunnel-and-an-always-on-free-demo-host.md) |
+| RETAIN | [Keep phone numbers 30 days, then remove them](../../decisions/2026-12-03-keep-phone-numbers-30-days-then-remove-them.md) (proposed), citing Act 843 s.24 |
+| LOGIN | [Role-based staff login with seeded accounts](../../decisions/2026-12-03-role-based-staff-login-with-seeded-accounts.md) (proposed) |
+| ENGLISH | [English only; Twi is a future feature](../../decisions/2026-12-03-english-only-twi-is-a-future-feature.md) (proposed) |
+| JOSEPH | Joseph's answers to the open questions, 3 Dec |
 
 ## Functional (FR): what must the system do?
 
 | ID | User need | Requirement | Priority | Source | Screen, channel or WCAG |
 |---|---|---|---|---|---|
-| FR01 | "Give me a place in the queue from any phone." | The system shall issue a ticket through the USSD menu after the patient picks a language and a travel band, and end the session with the ticket code, position and expected time range. | Must | SCOPE, API `ussdCallback`, PROP §3 | USSD |
+| FR01 | "Give me a place in the queue from any phone." | The system shall issue a ticket through the USSD menu after the patient picks a travel band, and end the session with the ticket code, position and expected time range. | Must | SCOPE, API `ussdCallback`, PROP §3 | USSD |
 | FR02 | "Tell me where I am, and let me cancel." | The system shall let a patient check their active ticket (code, position, time range) and cancel it from the USSD menu. | Must | API `ussdCallback` | USSD |
 | FR03 | "Let me or my companion join from a smartphone." | The system shall issue a ticket from the patient web page from a phone number and a travel band, with no login, in the same queue as USSD and desk tickets. | Must | SCOPE (web ticket), API `joinFromWeb` | Web: join page |
 | FR04 | "Show me my ticket after I join on the web." | The system shall give each web ticket a status page, reached by a private link, that shows the code, status, position, time range and when to leave home. | Must | SCOPE, API `getWebTicket` | Web: ticket page |
@@ -63,6 +67,7 @@ The [scope cut](../../decisions/2026-11-23-cut-scope-to-fit-milestone-2.md) (acc
 | FR27 | "Use the best predictor we have." | The system shall serve the learned (gradient-boosting) predictor live behind the same predictor port, if it beats M/M/c. | Should | SCOPE, PORT | API (background) |
 | FR28 | "Learn how long I take to get here." | The system shall learn each patient's or area's travel lead time from the gap between SMS and check-in (EWMA). | Could | SCOPE, PROP §3 | Background |
 | FR29 | "Give me three numbers, not a report." | The system shall show the administrator the day's average wait, patients seen per hour, and staff on duty against demand. | Could | SCOPE (admin report), F15, C2–C3 | Staff board: admin view |
+| FR30 | "Log me in as what I am." | The system shall let staff log in with a role account (for example nurse, records, administrator), seed one account per role for the demo, store only password hashes, and let each role do only its own actions. | Must, part of board v1 (SEC06) | LOGIN, PROP §7 | Staff board: login |
 
 ## Non-functional (NFR): how well must it work?
 
@@ -70,7 +75,7 @@ Every target is a number we can test. The targets marked *proposed* are this dra
 
 | ID | User need | Requirement | Priority | Source | Screen, channel or WCAG |
 |---|---|---|---|---|---|
-| NFR01 | "Don't let my USSD session time out." (performance) | The system shall answer each USSD step within 2 s at the 95th percentile, and never later than 10 s, the provider's limit. | Must | API `ussdCallback`, HOST, c4.md (10 s limit); 2 s *proposed* | USSD |
+| NFR01 | "Don't let my USSD session time out." (performance) | The system shall answer each USSD step within 10 s, the provider's limit. The 95th-percentile target is to be measured (TBD); 2 s is not a committed target. | Must | API `ussdCallback`, HOST, c4.md (10 s limit); 95th percentile TBD (JOSEPH) | USSD |
 | NFR02 | "The board must not make me wait." (performance) | The system shall answer staff reads and writes within 500 ms at the 95th percentile at demo load (one clinic, about 53 joins an hour). | Should | F5, PROP §7 (Obuasi load); 500 ms *proposed* | Staff board |
 | NFR03 | (performance) | The predictor shall answer within 50 ms at the 95th percentile over 1,000 snapshots, in process, and fall back to the naive rule on any error. | Must | PORT | API (background) |
 | NFR04 | "Text me as soon as it's my time." (performance) | The system shall hand a due "come now" SMS to the provider within 10 s of it being queued, at the 95th percentile, while the provider is up. | Should | OUTBOX (polls every 1–2 s); 10 s *proposed* | SMS |
@@ -86,7 +91,7 @@ Every target is a number we can test. The targets marked *proposed* are this dra
 | NFR14 | "Don't promise a time you can't keep." (predictor) | At least 75% of real waits on held-out synthetic days shall fall inside the range shown to the patient. | Should | PROP §5, PORT; 75% *proposed* (naive range reached 92% in PR #72) | USSD, web, SMS |
 | NFR15 | "Fewer wasted hours, fewer missed turns." (predictor) | The evaluation shall compare fixed, mean-based and uncertainty-aware "come now" timing with each predictor, reporting minutes waiting at the clinic, missed turns and doctor idle time. | Should | RQ (proposed) | Paper (#13) |
 | NFR16 | "Easy enough to use on a busy morning." (usability) | The staff board and the patient web page shall each score a mean SUS of at least 68 in the usability tests. | Should | Plan #30, [SUS note](../../knowledge/system-usability-scale.md) | Staff board, web |
-| NFR17 | "Don't keep my number longer than you need." (privacy) | The system shall blank the phone number on every closed ticket 7 days after the ticket's day. | Should | DM OQ8 (proposed 7 days) | Database |
+| NFR17 | "Don't keep my number longer than you need." (privacy) | The system shall delete or null the phone number on every ticket 30 days after the ticket's service day. Ticket and event history is kept without phone numbers, for records and statistics, behind staff access control. | Should | RETAIN (Act 843 s.24), PROP §7 (30 days) | Database |
 | NFR18 | "Don't show my number to anyone." (privacy) | No API response, event or log shall hold a full phone number or the gateway secret: 0 found in an automated scan of responses and logs. | Must | API conventions, `ussdCallback` | All channels |
 | NFR19 | "Stop people faking tickets." (security) | The web join shall answer 429 with `Retry-After` once a client IP, a phone number or the clinic's daily web cap is over its limit, and USSD and desk tickets shall keep working. | Must | WEBPHONE, API `joinFromWeb` | Web: join page |
 
@@ -126,7 +131,7 @@ Every target is a number we can test. The targets marked *proposed* are this dra
 | SEC03 | "My priority reason is nobody's business." | Priority reasons shall appear only on staff endpoints and in the event log, never on the web page, USSD or SMS. | Must | PRIORITY | Staff board only |
 | SEC04 | "Nobody should find my ticket by typing my number." | When a web join finds an active ticket for the number, the reply shall say nothing about it; the patient finds it by USSD. | Must | WEBPHONE | Web join page |
 | SEC05 | "Only I should see my web ticket." | The web ticket page shall be reached only by a random ticket id, show only public fields, answer 404 for USSD and desk tickets, and answer 404 from midnight after the ticket's day. | Must | WEBPHONE, API `getWebTicket` | Web ticket page |
-| SEC06 | "Only staff can change the queue." | Staff endpoints shall need a staff bearer token, and another clinic's tickets shall answer 404. | Must | API `staffToken` | Staff board |
+| SEC06 | "Only staff can change the queue." | Staff endpoints shall need a role-scoped token from a staff login (FR30). A role shall get 403 for an action it may not do, and another clinic's tickets shall answer 404. | Must | API `staffToken`, LOGIN | Staff board |
 | SEC07 | "Every move is traceable to a person." | Every staff move shall record the staff user (`actorId`), and the event log shall be append-only. | Must | SCOPE (override logged), F12, API | Staff board, event log |
 | SEC08 | "Nobody fakes the phone company's calls." | The USSD and SMS callbacks shall check the shared path secret in constant time, answer 403 when it is wrong, and log only the route template. | Must | API `ussdCallback`, `smsDeliveryReport` | Gateway |
 | SEC09 | "Don't text strangers on our bill." | The web join shall accept Ghana mobile numbers only (`+233` and nine digits). | Must | WEBPHONE | Web join page |
@@ -142,7 +147,7 @@ Every target is a number we can test. The targets marked *proposed* are this dra
 | UST02 | "Write my code on a chit." | Every desk ticket shall have a short code (`B-047`) staff can write or print on a paper chit. | Must | F13, B9 | Staff board |
 | UST03 | "Emergencies can't wait for bookings." | Walk-in and emergency patients shall never be blocked or pushed back by phone tickets: staff can always issue a desk ticket and move an emergency first. | Must | F4 | Staff board |
 | UST04 | "Our computers are desktops." | The staff board shall be designed and tested for a desktop browser first, then a phone. | Must | F14, B8 | Staff board |
-| UST05 | "I read Twi more easily than English." | USSD and SMS messages shall be offered in Twi as well as English, and each Twi screen shall fit 160 characters in the sandbox. | Should | SCOPE (Twi templates), PROP §2, §5, API `ussdCallback` | USSD, SMS |
+| UST05 | (retired 3 Dec) | Twi messages are Won't for now (CON11). English only; Twi is a possible future feature if a need appears. | Won't | ENGLISH, A14 (all survey patients chose English) | USSD, SMS |
 | UST06 | "Messages should sound like my clinic, not a machine." | Every SMS shall name the facility and use a personal tone. | Should | F8 | SMS |
 | UST07 | "A late text shouldn't cost me my turn." | The hold window shall count from when the SMS was sent, not when it was queued, and the board shall show "Text failed" so staff hold the place. | Must | ARRIVE, WORDS | Staff board, SMS |
 
@@ -158,25 +163,27 @@ Every target is a number we can test. The targets marked *proposed* are this dra
 | CON06 | The API contract is frozen at v0.2. A change needs a `decisions/` file and a version bump. | [Freeze decision](../../decisions/2026-11-24-freeze-the-api-contract-at-v0-2.md) |
 | CON07 | Stack and hosting: synchronous FastAPI and PostgreSQL 16, a separate outbox worker process, a React and TypeScript board, one always-on free VM. | [Stack](../../decisions/2026-11-24-backend-stack-sync-fastapi-and-postgres.md), OUTBOX, HOST |
 | CON08 | A USSD reply is at most 160 characters and must arrive within 10 s. | API `ussdCallback`, c4.md |
-| CON09 | Staff login is out of scope; the demo uses seeded staff tokens. | API `staffToken` |
+| CON09 | Staff log in with a role-based account. The demo seeds one account per role (for example nurse, records, administrator), not pre-made tokens. The API shape is the backend owner's choice (#8). | LOGIN |
 | CON10 | A clinic issues at most 999 ticket codes a day (900 from the cloud and 901–999 offline, from v0.2.1). | API, OFFLINE |
-| CON11 | Won't: WhatsApp, patient accounts, joining by SMS, lab and pharmacy stages, EMR or NHIS integration, payments. | SCOPE, API (no SMS join route) |
+| CON11 | Won't: WhatsApp, patient accounts, joining by SMS, lab and pharmacy stages, EMR or NHIS integration, payments, Twi messages (a possible future feature). | SCOPE, API (no SMS join route), ENGLISH |
 | CON12 | Health data is "special personal data" under Ghana's Data Protection Act, 2012 (Act 843). A real deployment needs the hospital registered with the Data Protection Commission. | PROP §9 |
+| CON13 | SMS is outbound only: the system sends notifications, and patients cannot join, check, cancel or reply by SMS. Patients use USSD, the web page or the desk instead. | JOSEPH, SCOPE, API (no inbound SMS route) |
+| CON14 | Accessibility: no participant had a visual impairment, so no story rests on one. The general WCAG 2.2 AA features (ACC03–ACC10: labels, contrast, text size, screen-reader-friendly markup) stay, because such users exist whether or not we met them. | JOSEPH, PROP §5 |
 
 ## Counts
 
 | Class | Must | Should | Could | Total |
 |---|---|---|---|---|
-| FR | 25 | 2 | 2 | 29 |
+| FR | 26 | 2 | 2 | 30 |
 | NFR | 10 | 9 | 0 | 19 |
 | ACC | 9 | 1 | 0 | 10 |
 | USE | 5 | 2 | 0 | 7 |
 | SEC | 10 | 2 | 0 | 12 |
-| UST | 5 | 2 | 0 | 7 |
-| **All** | **64** | **18** | **2** | **84** |
+| UST | 5 | 1 | 0 | 6 |
+| **All** | **65** | **17** | **2** | **84** |
 
-Plus 12 constraints (CON01–CON12).
+Plus 14 constraints (CON01–CON14). UST05 (Twi) is Won't and not counted.
 
 ## Open questions for Liza
 
-See the PR description and [traceability](traceability.md#open-questions). They list the requirements with weak evidence and the places where the sources disagree.
+See the PR description and [traceability](traceability.md#open-questions). Joseph answered several on 3 Dec; the rest list the requirements with weak evidence and the places where the sources disagree.

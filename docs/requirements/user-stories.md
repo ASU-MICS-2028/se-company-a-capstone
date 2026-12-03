@@ -16,8 +16,8 @@ Fourteen stories, one per need. Each has a MoSCoW priority, the requirement IDs 
 | US08 | Nurse | Hold, recall or mark missed a patient who isn't there | Must |
 | US09 | Nurse | Move an emergency or priority patient ahead, by fixed rules | Must |
 | US10 | Records staff | Keep the queue running offline | Must |
-| US11 | Nurse who uses a screen reader and keyboard | Run the board without a mouse or colour | Must |
-| US12 | Patient who reads Twi | Get messages in Twi | Should |
+| US11 | Staff member, any ability | Run the board without a mouse or colour | Must |
+| US12 | Patient, SMS | Get texts that name my clinic | Should |
 | US13 | Nurse | Tell patients the prescriber is away today | Should |
 | US14 | Administrator | See three numbers about today | Could |
 
@@ -29,10 +29,10 @@ Fourteen stories, one per need. Each has a MoSCoW priority, the requirement IDs 
 
 **Requirements:** FR01, FR06, FR07, FR08, UST01, USE03, NFR01, ACC01
 
-- **Given** I dial the clinic's code, **when** I pick English, "Join the queue" and "30-60 min", **then** the session ends with my code, my position and a time range such as "10:30-11:00".
+- **Given** I dial the clinic's code, **when** I pick "Join the queue" and "30-60 min", **then** the session ends with my code, my position and a time range such as "10:30-11:00".
 - **Given** I already have an active ticket, **when** I dial again, **then** I see that ticket and no second one is made.
 - **Given** the network repeats my last step, **when** the step arrives twice, **then** only one ticket exists.
-- **Given** any step, **when** the reply is measured, **then** it arrives within 2 s at the 95th percentile and never after 10 s.
+- **Given** any step, **when** the reply is measured, **then** it never arrives after 10 s. The 95th-percentile target is to be measured (TBD).
 - **Given** a desk ticket and a web ticket were issued before mine, **when** I look at my position, **then** I am behind both.
 
 ## US02. Check or cancel my ticket (Must)
@@ -143,26 +143,28 @@ Fourteen stories, one per need. Each has a MoSCoW priority, the requirement IDs 
 
 ## US11. Run the board without a mouse or colour (Must)
 
-**As a** nurse with low vision who uses a screen reader and the keyboard, **I want** every board action reachable by keyboard and every status in words, **so that** I can run the queue like my colleagues.
+**As a** member of staff, including anyone who uses the keyboard, a screen reader or large text, **I want** every board action reachable by keyboard and every status in words, **so that** anyone on duty can run the queue.
+
+No participant had a visual impairment, so this story rests on WCAG 2.2 AA and our accessibility goal, not on research.
 
 **Requirements:** ACC03, ACC04, ACC05, ACC06, ACC08, ACC09, ACC10, UST04
 
 - **Given** the board in a desktop browser, **when** I use only Tab, Enter and Escape, **then** I can filter, check in, call next, recall, move up and mark missed.
-- **Given** any ticket, **when** my screen reader reads it, **then** it says the code, status word and any warning ("Late", "Text failed").
+- **Given** any ticket, **when** a screen reader reads it, **then** it says the code, status word and any warning ("Late", "Text failed").
 - **Given** the move-up dialog, **when** I press Tab, **then** focus stays inside, and Escape returns it to the button that opened it.
-- **Given** an action is refused, **when** the error shows, **then** it says why, and my screen reader announces it.
+- **Given** an action is refused, **when** the error shows, **then** it says why, and a screen reader announces it.
 - **Given** 200% zoom, **when** I use the board, **then** nothing is cut off and text keeps 4.5:1 contrast.
 
-## US12. Get messages in Twi (Should)
+## US12. Get texts that name my clinic (Should)
 
-**As a** patient who reads Twi more easily than English, **I want** to choose Twi on the first screen, **so that** I understand the menu and the text.
+**As a** patient, **I want** every text to name my clinic in a personal tone, **so that** I trust it and know who sent it.
 
-**Requirements:** UST05, UST06
+**Requirements:** UST06
 
-- **Given** the first USSD screen, **when** I press 2, **then** every later screen and my SMS are in Twi.
-- **Given** any Twi screen, **when** it is checked in the sandbox, **then** it fits on the screen without being cut.
-- **Given** Twi templates are not built yet, **when** I choose Twi, **then** I get English, not an error.
+Messages are in English only. Twi (UST05) is a possible future feature, not part of this release.
+
 - **Given** any SMS, **when** I read it, **then** it names the clinic.
+- **Given** any SMS, **when** I reply to it, **then** nothing in the queue changes: SMS is outbound only (CON13).
 
 ## US13. Tell patients the prescriber is away today (Should)
 
