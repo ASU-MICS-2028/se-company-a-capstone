@@ -27,6 +27,8 @@ export interface BoardView {
   sentAfterOutage: number
   /** The last error that was not a lost connection (the API answered, but with an error). */
   loadError: string | null
+  /** The API said this staff login has run out (401 or 403). Taps wait on the laptop until staff sign in again. */
+  signedOut: boolean
 }
 
 /** What happened to one tap. */
@@ -35,13 +37,19 @@ export type Outcome = { kind: 'sent' } | { kind: 'saved' } | { kind: 'refused'; 
 /** The API is out of reach, or answered "try later": keep the action and send it later. */
 const isTemporary = (e: unknown) => !(e instanceof ApiError) || e.status >= 500 || e.status === 429
 
+/** The login ran out (401) or lost its rights (403). Not the action's fault: keep it, and everything after it. */
+const isSignedOut = (e: unknown) => e instanceof ApiError && (e.status === 401 || e.status === 403)
+
 const reasonOf = (e: unknown) =>
   e instanceof ApiError ? (e.problem.detail ?? e.problem.title) : e instanceof Error ? e.message : 'Unknown error.'
 
 export const FROM_YESTERDAY = 'From yesterday. Not sent, because that day’s queue closed at midnight.'
 
-/** Local calendar day, so yesterday's saved queue is never shown as today's. */
-const dayOf = (iso: string) => new Date(iso).toDateString()
+/**
+ * The service day, as the API counts it: Accra's calendar day, which is the UTC day (Ghana keeps
+ * UTC all year, contract v0.2.1). Not the laptop's own time zone, which may be set wrong.
+ */
+const dayOf = (iso: string) => new Date(iso).toISOString().slice(0, 10)
 
 export class BoardSync {
   private view: BoardView = {
@@ -54,6 +62,7 @@ export class BoardSync {
     offlineSince: null,
     sentAfterOutage: 0,
     loadError: null,
+    signedOut: false,
   }
   private listeners = new Set<(v: BoardView) => void>()
   private sending: Promise<void> | null = null
@@ -110,18 +119,28 @@ export class BoardSync {
   start(): Promise<void> {
     return (this.startPromise ??= (async () => {
       const saved = await this.store.load()
-      // Yesterday's queue closed at midnight (decision #75). The first time the board opens on a new
-      // day it clears yesterday's copy, and does not replay yesterday's unsent actions: each is listed
-      // once under "Couldn't apply after the outage", marked as from yesterday (decision #77, 1 Dec).
-      const today = dayOf(new Date(this.now()).toISOString())
-      const stale = saved.snapshot !== null && dayOf(saved.snapshot.savedAt) !== today
-      const old = saved.outbox.filter((c) => dayOf(c.occurredAt) !== today)
-      const snapshot = stale ? null : saved.snapshot
-      const outbox = saved.outbox.filter((c) => !old.includes(c))
-      const refusals = [...saved.refusals, ...old.map((command) => ({ command, reason: FROM_YESTERDAY }))]
-      this.set({ started: true, snapshot, outbox, refusals })
-      if (stale || old.length > 0) await this.store.save({ snapshot, outbox, refusals })
+      this.set({ started: true, ...saved })
+      await this.closeYesterday()
     })())
+  }
+
+  /**
+   * Yesterday's queue closed at midnight (decision #75). Once the day has changed, drop yesterday's
+   * copy, and do not replay yesterday's unsent actions: list each once under "Couldn't apply after
+   * the outage", marked as from yesterday (decision #77, 1 Dec). Checked when the board opens, before
+   * every send and before every refresh, so a page left open past midnight does it too.
+   */
+  private async closeYesterday() {
+    const today = dayOf(new Date(this.now()).toISOString())
+    const { snapshot, outbox, refusals } = this.view
+    const stale = snapshot !== null && dayOf(snapshot.savedAt) !== today
+    const old = outbox.filter((c) => dayOf(c.occurredAt) !== today)
+    if (!stale && old.length === 0) return
+    await this.commit({
+      snapshot: stale ? null : snapshot,
+      outbox: outbox.filter((c) => !old.includes(c)),
+      refusals: [...refusals, ...old.map((command) => ({ command, reason: FROM_YESTERDAY }))],
+    })
   }
 
   private goOffline() {
@@ -161,6 +180,7 @@ export class BoardSync {
   }
 
   private async sendAll() {
+    await this.closeYesterday()
     const wasOffline = !this.view.online
     let sent = 0
     while (this.view.outbox.length > 0) {
@@ -184,6 +204,13 @@ export class BoardSync {
         this.goOffline()
         return // keep it, and everything after it, for the next try
       }
+      if (error && isSignedOut(error)) {
+        // The API is there, but wants staff to sign in again. Refusing every saved tap now would lose
+        // them all for one expired login, so keep them in order until a send works again.
+        this.set({ signedOut: true })
+        return
+      }
+      if (this.view.signedOut) this.set({ signedOut: false })
       // Sent (or refused): it leaves the outbox. A sent action is now part of the saved queue too.
       this.sentCount++
       sent++
@@ -206,6 +233,7 @@ export class BoardSync {
     await this.start()
     await this.flush()
     if (this.view.outbox.length > 0) return // still out of reach
+    await this.closeYesterday()
 
     const mine = ++this.refreshesStarted
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -215,7 +243,8 @@ export class BoardSync {
         const [clinic, queue, fresh] = await Promise.all([
           this.api.getClinic(this.clinicId),
           this.api.getQueue(this.clinicId, ALL),
-          this.api.listEvents(this.clinicId, lastSeq),
+          // `pending`: taps still to send (contract v0.2.1). Above 0, the cloud holds "come now" texts.
+          this.api.listEvents(this.clinicId, lastSeq, this.view.outbox.length),
         ])
         // A newer refresh already answered, so this older answer is out of date.
         if (mine < this.newestApplied) return
@@ -226,7 +255,7 @@ export class BoardSync {
         const held = this.view.snapshot?.events ?? []
         const top = held.at(-1)?.seq ?? -Infinity
         const snapshot: Snapshot = { clinic, tickets: queue.tickets, events: [...held, ...fresh.filter((e) => e.seq > top)], savedAt: queue.generatedAt }
-        await this.commit({ snapshot, loadError: null })
+        await this.commit({ snapshot, loadError: null, signedOut: false })
         this.goOnline()
         return
       } catch (e) {
@@ -234,7 +263,7 @@ export class BoardSync {
         // Out of reach (or "try later"): the board is offline. If the API answered with a reason, keep
         // it, so a first load that fails can say why.
         if (isTemporary(e)) this.goOffline()
-        this.set({ loadError: e instanceof ApiError ? reasonOf(e) : null })
+        this.set({ loadError: e instanceof ApiError ? reasonOf(e) : null, ...(isSignedOut(e) ? { signedOut: true } : {}) })
         return
       }
     }
