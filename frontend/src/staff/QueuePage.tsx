@@ -37,7 +37,7 @@ type Action = WithoutKeyAndTime<Command>
 type Feedback = { text: string; urgent: boolean }
 
 export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }: Props) {
-  const { view, sync } = useBoard(api, refreshMs, store, now)
+  const { view, sync, tab } = useBoard(api, refreshMs, store, now)
   const state = useMemo(
     () =>
       view.snapshot
@@ -99,7 +99,8 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
         return false
       }
       const text = done()
-      setFeedback(outcome.kind === 'saved' ? { text: `${text} Saved on this laptop. It will be sent when the connection is back.`, urgent: false } : { text, urgent: false })
+      const later = sync.current.signedOut ? 'when you sign in again' : 'when the connection is back'
+      setFeedback(outcome.kind === 'saved' ? { text: `${text} Saved on this laptop. It will be sent ${later}.`, urgent: false } : { text, urgent: false })
       return true
     } finally {
       inFlight.current = false
@@ -146,6 +147,19 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
 
   const codeOf = (id: string) => all.find((t) => t.id === id)?.code
   const today = new Date(now())
+
+  if (tab === 'elsewhere')
+    return (
+      <StaffLayout>
+        <header className="staff-header">
+          <h1>Today’s queue</h1>
+        </header>
+        <div className="card notice" role="status">
+          <h2>The board is open in another tab</h2>
+          <p>Use that tab, so changes go out in the right order. If you close it, this tab takes over by itself.</p>
+        </div>
+      </StaffLayout>
+    )
 
   return (
     <StaffLayout>

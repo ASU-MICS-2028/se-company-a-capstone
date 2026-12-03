@@ -3,6 +3,7 @@ import { api as defaultApi, CLINIC_ID, type TwenApi } from '../api/client'
 import type { BoardStore } from '../offline/store'
 import { indexedDbStore } from '../offline/store'
 import { BoardSync, type BoardView } from '../offline/sync'
+import { firstTabState, holdBoard, type TabState } from '../offline/oneTab'
 
 /**
  * The staff board's data: the local copy, kept in step with the API (decision PR #77).
@@ -12,8 +13,12 @@ export function useBoard(api: TwenApi = defaultApi, refreshMs = 15_000, store?: 
   // One sync engine per page. A test passes its own store; the app uses IndexedDB.
   const sync = useMemo(() => new BoardSync(api, store ?? indexedDbStore(), CLINIC_ID, now), [api, store, now])
   const [view, setView] = useState<BoardView>(sync.current)
+  // Only one tab runs the board, so two outboxes never send at once.
+  const [tab, setTab] = useState<TabState>(firstTabState)
+  useEffect(() => holdBoard(setTab), [])
 
   useEffect(() => {
+    if (tab !== 'here') return
     setView(sync.current)
     const off = sync.subscribe(setView)
     void sync.refresh()
@@ -25,7 +30,7 @@ export function useBoard(api: TwenApi = defaultApi, refreshMs = 15_000, store?: 
       window.removeEventListener('online', back)
       if (id) clearInterval(id)
     }
-  }, [sync, refreshMs])
+  }, [sync, refreshMs, tab])
 
-  return { view, sync }
+  return { view, sync, tab }
 }

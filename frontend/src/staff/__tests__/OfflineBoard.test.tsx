@@ -2,7 +2,9 @@
 import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
+import type { TwenApi } from '../../api/client'
 import { createMockApi } from '../../api/mock'
+import { ApiError } from '../../api/types'
 import { failWhenOffline } from '../../offline/failWhenOffline'
 import { memoryStore } from '../../offline/store'
 import { QueuePage } from '../QueuePage'
@@ -30,6 +32,25 @@ const bar = () => screen.getAllByRole('status').find((el) => el.classList.contai
 const backOnline = () => act(async () => void window.dispatchEvent(new Event('online')))
 
 describe('offline staff board', () => {
+  it('when the login runs out, keeps the tap and asks staff to sign in again', async () => {
+    const server = createMockApi({ delayMs: 0, now })
+    const expired: TwenApi = {
+      ...server,
+      markArrived: () => Promise.reject(new ApiError({ type: 'about:blank', title: 'Unauthorized', status: 401, detail: 'Sign in again.' })),
+    }
+    const user = userEvent.setup()
+    render(
+      <MemoryRouter>
+        <QueuePage api={expired} store={memoryStore()} refreshMs={0} now={now} />
+      </MemoryRouter>,
+    )
+    await screen.findByRole('table')
+    await user.click(screen.getByRole('button', { name: 'Check in B-011' }))
+    expect(feedback()).toHaveTextContent('B-011 checked in. Saved on this laptop. It will be sent when you sign in again.')
+    expect(bar()).toHaveTextContent('Signed out. Sign in again to send 1 change. They are saved on this laptop.')
+    expect(screen.queryByRole('heading', { name: /Couldn’t apply/ })).not.toBeInTheDocument()
+  })
+
   it('keeps working offline, shows what is waiting, and sends it when the connection is back', async () => {
     const { user, net, server } = await setup()
     expect(bar()).toBeEmptyDOMElement()
