@@ -64,5 +64,6 @@ A reviewer can disagree with any one of these:
 ## Risks
 
 - **Shared addresses.** Mobile networks in Ghana put many phones behind one public address. If a busy clinic's patients share one, 60 joins an hour may block real patients. The fix is to raise `TWEN_WEB_JOINS_PER_ADDRESS_PER_HOUR`; the per-phone limit and the daily cap still hold.
+- **Retries in an outage use up tries.** A join that gets 503 still counts towards the limits, because they are checked before the database. Someone who tries 5 times while the database is down then waits up to an hour. Staff can still issue a desk ticket. If it happens in a trial, give the try back on a 503.
 - **Unverified numbers** ([decision](../decisions/2026-11-24-treat-web-phone-numbers-as-unverified.md)). Someone can join with another person's number, or fill the queue with fake tickets up to the daily cap. Staff can cancel them. If it happens, the next step is an SMS code before the ticket is issued.
 - **The status link is the key.** Anyone with the link sees the ticket's public fields until midnight. That is why the page shows only a masked phone.
