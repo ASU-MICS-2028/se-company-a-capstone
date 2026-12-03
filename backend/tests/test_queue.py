@@ -4,10 +4,12 @@ The state-table test runs every cell of the table in plans/50-tickets-queue-and-
 """
 
 import threading
+import traceback
 import uuid
 
 import pytest
 from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
 
 from app import queue
 from app.db import engine
@@ -510,3 +512,34 @@ def test_a_database_error_never_logs_the_phone(board, caplog):
     assert response.status_code == 500
     assert "ticket_counters_last_number_check" in caplog.text  # the error is logged, with its traceback
     assert "+233209998877" not in caplog.text
+
+
+def test_a_row_the_database_refuses_never_shows_its_phone(board, caplog, monkeypatch):
+    """PostgreSQL lists the whole refused row in its message. Nothing that prints the error may show it: not our log,
+    and not uvicorn, which prints every unhandled error itself (the error reaches it, as it reaches this client)."""
+    def bad_insert(conn, *args):
+        conn.execute(text("insert into tickets (clinic_id, number, channel, status, phone, language) "
+                          "values ('demo-opd', 500, 'web', 'waiting', :p, 'en')"), {"p": PHONE})
+
+    monkeypatch.setattr("app.queue.create_desk_ticket", bad_insert)
+    with pytest.raises(IntegrityError) as caught:
+        board.desk()
+    printed = "".join(traceback.format_exception(caught.value)) + caplog.text
+    assert PHONE not in printed
+    assert "23514" in printed and "tickets_check" in printed  # what broke is still named
+
+
+def test_the_midnight_close_is_stamped_with_the_end_of_the_tickets_own_day(board):
+    """Not with the moment someone first opened the app, which would add hours to every time the paper measures."""
+    ticket = board.desk().json()["id"]
+    back_a_day(ticket)
+    back_a_day(ticket)  # left open two days ago
+    board.queue()
+    with engine.begin() as conn:
+        closed, midnight, day = conn.execute(text("""
+            select closed_at, (service_day + 1)::timestamp at time zone 'Africa/Accra',
+                   (now() at time zone 'Africa/Accra')::date - service_day
+            from tickets where id = :id"""), {"id": ticket}).one()
+    assert (closed, day) == (midnight, 2)
+    event = board.events()[-1]
+    assert event["data"]["reason"] == "end_of_day" and event["at"] > queue.iso(closed)  # `at` stays the server's time

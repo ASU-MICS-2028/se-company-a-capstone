@@ -50,6 +50,10 @@ python -m app.seed demo-opd "Demo District Hospital OPD" B staff-demo
 It prints a token once (the database keeps only its SHA-256). Send it as `Authorization: Bearer <token>`.
 Never commit a token or paste it into an issue.
 
+`compose.yaml` sets `log_error_verbosity=terse`, so PostgreSQL's own log never lists a refused row (and its phone
+number). Set the same on a hosted database. If your container is older than this setting, run `docker compose up -d`
+once to recreate it.
+
 `pytest` empties these tables before each test, so after a test run the seeded clinic and token are gone: seed again,
 or give the board its own database by pointing `DATABASE_URL` at another database name.
 Stop the database (`docker compose stop`) and it answers 503 with `{"status":"ok","database":"down"}`.
