@@ -24,7 +24,7 @@ The last column lists open PRs that say they close or are part of the issue. It 
 | #12 | Availability and reliability calculations | Joseph Etse | M3 Final and ASERC | |
 | #13 | ACM paper: template, outline and related work | Micheal Boadi | M3 Final and ASERC | #79 |
 | #14 | Ethics, social impact and AI use declaration | Kobina Opei Jr. | M3 Final and ASERC | |
-| #15 | Scrum records: sprint backlogs, burndown charts and retrospectives | Joseph Etse | M3 Final and ASERC | this PR |
+| #15 | Scrum records: sprint backlogs, burndown charts and retrospectives | Joseph Etse | M3 Final and ASERC | #87 |
 | #16 | ASERC talk and live demo | Micheal Boadi | M3 Final and ASERC | |
 | #18 | Integration: wire frontend, backend and intelligent component end to end | Kobina Opei Jr. | M2 Core demo | |
 | #29 | User research: survey, interviews, observation and competitor review | Liza Aikins | M2 Core demo | |

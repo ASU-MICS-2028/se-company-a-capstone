@@ -36,7 +36,7 @@ Points use the same Fibonacci scale as Sprint 2: 1 is a few hours and 8 is most 
 | 19 | Paper: proposed research question and checked references | #13 | Joseph, from Micheal's literature search | 2 | PR #79 merged | PR #79 open |
 | 20 | Test plan mapped to the requirements | #11 | Joseph | 5 | Test plan merged | Not started; needs #5 |
 | 21 | Availability and reliability calculations | #12 | Joseph | 5 | Calculations merged | Not started |
-| 22 | Scrum records: Sprint 2 review and retro, this backlog, burndowns, board export | #15 | Joseph | 2 | This PR merged | This PR |
+| 22 | Scrum records: Sprint 2 review and retro, this backlog, burndowns, board export | #15 | Joseph | 2 | PR #87 merged | Draft PR #87 |
 
 **Committed total: 83 points.** Sprint 2's velocity was 21 ([review](sprint-2-review-and-retro.md)). That makes this commitment about four times what the team delivered last sprint, and Eric holds 39 of the 83 points. Expect items to move to Sprint 4. If the team keeps the commitment, the order above is not the priority order: the PO should rank the items that the 10 Dec demo needs (1–8, 12–15) first.
 
