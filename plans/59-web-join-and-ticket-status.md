@@ -37,8 +37,8 @@ The two public endpoints that contract v0.2 adds for the patient web page (#58),
 | `app/limits.py` (new) | A small fixed-window counter, kept in memory, and the three limits. |
 | `app/queue.py` | The desk ticket insert became `issue_ticket()`, shared by desk and web. New: `create_web_ticket()`, `web_ticket()`, `public_json()`, the daily cap. |
 | `app/staff_api.py` | `write()` takes a scope (the staff id, or `web`) and a clinic id instead of the staff user, and never stores a 429. |
-| `app/main.py` | Adds the web router, and sends an error's headers (`Retry-After`) with it. |
-| `tests/test_web.py` (new) | 18 tests. |
+| `app/main.py` | Adds the web router, sends an error's headers (`Retry-After`) with it, and answers 503 while the database is down. |
+| `tests/test_web.py` (new) | 21 tests. |
 
 ## Choices made where the contract is silent
 
@@ -55,10 +55,11 @@ A reviewer can disagree with any one of these:
 
 ## How it was checked
 
-- `pytest -q`: 124 passed (106 before, 18 new).
+- `pytest -q`: 129 passed (108 before, 21 new).
 - The real 201 and 200 bodies, and the 404, 409, 422 and 429 problems, were checked against the contract's `PublicTicket` and `Problem` schemas with `jsonschema`.
 - Four guards were broken on purpose, one at a time, and each made a test fail: storing a 429 under its key, returning the full ticket instead of the public fields, giving desk tickets a public page, and naming the held ticket in the web 409.
 - Two joins for one phone at the same moment give one 201 and one 409, never a 500.
+- **503 (added 3 Dec).** With the database stopped, the API answered 500; the availability test found it (#88). It now answers 503 for any route that needs the database. On a live server with a throwaway database: stopped, 503; started again, the same key gave 201, and a second send gave the same ticket. A cancelled query is still a 500, because the database is up. The contract line is in #80.
 
 ## Risks
 
