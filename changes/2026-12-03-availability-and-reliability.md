@@ -33,8 +33,8 @@ Issue #12 and the brief's quality-engineering theme ask for availability and rel
 
 | Part of the change | Tool | What the AI did | What a person checked or changed |
 |---|---|---|---|
-| Calculation, script and doc | Claude Code | Wrote `availability.py` and the doc. Pulled Africa's Talking's monthly uptime from its status page, and the DigitalOcean and Oracle SLA terms, by web search. Picked the assumed MTBF and MTTR values and marked each one as assumed. | Waiting for Joseph: what did you check? |
-| Load test and restart timing | Claude Code | Wrote `locustfile.py`. Ran it against PR #81's backend on a laptop with PostgreSQL 16, timed five API and five database restarts, and found that a join answers 500 while the database is down | Waiting for Joseph: what did you check? |
+| Calculation, script and doc | Claude Code | Wrote `availability.py` and the doc. Pulled Africa's Talking's monthly uptime from its status page, and the DigitalOcean and Oracle SLA terms, by web search. Picked the assumed MTBF and MTTR values and marked each one as assumed. | Joseph skimmed the draft; the changes on 3 Dec follow his answers |
+| Load test and restart timing | Claude Code | Wrote `locustfile.py`. Ran it against PR #81's backend on a laptop with PostgreSQL 16, timed five API and five database restarts, and found that a join answers 500 while the database is down | Joseph skimmed the draft; the changes on 3 Dec follow his answers |
 
 ## How to check it
 
