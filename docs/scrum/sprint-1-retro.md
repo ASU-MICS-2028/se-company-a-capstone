@@ -1,8 +1,8 @@
 # Sprint 1 retrospective (16–22 Nov 2026)
 
 **Facilitator:** Joseph Etse (Scrum Master)
-**Date held:** <fill in>
-**Present:** <fill in>
+**Date held:** unknown — Joseph to fill. No retro meeting is recorded in the repo. The next team meeting on record is the Sprint 2 kick-off on 23 Nov ([notes](2026-11-23-team-meeting-1.md)), and its notes don't mention a retro.
+**Present:** unknown — Joseph to fill
 
 ## What Sprint 1 delivered (from the repo)
 
@@ -21,7 +21,7 @@
 - 12 PRs were merged, all of them opened by one person.
 - No engineering issue (#7–#11) has a merged PR yet.
 - The #29 research isn't in the repo yet: no survey results or interview notes.
-- No Sprint 1 backlog or burndown was recorded, so there's no velocity to plan from.
+- No Sprint 1 backlog or burndown was recorded, so there's no velocity to plan from. A burndown rebuilt later from merge dates, counting items rather than points, is in [burndown/sprint-1.svg](burndown/sprint-1.svg): six PRs merged, all on 18 Nov.
 
 These are facts to discuss, not blame. The point is to find out why and fix the process.
 
@@ -31,15 +31,15 @@ Run this round by round. Each person gives one sticky note per column, then the 
 
 ### What went well
 
--
+- unknown — Joseph to fill
 
 ### What didn't go well
 
--
+- unknown — Joseph to fill
 
 ### What puzzled us
 
--
+- unknown — Joseph to fill
 
 ## Prompts if the room goes quiet
 
@@ -56,4 +56,6 @@ Give each action an owner. No more than three.
 |---|---|---|
 | Everyone opens at least one PR by Wed 25 Nov. Pair with Joseph if Git is the blocker. | each member | Wed stand-up |
 | Record the backlog at planning and update the burndown every evening | Joseph | Daily |
-| <from the vote> | | |
+| unknown — Joseph to fill (from the vote) | | |
+
+The outcome of these actions is checked in the [Sprint 2 review](sprint-2-review-and-retro.md#sprint-1-actions-checked).
