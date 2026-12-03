@@ -306,13 +306,13 @@ describe('the copy on the laptop', () => {
     expect(s.sync.current.snapshot?.savedAt.slice(0, 10)).toBe('2026-12-01') // today's queue, fetched fresh
   })
 
-  it('tells the API how many taps are still to send when it polls for events', async () => {
+  it('on the front desk’s laptop only, tells the API how many taps are still to send when it polls', async () => {
     const s = setup()
     const asked: (number | undefined)[] = []
     const api: TwenApi = { ...s.api, listEvents: (id, after, pending) => (asked.push(pending), s.api.listEvents(id, after, pending)) }
-    const sync = new BoardSync(api, memoryStore(), 'demo-opd', now)
-    await sync.refresh()
-    expect(asked).toEqual([0])
+    await new BoardSync(api, memoryStore(), 'demo-opd', now, () => true).refresh()
+    await new BoardSync(api, memoryStore(), 'demo-opd', now).refresh() // any other laptop
+    expect(asked).toEqual([0, undefined])
   })
 
   it('works with the browser’s real storage (IndexedDB)', async () => {

@@ -495,3 +495,26 @@ small.muted,
   align-items: center;
   justify-content: space-between;
 }
+
+/* "This laptop": the front-desk switch, at the foot of the board. */
+.device {
+  margin-top: 16px;
+}
+.device h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.device .check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600;
+  min-height: 44px;
+}
+.device .check input {
+  width: 20px;
+  height: 20px;
+}
+.device p {
+  margin: 4px 0 0;
+}

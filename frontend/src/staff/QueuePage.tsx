@@ -5,6 +5,7 @@ import { formatDay, formatRange, formatTime } from '../lib/format'
 import { describeCommand, nextToCall, type Command } from '../offline/commands'
 import type { BoardStore } from '../offline/store'
 import { describeEvent, rowActions } from './actions'
+import { FrontDeskSwitch } from './FrontDeskSwitch'
 import { MoveUpDialog } from './MoveUpDialog'
 import { OfflineBar, Refusals } from './OfflineBar'
 import { boardOrder, CHANNEL_LABEL, STATUS_FILTERS, STATUS_LABEL, ticketNote } from './status'
@@ -325,6 +326,7 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
       )}
 
       {moving && <MoveUpDialog ticket={moving} lineLength={lineLength} busy={busy !== null} onSubmit={(i) => void submitMove(i)} onClose={closeMove} />}
+      <FrontDeskSwitch />
     </StaffLayout>
   )
 }
