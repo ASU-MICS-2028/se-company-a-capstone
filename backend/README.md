@@ -4,9 +4,9 @@ The Twɛn API, built to the contract in [`docs/architecture/openapi.yaml`](../do
 The stack is the one proposed in PR #57 (not yet agreed by the team): Python 3.12, FastAPI with synchronous
 endpoints, SQLAlchemy 2 with the psycopg 3 driver, Alembic migrations and PostgreSQL 16.
 
-It serves `GET /health` and the staff board's endpoints from #50: the clinic and its settings, desk tickets, the
-queue, call-next, the ticket moves (arrived, seen, no-show, recall, cancel, override) and the event log. The web join
-(#59), USSD (#53), the SMS outbox (#52), service status (#54) and predicted waits (#51) come next, so `smsStatus`,
+It serves `GET /health`, the staff board's endpoints from #50 (the clinic and its settings, desk tickets, the
+queue, call-next, the ticket moves (arrived, seen, no-show, recall, cancel, override) and the event log), and the
+patient web page's join and status endpoints from #59. USSD (#53), the SMS outbox (#52), service status (#54) and predicted waits (#51) come next, so `smsStatus`,
 `holdUntil`, `predictedWait` and `Clinic.status` are null for now. What each move is allowed to do, cell by cell, is in
 [`plans/50-tickets-queue-and-the-state-machine.md`](../plans/50-tickets-queue-and-the-state-machine.md).
 
@@ -16,12 +16,14 @@ queue, call-next, the ticket moves (arrived, seen, no-show, recall, cancel, over
 |---|---|
 | `app/main.py` | The app: `/health`, and the error handlers that answer in `application/problem+json`. |
 | `app/staff_api.py` | The staff routes: the token check, `Idempotency-Key`, and turning answers into responses. Each route matches an operation in the contract. |
+| `app/web_api.py` | The patient web page's routes: join with no login, and the ticket's status link. Rate-limited. |
+| `app/limits.py` | The in-memory rate limits for the web routes. |
 | `app/queue.py` | The queue rules and every query, as plain SQL from the data model. |
 | `app/seed.py` | Makes a clinic and a staff user, and prints the staff token once. |
 | `app/db.py` | The one database engine, built from `DATABASE_URL`. The API and Alembic both use it. |
 | `migrations/` | Alembic. `0001` is an empty baseline; `0002` adds the queue tables, copied from `docs/architecture/data-model.md`. |
 | `alembic.ini` | Alembic settings. It has no database URL: that comes from `DATABASE_URL`. |
-| `tests/` | pytest: `/health`, the contract-drift check, the migrations, and the queue (`test_queue.py`, one test per cell of the state table). |
+| `tests/` | pytest: `/health`, the contract-drift check, the migrations, the queue (`test_queue.py`, one test per cell of the state table) and the web routes (`test_web.py`). |
 | `compose.yaml` | A local PostgreSQL 16 with the same user, password and database as CI. |
 | `requirements.txt` | Pinned dependencies. CI installs this file plus ruff and pytest, nothing else. |
 | `pytest.ini`, `ruff.toml` | Make plain `pytest -q` (in `backend/`) and `ruff check backend` (from the repo root) work as in CI. |
@@ -77,6 +79,29 @@ From the repo root, the way CI runs it:
 ```bash
 ruff check backend
 ```
+
+## Web limits
+
+The two web routes have no login, so they are rate-limited. Each limit is an environment variable; the defaults are:
+
+| Variable | Default | What it counts |
+|---|---|---|
+| `TWEN_WEB_JOINS_PER_ADDRESS_PER_HOUR` | 60 | Joins from one client address |
+| `TWEN_WEB_JOINS_PER_PHONE_PER_HOUR` | 5 | Joins for one phone number |
+| `TWEN_WEB_READS_PER_ADDRESS_PER_MINUTE` | 120 | Status reads from one client address |
+| `TWEN_WEB_TICKETS_PER_DAY` | 300 | Web tickets per clinic per day (USSD and desk still work past it) |
+
+Over a limit, the answer is 429 with `Retry-After` in seconds. The counts are kept in memory, so they reset when the
+API restarts, and they assume one API process. Choices and risks are in
+[`plans/59-web-join-and-ticket-status.md`](../plans/59-web-join-and-ticket-status.md).
+
+### Behind a tunnel or proxy
+
+The address limits use the client address uvicorn reports. Behind a tunnel (ngrok, cloudflared) or a proxy (Caddy),
+every request comes from the proxy, so uvicorn must read the real address from `X-Forwarded-For`. It does that by
+default, but only for a proxy on the same machine (`127.0.0.1` or `::1`, checked on uvicorn 0.54), which suits a tunnel run on the laptop. For a proxy
+elsewhere, name its address: `uvicorn app.main:app --forwarded-allow-ips=<proxy address>`. Never use `*` on a server
+that the internet can reach directly, or anyone can send a false address and dodge the limits.
 
 ## The database URL
 
