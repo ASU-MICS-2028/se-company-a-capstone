@@ -6,8 +6,9 @@ endpoints, SQLAlchemy 2 with the psycopg 3 driver, Alembic migrations and Postgr
 
 It serves `GET /health`, the staff board's endpoints from #50 (the clinic and its settings, desk tickets, the
 queue, call-next, the ticket moves (arrived, seen, no-show, recall, cancel, override) and the event log), and the
-patient web page's join and status endpoints from #59. USSD (#53), the SMS outbox (#52), service status (#54) and predicted waits (#51) come next, so `smsStatus`,
-`holdUntil`, `predictedWait` and `Clinic.status` are null for now. What each move is allowed to do, cell by cell, is in
+patient web page's join and status endpoints from #59, with a predicted wait on every ticket in line (#51). USSD
+(#53), the SMS outbox (#52) and service status (#54) come next, so `smsStatus`, `holdUntil` and `Clinic.status` are
+null for now. What each move is allowed to do, cell by cell, is in
 [`plans/50-tickets-queue-and-the-state-machine.md`](../plans/50-tickets-queue-and-the-state-machine.md).
 
 ## What each file does
@@ -17,13 +18,14 @@ patient web page's join and status endpoints from #59. USSD (#53), the SMS outbo
 | `app/main.py` | The app: `/health`, and the error handlers that answer in `application/problem+json`. |
 | `app/staff_api.py` | The staff routes: the token check, `Idempotency-Key`, and turning answers into responses. Each route matches an operation in the contract. |
 | `app/web_api.py` | The patient web page's routes: join with no login, and the ticket's status link. Rate-limited. |
+| `app/predictor.py` | The predictor port and its adapters (naive, M/M/c, and a stub for the learned model), with the fallback to naive. |
 | `app/limits.py` | The in-memory rate limits for the web routes. |
 | `app/queue.py` | The queue rules and every query, as plain SQL from the data model. |
 | `app/seed.py` | Makes a clinic and a staff user, and prints the staff token once. |
 | `app/db.py` | The one database engine, built from `DATABASE_URL`. The API and Alembic both use it. |
 | `migrations/` | Alembic. `0001` is an empty baseline; `0002` adds the queue tables, copied from `docs/architecture/data-model.md`. |
 | `alembic.ini` | Alembic settings. It has no database URL: that comes from `DATABASE_URL`. |
-| `tests/` | pytest: `/health`, the contract-drift check, the migrations, the queue (`test_queue.py`, one test per cell of the state table) and the web routes (`test_web.py`). |
+| `tests/` | pytest: `/health`, the contract-drift check, the migrations, the queue (`test_queue.py`, one test per cell of the state table) the web routes (`test_web.py`) and the predicted waits (`test_predictor.py`). |
 | `compose.yaml` | A local PostgreSQL 16 with the same user, password and database as CI. |
 | `requirements.txt` | Pinned dependencies. CI installs this file plus ruff and pytest, nothing else. |
 | `pytest.ini`, `ruff.toml` | Make plain `pytest -q` (in `backend/`) and `ruff check backend` (from the repo root) work as in CI. |
@@ -79,6 +81,14 @@ From the repo root, the way CI runs it:
 ```bash
 ruff check backend
 ```
+
+## Predicted waits
+
+Every ticket in line carries `predictedWait`, a range in minutes and the `method` that made it. `PREDICTOR` picks the
+adapter: `naive` (the default), `mmc`, or `gbm` (a stub until Henry's model ships, so naive answers). If the adapter
+fails, naive answers and the log says why. Before the day's first consultation ends, the mean service time is
+`TWEN_DEFAULT_SERVICE_MINUTES` (17.5). The rules and the checks are in
+[`plans/51-predictor-port-naive-and-mmc.md`](../plans/51-predictor-port-naive-and-mmc.md).
 
 ## Web limits
 
