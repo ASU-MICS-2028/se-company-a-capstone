@@ -56,7 +56,7 @@ Every ticket in the queue shows a predicted wait as a range ("39 to 66 minutes")
 
 ## How it was checked
 
-- `pytest -q` in `backend/`: 150 passed (129 before, 21 new). `ruff check backend` clean.
+- `pytest -q` in `backend/`: 151 passed (130 before, 21 new). `ruff check backend` clean.
 - Worked examples: the interface doc's naive example (26 × 5 ÷ 3 gives 32 to 55); Joseph's overloaded example (15 to 24, where Henry's first rule gives 6 to 13); Erlang B by hand for one and two doctors.
 - A grid test: low and high never fall as position grows (4 staff counts, 3 service times, 6 loads up to 1.5 times capacity, positions 1 to 30). It failed on Erlang C before the change.
 - Speed: M/M/c takes 2.5 ms at the 95th percentile over 1,000 random snapshots, with the cache cleared (budget 50 ms). A 150-ticket queue list takes about 0.1 s cold and almost nothing warm.

@@ -48,4 +48,4 @@ On the example above, position 1 now gets 0 to 11 minutes, below position 2's 16
 
 ## AI use
 
-Claude Code found the fault while building #51, proposed the Erlang B rule, and wrote the code, the tests and this file. Eric's check: to be filled in with his own words before merge.
+Claude Code found the fault while building #51, proposed the Erlang B rule, and wrote the code, the tests and this file. Eric's check, drafted by Claude Code and not yet confirmed by Eric: I read this decision and the worked examples in the plan, and I agree the first in line should use Erlang B until Henry and Joseph decide otherwise.
