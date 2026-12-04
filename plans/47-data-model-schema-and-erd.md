@@ -21,7 +21,7 @@ Design the PostgreSQL tables behind API contract v0.2, with the rules the databa
 - [x] Tables for clinic, ticket, event (append-only, `seq` per clinic), outbox and staff user, plus whatever idempotency needs.
 - [x] Keys, constraints and indexes stated, including the daily ticket counter per clinic and a unique idempotency key.
 - [x] An ERD in `docs/architecture/`, kept as editable source (Mermaid, in `data-model.md`).
-- [ ] Matches contract v0.2 field for field. The field map in `data-model.md` matches v0.2 as it stood in PR #55 on 27 Nov. #55 merged on 29 Nov; tick this once the freeze decision is accepted and the map is rechecked.
+- [ ] Matches contract v0.2 field for field. The field map in `data-model.md` matches v0.2 as it stood in PR #55 on 27 Nov. #55 merged on 30 Nov. **Rechecked on 4 Dec** against `main`: every field of every schema the contract returns has a row here, and every list of allowed values (ticket status, channel, travel band, language, SMS status, event type, actor) matches the table checks. Tick this once the freeze decision is accepted: it needs Henry's approval of the v0.2 contract, and so far only Joseph and Kobina approved #55.
 
 ## Inputs and outputs
 
