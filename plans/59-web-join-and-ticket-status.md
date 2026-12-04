@@ -45,7 +45,7 @@ The two public endpoints that contract v0.2 adds for the patient web page (#58),
 A reviewer can disagree with any one of these:
 
 1. **The limits**, all set by environment variables (README, "Web limits"): 60 joins an hour per client address, 5 joins an hour per phone number, 120 status reads a minute per address, and 300 web tickets a day per clinic.
-2. **Rate limits run before the key is claimed.** A limited request never touches the database, so its key stays free for the retry after the wait. A try that fails because of the database is given back, so a patient tapping through an outage isn't locked out for an hour.
+2. **Rate limits run before the key is claimed.** A limited request never touches the database, so its key stays free for the retry after the wait. A try that fails because of the database is given back, so a patient tapping through an outage isn't locked out for an hour. A status read is not given back: at 120 a minute it can't lock a page out. A retry with the same key still counts, so the page (#10) should retry fewer times than the phone limit (Joseph's review of #81).
 3. **A 429 is never stored under a key.** The daily cap is checked inside the transaction; its 429 rolls back the key's claim too. Otherwise the retry after midnight would replay "too many requests".
 4. **The counts live in the process's memory.** That holds for one API process, which is what the demo runs. Several processes would each count on their own; then the counts move into PostgreSQL.
 5. **The phone limit counts a SHA-256 of the number,** so the counter never holds phone numbers.

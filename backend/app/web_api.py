@@ -49,6 +49,7 @@ def join_from_web(clinicId: ClinicId, body: WebTicketInput, request: Request,
 
 @router.get("/web-tickets/{ticketId}", operation_id="getWebTicket")
 def get_web_ticket(ticketId: TicketId, request: Request):
+    # ponytail: a read lost to an outage isn't given back. At 120 a minute that can't lock a page out.
     limited(limits.READS_PER_ADDRESS, address(request))
     with engine.begin() as conn:
         return queue.web_ticket(conn, ticketId)
