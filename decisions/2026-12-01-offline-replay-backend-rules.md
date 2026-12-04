@@ -39,8 +39,9 @@ The version is 0.2.1, not 0.3.0: the frontend's contract test runs only for 0.2.
 - The backend build (#76) adds a migration: `ticket_counters` capped at 900, the board presence table, `texts_held` and `texts_resumed` in the events type check, and the conflict body on every 409 from a move. The data model (#62) gets the same in the same pull request.
 - Until #76 is built, the backend's 409s carry no ticket and the new fields are absent. The board keeps replaying against the mock, which follows these rules, except that its `day-closed` answer doesn't carry the ticket yet.
 - Only the front desk board may issue tickets offline (Kobina's point 5). Giving each device its own block is left for later.
+- The quiet-for-two-minutes rule watches the front desk's laptop alone. If it is closed or asleep, texts are held for the whole clinic, even while another laptop calls patients online. That is the right trade, because the cloud can't tell asleep from offline, but staff must keep that laptop open while the clinic runs (Joseph's review of #80). If no laptop is set as the front desk's board, texts are never held.
 - A long hold stalls patients at home. The events give each hold's start and end, so the paper can report how many and how long.
-- A single tap that keeps failing keeps `pending` above 0, so texts stay held until it goes through. We set no time limit: after one, the cloud would text from a queue it knows is out of date. `textsHeldSince` lets the board show staff that texts are on hold.
+- A single tap that keeps failing keeps `pending` above 0, so texts stay held until it goes through. We set no time limit: after one, the cloud would text from a queue it knows is out of date. So a long hold must be visible: every board shows when texts went on hold, from `textsHeldSince` (Kobina's board, a later step). Only a tap that keeps failing with a 5xx, no network, or a 401 or 403 keeps `pending` up; any other refusal moves the tap to the board's list of taps it couldn't apply (Joseph's review of #80).
 
 ## AI use
 

@@ -19,7 +19,7 @@ info:
     - A phone number has at most one active ticket (`waiting`, `notified`, `arrived` or `called`) per clinic, whichever channel issued it. So the USSD menu's "Check my ticket" also finds a web or desk ticket.
     - Every state change appends an event to the clinic's event log. The board polls `GET /clinics/{clinicId}/events?after=`.
     - Errors use `application/problem+json` (RFC 9457).
-    - While the database can't be reached, a request that needs it answers 503. A retry is safe: a write repeated with the same `Idempotency-Key` happens once.
+    - While the database can't be reached, a request that needs it answers 503 in `application/problem+json`. A retry is safe: a write repeated with the same `Idempotency-Key` happens once.
     - Staff endpoints need a bearer token with the `staff` role. The USSD and SMS callbacks are authenticated by a shared secret in the URL path, configured with the gateway.
     - The two patient web endpoints (tag `patient`) need no login. They are rate-limited, with the numbers set in backend configuration (#59) rather than in this contract, so tuning them is not a contract change. Over a limit they answer 429 with `Retry-After`:
       - `joinFromWeb` counts per client IP address and per phone number, and has a daily cap on web tickets per clinic. Once the cap is reached it answers 429 until midnight clinic time. USSD and desk tickets still work.
@@ -47,10 +47,12 @@ info:
     - **Refused replays.** A move the state table refuses answers 409 with type `urn:twen:problem:ticket-conflict`. A
       move from a day that has closed answers 409 with type `urn:twen:problem:day-closed`. Both carry the ticket as it
       is now, so the board can list it for staff.
-    - **Holding texts.** The board reports how many taps it still has to send, with `pending` on its events poll. If
-      the board was seen today and then goes quiet for two minutes, or reports `pending` above 0, the cloud sends no
-      new "come now" texts: it no longer knows who has been called. Held messages stay `queued`. Texts start again on
-      the first poll with `pending=0`. Each hold appends `texts_held` and `texts_resumed` events.
+    - **Holding texts.** The front desk's board reports how many taps it still has to send, with `pending` on its
+      events poll. If the front desk's board was seen today and then goes quiet for two minutes, or reports `pending`
+      above 0, the cloud sends no new "come now" texts: it no longer knows who has been called. Held messages stay
+      `queued`. Texts start again on the first poll with `pending=0`. Each hold appends `texts_held` and
+      `texts_resumed` events. If no board is set as the front desk's, texts are never held. If the front desk's laptop
+      is closed or asleep, texts are held for the whole clinic, even while other boards call patients online.
 
     **Items marked `x-scope: should`** are designed now so the contract doesn't change later. They are built only if time allows.
 servers:
