@@ -15,7 +15,7 @@ ai_used: yes
 - **Every ticket in the queue now carries a predicted wait** as a range, such as 39 to 66 minutes, and the method that made it. It shows on the staff board, the ticket and the patient's web page.
 - **The predictor port** from the [predictor interface](../docs/architecture/predictor-interface.md) (#46), with three adapters: naive (the default), M/M/c, and a stub for Henry's learned model (#9).
 - **A fallback:** if an adapter fails or gives a bad range, the naive rule answers and the reason is logged.
-- **The M/M/c rule** counts everyone ahead, and uses Erlang B for the first in line ([decision](../decisions/2026-12-01-mmc-adapter-counts-everyone-ahead.md)). Henry's rule with Joseph's two fixes gave first-in-line patients waits of up to about three hours in a quiet clinic.
+- **The M/M/c rule** counts everyone ahead, and uses Erlang B for the first in line ([decision](../decisions/2026-12-01-mmc-adapter-counts-everyone-ahead.md)). With Henry's rule and Joseph's two fixes, the first in line was told 21 to 176 minutes in one example (one doctor, 17.5-minute consultations, 3 arrivals an hour).
 
 ## Why
 
