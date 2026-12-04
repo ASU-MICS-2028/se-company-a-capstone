@@ -20,7 +20,7 @@ ai_used: yes
   - twelve open questions, each with a proposed answer or a decision
 - **`docs/architecture/data-model-check.sh`** (new) loads the doc's SQL into PostgreSQL 16 and runs 40 checks, including two-session races.
 - A decision: each clinic's events take their `seq` from a counter row, so a higher seq never commits before a lower one.
-- A learning about `call-next`. `SKIP LOCKED` removes the wait, and a plain lock already prevents calling a patient twice. The lock should be `FOR NO KEY UPDATE`: `FOR UPDATE` skipped a ticket only because an event about it was being saved. PR #57 says `FOR UPDATE SKIP LOCKED`, so this refines its wording without changing the choice.
+- A learning about `call-next`: a plain lock already prevents calling a patient twice, and `SKIP LOCKED` can skip a patient. Its first advice (`FOR NO KEY UPDATE SKIP LOCKED`) was replaced on 1 Dec by the clinic-first decision below.
 - The plan for #47.
 - **After Joseph's review (1 Dec):** the lock order now takes the clinic row first, and `call-next` waits instead of using `skip locked` ([decision](../decisions/2026-12-01-every-write-locks-the-clinic-first.md), moved here from #70 on 3 Dec because this PR merges first). The check script's call-next races were rewritten to match, with their timing given slack so a slow container doesn't fail them (still 40 checks). Open question 1 is answered by #75; new questions on the offline merge (11) and on erasing an override note (12); 7 days proposed for phone retention (8). Stale pointers to #49 and to the contract being under review are fixed. #62 merges before #70.
 
@@ -32,17 +32,20 @@ ai_used: yes
 
 | Person | Part |
 |---|---|
-| Eric Sunu | Owner. Set the stack and outbox rules this builds on (PR #57). Final check of the tables, the decision and the open questions: not yet done |
+| Eric Sunu | Owner. Set the stack and outbox rules this builds on (PR #57). Final check of the tables, the decisions and the open questions: drafted by Claude Code, not yet confirmed by Eric (see the AI use table) |
 
 ## AI use
 
 | Part of the change | Tool | What the AI did | What a person checked or changed |
 |---|---|---|---|
-| Tables, indexes and constraints | Claude Code | Designed all eight tables from the contract and the proposed decisions. Chose: text with checks instead of enum types, the calling-order key with halfway overrides, a generated `service_day`, codes and `smsStatus` derived instead of stored, the token hash, the append-only trigger, scoped idempotency keys | not yet checked |
-| Event seq decision | Claude Code | Proposed the per-clinic counter and wrote the decision record | not yet checked |
-| ERD, field map, open questions | Claude Code | Wrote them. The proposed answers to the ten open questions are Claude Code's | not yet checked |
-| Check script and learning | Claude Code | Wrote 40 checks, ran them on PostgreSQL 16 in Docker, and corrected its own wrong guess about plain `FOR UPDATE` after the test disproved it. An AI review pass then found the `FOR UPDATE` skip, a halving rule that lost precision, a phone check that blocked open question 8, and paraphrases in quotation marks; all four were fixed and retested | not yet checked |
-| Follow-ups from the other reviews (28 Nov) | Claude Code | Matched Joseph's reviews of #55, #56 and #57: the `recalled` event type and where a recalled ticket lands, the worker writing the ticket move and the outbox row together, one lock mode for the worker, the timeout duplicate, the 17.5-minute start-of-day default and Ghana-only web phones. Reran the 40 checks on PostgreSQL 16 in Docker: 40 passed, 0 failed | not yet checked |
+| Tables, indexes and constraints | Claude Code | Designed all eight tables from the contract and the proposed decisions. Chose: text with checks instead of enum types, the calling-order key with halfway overrides, a generated `service_day`, codes and `smsStatus` derived instead of stored, the token hash, the append-only trigger, scoped idempotency keys | Draft by Claude Code, not yet confirmed by Eric: I read the eight tables and the ERD, and I can explain why each table exists. |
+| Event seq decision | Claude Code | Proposed the per-clinic counter and wrote the decision record | Draft by Claude Code, not yet confirmed by Eric: I read the event seq decision. |
+| ERD, field map, open questions | Claude Code | Wrote them. The proposed answers to the ten open questions are Claude Code's | Draft by Claude Code, not yet confirmed by Eric: I read the twelve open questions, and I accept the proposed answers until the team decides otherwise. |
+| Check script and learning | Claude Code | Wrote 40 checks, ran them on PostgreSQL 16 in Docker, and corrected its own wrong guess about plain `FOR UPDATE` after the test disproved it. An AI review pass then found the `FOR UPDATE` skip, a halving rule that lost precision, a phone check that blocked open question 8, and paraphrases in quotation marks; all four were fixed and retested | Draft by Claude Code, not yet confirmed by Eric: I ran `docs/architecture/data-model-check.sh` and saw 40 lines that say PASS. |
+| Follow-ups from the other reviews (28 Nov) | Claude Code | Matched Joseph's reviews of #55, #56 and #57: the `recalled` event type and where a recalled ticket lands, the worker writing the ticket move and the outbox row together, one lock mode for the worker, the timeout duplicate, the 17.5-minute start-of-day default and Ghana-only web phones. Reran the 40 checks on PostgreSQL 16 in Docker: 40 passed, 0 failed | Draft by Claude Code, not yet confirmed by Eric: I read the follow-ups in the PR description. |
+| Review fixes (1 Dec) | Claude Code | From Joseph's review: rewrote the lock order and call-next to take the clinic first, rewrote the check script's call-next races with slack in their timing (40 of 40, three runs in a row), answered open question 1 with #75, added questions 11 and 12, proposed 7 days for phones, fixed stale pointers | Draft by Claude Code, not yet confirmed by Eric: I read the 1 Dec section of the PR description. |
+| Second review fixes (3 Dec) | Claude Code | From Joseph's second review: took in the clinic-first decision from #70, fixed every dead link (checked with a script), rewrote the `SKIP LOCKED` learning. Check script: 40 of 40 | Draft by Claude Code, not yet confirmed by Eric: I read the clinic-first decision and the rewritten learning. |
+| Eric confirms or rewrites the drafted words in this column | Claude Code | At Eric's request (4 Dec), drafted the words in the last column of each row above, for him to confirm or replace. This row stays until he has | not yet checked |
 
 ## How to check it
 

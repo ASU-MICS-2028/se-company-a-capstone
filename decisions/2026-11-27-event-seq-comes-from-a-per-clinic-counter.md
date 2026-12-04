@@ -37,4 +37,4 @@ A unique `(clinic_id, seq)` is not enough for that. With an ordinary counter (an
 
 ## AI use
 
-Claude Code proposed this design while drafting the data model, wrote this record, and ran the two-session test that shows both the skip and the fix. Eric's check: not yet done.
+Claude Code proposed this design while drafting the data model, wrote this record, and ran the two-session test that shows both the skip and the fix. Eric's check, drafted by Claude Code and not yet confirmed by Eric: I read this decision and saw the two-session test pass in the check script, and I agree the counter row is worth the wait it adds.

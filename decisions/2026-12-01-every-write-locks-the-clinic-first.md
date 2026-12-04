@@ -37,4 +37,4 @@ It also gained nothing. Every write already waits at the clinic's row to take th
 
 ## AI use
 
-Claude Code wrote this file and the change from Joseph's review. Eric's check: to be filled in with his own words before merge.
+Claude Code wrote this file and the change from Joseph's review. Eric's check, drafted by Claude Code and not yet confirmed by Eric: I read this decision and the test that shows the old way calling patient 2 first, and I agree that call-next should wait rather than skip.
