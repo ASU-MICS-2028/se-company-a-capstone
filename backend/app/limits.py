@@ -38,6 +38,13 @@ class Window:
             self.hits[key] = (window, count + 1)
             return 0
 
+    def give_back(self, key: str) -> None:
+        """Take back one hit for a try that failed on our side, such as a database outage."""
+        with self.lock:
+            window, count = self.hits.get(key, (0, 0))
+            if count:
+                self.hits[key] = (window, count - 1)
+
     def clear(self) -> None:
         with self.lock:
             self.hits.clear()

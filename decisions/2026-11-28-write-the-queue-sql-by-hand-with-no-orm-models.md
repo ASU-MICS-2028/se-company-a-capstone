@@ -41,4 +41,4 @@ The queue code (`backend/app/queue.py`) and the migrations use that SQL as writt
 
 ## AI use
 
-Claude Code proposed this while building #50 and wrote this file. Eric's check: not yet done.
+Claude Code proposed this while building #50 and wrote this file. Eric's check, drafted by Claude Code and not yet confirmed by Eric: I read this decision and the SQL in `app/queue.py`, and I agree that hand-written SQL suits a schema the data model's script already proved.
