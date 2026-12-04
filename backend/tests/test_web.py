@@ -200,3 +200,13 @@ def test_a_cancelled_query_is_still_a_500_because_the_database_is_up(board, monk
     response = client.post(f"/clinics/{board.clinic}/web-tickets",
                            json={"phone": PHONE, "travelBand": "30_60", "language": "tw"})
     assert response.status_code == 500
+
+
+def test_tries_that_meet_a_dead_database_are_given_back(board, monkeypatch):
+    # Without this, a patient tapping "join" through a short outage would be locked out for an hour.
+    dead = create_engine(database_url("postgresql://postgres:postgres@127.0.0.1:1/twen_test"))
+    monkeypatch.setattr(staff_api, "engine", dead)
+    for _ in range(limits.JOINS_PER_PHONE.limit + 1):
+        assert join(board).status_code == 503
+    monkeypatch.setattr(staff_api, "engine", engine)
+    assert join(board).status_code == 201

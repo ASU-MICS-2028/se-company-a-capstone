@@ -4,6 +4,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Request
 from pydantic import BaseModel, ConfigDict, StringConstraints
+from sqlalchemy.exc import OperationalError
 
 from app import limits, queue
 from app.db import engine
@@ -36,8 +37,14 @@ def join_from_web(clinicId: ClinicId, body: WebTicketInput, request: Request,
     # Limits first, before the key is claimed, so a 429 is never stored and replayed.
     limited(limits.JOINS_PER_ADDRESS, address(request))
     limited(limits.JOINS_PER_PHONE, limits.phone_key(body.phone))
-    return write(request, "web", clinicId, key, body, lambda conn: (201, queue.create_web_ticket(
-        conn, clinicId, body.phone, body.travelBand, body.language)))
+    try:
+        return write(request, "web", clinicId, key, body, lambda conn: (201, queue.create_web_ticket(
+            conn, clinicId, body.phone, body.travelBand, body.language)))
+    except OperationalError:
+        # The database failed, not the patient (main.py answers 503 or 500), so this try doesn't count.
+        limits.JOINS_PER_ADDRESS.give_back(address(request))
+        limits.JOINS_PER_PHONE.give_back(limits.phone_key(body.phone))
+        raise
 
 
 @router.get("/web-tickets/{ticketId}", operation_id="getWebTicket")
