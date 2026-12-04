@@ -19,7 +19,7 @@ When the clinic's internet comes back, the staff board sends what staff did offl
 ## Done when
 
 - [ ] A short design (decision file) covers each gap in the issue. *Draft:* [the backend's rules](../decisions/2026-12-01-offline-replay-backend-rules.md), with Kobina's design (#77).
-- [ ] The contract gets the fields and endpoint it needs (v0.2.1, first pull request).
+- [x] The contract gets the fields and endpoint it needs (v0.2.1, first pull request).
 - [ ] The data model (#62) and a new migration get the columns and table (second pull request, after #62 and #70 merge).
 - [ ] A test replays a batch of offline actions and checks the queue, the times and the log.
 - [ ] Kobina agrees the board side (#10) can follow it.
