@@ -181,6 +181,17 @@ def test_a_replayed_walk_in_answers_200_with_the_same_ticket_even_without_its_ke
     assert [e["type"] for e in board.events()] == ["joined"]
 
 
+def test_an_online_walk_in_keeps_the_boards_id_and_takes_the_clouds_next_number(board):
+    """The board sends its own id with every walk-in, online too (#77), and only an offline one brings a code."""
+    walk_in = str(uuid.uuid4())
+    first = board.desk(id=walk_in)
+    again = board.desk(id=walk_in)  # a retry whose reply was lost, without its key
+    assert first.status_code == 201
+    assert (first.json()["id"], first.json()["code"]) == (walk_in, "B-001")
+    assert (again.status_code, again.json()) == (200, first.json())
+    assert [e["type"] for e in board.events()] == ["joined"]
+
+
 def test_an_offline_code_already_used_today_is_409_code_taken(board):
     board.desk(id=str(uuid.uuid4()), code="B-901")
     response = board.desk(id=str(uuid.uuid4()), code="B-901")
@@ -195,7 +206,7 @@ def test_offline_codes_and_the_cloud_counter_never_meet(board):
 
 
 def test_bad_offline_walk_ins_are_422(board):
-    for extra in [{"id": str(uuid.uuid4())}, {"code": "B-901"}, {"id": str(uuid.uuid4()), "code": "B-900"},
+    for extra in [{"code": "B-901"}, {"id": str(uuid.uuid4()), "code": "B-900"},
                   {"id": str(uuid.uuid4()), "code": "B-047"}, {"id": str(uuid.uuid4()), "code": "C-901"},
                   {"id": "not-a-uuid", "code": "B-901"}]:
         assert board.desk(**extra).status_code == 422, extra

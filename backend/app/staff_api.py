@@ -44,15 +44,16 @@ class DeskTicketInput(BaseModel):
     travelBand: TravelBand | None = None
     language: Literal["en", "tw"]
     waitOffSite: bool = False
-    # v0.2.1: a walk-in the board made offline brings its own id and a code from the reserved block 901 to 999.
+    # v0.2.1: the board sends its own id with every walk-in, online too (#77: one path). A walk-in made offline
+    # also brings a code from the reserved block 901 to 999; online, the cloud numbers it.
     id: UUID | None = None
     code: Annotated[str, StringConstraints(pattern=r"^[A-Z]-9(0[1-9]|[1-9][0-9])$")] | None = None
     occurredAt: OccurredAt = None
 
     @model_validator(mode="after")
-    def id_and_code_together(self):
-        if (self.id is None) != (self.code is None):
-            raise ValueError("send id and code together")
+    def code_needs_an_id(self):
+        if self.code is not None and self.id is None:
+            raise ValueError("a code needs an id")
         return self
 
     @model_validator(mode="after")

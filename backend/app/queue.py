@@ -296,7 +296,11 @@ def close_if_stale(conn: Connection, clinic_id: str) -> None:
 def create_desk_ticket(conn: Connection, clinic_id: str, staff_id: str, phone: str | None,
                        travel_band: str | None, language: str, wait_off_site: bool, offline_id=None,
                        offline_code: str | None = None, occurred_at: datetime | None = None) -> tuple[int, dict]:
-    """A desk ticket: 201 and the new ticket. A replayed offline walk-in whose `id` exists is 200 and that ticket."""
+    """A desk ticket: 201 and the new ticket. A replayed walk-in whose `id` exists is 200 and that ticket.
+
+    The board sends its own `id` with every walk-in (#77). With a `code` it was made offline (901 to 999); without
+    one, the cloud gives it the day's next number and keeps the board's id.
+    """
     if wait_off_site and not (phone and travel_band):
         raise ApiError(422, "Validation failed", "waitOffSite needs a phone and a travelBand.")
     status = "waiting" if wait_off_site else "arrived"
@@ -309,6 +313,10 @@ def create_desk_ticket(conn: Connection, clinic_id: str, staff_id: str, phone: s
         return 200, ticket(conn, clinic_id, offline_id)  # a replay: harmless even without its key
     if owner is not None:
         raise ApiError(422, "Validation failed", "This id is already used.")
+    if offline_code is None:  # made online: the cloud's next number, the board's id
+        check_occurred(conn, clinic_id, occurred_at)
+        return 201, issue_ticket(conn, clinic_id, "desk", status, phone, travel_band, language, staff_id, occurred_at,
+                                 offline_id)
     prefix, _, number = offline_code.partition("-")
     if prefix != conn.execute(text("select ticket_prefix from clinics where id = :c"), {"c": clinic_id}).scalar():
         raise ApiError(422, "Validation failed", f"The code must use this clinic's prefix, not {prefix}.")
@@ -352,7 +360,8 @@ def issue_ticket(conn: Connection, clinic_id: str, channel: str, status: str, ph
                  offline_id=None, offline_number: int | None = None) -> dict:
     """Take the day's next number and insert the ticket. Desk, web (and later USSD, #53) all come through here.
 
-    An offline walk-in (v0.2.1) brings its own id and number (901 to 999) and skips the counter. `issued_at` is
+    A walk-in from the board brings its own id (v0.2.1). One made offline also brings its number (901 to 999)
+    and skips the counter. `issued_at` is
     when the tap happened; it also sets the ticket's place in line, so a walk-in made offline at 10:42 stands
     behind someone who joined at 10:41, not behind everyone who joined during the outage.
     """
@@ -360,7 +369,7 @@ def issue_ticket(conn: Connection, clinic_id: str, channel: str, status: str, ph
     try:
         # A savepoint: if the phone already has a ticket, only this insert (and its counter step) rolls back.
         with conn.begin_nested():
-            if offline_id is not None:
+            if offline_number is not None:
                 ticket_id = conn.execute(text(OFFLINE_INSERT), {
                     "id": offline_id, "clinic_id": clinic_id, "number": offline_number, "channel": channel,
                     "status": status, "phone": phone, "travel_band": travel_band, "language": language,
@@ -373,18 +382,18 @@ def issue_ticket(conn: Connection, clinic_id: str, channel: str, status: str, ph
                   on conflict (clinic_id, service_day) do update set last_number = c.last_number + 1
                   returning last_number
                 )
-                insert into tickets (clinic_id, number, channel, status, phone, travel_band, language, issued_at,
+                insert into tickets (id, clinic_id, number, channel, status, phone, travel_band, language, issued_at,
                                      queue_key, arrived_at)
-                select :clinic_id, n.last_number, :channel, :status, :phone, :travel_band, :language, t.at,
+                select coalesce(cast(:id as uuid), gen_random_uuid()), :clinic_id, n.last_number, :channel, :status, :phone, :travel_band, :language, t.at,
                        extract(epoch from t.at), case when :arrived then t.at end
                 from n, (select coalesce(cast(:issued as timestamptz), now()) as at) t
                 returning id
-                """), {"clinic_id": clinic_id, "channel": channel, "status": status, "phone": phone,
+                """), {"id": offline_id, "clinic_id": clinic_id, "channel": channel, "status": status, "phone": phone,
                        "travel_band": travel_band, "language": language, "issued": issued_at,
                        "arrived": status == "arrived"}).scalar_one()
     except IntegrityError as exc:
         constraint = getattr(exc.orig.diag, "constraint_name", None)
-        if constraint == "tickets_clinic_id_service_day_number_key" and offline_id is not None:
+        if constraint == "tickets_clinic_id_service_day_number_key" and offline_number is not None:
             raise ApiError(409, "Code already taken", f"Another ticket already has code {code_of(conn, clinic_id, offline_number)} today.",
                            type="urn:twen:problem:code-taken") from None
         # ponytail: the cloud's ticket 901 of the day also lands here and goes out as a 500 (data model open
