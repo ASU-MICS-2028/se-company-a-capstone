@@ -5,6 +5,7 @@
 | Sprint 1 (16–22 Nov) | [sprint-1.svg](sprint-1.svg) | Work items closed (no point estimates existed) |
 | Sprint 2 (23–29 Nov) | [sprint-2.svg](sprint-2.svg) | Story points, 41 committed |
 | Sprint 3 (30 Nov–6 Dec), up to 5 Dec | [sprint-3.svg](sprint-3.svg) | Story points, 83 committed |
+| Sprint 4 (7–10 Dec) | [sprint-4.svg](sprint-4.svg) | Story points, 38 committed |
 
 To redraw them, run `python3 docs/scrum/burndown/burndown.py`. It uses only the standard library and writes SVG, because matplotlib wasn't installed on the machine that made them. SVG renders on GitHub and in Obsidian.
 

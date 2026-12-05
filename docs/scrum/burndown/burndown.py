@@ -53,6 +53,13 @@ SPRINTS = {
             (2, date(2026, 12, 4)),  # 22 Scrum records, PR #87
         ],
     ),
+    "sprint-4": dict(
+        title="Sprint 4 (7–10 Dec): story points remaining",
+        unit="points (38 committed, planned on 5 Dec)",
+        start=date(2026, 12, 7), end=date(2026, 12, 10), today=date(2026, 12, 6),
+        # Sizes match sprint-4-backlog.md, items 1-12. Add each merge date as it lands.
+        items=[(p, None) for p in (1, 1, 1, 1, 5, 5, 5, 5, 5, 5, 3, 1)],
+    ),
 }
 
 
@@ -108,8 +115,9 @@ def svg(name, s):
 
 
 if __name__ == "__main__":
-    a1, a2, a3 = (svg(k, v) for k, v in SPRINTS.items())
+    a1, a2, a3, a4 = (svg(k, v) for k, v in SPRINTS.items())
     assert a1 == [6, 6, 6, 0, 0, 0, 0, 0], a1
     assert a2 == [41, 33, 28, 28, 28, 25, 25, 25, 20], a2   # 21 of 41 points done
     assert a3 == [83, 83, 83, 83, 83, 71, 71], a3  # 12 of 83 points done by 5 Dec
+    assert a4 == [38], a4                           # sprint not started
     print("wrote", ", ".join(f"{k}.svg" for k in SPRINTS))

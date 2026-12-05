@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="sans-serif" font-size="12">
+<rect width="720" height="400" fill="white"/>
+<text x="60" y="24" font-size="16" font-weight="bold">Sprint 4 (7–10 Dec): story points remaining</text>
+<text x="60" y="42" fill="#555">Remaining points (38 committed, planned on 5 Dec)</text>
+<line x1="60" x2="700" y1="330.0" y2="330.0" stroke="#ddd"/><text x="52" y="334.0" text-anchor="end">0</text>
+<line x1="60" x2="700" y1="201.0" y2="201.0" stroke="#ddd"/><text x="52" y="205.0" text-anchor="end">19</text>
+<line x1="60" x2="700" y1="72.0" y2="72.0" stroke="#ddd"/><text x="52" y="76.0" text-anchor="end">38</text>
+<text x="60.0" y="348" text-anchor="middle">start</text>
+<text x="220.0" y="348" text-anchor="middle">Mon 07</text>
+<text x="380.0" y="348" text-anchor="middle">Tue 08</text>
+<text x="540.0" y="348" text-anchor="middle">Wed 09</text>
+<text x="700.0" y="348" text-anchor="middle">Thu 10</text>
+<line x1="60.0" y1="72.0" x2="700.0" y2="330.0" stroke="#888" stroke-dasharray="6 4" stroke-width="2"/>
+<polyline points="60.0,72.0" fill="none" stroke="#c0392b" stroke-width="3"/>
+<circle cx="60.0" cy="72.0" r="4" fill="#c0392b"/><text x="60.0" y="63.0" text-anchor="middle">38</text>
+<line x1="60" x2="90" y1="378" y2="378" stroke="#888" stroke-dasharray="6 4" stroke-width="2"/><text x="96" y="382">ideal</text><line x1="160" x2="190" y1="378" y2="378" stroke="#c0392b" stroke-width="3"/><text x="196" y="382">actual (end of day)</text></svg>
