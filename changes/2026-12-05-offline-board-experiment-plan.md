@@ -14,6 +14,8 @@ ai_used: yes
 
 - `docs/quality/offline-board-experiment.md`: the plan for the paper's main experiment. It covers three research questions, five hypotheses with pass criteria, the set-up (Playwright, Toxiproxy, fresh database per run), a 400-run core grid, nine special scenarios, four ablations, the measures and the oracle, real MTN and Telecel network traces, owners, a timeline and threats to validity.
 
+- **Sprint 4 planning (5 Dec):** the runs move to Fri 11–Sat 12, after the demo. Joseph takes the oracle checks and the backend offline rules (#76) from Eric.
+
 ## Why
 
 Micheal raised that the paper rested on simulated data. The two public hospital datasets we checked don't record waits (Guangzhou outpatient: consultation start and payment times only; Rambam: unit entry and exit times only). The offline board can be measured for real, so it becomes the main study. The research question itself changes in #79.
@@ -29,6 +31,7 @@ Micheal raised that the paper rested on simulated data. The two public hospital 
 | Part of the change | Tool | What the AI did | What a person checked or changed |
 |---|---|---|---|
 | Experiment plan | Claude Code | Checked the Guangzhou and Rambam datasets for wait times, then drafted the plan from the offline board decision (#77), contract v0.2.1 (#80) and the board code (#78) | Joseph read the assistant's summary and ran the tests |
+| Dates after the demo, oracle checks to Joseph | Claude Code | Moved the timeline and owners to match the Sprint 4 backlog | Joseph read the full Sprint 4 backlog and agreed the items, owners and the moves off Eric |
 
 ## How to check it
 

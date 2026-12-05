@@ -16,7 +16,7 @@ Staff at the health centre face power or internet cuts every week ([F11](../ux/r
 
 ## Hypotheses and pass criteria (fixed before the full runs)
 
-We commit this section before the full runs (Tue 8 Dec) and do not change it afterwards. Anything we change later is reported as a change.
+We commit this section before the full runs (Fri 11 Dec) and do not change it afterwards. Anything we change later is reported as a change.
 
 | | Hypothesis | Pass when |
 |---|---|---|
@@ -116,7 +116,7 @@ The **oracle** is a log the harness writes of every action it intended, with its
 | Text holds | Count and length of holds, and "come now" texts sent during a hold (should be 0) |
 | Data on the device | Full phone numbers found in IndexedDB (should be 0). Yesterday's copy present after a new day starts (should be none) |
 
-**Eric writes the oracle checks** from the contract, not Kobina, who built the board. Having someone else write the check is what makes the result believable.
+**Joseph writes the oracle checks** from the contract, not Kobina, who built the board. Having someone else write the check is what makes the result believable.
 
 ## Real network conditions
 
@@ -124,24 +124,27 @@ Joseph and Micheal each run a probe on a phone hotspot, one on MTN and one on Te
 
 ## Who does what
 
+The demo (Thu 10 Dec) comes first. These tasks are stretch items in [Sprint 4](../scrum/sprint-4-backlog.md) and are finished on Fri 11.
+
 | Who | Task | Needed by |
 |---|---|---|
-| Kobina | The real HTTP client for the board (#18). Playwright harness. Toxiproxy wiring. Ablation settings | #18 by Sun 6, harness by Mon 7 |
-| Eric | Backend in compose with a fresh database per run. Oracle checks as SQL. Export of events per run | Mon 7 |
-| Henry | Analysis notebook: tables, rule-of-three bounds, catch-up and hold figures | Thu 10 |
-| Joseph | Network probes (MTN). Scenario scripts review. Runs the experiment and tags `experiment-v1` | Probe Mon 7; runs Tue 8–Wed 9 |
-| Micheal | Network probe (Telecel). Method and results sections. Related work on offline-first and local-first software | Draft 14 Dec |
+| Kobina | The real HTTP client for the board (#18, a Sprint 4 Must). Playwright harness. Toxiproxy wiring. Ablation settings | #18 Tue 8; harness Fri 11 |
+| Eric | Backend in compose with a fresh database per run. Export of events per run | Fri 11 |
+| Joseph | Backend offline rules (#76, a Sprint 4 Must). Oracle checks as SQL. MTN network probe. Runs the experiment and tags `experiment-v1` | #76 Wed 9; probe Mon 7; runs Fri 11–Sat 12 |
+| Henry | Analysis notebook: tables, rule-of-three bounds, catch-up and hold figures | Sun 13 |
+| Micheal | Telecel network probe. Method and results sections. Related work on offline-first and local-first software | Probe Mon 7; draft Mon 14 |
 
 ## Timeline
 
 | Date | Step |
 |---|---|
-| Sat 5 – Sun 6 Dec | Merge #62 → #70 → #77 → #80 → #78, then #83 and #84. #18 done. Plan agreed |
-| Mon 7 | Harness, oracle and probes running. Pilot: 3 runs per cell. Bugs found here are fixed (and reported as findings) |
-| Tue 8 | Commit the hypotheses section. Tag `experiment-v1`. Full runs start overnight |
-| Wed 9 | Special scenarios, real-time runs |
-| Thu 10 | Demo (Milestone 2). Ablations if time allows |
-| Fri 11 – Sat 12 | Analysis. Results tables to Micheal |
+| Sat 5 – Sun 6 Dec | Merge #62 → #70 → #77 → #80 → #78, then #83 and #84. Plan agreed |
+| Mon 7 | Network probes run for a working day |
+| Mon 7 – Wed 9 | Demo work: #18 and #76 (both needed by the experiment too) |
+| Thu 10 | Demo (Milestone 2) |
+| Fri 11 | Harness and oracle finished. Pilot: 3 runs per cell. Commit the hypotheses section. Tag `experiment-v1`. Full runs start overnight |
+| Sat 12 | Special scenarios, real-time runs, ablations |
+| Sun 13 | Analysis. Results tables to Micheal |
 | Mon 14 | Full paper draft |
 | Wed 16 | Final paper |
 | Fri 18 | ASERC |
