@@ -116,7 +116,7 @@ The **oracle** is a log the harness writes of every action it intended, with its
 | Text holds | Count and length of holds, and "come now" texts sent during a hold (should be 0) |
 | Data on the device | Full phone numbers found in IndexedDB (should be 0). Yesterday's copy present after a new day starts (should be none) |
 
-**Joseph writes the oracle checks** from the contract, not Kobina, who built the board. Having someone else write the check is what makes the result believable.
+**Joseph writes the oracle checks** from the contract, not Kobina, who built the board. Having someone else write the check is what makes the result believable. They are in [oracle-checks.sql](oracle-checks.sql): lost and duplicated taps, the conflicts to list, timestamp error, text holds, and the final state for the silent-difference diff. The harness logs every tap the board makes (`key,action,ticket_id,occurred_at`), and the checks compare that log with the run's database.
 
 ## Real network conditions
 
