@@ -911,7 +911,7 @@ components:
           type: boolean
           default: false
           description: True if the patient will leave and come back when texted. Needs `phone` and `travelBand`, or the request is refused with 422.
-        id: { type: string, format: uuid, description: "v0.2.1. Made by the board for a ticket issued offline. Sent together with `code`." }
+        id: { type: string, format: uuid, description: "v0.2.1. Made by the board, which sends one with every walk-in (#77). Without `code`, the cloud numbers the ticket and keeps this id; a second request with the same id answers 200 with that ticket." }
         code:
           type: string
           pattern: "^[A-Z]-9(0[1-9]|[1-9][0-9])$"
@@ -919,7 +919,6 @@ components:
           examples: ["B-901"]
         occurredAt: { $ref: "#/components/schemas/OccurredAt" }
       dependentRequired:
-        id: [code]
         code: [id]
 
     OverrideInput:
