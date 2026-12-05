@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { isFrontDesk, setFrontDesk } from '../offline/frontDesk'
 
-export function FrontDeskSwitch() {
+export function FrontDeskSwitch({ onChange }: { onChange?: (on: boolean) => void }) {
   const [on, setOn] = useState(isFrontDesk)
   return (
     <section className="card device" aria-labelledby="device-title">
@@ -14,6 +14,7 @@ export function FrontDeskSwitch() {
           onChange={(e) => {
             setFrontDesk(e.target.checked)
             setOn(isFrontDesk())
+            onChange?.(isFrontDesk())
           }}
         />
         This is the front desk

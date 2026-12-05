@@ -74,6 +74,8 @@ describe('staff queue screen', () => {
     await user.tab() // Live queue
     await user.tab() // Call next patient
     expect(screen.getByRole('button', { name: 'Call next patient' })).toHaveFocus()
+    await user.tab() // New walk-in
+    expect(screen.getByRole('button', { name: 'New walk-in' })).toHaveFocus()
     await user.tab() // first filter: All
     await user.tab() // Booked
     expect(screen.getByRole('button', { name: /^Booked/ })).toHaveFocus()

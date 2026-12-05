@@ -52,6 +52,9 @@ export function describeEvent(e: QueueEvent, codeOf: (ticketId: string) => strin
   const by = who ? ` By ${who}${who.endsWith('.') ? '' : '.'}` : ''
   const d = (e.data ?? {}) as { reason?: OverrideInput['reason']; note?: string | null; fromPosition?: number; toPosition?: number }
   switch (e.type) {
+    case 'joined':
+      // Staff-issued joins are desk tickets. USSD and web joins are not staff actions, so not logged here.
+      return e.actor === 'staff' ? `${code} issued at the desk.${by}` : null
     case 'arrived':
       return `${code} checked in.${by}`
     case 'called':

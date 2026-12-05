@@ -3,7 +3,8 @@
 // idempotency key. The same command can be applied to the local copy at once, and sent to the API
 // later, as many times as needed, without happening twice.
 import type { TwenApi } from '../api/client'
-import type { OverrideInput, Ticket, TicketStatus } from '../api/types'
+import type { DeskTicketCreate, OverrideInput, Ticket, TicketStatus } from '../api/types'
+import { maskPhone } from '../lib/format'
 
 interface Base {
   /** The Idempotency-Key. Made once, when staff tap, and reused for every resend. */
@@ -18,6 +19,12 @@ interface Base {
 export type Command =
   | (Base & { kind: 'arrived' | 'call' | 'seen' | 'no_show' | 'recall' })
   | (Base & { kind: 'override'; input: OverrideInput; fromPosition: number | null })
+  /**
+   * A desk ticket. `ticketId` is made on the device and sent as `input.id`. Offline, `input.code` is the
+   * number from the reserved block; online the cloud gives the number and `code` reads "New walk-in"
+   * until it answers. The full phone number is only in here, to be sent; the queue copy keeps it masked.
+   */
+  | (Base & { kind: 'create'; clinicId: string; input: DeskTicketCreate })
 
 export type CommandKind = Command['kind']
 
@@ -36,6 +43,8 @@ export function sendCommand(api: TwenApi, c: Command): Promise<unknown> {
       return api.recallTicket(c.ticketId, c.key, c.occurredAt)
     case 'override':
       return api.overridePosition(c.ticketId, c.input, c.key, c.occurredAt)
+    case 'create':
+      return api.createTicket(c.clinicId, c.input, c.key, c.occurredAt)
   }
 }
 
@@ -48,6 +57,11 @@ const lineOf = (tickets: Ticket[]) =>
     .filter((t) => IN_LINE.includes(t.status))
     .sort((a, b) => (a.position ?? Infinity) - (b.position ?? Infinity) || a.issuedAt.localeCompare(b.issuedAt))
 
+/** A command with the full phone number taken out, for keeping after it has been sent or refused. */
+export function withoutPhone(c: Command): Command {
+  return c.kind === 'create' && c.input.phone ? { ...c, input: { ...c.input, phone: null } } : c
+}
+
 /**
  * Change the local copy the way the API will, so staff see the result at once, online or offline.
  * It follows the same rules as the API (the contract's state table). A command that doesn't fit
@@ -55,6 +69,7 @@ const lineOf = (tickets: Ticket[]) =>
  * Places are renumbered 1, 2, 3... Predicted waits are left as they were until the next refresh.
  */
 export function applyCommand(tickets: Ticket[], c: Command): Ticket[] {
+  if (c.kind === 'create') return addDeskTicket(tickets, c)
   const next = structuredClone(tickets)
   const t = next.find((x) => x.id === c.ticketId)
   if (!t) return next
@@ -113,12 +128,59 @@ export function applyCommand(tickets: Ticket[], c: Command): Ticket[] {
   return next
 }
 
+/** A desk ticket joins the end of the line, as the newest ticket issued. Only the masked phone is kept. */
+function addDeskTicket(tickets: Ticket[], c: Extract<Command, { kind: 'create' }>): Ticket[] {
+  const next = structuredClone(tickets)
+  if (next.some((x) => x.id === c.ticketId)) return next // already there (a replay)
+  const offSite = c.input.waitOffSite === true
+  const line = lineOf(next)
+  next.push({
+    id: c.ticketId,
+    code: c.code,
+    clinicId: c.clinicId,
+    channel: 'desk',
+    status: offSite ? 'waiting' : 'arrived',
+    position: line.length + 1,
+    phoneMasked: c.input.phone ? maskPhone(c.input.phone) : null,
+    travelBand: c.input.travelBand ?? null,
+    language: c.input.language,
+    predictedWait: null,
+    smsStatus: null,
+    smsUpdatedAt: null,
+    holdUntil: null,
+    issuedAt: c.occurredAt,
+    notifiedAt: null,
+    arrivedAt: offSite ? null : c.occurredAt,
+    calledAt: null,
+    closedAt: null,
+    overridden: false,
+  })
+  return next
+}
+
+/** The reserved block for tickets issued while offline (decision #77): B-901 to B-999. */
+export const OFFLINE_FIRST = 901
+export const OFFLINE_LAST = 999
+
+/**
+ * The next free offline number, or null when the block is used up. It counts every ticket the board
+ * knows today, sent or not, so a number is never given twice.
+ */
+export function nextOfflineCode(tickets: Ticket[], prefix: string): string | null {
+  const used = tickets
+    .filter((t) => t.code.startsWith(`${prefix}-`))
+    .map((t) => Number(t.code.split('-').at(-1)))
+    .filter((n) => n >= OFFLINE_FIRST && n <= OFFLINE_LAST)
+  const next = used.length === 0 ? OFFLINE_FIRST : Math.max(...used) + 1
+  return next > OFFLINE_LAST ? null : `${prefix}-${next}`
+}
+
 /** The first patient who has checked in, in calling order: who "Call next patient" calls. */
 export function nextToCall(tickets: Ticket[]): Ticket | undefined {
   return lineOf(tickets).find((t) => t.status === 'arrived')
 }
 
-const DONE: Record<Exclude<CommandKind, 'override'>, string> = {
+const DONE: Record<Exclude<CommandKind, 'override' | 'create'>, string> = {
   arrived: 'checked in',
   call: 'called to the desk',
   seen: 'marked done',
@@ -129,5 +191,6 @@ const DONE: Record<Exclude<CommandKind, 'override'>, string> = {
 /** One plain sentence for a command, for the "Waiting to send" part of the log and the problems list. */
 export function describeCommand(c: Command): string {
   if (c.kind === 'override') return `${c.code} moved up to place ${c.input.toPosition}.`
+  if (c.kind === 'create') return c.input.code ? `${c.code} issued at the desk.` : 'New walk-in ticket.'
   return `${c.code} ${DONE[c.kind]}.`
 }

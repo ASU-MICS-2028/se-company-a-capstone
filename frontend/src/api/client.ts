@@ -1,7 +1,7 @@
 // The ONE place the screens get data from. Screens call `api.*` and never fetch directly.
 // Today `api` is the in-memory mock. When Eric's backend is ready (#18), point `api` at an HTTP
 // client with the same methods, and nothing else in the app changes.
-import type { Clinic, OverrideInput, PublicTicket, QueueEvent, QueueResponse, Ticket, TicketStatus, WebTicketInput } from './types'
+import type { Clinic, DeskTicketCreate, OverrideInput, PublicTicket, QueueEvent, QueueResponse, Ticket, TicketStatus, WebTicketInput } from './types'
 import { createMockApi } from './mock'
 import { failWhenOffline } from '../offline/failWhenOffline'
 
@@ -40,6 +40,8 @@ export interface TwenApi {
   recallTicket(ticketId: string, idempotencyKey?: string, occurredAt?: string): Promise<Ticket>
   /** POST /tickets/{ticketId}/override (move up, with a reason that is logged) */
   overridePosition(ticketId: string, input: OverrideInput, idempotencyKey?: string, occurredAt?: string): Promise<Ticket>
+  /** POST /clinics/{clinicId}/tickets: issue a ticket at the desk (with `id` and, offline, `code`: #77). */
+  createTicket(clinicId: string, input: DeskTicketCreate, idempotencyKey?: string, occurredAt?: string): Promise<Ticket>
   /** POST /tickets/{ticketId}/cancel */
   cancelTicket(ticketId: string, idempotencyKey?: string, occurredAt?: string): Promise<Ticket>
 
