@@ -4,7 +4,7 @@ date: 2026-12-05
 owner: Joseph Etse
 contributors: Micheal Boadi (runs the Telecel probe)
 issue: "#13"
-pr: "#TBD"
+pr: "#94"
 ai_used: yes
 ---
 
