@@ -37,7 +37,7 @@ async function oneRun(cell: Cell, run: number, withFault: boolean, browser: impo
     if (new URL(r.url()).pathname.startsWith('/api/')) apiCalls.push(r.url())
   })
   const board = await Board.open(context)
-  test.skip(apiCalls.length === 0, 'the board made no /api call: it was built without VITE_API_URL, so it is on the mock API (#18)')
+  test.skip(apiCalls.length === 0, 'the board made no /api call: it was built without VITE_API_BASE_URL, so it is on the mock API (#18)')
   await board.setFrontDesk(true)
 
   const random = rng(seedFor(cell.id, run))

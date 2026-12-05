@@ -11,7 +11,7 @@ const unitOnly = process.argv.some((a) => a === '--project=unit') || process.arg
 const boardDir = process.env.TWEN_BOARD_DIR ?? '..'
 const port = Number(process.env.TWEN_BOARD_PORT ?? 4173)
 /**
- * The board calls `/api/...` on its own server (VITE_API_URL=/api, #18), and Vite's preview server passes
+ * The board calls `/api/...` on its own server (VITE_API_BASE_URL=/api, #18, PR #97), and Vite's preview server (which inherits server.proxy) passes
  * that on to TWEN_API_TARGET. We point that at Toxiproxy's listen port, not the API itself. The backend
  * has no CORS, so the browser can't call Toxiproxy directly.
  */
@@ -48,7 +48,7 @@ export default defineConfig({
         reuseExistingServer: !process.env.CI,
         timeout: 180_000,
         env: {
-          VITE_API_URL: '/api',
+          VITE_API_BASE_URL: '/api',
           TWEN_API_TARGET: apiViaProxy,
           ...(process.env.TWEN_STAFF_TOKEN ? { VITE_STAFF_TOKEN: process.env.TWEN_STAFF_TOKEN } : {}),
           ...ablationEnv(ablation),
