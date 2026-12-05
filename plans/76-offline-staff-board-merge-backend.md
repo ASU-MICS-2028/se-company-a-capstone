@@ -2,7 +2,7 @@
 issue: 76
 title: "Offline staff board: merge tickets and actions after an outage"
 workstream: backend
-owner: Eric Sunu
+owner: Joseph Etse (backend build, moved from Eric in Sprint 4 planning); Eric Sunu (contract and decision)
 status: in-progress
 milestone: M2 Core demo
 depends_on: "#50 (PR #70), #47 (PR #62)"
@@ -20,8 +20,8 @@ When the clinic's internet comes back, the staff board sends what staff did offl
 
 - [ ] A short design (decision file) covers each gap in the issue. *Draft:* [the backend's rules](../decisions/2026-12-01-offline-replay-backend-rules.md), with Kobina's design (#77).
 - [x] The contract gets the fields and endpoint it needs (v0.2.1, first pull request).
-- [ ] The data model (#62) and a new migration get the columns and table (second pull request, after #62 and #70 merge).
-- [ ] A test replays a batch of offline actions and checks the queue, the times and the log.
+- [x] A new migration gets the columns and table (`0003`, second pull request). The data model doc (#62) still needs the same lines once #62 merges.
+- [x] A test replays a batch of offline actions and checks the queue, the times and the log (`test_an_outage_replayed_in_order_and_then_replayed_again`).
 - [ ] Kobina agrees the board side (#10) can follow it.
 
 ## Steps

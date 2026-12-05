@@ -15,6 +15,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Header, Query, Request, Response
 from fastapi.responses import JSONResponse
 from pydantic import (
+    AwareDatetime,
     BaseModel,
     ConfigDict,
     Field,
@@ -33,6 +34,7 @@ router = APIRouter()
 
 TravelBand = Literal["under_15", "15_30", "30_60", "over_60"]
 IdempotencyKey = Annotated[str | None, Header(alias="Idempotency-Key", min_length=1, max_length=128)]
+OccurredAt = AwareDatetime | None  # v0.2.1: when staff tapped, from the board's clock (checked in queue.check_occurred)
 
 
 # --- Request bodies, as the contract's schemas ----------------------------------------------------------
@@ -42,6 +44,16 @@ class DeskTicketInput(BaseModel):
     travelBand: TravelBand | None = None
     language: Literal["en", "tw"]
     waitOffSite: bool = False
+    # v0.2.1: a walk-in the board made offline brings its own id and a code from the reserved block 901 to 999.
+    id: UUID | None = None
+    code: Annotated[str, StringConstraints(pattern=r"^[A-Z]-9(0[1-9]|[1-9][0-9])$")] | None = None
+    occurredAt: OccurredAt = None
+
+    @model_validator(mode="after")
+    def id_and_code_together(self):
+        if (self.id is None) != (self.code is None):
+            raise ValueError("send id and code together")
+        return self
 
     @model_validator(mode="after")
     def no_local_zero_after_233(self):
@@ -56,6 +68,7 @@ class OverrideInput(BaseModel):
     reason: Literal["pregnant", "older_person", "disability", "emergency", "correction"]
     toPosition: StrictInt = Field(ge=1)  # strict: true, "1" and 1.0 are not integers in the contract
     note: str | None = Field(default=None, max_length=200)
+    occurredAt: OccurredAt = None
 
     @model_validator(mode="after")
     def correction_needs_a_note(self):
@@ -64,6 +77,12 @@ class OverrideInput(BaseModel):
         if "\x00" in (self.note or ""):  # PostgreSQL text can't hold it
             raise ValueError("the note contains a NUL character")
         return self
+
+
+class MoveInput(BaseModel):
+    """The optional body of a ticket move (v0.2.1). No body and {} are the same request."""
+    model_config = ConfigDict(extra="forbid")
+    occurredAt: OccurredAt = None
 
 
 class ClinicSettingsInput(BaseModel):
@@ -196,6 +215,8 @@ def write(request: Request, scope: str, clinic_id: str, key: str | None, payload
 def get_clinic(clinicId: ClinicId):
     with engine.begin() as conn:
         queue.close_if_stale(conn, clinicId)
+        if conn.execute(text("select 1 from clinics where id = :c"), {"c": clinicId}).first():
+            queue.texts_on_hold(conn, clinicId)  # so textsHeldSince is current, even with no poll since the board went quiet
         return queue.clinic(conn, clinicId)
 
 
@@ -213,8 +234,9 @@ def update_clinic_settings(clinicId: ClinicId, body: ClinicSettingsInput, reques
 def create_ticket(clinicId: ClinicId, body: DeskTicketInput, request: Request, staff: StaffUser,
                   key: IdempotencyKey = None):
     own_clinic(clinicId, staff)
-    return write(request, staff.id, staff.clinic_id, key, body, lambda conn: (201, queue.create_desk_ticket(
-        conn, clinicId, staff.id, body.phone, body.travelBand, body.language, body.waitOffSite)))
+    return write(request, staff.id, staff.clinic_id, key, body, lambda conn: queue.create_desk_ticket(
+        conn, clinicId, staff.id, body.phone, body.travelBand, body.language, body.waitOffSite, body.id, body.code,
+        body.occurredAt))
 
 
 @router.get("/clinics/{clinicId}/queue", operation_id="getQueue")
@@ -244,10 +266,13 @@ def call_next(clinicId: ClinicId, request: Request, staff: StaffUser, key: Idemp
 
 @router.get("/clinics/{clinicId}/events", operation_id="listEvents")
 def list_events(clinicId: ClinicId, staff: StaffUser, after: Annotated[int | None, Query(ge=0)] = None,
-                limit: Annotated[int, Query(ge=1, le=500)] = 100):
+                limit: Annotated[int, Query(ge=1, le=500)] = 100, pending: Annotated[int | None, Query(ge=0)] = None):
     own_clinic(clinicId, staff)
     with engine.begin() as conn:
         queue.close_if_stale(conn, clinicId)
+        if pending is not None:  # only the front desk's board sends it (v0.2.1)
+            queue.record_board_poll(conn, clinicId, pending)
+        queue.texts_on_hold(conn, clinicId)  # any board's poll notices the front desk going quiet
         return {"events": queue.events(conn, clinicId, after, limit)}
 
 
@@ -259,15 +284,17 @@ def get_ticket(ticket_id: TicketId, staff: StaffUser):
 
 
 def move_route(name: str):
-    def route(ticket_id: TicketId, request: Request, staff: StaffUser, key: IdempotencyKey = None):
-        return write(request, staff.id, staff.clinic_id, key, None,
-                     lambda conn: (200, queue.move(conn, staff.clinic_id, staff.id, ticket_id, name)))
+    def route(ticket_id: TicketId, request: Request, staff: StaffUser, key: IdempotencyKey = None,
+              body: MoveInput | None = None):
+        body = body or MoveInput()
+        return write(request, staff.id, staff.clinic_id, key, body, lambda conn: (200, queue.move(
+            conn, staff.clinic_id, staff.id, ticket_id, name, body.occurredAt)))
     return route
 
 
 for path, name, operation in [("arrived", "arrived", "markArrived"), ("seen", "seen", "markSeen"),
                               ("no-show", "no_show", "markNoShow"), ("recall", "recall", "recallTicket"),
-                              ("cancel", "cancel", "cancelTicket")]:
+                              ("cancel", "cancel", "cancelTicket"), ("call", "call", "callTicket")]:
     router.add_api_route(f"/tickets/{{ticketId}}/{path}", move_route(name), methods=["POST"], operation_id=operation)
 
 
@@ -275,4 +302,4 @@ for path, name, operation in [("arrived", "arrived", "markArrived"), ("seen", "s
 def override_position(ticket_id: TicketId, body: OverrideInput, request: Request, staff: StaffUser,
                       key: IdempotencyKey = None):
     return write(request, staff.id, staff.clinic_id, key, body, lambda conn: (200, queue.override(
-        conn, staff.clinic_id, staff.id, ticket_id, body.reason, body.toPosition, body.note)))
+        conn, staff.clinic_id, staff.id, ticket_id, body.reason, body.toPosition, body.note, body.occurredAt)))

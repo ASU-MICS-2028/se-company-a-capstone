@@ -504,7 +504,7 @@ def test_a_database_error_never_logs_the_phone(board, caplog):
 
     board.desk()
     with engine.begin() as conn:
-        conn.execute(text("update ticket_counters set last_number = 999"))  # ticket 1000 breaks a check
+        conn.execute(text("update ticket_counters set last_number = 900"))  # the cloud stops at 900 (v0.2.1)
     caplog.set_level("ERROR", logger="app.main")
     response = TestClient(app, raise_server_exceptions=False).post(
         f"/clinics/{board.clinic}/tickets", json={"phone": "+233209998877", "language": "en"},
