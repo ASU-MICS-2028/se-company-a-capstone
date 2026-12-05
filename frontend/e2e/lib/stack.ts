@@ -26,10 +26,20 @@ export async function missingPieces(): Promise<string[]> {
   const missing: string[] = []
   if (!env.apiDirect) missing.push('TWEN_API_URL is not set: there is no real backend to run against yet (#70, #76, #95)')
   else {
-    const ok = await fetch(new URL('/health', env.apiDirect)).then((r) => r.ok, () => false)
-    if (!ok) missing.push(`the API at ${env.apiDirect} does not answer /health`)
+    // Our own /health body, not just a 200: another app on the same port also answers /health.
+    const body = await fetch(new URL('/health', env.apiDirect)).then((r) => (r.ok ? r.json() : null), () => null).catch(() => null)
+    if (!isTwenHealth(body)) missing.push(`the Twɛn API at ${env.apiDirect} does not answer /health with {"status":"ok","database":"ok"} (another app on that port?)`)
   }
+  // Without a fresh database, the reference run starts from a different queue and every "silent
+  // difference" becomes noise (Joseph's review). Eric owns the command (#92).
+  if (!env.freshDbCommand) missing.push('TWEN_FRESH_DB_CMD is not set: each run needs a fresh database (Eric, #92)')
   const tpOk = await fetch(new URL('/version', env.toxiproxyUrl)).then((r) => r.ok, () => false)
   if (!tpOk) missing.push(`Toxiproxy is not running at ${env.toxiproxyUrl} (docker compose -f frontend/e2e/toxiproxy/compose.yaml up -d)`)
   return missing
+}
+
+/** Twɛn's /health answer when the API and its database are both up (backend/app/main.py). */
+export function isTwenHealth(body: unknown): boolean {
+  const b = body as { status?: unknown; database?: unknown } | null
+  return !!b && b.status === 'ok' && b.database === 'ok'
 }

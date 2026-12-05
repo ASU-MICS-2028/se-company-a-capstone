@@ -96,3 +96,16 @@ test('measured: refuses an empty trace, and makeFault asks for one', () => {
   expect(() => measured(tp, [])).toThrow('at least one')
   expect(() => makeFault('measured', tp)).toThrow('TWEN_TRACE')
 })
+
+test('measured: starts at the row given by startAt (wrapping), so runs sample the whole day', async () => {
+  const slots = [
+    { ok: true, rttMs: 100, durationMs: 1000 },
+    { ok: true, rttMs: 200, durationMs: 1000 },
+    { ok: true, rttMs: 300, durationMs: 1000 },
+  ]
+  const f = measured(tp, slots, { startAt: 3 * 1_000_000 + 2 }) // a big seed: 3,000,002 % 3 = 2
+  await f.start()
+  await new Promise((r) => setTimeout(r, 30))
+  await f.stop()
+  expect(fake.calls[0].body).toMatchObject({ name: 'rtt-up', attributes: { latency: 150 } })
+})

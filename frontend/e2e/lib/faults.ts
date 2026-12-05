@@ -85,13 +85,17 @@ export function flapping(tp: Toxiproxy, { upMs = 20_000, downMs = 20_000 } = {},
  * Measured mobile conditions: replay a probe trace (scripts/network_probe.py, #94). Each row becomes
  * one slot: a failed request takes the link down for that slot; a working one adds its round-trip
  * time as latency, split evenly between the two directions. `speed` > 1 replays the day faster.
+ * `startAt` is the row to start from (wraps around).
  */
-export function measured(tp: Toxiproxy, slots: TraceSlot[], { speed = 1 } = {}, proxy = API_PROXY): Fault {
+export function measured(tp: Toxiproxy, slots: TraceSlot[], { speed = 1, startAt = 0 } = {}, proxy = API_PROXY): Fault {
   if (slots.length === 0) throw new Error('measured fault needs at least one trace slot')
   return looping('measured', tp, async (signal) => {
     let down = false
     let latencyOn = false
-    for (let i = 0; !signal.aborted; i = (i + 1) % slots.length) {
+    // Start each run somewhere else in the day (from its seed), so 25 short outages sample the whole
+    // trace rather than replaying its first few minutes 25 times.
+    const first = ((startAt % slots.length) + slots.length) % slots.length
+    for (let i = first; !signal.aborted; i = (i + 1) % slots.length) {
       const slot = slots[i]
       if (!slot.ok) {
         if (!down) await tp.disable(proxy)
@@ -114,7 +118,7 @@ export function measured(tp: Toxiproxy, slots: TraceSlot[], { speed = 1 } = {}, 
   })
 }
 
-export function makeFault(kind: FaultKind, tp: Toxiproxy, opts: { trace?: TraceSlot[]; speed?: number } = {}): Fault {
+export function makeFault(kind: FaultKind, tp: Toxiproxy, opts: { trace?: TraceSlot[]; speed?: number; startAt?: number } = {}): Fault {
   switch (kind) {
     case 'cut':
       return cut(tp)
@@ -124,6 +128,6 @@ export function makeFault(kind: FaultKind, tp: Toxiproxy, opts: { trace?: TraceS
       return flapping(tp)
     case 'measured':
       if (!opts.trace) throw new Error('measured fault needs a trace (TWEN_TRACE=path/to/probe.csv)')
-      return measured(tp, opts.trace, { speed: opts.speed })
+      return measured(tp, opts.trace, { speed: opts.speed, startAt: opts.startAt })
   }
 }

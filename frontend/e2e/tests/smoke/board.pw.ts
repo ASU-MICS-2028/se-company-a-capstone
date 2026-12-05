@@ -4,6 +4,7 @@
 import { expect, test } from '@playwright/test'
 import { Board } from '../../lib/board'
 import { rng } from '../../lib/grid'
+import { buildOracleLog } from '../../lib/oracleLog'
 import { tapActions } from '../../lib/script'
 
 test('drives the board: check in, call next, mark done', async ({ context }) => {
@@ -23,6 +24,8 @@ test('drives the board: check in, call next, mark done', async ({ context }) => 
     const taps = await board.collect()
     expect(taps.map((t) => t.action)).toEqual(['arrived', 'call', 'seen'])
     expect(new Set(taps.map((t) => t.key)).size).toBe(3)
+    // The board's saved commands agree with the harness's taps: ticket, action, and time within 1 s.
+    expect(buildOracleLog(board.intended, board.log.taps).mismatches).toEqual([])
   }
 })
 
@@ -58,4 +61,5 @@ test('offline board: taps are kept through an outage and a reload, then sent onc
   await board.collect()
   expect(board.log.taps.map((t) => t.code)).toEqual(codes)
   expect(new Set(board.log.taps.map((t) => t.key)).size).toBe(codes.length)
+  expect(buildOracleLog(board.intended, board.log.taps).mismatches).toEqual([])
 })

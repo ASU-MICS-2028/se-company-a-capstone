@@ -11,7 +11,8 @@ It is its own npm package, so it never touches `frontend/package.json`.
 | File | What it does |
 |---|---|
 | `lib/board.ts` | The board, driven by button names (Check in A-012, Call next patient, Mark done…). Writes every intended tap to `intended`. |
-| `lib/tapLog.ts` | The tap log for the oracle: `key,action,ticket_id,occurred_at`. Read from the board's IndexedDB outbox writes, so the board needs no test hooks. |
+| `lib/tapLog.ts` | What the board saved: its outbox writes, read from IndexedDB, so the board needs no test hooks. |
+| `lib/oracleLog.ts` | The oracle's input `taps.csv` (`key,action,ticket_id,occurred_at`), built from the harness's own taps and times. The board adds only keys and ticket UUIDs; any tap it saved on the wrong ticket, action or time (over 1 s) is a mismatch and fails the run. |
 | `lib/script.ts` | The seeded "nurse": picks taps from what is on screen. Same seed, same queue → same taps (for the reference run). |
 | `lib/toxiproxy.ts` | A small client for Toxiproxy's HTTP API. |
 | `lib/faults.ts` | The four faults: `cut`, `lost-replies`, `flapping`, `measured`. Stopping a fault always resets the link. |
@@ -21,7 +22,7 @@ It is its own npm package, so it never touches `frontend/package.json`.
 | `toxiproxy/` | `compose.yaml` and the starting proxy: board → `localhost:18000` → API on the host `:8000`. Control API on `:8474`. |
 | `tests/unit/` | The harness's own tests (fault code against a fake Toxiproxy, trace parsing, grid, CSV). |
 | `tests/smoke/` | The harness driving the real board build, against the mock API. |
-| `tests/experiment/` | The core grid. Skips itself, saying what is missing, until the backend and #18 exist. |
+| `tests/experiment/` | The core grid, and a check that a 502 keeps a tap pending and resends it with the same key. Skip themselves, saying what is missing. |
 
 Test files end in `.pw.ts`, not `.test.ts`: the board's Vitest runs every `*.test.ts` and `*.spec.ts` under `frontend/`.
 
@@ -31,7 +32,7 @@ From `frontend/e2e/`, with the board's own dependencies installed (`npm ci` in `
 
 ```bash
 npm ci
-npm run test:unit        # 20 tests, under a second, no browser
+npm run test:unit        # 28 tests, under a second, no browser
 npm run test:smoke       # builds the board, drives it in Chromium
 ```
 
@@ -61,14 +62,14 @@ npm run test:experiment
 | `TWEN_CELLS` | Cells to run, comma-separated | all 16 |
 | `TWEN_RUNS` | Runs per cell | 25 |
 | `TWEN_GAP_MS` | Pause between taps | 1000 |
-| `TWEN_TRACE`, `TWEN_TRACE_SPEED` | Probe CSV for the `measured` fault, and replay speed | none, 1 |
+| `TWEN_TRACE`, `TWEN_TRACE_SPEED` | Probe CSV for the `measured` fault, and replay speed. Each run starts at a row picked by its seed, so runs sample the whole day | none, 1 |
 | `TWEN_ABLATION` | `A1`…`A4`: builds the board with one rule switched off | none |
-| `TWEN_FRESH_DB_CMD` | Command that gives each run a fresh database (Eric) | none |
+| `TWEN_FRESH_DB_CMD` | Command that gives each run a fresh database (Eric). **Required**: without it the reference run starts from a different queue | none: the experiment skips |
 | `TWEN_EXPORT_CMD` | Command that exports a run's events; `{run}` is the run id (Eric) | none |
 | `TWEN_CLOUD_CMD` | The cloud-side script (joins, cancels) started during the outage; gets `TWEN_SEED` | none |
 
 Each run writes `runs/<cell>/<run>/` (and `<run>-ref/` for the no-outage reference): `taps.csv` for the oracle,
-`intended.json`, and `metrics.json` with the catch-up time and the conflicts shown. Counts and keys only: no phone numbers.
+`board-outbox.csv` (what the board saved), `mismatches.json`, `intended.json`, and `metrics.json` with the catch-up time and the conflicts shown. Counts and keys only: no phone numbers.
 
 ## Known limits
 

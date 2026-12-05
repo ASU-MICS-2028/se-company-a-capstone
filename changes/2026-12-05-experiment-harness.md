@@ -31,7 +31,7 @@ The experiment plan (PR #92) gives Kobina the Playwright harness, the Toxiproxy 
 
 | Part of the change | Tool | What the AI did | What a person checked or changed |
 |---|---|---|---|
-| `frontend/e2e/` harness, tests and Toxiproxy compose file | Claude Code | Wrote the harness, the 20 unit tests and the smoke tests; ran them on `main`'s board and on the offline board branch (#84); fixed a bug the tests found (an empty round-trip time read as 0 ms) | Kobina ran the tests themself |
+| `frontend/e2e/` harness, tests and Toxiproxy compose file | Claude Code | Wrote the harness, the unit tests and the smoke tests; ran them on `main`'s board and on the offline board branch (#84); fixed a bug the tests found (an empty round-trip time read as 0 ms) | Kobina ran the tests themself |
 | Decision and learning files | Claude Code | Wrote them from the choices made while building | Kobina ran the tests themself |
 
 ## How to check it
@@ -39,7 +39,7 @@ The experiment plan (PR #92) gives Kobina the Playwright harness, the Toxiproxy 
 From `frontend/e2e/`, after `npm ci` in `frontend/` and in `frontend/e2e/`:
 
 ```bash
-npm run test:unit    # 20 passed
+npm run test:unit    # 28 passed
 npm run test:smoke   # 2 passed, 1 skipped on main (no outbox until #78)
 npm run test:experiment   # skipped, with the reason listed
 ```

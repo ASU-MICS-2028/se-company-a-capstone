@@ -9,6 +9,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { Board } from '../../lib/board'
 import { makeFault } from '../../lib/faults'
+import { buildOracleLog, oracleCsv } from '../../lib/oracleLog'
 import { rng, RUNS_PER_CELL, seedFor, selectedCells, type Cell } from '../../lib/grid'
 import { tapActions } from '../../lib/script'
 import { env, healthyLink, missingPieces } from '../../lib/stack'
@@ -28,7 +29,7 @@ async function oneRun(cell: Cell, run: number, withFault: boolean, browser: impo
   const id = `${cell.id}/${String(run).padStart(2, '0')}${withFault ? '' : '-ref'}`
   const dir = join(outDir, id)
   await mkdir(dir, { recursive: true })
-  if (env.freshDbCommand) execSync(env.freshDbCommand, { stdio: 'inherit' })
+  execSync(env.freshDbCommand!, { stdio: 'inherit' }) // required: missingPieces() checks it
   const tp = await healthyLink()
 
   const context = await browser.newContext()
@@ -44,7 +45,8 @@ async function oneRun(cell: Cell, run: number, withFault: boolean, browser: impo
   await tapActions(board, WARMUP_TAPS, random, { gapMs })
 
   const trace = process.env.TWEN_TRACE ? parseTrace(await readFile(process.env.TWEN_TRACE, 'utf8')) : undefined
-  const fault = withFault ? makeFault(cell.fault, tp, { trace, speed: Number(process.env.TWEN_TRACE_SPEED ?? 1) }) : null
+  const seed = seedFor(cell.id, run)
+  const fault = withFault ? makeFault(cell.fault, tp, { trace, speed: Number(process.env.TWEN_TRACE_SPEED ?? 1), startAt: seed }) : null
   // The rest of the world keeps moving during the outage: USSD and web joins, cancels (cloud-side script, #92).
   const cloud = process.env.TWEN_CLOUD_CMD
     ? spawn(process.env.TWEN_CLOUD_CMD, { shell: true, stdio: 'inherit', env: { ...process.env, TWEN_SEED: String(seedFor(cell.id, run)) } })
@@ -59,7 +61,11 @@ async function oneRun(cell: Cell, run: number, withFault: boolean, browser: impo
 
   const catchUpMs = await board.waitForEmptyOutbox(5 * 60_000)
   await board.collect()
-  await board.log.save(join(dir, 'taps.csv'))
+  // The oracle's input comes from what the harness meant; the board only adds keys and ticket UUIDs.
+  const { rows, mismatches } = buildOracleLog(board.intended, board.log.taps)
+  await writeFile(join(dir, 'taps.csv'), oracleCsv(rows))
+  await board.log.save(join(dir, 'board-outbox.csv')) // what the board itself saved, for checking by hand
+  await writeFile(join(dir, 'mismatches.json'), JSON.stringify(mismatches, null, 2))
   const metrics = {
     run: id,
     cell: cell.id,
@@ -70,6 +76,7 @@ async function oneRun(cell: Cell, run: number, withFault: boolean, browser: impo
     actionsInOutage: did,
     intended: board.intended.length,
     logged: board.log.taps.length,
+    mismatches: mismatches.length,
     catchUpMs,
     conflictsShown: await board.page.getByRole('region', { name: 'Couldn’t apply after the outage' }).getByRole('listitem').count(),
   }
@@ -78,8 +85,9 @@ async function oneRun(cell: Cell, run: number, withFault: boolean, browser: impo
   if (env.exportCommand) execSync(env.exportCommand.replaceAll('{run}', id), { stdio: 'inherit' })
   await context.close()
 
-  // A tap the harness meant but the board never saved is a lost action, whatever the network did.
-  expect(metrics.logged, `${id}: taps intended vs saved by the board`).toBe(metrics.intended)
+  // A tap the board never saved, or saved on the wrong ticket, action or time, fails the run.
+  // Ablation runs are expected to break this (A2, A3): their data is kept and the analysis counts them.
+  if (!process.env.TWEN_ABLATION) expect(mismatches, `${id}: the board's outbox disagrees with the taps`).toEqual([])
 }
 
 for (const cell of selectedCells()) {

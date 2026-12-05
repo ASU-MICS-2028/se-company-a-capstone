@@ -48,8 +48,9 @@ export class Board {
     await expect(this.page.getByRole('button', { name: 'Call next patient' })).not.toHaveAttribute('aria-disabled', 'true')
   }
 
-  private note(action: Action, code: string | null) {
-    this.intended.push({ seq: ++this.seq, action, code, at: new Date().toISOString() })
+  /** `at` is the harness's own clock, read just before the tap that makes the command. */
+  private note(action: Action, code: string | null, at: Date) {
+    this.intended.push({ seq: ++this.seq, action, code, at: at.toISOString() })
   }
 
   private button(name: string) {
@@ -57,9 +58,10 @@ export class Board {
   }
 
   async checkIn(code: string) {
+    const at = new Date()
     await this.button(`Check in ${code}`).click()
     await this.idle()
-    this.note('arrived', code)
+    this.note('arrived', code, at)
   }
 
   /** Taps "Call next patient" and returns the code the board now shows at the desk, if any. */
@@ -67,6 +69,7 @@ export class Board {
     // Whoever newly has a "Mark done" button is the one at the desk. This reads the screen, not the
     // feedback wording, so it keeps working if the words change.
     const before = new Set(await this.codesWith('Mark done'))
+    const at = new Date()
     await this.page.getByRole('button', { name: 'Call next patient' }).click()
     let code: string | null = null
     await expect
@@ -75,28 +78,31 @@ export class Board {
       .catch(() => undefined)
     await this.idle()
     // Nobody checked in: the board says so and makes no command, so there is nothing to log.
-    if (code) this.note('call', code)
+    if (code) this.note('call', code, at)
     return code
   }
 
   async markDone(code: string) {
+    const at = new Date()
     await this.button(`Mark done ${code}`).click()
     await this.idle()
-    this.note('seen', code)
+    this.note('seen', code, at)
   }
 
   async recall(code: string) {
+    const at = new Date()
     await this.button(`Recall ${code}`).click()
     await this.idle()
-    this.note('recall', code)
+    this.note('recall', code, at)
   }
 
   /** Mark missed asks "are you sure" first; this answers yes. */
   async markMissed(code: string) {
     await this.button(`Mark missed ${code}`).click()
+    const at = new Date()
     await this.button(`Yes, mark ${code} missed`).click()
     await this.idle()
-    this.note('no_show', code)
+    this.note('no_show', code, at)
   }
 
   /** A walk-in at the desk (#84). Offline it gets B-901 onwards. */
@@ -104,10 +110,11 @@ export class Board {
     await this.page.getByRole('button', { name: 'New walk-in' }).click()
     const dialog = this.page.getByRole('dialog', { name: 'New walk-in' })
     if (phone) await dialog.getByLabel('Phone (optional)').fill(phone)
+    const at = new Date()
     await dialog.getByRole('button', { name: 'Issue ticket' }).click()
     await expect(dialog).toBeHidden()
     await this.idle()
-    this.note('walk_in', null)
+    this.note('walk_in', null, at)
   }
 
   async setFrontDesk(on: boolean) {
