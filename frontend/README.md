@@ -23,7 +23,7 @@ scripts/demo.sh --test   # the same, but runs the integration tests and stops
 ```
 
 It needs Docker, Python 3.12 and Node 22. It writes `frontend/.env.local` (git ignores it) with
-`VITE_API_URL=/api` and the token. With `VITE_API_URL` set, the app talks to the backend through the dev
+`VITE_API_BASE_URL=/api` and the token. With `VITE_API_BASE_URL` set, the app talks to the backend through the dev
 server's `/api` proxy (`vite.config.ts`); without it, the app uses the mock, as before.
 
 The integration tests are in `src/api/__tests__/backend.integration.test.ts`. They skip unless
@@ -45,7 +45,7 @@ npm run build      # production build into dist/
 | `src/styles/tokens.css` | Every colour, font and corner from the approved prototypes. Change the look here, once. |
 | `src/styles/base.css` | Page basics and the keyboard focus ring |
 | `src/fonts.ts` | Fonts bundled with the app (no Google Fonts call), so it works offline |
-| `src/api/client.ts` | **The one place screens get data from.** The real backend when `VITE_API_URL` is set, the mock when not. |
+| `src/api/client.ts` | **The one place screens get data from.** The real backend when `VITE_API_BASE_URL` is set, the mock when not. |
 | `src/api/http.ts` | The real backend client: the same methods as the mock, over HTTP, with errors in the same shapes |
 | `src/api/mock.ts`, `src/api/mockData.ts` | An in-memory stand-in for the backend, answering the way the contract says, with made-up tickets |
 | `src/api/schema.d.ts` | Types generated from `docs/architecture/openapi.yaml`. Never edit by hand: run `npm run gen:api`. |

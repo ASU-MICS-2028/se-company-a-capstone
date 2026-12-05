@@ -1,5 +1,5 @@
 // The real API client (#18): the same methods as the mock, sent over HTTP to the backend.
-// client.ts picks this one when VITE_API_URL is set. Nothing else in the app changes.
+// client.ts picks this one when VITE_API_BASE_URL is set. Nothing else in the app changes.
 //
 // Errors come back the same way as from the mock, so the offline board treats them the same:
 // - The backend answered with an error: an ApiError carrying its problem+json.

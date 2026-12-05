@@ -1,5 +1,5 @@
 // The ONE place the screens get data from. Screens call `api.*` and never fetch directly.
-// With VITE_API_URL set (e.g. `/api`, which Vite passes on to the backend), `api` is the real backend (#18).
+// With VITE_API_BASE_URL set (e.g. `/api`, which Vite passes on to the backend), `api` is the real backend (#18).
 // Without it, `api` is the in-memory mock, so the board still runs with no backend at all.
 import type { Clinic, DeskTicketCreate, OverrideInput, PublicTicket, QueueEvent, QueueResponse, Ticket, TicketStatus, WebTicketInput } from './types'
 import { createMockApi } from './mock'
@@ -58,7 +58,7 @@ export const STAFF_TOKEN_KEY = 'twen-staff-token'
 const staffToken = () =>
   (typeof localStorage !== 'undefined' && localStorage.getItem(STAFF_TOKEN_KEY)) || import.meta.env.VITE_STAFF_TOKEN
 
-const apiUrl: string | undefined = import.meta.env.VITE_API_URL
+const apiUrl: string | undefined = import.meta.env.VITE_API_BASE_URL
 
 // The mock is wrapped so it fails like a real network call when the browser is offline.
 // The HTTP client needs no wrapper: its fetch calls fail by themselves.

@@ -2,7 +2,7 @@
 
 interface ImportMetaEnv {
   /** Where the backend is. `/api` uses the dev proxy in vite.config.ts. Unset: the in-memory mock. */
-  readonly VITE_API_URL?: string
+  readonly VITE_API_BASE_URL?: string
   /** A seeded staff token (python -m app.seed ...). Demo only: login is out of scope. */
   readonly VITE_STAFF_TOKEN?: string
 }

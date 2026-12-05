@@ -32,7 +32,7 @@ for _ in $(seq 1 30); do curl -sf localhost:8000/health > /dev/null && break; sl
 curl -sf localhost:8000/health > /dev/null || { cat "$ROOT/backend/uvicorn.log"; exit 1; }
 if [ -z "$token" ] || [ "$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $token" localhost:8000/clinics/demo-opd)" != 200 ]; then
   token="$(.venv/bin/python -m app.seed demo-opd 'Demo District Hospital OPD' B "staff-$(date +%s)")"
-  printf 'VITE_API_URL=/api\nVITE_STAFF_TOKEN=%s\n' "$token" > "$ENV_FILE"
+  printf 'VITE_API_BASE_URL=/api\nVITE_STAFF_TOKEN=%s\n' "$token" > "$ENV_FILE"
 fi
 echo "3/4 Backend up on http://localhost:8000"
 
