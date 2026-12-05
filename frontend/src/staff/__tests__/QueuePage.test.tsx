@@ -112,7 +112,7 @@ describe('staff queue screen', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
-  it('keeps the last list and says so when a later refresh fails', async () => {
+  it('keeps the last list and says it is offline when a later refresh fails', async () => {
     const good = createMockApi({ delayMs: 0, now })
     let calls = 0
     const failsSecondTime: TwenApi = {
@@ -125,7 +125,8 @@ describe('staff queue screen', () => {
       </MemoryRouter>,
     )
     await screen.findByRole('table')
-    expect(await screen.findByText(/Could not refresh\. Showing the list from/)).toBeInTheDocument()
+    // Offline now: the board keeps the list it has and says so (decision PR #77).
+    expect(await screen.findByText(/^Offline since \d\d:\d\d\. You can keep working/)).toBeInTheDocument()
     expect(screen.getByRole('table')).toBeInTheDocument()
     expect(rows()).toHaveLength(14)
   })
