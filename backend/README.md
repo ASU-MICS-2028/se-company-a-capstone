@@ -4,17 +4,24 @@ The Twɛn API, built to the contract in [`docs/architecture/openapi.yaml`](../do
 The stack is the one proposed in PR #57 (not yet agreed by the team): Python 3.12, FastAPI with synchronous
 endpoints, SQLAlchemy 2 with the psycopg 3 driver, Alembic migrations and PostgreSQL 16.
 
-For now it serves one route, `GET /health`. Tables come in #50, the other endpoints after that.
+It serves `GET /health` and the staff board's endpoints from #50: the clinic and its settings, desk tickets, the
+queue, call-next, the ticket moves (arrived, seen, no-show, recall, cancel, override) and the event log. The web join
+(#59), USSD (#53), the SMS outbox (#52), service status (#54) and predicted waits (#51) come next, so `smsStatus`,
+`holdUntil`, `predictedWait` and `Clinic.status` are null for now. What each move is allowed to do, cell by cell, is in
+[`plans/50-tickets-queue-and-the-state-machine.md`](../plans/50-tickets-queue-and-the-state-machine.md).
 
 ## What each file does
 
 | File | What it does |
 |---|---|
-| `app/main.py` | The API's routes. Each one must match an operation in the contract. |
+| `app/main.py` | The app: `/health`, and the error handlers that answer in `application/problem+json`. |
+| `app/staff_api.py` | The staff routes: the token check, `Idempotency-Key`, and turning answers into responses. Each route matches an operation in the contract. |
+| `app/queue.py` | The queue rules and every query, as plain SQL from the data model. |
+| `app/seed.py` | Makes a clinic and a staff user, and prints the staff token once. |
 | `app/db.py` | The one database engine, built from `DATABASE_URL`. The API and Alembic both use it. |
-| `migrations/` | Alembic. `versions/0001_baseline.py` is an empty starting point; #50 adds the tables. |
+| `migrations/` | Alembic. `0001` is an empty baseline; `0002` adds the queue tables, copied from `docs/architecture/data-model.md`. |
 | `alembic.ini` | Alembic settings. It has no database URL: that comes from `DATABASE_URL`. |
-| `tests/` | pytest: `/health`, the contract-drift check and the migrations. |
+| `tests/` | pytest: `/health`, the contract-drift check, the migrations, and the queue (`test_queue.py`, one test per cell of the state table). |
 | `compose.yaml` | A local PostgreSQL 16 with the same user, password and database as CI. |
 | `requirements.txt` | Pinned dependencies. CI installs this file plus ruff and pytest, nothing else. |
 | `pytest.ini`, `ruff.toml` | Make plain `pytest -q` (in `backend/`) and `ruff check backend` (from the repo root) work as in CI. |
@@ -33,6 +40,24 @@ uvicorn app.main:app --reload
 ```
 
 Open http://localhost:8000/health. You should see `{"status":"ok","database":"ok"}`.
+
+To use the staff endpoints you need a token. Login is out of scope, so make a clinic and a staff user:
+
+```bash
+python -m app.seed demo-opd "Demo District Hospital OPD" B staff-demo
+```
+
+It prints a token once (the database keeps only its SHA-256). Send it as `Authorization: Bearer <token>`.
+Never commit a token or paste it into an issue.
+
+`compose.yaml` sets `log_error_verbosity=terse`, so PostgreSQL's own log leaves out the line that lists a refused row
+(and its phone number). It still prints each error's first line, which quotes a value refused for its type, such as a
+phone sent where a number is expected. Our routes check every input first, so none of them sends that. Set the same
+on a hosted database. If your container is older than this setting, run `docker compose up -d`
+once to recreate it.
+
+`pytest` empties these tables before each test, so after a test run the seeded clinic and token are gone: seed again,
+or give the board its own database by pointing `DATABASE_URL` at another database name.
 Stop the database (`docker compose stop`) and it answers 503 with `{"status":"ok","database":"down"}`.
 FastAPI also shows its own view of the API at http://localhost:8000/docs, but the contract file is the source of truth.
 
@@ -44,7 +69,7 @@ With the database running, from `backend/`:
 pytest -q
 ```
 
-With no database, the two database tests are skipped on a laptop. In CI (where `CI=true`) they fail instead,
+With no database, the tests that need one are skipped on a laptop. In CI (where `CI=true`) they fail instead,
 because a missing database there means the pipeline is broken.
 
 From the repo root, the way CI runs it:
@@ -74,7 +99,8 @@ alembic upgrade head
 ```
 
 Alembic runs `ruff check --fix` on each new migration file, so it passes CI's lint.
-Once #50 sets `target_metadata` in `migrations/env.py`, add `--autogenerate` to write the changes for you.
+There are no ORM models, so write the SQL by hand: change `docs/architecture/data-model.md` first, then copy the
+SQL into the migration ([decision](../decisions/2026-11-28-write-the-queue-sql-by-hand-with-no-orm-models.md)).
 
 ## Stop
 

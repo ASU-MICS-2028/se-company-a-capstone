@@ -1,0 +1,409 @@
+"""The queue's core: the state table and every query on the queue tables.
+
+The SQL comes from docs/architecture/data-model.md, where a check script proves it on PostgreSQL 16.
+Each function takes an open connection and runs inside the caller's transaction, so a request's writes,
+its event and its stored Idempotency-Key answer commit together or not at all.
+"""
+
+import json
+import os
+from datetime import UTC, datetime
+
+from sqlalchemy import text
+from sqlalchemy.engine import Connection, Row
+from sqlalchemy.exc import IntegrityError
+
+ACTIVE = ("waiting", "notified", "arrived", "called")
+IN_LINE = ("waiting", "notified", "arrived")  # the tickets that have a position
+STATUSES = (*ACTIVE, "seen", "no_show", "cancelled")
+NORMAL_PATH = ("waiting", "notified", "arrived", "called", "seen")
+
+# The contract's state table: move -> (states it can leave from, the state it goes to, the event it logs).
+MOVES = {
+    "arrived": ({"waiting", "notified"}, "arrived", "arrived"),
+    "seen": ({"called"}, "seen", "seen"),
+    "no_show": ({"notified", "called"}, "no_show", "no_show"),
+    "cancel": ({"waiting", "notified", "arrived"}, "cancelled", "cancelled"),
+    "recall": ({"called"}, "arrived", "recalled"),
+}
+
+# PR #56: before the day's first consultation ends, the mean service time is 17.5 minutes (survey F9: 10 to 25).
+DEFAULT_SERVICE_MINUTES = float(os.environ.get("TWEN_DEFAULT_SERVICE_MINUTES", "17.5"))
+MEAN_OVER_LAST = 20  # consultations averaged for meanServiceMinutes; #51 may change it
+
+
+class ApiError(Exception):
+    """An answer the contract defines, sent as application/problem+json (RFC 9457)."""
+
+    def __init__(self, status: int, title: str, detail: str | None = None, **extra):
+        super().__init__(title)
+        self.status = status
+        self.body = {"type": "about:blank", "title": title, "status": status}
+        if detail:
+            self.body["detail"] = detail
+        self.body.update(extra)
+
+
+def is_repeat(move: str, current: str) -> bool:
+    """True if the ticket already made this move, so the answer is 200 with the ticket unchanged.
+
+    Already in the target state counts for every move. Past it on the normal path counts too, except for recall:
+    `called` is past `arrived`, so that half of the rule would turn every recall into a no-op (plan, reading 1).
+    """
+    target = MOVES[move][1]
+    if current == target:
+        return True
+    if move == "recall" or current not in NORMAL_PATH or target not in NORMAL_PATH:
+        return False
+    return NORMAL_PATH.index(current) > NORMAL_PATH.index(target)
+
+
+# --- Reading ---------------------------------------------------------------------------------------------
+
+TICKETS_SQL = """
+with line as (
+  select id, row_number() over (order by queue_key, id) as position
+  from tickets
+  where clinic_id = :clinic_id and status in ('waiting', 'notified', 'arrived')
+)
+select t.*, c.ticket_prefix, line.position
+from tickets t
+join clinics c on c.id = t.clinic_id
+left join line on line.id = t.id
+where t.clinic_id = :clinic_id and {where}
+order by t.queue_key, t.id
+"""
+
+
+def tickets(conn: Connection, clinic_id: str, statuses: tuple[str, ...] = ACTIVE) -> list[dict]:
+    """Tickets in calling order. Positions are counted over the whole line first, then the filter applies."""
+    # Today's tickets only (Accra), so a closed status lists today's, not every day's. Open tickets are all today's
+    # anyway: the midnight close (#75) has cancelled the rest.
+    sql = TICKETS_SQL.format(
+        where="t.status = any(:statuses) and t.service_day = (now() at time zone 'Africa/Accra')::date")
+    rows = conn.execute(text(sql), {"clinic_id": clinic_id, "statuses": list(statuses)}).all()
+    return [ticket_json(r) for r in rows]
+
+
+def ticket(conn: Connection, clinic_id: str, ticket_id) -> dict:
+    """One ticket of this clinic. A ticket of another clinic is not found, like an unknown one."""
+    row = conn.execute(text(TICKETS_SQL.format(where="t.id = :ticket_id")),
+                       {"clinic_id": clinic_id, "ticket_id": ticket_id}).first()
+    if row is None:
+        raise ApiError(404, "Ticket not found")
+    return ticket_json(row)
+
+
+def clinic(conn: Connection, clinic_id: str) -> dict:
+    row = conn.execute(text("""
+        select c.*,
+          (select count(*) from tickets t
+             where t.clinic_id = c.id and t.status in ('waiting', 'notified', 'arrived')) as waiting_count,
+          (select avg(extract(epoch from s.closed_at - s.called_at)) / 60 from (
+             select closed_at, called_at from tickets t
+             where t.clinic_id = c.id and t.status = 'seen'
+               and t.service_day = (now() at time zone 'Africa/Accra')::date
+             order by closed_at desc limit :n) s) as mean_minutes
+        from clinics c where c.id = :clinic_id
+    """), {"clinic_id": clinic_id, "n": MEAN_OVER_LAST}).first()
+    if row is None:
+        raise ApiError(404, "Clinic not found")
+    mean = DEFAULT_SERVICE_MINUTES if row.mean_minutes is None else round(float(row.mean_minutes), 1)
+    return {
+        "id": row.id,
+        "name": row.name,
+        "ticketPrefix": row.ticket_prefix,
+        "staffOnDuty": row.staff_on_duty,
+        "graceMinutes": row.grace_minutes,
+        "meanServiceMinutes": mean,
+        "waitingCount": row.waiting_count,
+        "status": None,  # ponytail: service status is #54 (a Should); null until it is built
+    }
+
+
+def events(conn: Connection, clinic_id: str, after: int | None, limit: int) -> list[dict]:
+    """Events in seq order. Without `after`, the latest page, still oldest first."""
+    if after is None:
+        sql = "select * from (select * from events where clinic_id = :c order by seq desc limit :n) e order by seq"
+    else:
+        sql = "select * from events where clinic_id = :c and seq > :after order by seq limit :n"
+    rows = conn.execute(text(sql), {"c": clinic_id, "after": after, "n": limit}).all()
+    return [
+        {"seq": r.seq, "type": r.type, "ticketId": str(r.ticket_id) if r.ticket_id else None, "at": iso(r.at),
+         "actor": r.actor, "actorId": r.actor_id, "data": r.data}
+        for r in rows
+    ]
+
+
+def ticket_json(r: Row) -> dict:
+    return {
+        "id": str(r.id),
+        "code": f"{r.ticket_prefix}-{r.number:03d}",
+        "clinicId": r.clinic_id,
+        "channel": r.channel,
+        "status": r.status,
+        "position": r.position,
+        "phoneMasked": mask(r.phone),
+        "travelBand": r.travel_band,
+        "language": r.language,
+        "predictedWait": None,  # ponytail: the predictor port is #51; null until then
+        "smsStatus": None,  # ponytail: the outbox is #52; no ticket has an SMS until then
+        "smsUpdatedAt": None,
+        "holdUntil": iso(r.hold_until),
+        "issuedAt": iso(r.issued_at),
+        "notifiedAt": iso(r.notified_at),
+        "arrivedAt": iso(r.arrived_at),
+        "calledAt": iso(r.called_at),
+        "closedAt": iso(r.closed_at),
+        "overridden": r.overridden,
+    }
+
+
+def mask(phone: str | None) -> str | None:
+    """The contract's rule: +233244000111 becomes +233 24*****11."""
+    if phone is None:
+        return None
+    return f"{phone[:4]} {phone[4:6]}{'*' * (len(phone) - 8)}{phone[-2:]}"
+
+
+def iso(moment: datetime | None) -> str | None:
+    return None if moment is None else moment.astimezone(UTC).isoformat().replace("+00:00", "Z")
+
+
+# --- Writing ---------------------------------------------------------------------------------------------
+
+def append_event(conn: Connection, clinic_id: str, type_: str, ticket_id, staff_id: str | None, data: dict) -> None:
+    """Take the clinic's next seq and log the event. The counter row stays locked until commit, so a higher seq
+    always commits after a lower one and the board's `after=` poll never skips an event (data model, Event seq).
+    With no staff user, the actor is the system (the midnight close)."""
+    conn.execute(text("""
+        with s as (
+          update clinics set last_event_seq = last_event_seq + 1
+          where id = :clinic_id
+          returning id, last_event_seq
+        )
+        insert into events (clinic_id, seq, type, ticket_id, actor, actor_id, data)
+        select s.id, s.last_event_seq, :type, cast(:ticket_id as uuid), :actor, :actor_id, cast(:data as jsonb)
+        from s
+    """), {"clinic_id": clinic_id, "type": type_, "ticket_id": ticket_id, "actor_id": staff_id,
+           "actor": "staff" if staff_id else "system", "data": json.dumps(data)})
+
+
+def lock_clinic(conn: Connection, clinic_id: str) -> None:
+    """Every write starts here: lock the clinic's row, then close any ticket left open from an earlier day.
+
+    That includes the patient channels (web #59, USSD #53) and the worker. A path that skips it would refuse a
+    patient whose ticket from yesterday is still open (#75). So each function below locks for itself. staff_api.write
+    locks too, because the close has to happen before its savepoint; locking twice in one transaction is harmless.
+
+    One lock order everywhere, clinic first and then the ticket, so two writes can't deadlock. Writes for one
+    clinic take turns from here to their commit. Every write already waited at the clinic row to log its event,
+    so this costs nothing new, and it means call-next never meets a ticket another write has locked
+    (decisions/2026-12-01-every-write-locks-the-clinic-first.md).
+    """
+    if conn.execute(text("select 1 from clinics where id = :c for no key update"), {"c": clinic_id}).first() is None:
+        raise ApiError(404, "Clinic not found")
+    close_previous_days(conn, clinic_id)
+
+
+def close_previous_days(conn: Connection, clinic_id: str) -> None:
+    """Cancel every ticket still open from an earlier day, as a system event with reason end_of_day (#75).
+
+    It runs at the start of the first write (or read) after midnight, so no request ever sees yesterday's queue.
+    closed_at is the end of the ticket's own day, not the moment of that request, which may be hours later. The
+    event's `at` is still the server's time, like every event's. Needs the clinic lock (lock_clinic).
+    """
+    closed = conn.execute(text("""
+        update tickets set status = 'cancelled',
+          closed_at = (service_day + 1)::timestamp at time zone 'Africa/Accra'
+        where clinic_id = :c and status in ('waiting', 'notified', 'arrived', 'called')
+          and service_day < (now() at time zone 'Africa/Accra')::date
+        returning id
+    """), {"c": clinic_id}).scalars().all()
+    for ticket_id in closed:
+        append_event(conn, clinic_id, "cancelled", ticket_id, None, {"reason": "end_of_day"})
+
+
+def close_if_stale(conn: Connection, clinic_id: str) -> None:
+    """For reads: take the clinic lock and close the old tickets only if an earlier day's ticket is still open."""
+    stale = conn.execute(text("""
+        select exists (select 1 from tickets
+          where clinic_id = :c and status in ('waiting', 'notified', 'arrived', 'called')
+            and service_day < (now() at time zone 'Africa/Accra')::date)
+    """), {"c": clinic_id}).scalar()
+    if stale:
+        lock_clinic(conn, clinic_id)
+
+
+def create_desk_ticket(conn: Connection, clinic_id: str, staff_id: str, phone: str | None,
+                       travel_band: str | None, language: str, wait_off_site: bool) -> dict:
+    if wait_off_site and not (phone and travel_band):
+        raise ApiError(422, "Validation failed", "waitOffSite needs a phone and a travelBand.")
+    status = "waiting" if wait_off_site else "arrived"
+    lock_clinic(conn, clinic_id)
+    try:
+        # A savepoint: if the phone already has a ticket, only this insert (and its counter step) rolls back.
+        with conn.begin_nested():
+            ticket_id = conn.execute(text("""
+                with n as (
+                  insert into ticket_counters as c (clinic_id, service_day, last_number)
+                  values (:clinic_id, (now() at time zone 'Africa/Accra')::date, 1)
+                  on conflict (clinic_id, service_day) do update set last_number = c.last_number + 1
+                  returning last_number
+                )
+                insert into tickets (clinic_id, number, channel, status, phone, travel_band, language, arrived_at)
+                select :clinic_id, n.last_number, 'desk', :status, :phone, :travel_band, :language,
+                       case when :arrived then now() end
+                from n
+                returning id
+            """), {"clinic_id": clinic_id, "status": status, "phone": phone, "travel_band": travel_band,
+                   "language": language, "arrived": status == "arrived"}).scalar_one()
+    except IntegrityError as exc:
+        # ponytail: ticket 1000 of the day also lands here and goes out as a 500 (data model open question 2)
+        if getattr(exc.orig.diag, "constraint_name", None) != "tickets_one_active_per_phone":
+            raise
+        # The unique index caught it, whether the other ticket was made long ago or a moment ago by a parallel join.
+        held = conn.execute(text("""
+            select t.id, c.ticket_prefix || '-' || lpad(t.number::text, 3, '0') as code
+            from tickets t join clinics c on c.id = t.clinic_id
+            where t.clinic_id = :clinic_id and t.phone = :phone
+              and t.status in ('waiting', 'notified', 'arrived', 'called')
+        """), {"clinic_id": clinic_id, "phone": phone}).one()
+        raise ApiError(409, "Phone already has a ticket", f"This number already holds ticket {held.code}.",
+                       ticketId=str(held.id), code=held.code) from None
+    append_event(conn, clinic_id, "joined", ticket_id, staff_id, {"channel": "desk"})
+    return ticket(conn, clinic_id, ticket_id)
+
+
+def lock_ticket(conn: Connection, clinic_id: str, ticket_id) -> Row:
+    """Lock one ticket until commit. A second tap on the same ticket waits here, then sees the new status."""
+    row = conn.execute(text("""
+        select id, status, queue_key from tickets
+        where id = :ticket_id and clinic_id = :clinic_id
+        for no key update
+    """), {"ticket_id": ticket_id, "clinic_id": clinic_id}).first()
+    if row is None:
+        raise ApiError(404, "Ticket not found")
+    return row
+
+
+def move(conn: Connection, clinic_id: str, staff_id: str, ticket_id, name: str) -> dict:
+    """arrived, seen, no_show, cancel or recall, by the state table."""
+    leaves_from, target, event_type = MOVES[name]
+    lock_clinic(conn, clinic_id)
+    t = lock_ticket(conn, clinic_id, ticket_id)
+    if t.status not in leaves_from:
+        if is_repeat(name, t.status):
+            return ticket(conn, clinic_id, ticket_id)
+        code = ticket(conn, clinic_id, ticket_id)["code"]
+        raise ApiError(409, "Invalid transition", f"Ticket {code} is '{t.status}'; cannot {name.replace('_', '-')}.")
+
+    data = {}
+    if name == "recall":
+        recall_place(conn, clinic_id, t)
+        conn.execute(text("update tickets set status = 'arrived' where id = :id"), {"id": ticket_id})
+    else:
+        stamp = "arrived_at" if target == "arrived" else "closed_at"
+        conn.execute(text(f"update tickets set status = :target, {stamp} = now() where id = :id"),
+                     {"target": target, "id": ticket_id})
+    after = ticket(conn, clinic_id, ticket_id)
+    if name == "recall":
+        data = {"toPosition": after["position"]}
+    append_event(conn, clinic_id, event_type, ticket_id, staff_id, data)
+    return after
+
+
+def call_next(conn: Connection, clinic_id: str, staff_id: str) -> dict | None:
+    """Call the first arrived ticket in calling order, or None if nobody has arrived.
+
+    The clinic lock makes a second nurse's tap wait until the first commits, and it then sees the first patient as
+    called and takes the next. No `skip locked`: it would also skip a ticket some other write has locked, even a
+    repeat tap that changes nothing, and call the second patient before the first.
+    """
+    lock_clinic(conn, clinic_id)
+    called = conn.execute(text("""
+        update tickets t
+        set status = 'called', called_at = now()
+        where t.id = (
+          select id from tickets
+          where clinic_id = :clinic_id and status = 'arrived'
+          order by queue_key, id
+          limit 1
+          for no key update
+        )
+        returning t.id
+    """), {"clinic_id": clinic_id}).scalar_one_or_none()
+    if called is None:
+        return None
+    append_event(conn, clinic_id, "called", called, staff_id, {})
+    return ticket(conn, clinic_id, called)
+
+
+def line_without(conn: Connection, clinic_id: str, ticket_id) -> list[Row]:
+    return conn.execute(text("""
+        select id, status, queue_key from tickets
+        where clinic_id = :clinic_id and status in ('waiting', 'notified', 'arrived') and id <> :ticket_id
+        order by queue_key, id
+    """), {"clinic_id": clinic_id, "ticket_id": ticket_id}).all()
+
+
+def place_between(conn: Connection, ticket_id, before, after) -> None:
+    """Give the ticket a sort key between two neighbours, changing no other row.
+
+    Multiply by 0.5 rather than divide by 2: numeric division rounds, so repeated moves into one gap collide.
+    The keys go to PostgreSQL as exact numerics, and the maths happens there.
+    """
+    conn.execute(text("""
+        update tickets set queue_key = coalesce(
+          (cast(:before as numeric) + cast(:after as numeric)) * 0.5,  -- between two tickets
+          cast(:after as numeric) - 1,                                -- ahead of the first
+          cast(:before as numeric) + 1,                               -- after the last
+          queue_key)                                                  -- alone in the line
+        where id = :id
+    """), {"before": before, "after": after, "id": ticket_id})
+
+
+def recall_place(conn: Connection, clinic_id: str, t: Row) -> None:
+    """Put a recalled ticket behind every ticket that is arrived now (contract, recallTicket)."""
+    others = line_without(conn, clinic_id, t.id)
+    arrived = [i for i, o in enumerate(others) if o.status == "arrived"]
+    if not arrived:
+        return  # nobody else is here: it keeps its key and is called again next
+    last = others[arrived[-1]]
+    if (t.queue_key, t.id) > (last.queue_key, last.id):
+        return  # already behind every arrived ticket
+    following = others[arrived[-1] + 1].queue_key if arrived[-1] + 1 < len(others) else None
+    place_between(conn, t.id, last.queue_key, following)
+
+
+def override(conn: Connection, clinic_id: str, staff_id: str, ticket_id, reason: str, to_position: int,
+             note: str | None) -> dict:
+    lock_clinic(conn, clinic_id)
+    t = lock_ticket(conn, clinic_id, ticket_id)
+    if t.status not in IN_LINE:
+        code = ticket(conn, clinic_id, ticket_id)["code"]
+        raise ApiError(409, "Invalid transition", f"Ticket {code} is '{t.status}'; only a ticket in line can move.")
+    from_position = ticket(conn, clinic_id, ticket_id)["position"]
+    others = line_without(conn, clinic_id, ticket_id)
+    k = min(to_position, len(others) + 1)
+    before = others[k - 2].queue_key if k >= 2 else None
+    after = others[k - 1].queue_key if k <= len(others) else None
+    place_between(conn, ticket_id, before, after)
+    conn.execute(text("update tickets set overridden = true where id = :id"), {"id": ticket_id})
+    moved = ticket(conn, clinic_id, ticket_id)
+    append_event(conn, clinic_id, "override", ticket_id, staff_id,
+                 {"reason": reason, "fromPosition": from_position, "toPosition": moved["position"], "note": note})
+    return moved
+
+
+def update_settings(conn: Connection, clinic_id: str, staff_id: str, changes: dict) -> dict:
+    """Set staffOnDuty and/or graceMinutes, and log old and new values in one settings_changed event."""
+    columns = {"staffOnDuty": "staff_on_duty", "graceMinutes": "grace_minutes"}
+    lock_clinic(conn, clinic_id)
+    old = conn.execute(text("select staff_on_duty, grace_minutes from clinics where id = :c"), {"c": clinic_id}).one()
+    for field, value in changes.items():
+        # The column name comes from the fixed map above, never from the request.
+        conn.execute(text(f"update clinics set {columns[field]} = :v where id = :c"), {"v": value, "c": clinic_id})
+    data = {field: {"from": getattr(old, columns[field]), "to": value} for field, value in changes.items()}
+    append_event(conn, clinic_id, "settings_changed", None, staff_id, data)
+    return clinic(conn, clinic_id)
