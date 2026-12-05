@@ -45,6 +45,7 @@ The sprint ends Sun 6 Dec, and Sprint 4 planning (7–10 Dec) needs the review f
 | Review, retro and burndown | Claude Code | Gathered merge dates, reviews and commits from GitHub, wrote the review and retro from that evidence, updated the burndown script and redrew the chart | Joseph read the full review and retro and agreed the proposed actions |
 | Sprint 4 backlog and demo script | Claude Code | Drafted the backlog from the Sprint 3 review, the open PRs and issues, the experiment plan and the Milestone 2 date; checked that the backend PRs don't yet implement the offline rules | Joseph read the full Sprint 4 backlog and agreed the items, owners and the moves off Eric |
 | Kobina's retro answers in the Team input table | Claude Code | Copied Kobina's WhatsApp answers into his row, word for word | Joseph compared the row with Kobina's message |
+| Sprint 3 numbers after #72 merged (5 Dec) | Claude Code | Marked item 10 done, moved points done from 12 to 17 and the 5 Dec burndown from 71 to 66, and redrew the chart | Joseph read the assistant's summary |
 
 ## How to check it
 

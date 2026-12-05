@@ -20,7 +20,7 @@
 | 7 | Outbox, worker and SMS | Eric | 5 | Not done | Not started |
 | 8 | USSD callback and menu | Eric | 5 | Not done | Not started |
 | 9 | All diagrams | Eric | 8 | Not done | #85, target Tue 8 Dec |
-| 10 | Naive and M/M/c baselines | Henry | 5 | Not done | #72. No commit since 28 Nov. Review 3 Dec: two formula fixes, rebase, AI-use rows |
+| 10 | Naive and M/M/c baselines | Henry | 5 | **Done** 5 Dec | #72. Henry pushed the two M/M/c fixes, the rebase and his AI-use rows on 5 Dec; re-reviewed and merged the same day. M/M/c MAE 8.3 min, naive 8.4 |
 | 11 | Sample CSV from the generator | Henry | 1 | Not done | Not started |
 | 12 | Offline board plan | Kobina | 2 | Not done, approved | #77 approved. Waits for #80 in the merge order |
 | 13 | Offline board, step 1: outbox | Kobina | 3 | Not done, approved | #78 approved. Merges after #80 |
@@ -49,16 +49,16 @@ Stretch: service status (#54), not started.
 | | Points |
 |---|---|
 | Committed | 83 |
-| Done by 5 Dec | **12** (items 20–22) |
+| Done by 5 Dec | **17** (items 10, 20–22) |
 | Ready apart from AI-use rows (Eric) | 13 (items 1, 2, 3, 5) |
 | Approved, waiting in the merge order (Kobina) | 5 (items 12, 13) |
 | Waiting on someone else's review or push | 7 (items 16, 19) |
 
-- **Velocity so far: 12 points**, against 21 in Sprint 2. If Eric's rows land and the chain merges by Sunday, it rises to about 30.
+- **Velocity so far: 17 points**, against 21 in Sprint 2. If Eric's rows land and the chain merges by Sunday, it rises to about 35.
 - **The commitment was four times Sprint 2's velocity**, and the backlog was written down on day 4. The backlog said so when it was written.
-- **Burndown:** [sprint-3.svg](burndown/sprint-3.svg). Flat at 83 from 30 Nov to 3 Dec, then 71.
+- **Burndown:** [sprint-3.svg](burndown/sprint-3.svg). Flat at 83 from 30 Nov to 3 Dec, then 71 on 4 Dec and 66 on 5 Dec.
 - **Open PRs on 5 Dec: 13**, 12 of them on committed items. Eight can only merge after another PR: #70 after #62, #77 and #78 after #80, #83 after #78, #84 after #83, and #81 and #82 after #70 (they include its commits).
-- **PR authors this sprint:** Eric, Kobina and Joseph opened PRs. Henry's open PR dates from Sprint 2. Liza contributed her first review (#86). Micheal's literature search fed #79.
+- **PR authors this sprint:** Eric, Kobina and Joseph opened PRs. Henry's PR (#72) dates from Sprint 2; he finished it on 5 Dec. Liza contributed her first review (#86). Micheal's literature search fed #79.
 
 ## Sprint 2 actions, checked
 
@@ -84,7 +84,7 @@ Stretch: service status (#54), not started.
 - **USSD and SMS are not started**, four days before the demo that needs them.
 - **One person holds half the commitment.** Eric has 39 of 83 points and about 12 open issues.
 - **The design artifacts slipped again.** Personas and wireframes were in Sprint 2 and Sprint 3, and are still not in the repo.
-- **#72 has been idle for seven days** with a review waiting.
+- **#72 sat idle for seven days** with a review waiting, until Henry pushed the fixes on 5 Dec.
 - **The Scrum Master was slow too:** Liza's question waited two days, and the backlog was recorded on day 4.
 
 ## Proposed actions for Sprint 4 (7–10 Dec)
