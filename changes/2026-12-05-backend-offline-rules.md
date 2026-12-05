@@ -4,7 +4,7 @@ date: 2026-12-05
 owner: Joseph Etse
 contributors: Eric Sunu (contract v0.2.1 and the decision it builds)
 issue: "#76"
-pr: "#TBD"
+pr: "#95"
 ai_used: yes
 ---
 
