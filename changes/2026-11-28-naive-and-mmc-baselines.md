@@ -2,7 +2,7 @@
 title: Naive and M/M/c baselines, scored on simulated clinic days
 date: 2026-11-28
 owner: Henry Kofi Brandoh
-contributors: none
+contributors: Joseph Etse (review)
 issue: "#9"
 pr: "#72"
 ai_used: yes
@@ -36,14 +36,15 @@ Step 2 of the [#9 plan](../plans/9-intelligent-component-data-baseline-model-and
 | Person | Part |
 |---|---|
 | Henry Kofi Brandoh | Owns #9; reviews and merges |
+| Joseph Etse | Reviewed #72: found the two M/M/c bugs, the weak position test and the first-hour arrival rate |
 
 ## AI use
 
 | Part of the change | Tool | What the AI did | What a person checked or changed |
 |---|---|---|---|
-| Port copy, snapshots, baselines, evaluation | Claude Code | Wrote the code, chose the rolling window of 20 and the M/M/c overload rule, ran the evaluation | Not yet checked |
-| Tests | Claude Code | Wrote 16 tests, including hand-worked Erlang C and naive examples | Not yet checked |
-| Decision and learning notes, this file | Claude Code | Drafted them | Not yet checked |
+| Port copy, snapshots, baselines, evaluation | Claude Code | Wrote the code, chose the rolling window of 20 and the M/M/c overload rule, ran the evaluation | Henry walked through `snapshots.py` and `baselines.py` with the AI and can explain them: a snapshot records only what the system knows when a patient joins, the true wait is kept apart so no method sees the answer, naive is position × mean ÷ doctors ±25%, and M/M/c waits for (people ahead + 1) consultation endings. Joseph Etse found that the first M/M/c version was wrong (k − c + 1 endings; steady state with people ahead); fixed on 5 Dec, and the new scores match his independent run |
+| Tests | Claude Code | Wrote the tests, including hand-worked Erlang C and naive examples, and after review three M/M/c tests and a hand-built position test | Henry did not check the tests line by line. Joseph Etse ran them in review and showed the old position test could pass wrongly; it was replaced. The AI showed the new M/M/c tests fail on the old code and pass on the fixed code |
+| Decision and learning notes, this file | Claude Code | Drafted them, and updated them with the fixed rule and numbers | Henry read the explanations of the M/M/c fix and of why both baselines score about 8 minutes (the simulation is too tidy), and agrees with them |
 
 ## How to check it
 

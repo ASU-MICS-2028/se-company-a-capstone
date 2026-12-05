@@ -45,4 +45,4 @@ The low end is rounded down and the high end up, to whole minutes. Code: `intell
 
 ## AI use
 
-Claude Code proposed the overloaded rule and wrote the code and this file. Henry has not yet checked it.
+Claude Code proposed the rule and wrote the code and this file. Its first version had two errors, which Joseph Etse found in review and Claude Code fixed on 5 Dec. Henry went through the fixed rule with the AI and can explain it: a patient with k people ahead starts at the (k + 1)th consultation ending, because `position` leaves out patients already with a doctor.
