@@ -1,0 +1,115 @@
+# Sprint 3 review and retrospective (30 Nov–6 Dec 2026)
+
+**Written:** Sat 5 Dec 2026, by Joseph Etse (Scrum Master), from GitHub evidence: merge dates, PR reviews and commits. The sprint ends Sun 6 Dec at 23:59. Anything merged before then is added at the close, and the numbers below change with it.
+**Review:** team-only, as in every sprint so far. Dr. Ebo, our PO, has given the team full authority over its work, so the team accepts its own work at the review. "Done" means the item's Done-when is met in the repo.
+**Retrospective:** run on WhatsApp, like Sprint 1's. The "went well / didn't / actions" below come from the evidence. Each person's own answers go under "Team input" once they reply.
+
+**Sprint goal:** a thin slice working end to end on the real backend: a ticket joined by USSD or web reaches the staff board, the board keeps working offline, a "come now" SMS goes out through the outbox, and each ticket shows a predicted wait. In parallel, finish the requirements and the design artifacts the docs package needs.
+**Goal met?** **No.** None of the slice is on `main`. Most of it is written and reviewed, but it sits in 12 open PRs that wait on each other. USSD (#53) and SMS (#52) are not started. Of the design artifacts, the requirements are in review (#86); personas and wireframes are not started.
+
+## Committed items
+
+| # | Item | Owner | Pts | Result on 5 Dec | Evidence |
+|---|---|---|---|---|---|
+| 1 | Data model | Eric | 3 | Not done, ready apart from AI-use rows | #62. Last review 4 Dec 15:16: only Eric's own AI-use rows left |
+| 2 | Tickets, queue, state machine, midnight close | Eric | 5 | Not done, ready apart from AI-use rows | #70. 108 tests pass. Merges after #62 |
+| 3 | Contract v0.2.1, offline additions | Eric | 2 | Not done, ready apart from AI-use rows | #80. Wording fixed 4 Dec 19:21. The decision still says Eric hasn't read it |
+| 4 | Merge after an outage (backend) | Eric | 5 | Not done | The rules are in #80. No replay endpoint PR yet |
+| 5 | Web join and ticket status | Eric | 3 | Not done, ready apart from AI-use rows | #81. The 503 fix found by our load test is verified |
+| 6 | Predictor port | Eric | 3 | Not done | #82, draft |
+| 7 | Outbox, worker and SMS | Eric | 5 | Not done | Not started |
+| 8 | USSD callback and menu | Eric | 5 | Not done | Not started |
+| 9 | All diagrams | Eric | 8 | Not done | #85, target Tue 8 Dec |
+| 10 | Naive and M/M/c baselines | Henry | 5 | Not done | #72. No commit since 28 Nov. Review 3 Dec: two formula fixes, rebase, AI-use rows |
+| 11 | Sample CSV from the generator | Henry | 1 | Not done | Not started |
+| 12 | Offline board plan | Kobina | 2 | Not done, approved | #77 approved. Waits for #80 in the merge order |
+| 13 | Offline board, step 1: outbox | Kobina | 3 | Not done, approved | #78 approved. Merges after #80 |
+| 14 | Offline board, step 2: opens offline | Kobina | 3 | Not done | #83, draft, stacked on #78 |
+| 15 | Offline board, step 3: walk-ins offline | Kobina | 3 | Not done | #84, draft, stacked on #83 |
+| 16 | Requirements matrix | Liza | 5 | Not done, in review | #86 (drafted 3 Dec). Liza reviewed it on 3 Dec; her commit is cleared to push (5 Dec) |
+| 17 | Personas and low-fi wireframes | Liza | 5 | Not done | Not started in the repo |
+| 18 | Hi-fi wireframes | Liza, Kobina | 3 | Not done | Not started |
+| 19 | Paper: research question and references | Joseph | 2 | Not done | #79, rewritten 5 Dec around the offline board study. Waits for Micheal |
+| 20 | Test plan mapped to the requirements | Joseph | 5 | **Done** 4 Dec | #90 |
+| 21 | Availability and reliability | Joseph | 5 | **Done** 4 Dec | #88, with a measured load test (p95 66 ms) |
+| 22 | Scrum records | Joseph | 2 | **Done** 4 Dec | #87 |
+
+Stretch: service status (#54), not started.
+
+### Work that wasn't on the backlog
+
+- Pilot budget (#89, merged 4 Dec).
+- Experiment plan for the paper (#92, opened 5 Dec), after a search showed neither public hospital dataset records waits.
+- Research question rewritten from simulated "come now" policies to the offline board study (#79), after Micheal raised that the paper rested on simulated data.
+- Role-based login issue (#91) and the diagrams issue (#85), from the 3 Dec decisions.
+- Re-reviews of #62, #70, #80 and #81 (4 Dec).
+
+## The numbers
+
+| | Points |
+|---|---|
+| Committed | 83 |
+| Done by 5 Dec | **12** (items 20–22) |
+| Ready apart from AI-use rows (Eric) | 13 (items 1, 2, 3, 5) |
+| Approved, waiting in the merge order (Kobina) | 5 (items 12, 13) |
+| Waiting on someone else's review or push | 7 (items 16, 19) |
+
+- **Velocity so far: 12 points**, against 21 in Sprint 2. If Eric's rows land and the chain merges by Sunday, it rises to about 30.
+- **The commitment was four times Sprint 2's velocity**, and the backlog was written down on day 4. The backlog said so when it was written.
+- **Burndown:** [sprint-3.svg](burndown/sprint-3.svg). Flat at 83 from 30 Nov to 3 Dec, then 71.
+- **Open PRs on 5 Dec: 13**, 12 of them on committed items. Eight can only merge after another PR: #70 after #62, #77 and #78 after #80, #83 after #78, #84 after #83, and #81 and #82 after #70 (they include its commits).
+- **PR authors this sprint:** Eric, Kobina and Joseph opened PRs. Henry's open PR dates from Sprint 2. Liza contributed her first review (#86). Micheal's literature search fed #79.
+
+## Sprint 2 actions, checked
+
+| Action | Result |
+|---|---|
+| Review every non-draft PR within 24 hours, and merge on one approval, not in a batch | Reviews: met, mostly within a day. Merging: not met. #77 and #78 were approved but wait in the merge order behind #80, and #87–#90 merged together at 15:09 on 4 Dec. Liza's question on #86 (3 Dec, 11:55) waited two days for an answer. |
+| Each item over 3 points shows a first PR by Wednesday | Not met: 2 of 10 (items 2 and 10, both opened in Sprint 2). |
+| Rerun `burndown.py` every evening | Not met: run on 3 and 5 Dec only. |
+| Hold the review with the PO | Replaced: the PO has given the team full authority, so reviews stay team-only and the team accepts its own work. |
+
+## What went well
+
+- **The offline board is built and approved.** Kobina split it into four small stacked PRs, each with tests. It is the core of the paper's new experiment.
+- **The backend is written and tested.** Data model, queue and state machine, contract v0.2.1, web join and predictor port: 108 tests pass on #70. Eric fixed review findings the same day.
+- **Liza's first contribution is substantial.** Her review of the requirements draft added a requirement, a story, a scenarios file for the diagrams, and four decisions.
+- **Measuring found a real bug.** The load test for #88 found a 500 when the database is down. It is fixed and verified in #81 (503).
+- **The paper's weakness was caught before the draft, not after.** Micheal's challenge on simulated data led to a question we can answer with real measurements.
+
+## What didn't go well
+
+- **Nothing on the demo path reached `main`.** The work exists, but it is held in a chain of PRs. One step that is out of reach (AI-use rows written in the person's own words) stops everything stacked behind it.
+- **AI-use rows were drafted in the agent's voice** ("Draft by Claude Code, not yet confirmed by Eric"), against AGENTS.md. They now block 13 points.
+- **USSD and SMS are not started**, four days before the demo that needs them.
+- **One person holds half the commitment.** Eric has 39 of 83 points and about 12 open issues.
+- **The design artifacts slipped again.** Personas and wireframes were in Sprint 2 and Sprint 3, and are still not in the repo.
+- **#72 has been idle for seven days** with a review waiting.
+- **The Scrum Master was slow too:** Liza's question waited two days, and the backlog was recorded on day 4.
+
+## Proposed actions for Sprint 4 (7–10 Dec)
+
+Proposed from the evidence. The team confirms or replaces them on WhatsApp; Joseph records the outcome.
+
+| Action | Owner | Check at |
+|---|---|---|
+| Commit at most 25 points, and only items the 10 Dec demo or the experiment needs | Joseph, at planning | Sun 6 / Mon 7 |
+| Write your AI-use row yourself when you open the PR: the agent asks you, you answer. No "draft, not confirmed" rows | Each owner | Every PR review |
+| No new PR while you have two unmerged PRs, unless it is on the demo path | Each owner | Daily stand-up |
+| Merge a PR as soon as it is approved and the one below it is in. Stack fewer PRs | Joseph | Daily |
+| Answer any question to the Scrum Master within 12 hours | Joseph | Daily |
+| Daily stand-up in the WhatsApp group by 10:00: done, next, blocked | Everyone | Daily |
+| Move work off Eric: Joseph takes the experiment's oracle checks | Joseph, Eric | Planning |
+
+## Team input
+
+*Waiting for replies on WhatsApp (asked 5 Dec). Each person's own words go here, unedited.*
+
+| Person | Went well | Didn't | One change |
+|---|---|---|---|
+| Eric | | | |
+| Kobina | | | |
+| Henry | | | |
+| Micheal | | | |
+| Liza | | | |
+| Joseph | | | |
