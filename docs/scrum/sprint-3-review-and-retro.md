@@ -103,12 +103,12 @@ Proposed from the evidence. The team confirms or replaces them on WhatsApp; Jose
 
 ## Team input
 
-*Waiting for replies on WhatsApp (asked 5 Dec). Each person's own words go here, unedited.*
+*Asked on WhatsApp on 5 Dec. Each person's own words go here, unedited. Kobina replied on 5 Dec; the others are still to come.*
 
 | Person | Went well | Didn't | One change |
 |---|---|---|---|
 | Eric | | | |
-| Kobina | | | |
+| Kobina | The staff board and patient page are merged, and the board now runs against the real backend (#97), ahead of the Tuesday date. The Playwright and Toxiproxy harness (#96) is ready for review. | My work sat waiting on the backend PRs and on review. #83 and #84 were stuck in draft, and I couldn't test Toxiproxy for real. | Merge the backend stack (#62 to #95) first, in order, and write the AI-use row when the PR is opened. That way work isn't left waiting on other PRs. |
 | Henry | | | |
 | Micheal | | | |
 | Liza | | | |
