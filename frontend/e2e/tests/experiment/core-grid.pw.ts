@@ -1,0 +1,103 @@
+// The core grid (experiment plan #92): for each cell, each run:
+//   fresh database → healthy link → board through Toxiproxy → a few taps online → fault on →
+//   N taps during the outage → fault off → wait for the outbox to empty → save the tap log and timings.
+// Then the same seed again with no fault: the reference run for the "silent differences" measure.
+// Skips itself, saying what is missing, until the backend, Toxiproxy and the board's HTTP client exist.
+import { expect, test } from '@playwright/test'
+import { execSync, spawn } from 'node:child_process'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { Board } from '../../lib/board'
+import { makeFault } from '../../lib/faults'
+import { buildOracleLog, oracleCsv } from '../../lib/oracleLog'
+import { rng, RUNS_PER_CELL, seedFor, selectedCells, type Cell } from '../../lib/grid'
+import { tapActions } from '../../lib/script'
+import { env, healthyLink, missingPieces } from '../../lib/stack'
+import { parseTrace } from '../../lib/trace'
+
+const runs = Number(process.env.TWEN_RUNS ?? RUNS_PER_CELL)
+const gapMs = Number(process.env.TWEN_GAP_MS ?? 1_000)
+const outDir = process.env.TWEN_OUT ?? 'runs'
+const WARMUP_TAPS = 5
+
+let missing: string[] = []
+test.beforeAll(async () => {
+  missing = await missingPieces()
+})
+
+async function oneRun(cell: Cell, run: number, withFault: boolean, browser: import('@playwright/test').Browser) {
+  const id = `${cell.id}/${String(run).padStart(2, '0')}${withFault ? '' : '-ref'}`
+  const dir = join(outDir, id)
+  await mkdir(dir, { recursive: true })
+  execSync(env.freshDbCommand!, { stdio: 'inherit' }) // required: missingPieces() checks it
+  const tp = await healthyLink()
+
+  const context = await browser.newContext()
+  const apiCalls: string[] = []
+  context.on('request', (r) => {
+    if (new URL(r.url()).pathname.startsWith('/api/')) apiCalls.push(r.url())
+  })
+  const board = await Board.open(context)
+  test.skip(apiCalls.length === 0, 'the board made no /api call: it was built without VITE_API_BASE_URL, so it is on the mock API (#18)')
+  await board.setFrontDesk(true)
+
+  const random = rng(seedFor(cell.id, run))
+  await tapActions(board, WARMUP_TAPS, random, { gapMs })
+
+  const trace = process.env.TWEN_TRACE ? parseTrace(await readFile(process.env.TWEN_TRACE, 'utf8')) : undefined
+  const seed = seedFor(cell.id, run)
+  const fault = withFault ? makeFault(cell.fault, tp, { trace, speed: Number(process.env.TWEN_TRACE_SPEED ?? 1), startAt: seed }) : null
+  // The rest of the world keeps moving during the outage: USSD and web joins, cancels (cloud-side script, #92).
+  const cloud = process.env.TWEN_CLOUD_CMD
+    ? spawn(process.env.TWEN_CLOUD_CMD, { shell: true, stdio: 'inherit', env: { ...process.env, TWEN_SEED: String(seedFor(cell.id, run)) } })
+    : null
+
+  const outageStart = new Date().toISOString()
+  await fault?.start()
+  const did = await tapActions(board, cell.outageActions, random, { gapMs })
+  await fault?.stop()
+  const outageEnd = new Date().toISOString()
+  cloud?.kill('SIGTERM')
+
+  const catchUpMs = await board.waitForEmptyOutbox(5 * 60_000)
+  await board.collect()
+  // The oracle's input comes from what the harness meant; the board only adds keys and ticket UUIDs.
+  const { rows, mismatches } = buildOracleLog(board.intended, board.log.taps)
+  await writeFile(join(dir, 'taps.csv'), oracleCsv(rows))
+  await board.log.save(join(dir, 'board-outbox.csv')) // what the board itself saved, for checking by hand
+  await writeFile(join(dir, 'mismatches.json'), JSON.stringify(mismatches, null, 2))
+  const metrics = {
+    run: id,
+    cell: cell.id,
+    fault: withFault ? cell.fault : 'none',
+    seed: seedFor(cell.id, run),
+    outageStart,
+    outageEnd,
+    actionsInOutage: did,
+    intended: board.intended.length,
+    logged: board.log.taps.length,
+    mismatches: mismatches.length,
+    catchUpMs,
+    conflictsShown: await board.page.getByRole('region', { name: 'Couldn’t apply after the outage' }).getByRole('listitem').count(),
+  }
+  await writeFile(join(dir, 'intended.json'), JSON.stringify(board.intended, null, 2))
+  await writeFile(join(dir, 'metrics.json'), JSON.stringify(metrics, null, 2))
+  if (env.exportCommand) execSync(env.exportCommand.replaceAll('{run}', id), { stdio: 'inherit' })
+  await context.close()
+
+  // A tap the board never saved, or saved on the wrong ticket, action or time, fails the run.
+  // Ablation runs are expected to break this (A2, A3): their data is kept and the analysis counts them.
+  if (!process.env.TWEN_ABLATION) expect(mismatches, `${id}: the board's outbox disagrees with the taps`).toEqual([])
+}
+
+for (const cell of selectedCells()) {
+  test.describe(cell.id, () => {
+    for (let run = 1; run <= runs; run++) {
+      test(`run ${run}`, async ({ browser }) => {
+        test.skip(missing.length > 0, `Not ready: ${missing.join('; ')}`)
+        await oneRun(cell, run, true, browser)
+        await oneRun(cell, run, false, browser)
+      })
+    }
+  })
+}
