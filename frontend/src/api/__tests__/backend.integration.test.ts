@@ -108,14 +108,15 @@ describe.skipIf(!url || !token)('the board and the patient page against the real
     await api.cancelTicket(id, key())
   })
 
-  // KNOWN GAP (found 5 Dec): the board gives every walk-in its own id, online too (decision #77: one path
-  // online and offline), so it can find the ticket after a refresh. Contract v0.2.1 (#80) and the backend (#95)
-  // take an id only with an offline code, so an ONLINE walk-in from the real board gets 422.
-  // `it.fails` passes while the gap is there. Once the backend accepts it, this fails: change it to `it`.
-  it.fails('takes an online walk-in that carries the board\'s own id', async () => {
+  // Found 5 Dec in this PR: the board gives every walk-in its own id, online too (decision #77), so it can find
+  // the ticket after a refresh. Contract v0.2.1 (#80, 2ef3713) now takes the id without a code; the cloud numbers it.
+  it('takes an online walk-in that carries the board\'s own id, once', async () => {
     const id = crypto.randomUUID()
     const walkIn = await api.createTicket(CLINIC, { language: 'en', waitOffSite: false, id }, key())
     expect(walkIn.id).toBe(id)
+    expect(Number(walkIn.code.slice(-3))).toBeLessThanOrEqual(900) // the cloud's numbers, not the offline block
+    // Resent after a lost reply with a new key, the same id gives the same ticket, not a second one.
+    expect((await api.createTicket(CLINIC, { language: 'en', waitOffSite: false, id }, key())).code).toBe(walkIn.code)
     await api.cancelTicket(id, key())
   })
 
