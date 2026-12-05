@@ -1,64 +1,78 @@
 ---
-title: The paper asks whether uncertainty-aware "come now" timing reduces waiting, and when the learned model stops helping
+title: The paper measures whether the offline staff board keeps the queue correct through outages; the wait-time comparison is a smaller, labelled part
 date: 2026-12-01
 status: proposed
-deciders: Micheal Boadi (paper, #13) makes the final call; Joseph Etse proposed the wording; Henry Kofi Brandoh (#9) runs the simulation
+deciders: Micheal Boadi (paper, #13) makes the final call; Joseph Etse proposed the question; Kobina Opei Jr. and Eric Sunu build what is measured; Henry Kofi Brandoh (#9) runs the analysis
 issue: "#13"
 ai_used: yes
 ---
 
-# The paper asks whether uncertainty-aware "come now" timing reduces waiting, and when the learned model stops helping
+# The paper measures whether the offline staff board keeps the queue correct through outages; the wait-time comparison is a smaller, labelled part
 
 ## Context
 
-- The team poll (25 Nov) picked question 1: "Does a better wait prediction actually mean less waiting?" (3 votes; questions 2 and 4 had 1 each, question 3 none).
-- Micheal's literature search (1 Dec) found close earlier work. Dogru et al. (2023) already notify patients when an appointment schedule is interrupted, so "notify patients dynamically" is not new on its own. Walker et al. (2022) found that wait-time models do not transfer between hospitals.
-- The baselines work (#9, PR #72) shows that on our simulated days the naive rule is already accurate, and a corrected M/M/c matches it. A plain "does gradient boosting beat the baselines?" question may well answer "no".
+- **First version (1 Dec).** The team poll (25 Nov) picked "Does a better wait prediction actually mean less waiting?". The first version of this decision sharpened that into "come now" notification policies, compared on simulated clinic days.
+- **What changed (4–5 Dec).** Micheal raised that every result would rest on simulated data. We looked for real data to test on instead:
+  - **No Ghanaian clinic publishes queue data.** The health centre we visited keeps paper folders. One computer is broken and the other is used only for NHIS claims ([F5](../docs/ux/research/findings.md)).
+  - **The Guangzhou outpatient dataset** (Feng et al., 2023) has consultation start and payment times, but no arrival times. Waits can't be computed from it.
+  - **The Rambam hospital dataset** (Technion SEELab) has entry and exit times per unit. Its data dictionary says it "does not acknowledge resolutions within the ED or within wards", so there is no time when a doctor first saw the patient.
+- **What can be measured for real.** The offline staff board (#77, #78, #80) can be measured on our own running system: the real board, backend and database, with the network broken on purpose. The parallel availability figure (0.9989, #88) already depends on the board working, and staff face cuts every week ([F11](../docs/ux/research/findings.md)).
 
 ## Decision
 
-**Research question:** Does an uncertainty-aware "come now" policy, driven by a learned wait predictor, reduce time spent waiting at the clinic and missed turns compared with simpler policies, and under which clinic conditions does that advantage disappear?
+**Main research questions:**
+- **RQ1:** Through a network outage, does an offline-first staff board apply every staff action exactly once, and show staff every conflict with what happened in the cloud?
+- **RQ2:** Which of its design rules are necessary? The rules tested are idempotency keys, "call this ticket" replay, `occurredAt`, and holding texts while the board is silent.
+- **RQ3:** How long does it take to catch up after reconnecting, and how long are patients' texts held?
 
-**Part 1: notification policies.** On the same simulated days, compare when each policy sends the "come now" text:
-- fixed: a set lead time for everyone;
-- mean-based: the predicted wait minus the patient's travel band;
-- uncertainty-aware: uses the predicted range and the travel band's spread, so a patient rarely misses a turn.
+The method, hypotheses and pass criteria are in the [experiment plan](../docs/quality/offline-board-experiment.md) (#92). Every number comes from measurements on our system, with network conditions taken from MTN and Telecel traces we record ourselves.
 
-Each policy runs with the naive, M/M/c and learned predictors. Measure minutes waiting at the clinic, missed turns, and time the doctor sits idle.
-
-**Part 2: when the learned model loses its edge.** Repeat Part 1 under changed conditions: a doctor absent, an arrival surge, longer and more varied consultations, and an outage. Report which conditions remove the learned model's advantage over the simple rules.
+**The intelligent component stays as a smaller section:** the naive, M/M/c and gradient-boosting predictors compared on simulated days (#9, #72). It is labelled as simulated throughout.
+- The simulator's consultation times are checked against the 6,637 real Guangzhou consultations.
+- Ablation A3 in the plan links the two parts: without `occurredAt`, consultation times come out wrong, and that corrupts the predictor's inputs.
 
 ## Related work, and how we use it
 
-The BibTeX is in [`paper/references.bib`](../paper/references.bib). Each entry was checked against the publisher or an index on 1 Dec.
+The BibTeX is in [`paper/references.bib`](../paper/references.bib). The first six were checked against the publisher or an index on 1 Dec, the last two on 5 Dec.
 
 | Key | Use in the paper |
 |---|---|
-| `dogru2023interruptions` | Closest earlier work for Part 1: patient notification under walk-ins, no-shows and variable service times |
-| `walker2022edwait` | Motivates Part 2: wait-time models did not transfer between hospitals |
-| `li2023outpatientwait` | Precedent for gradient boosting on outpatient waits |
-| `chen2025unpunctuality` | Modelling uncertain arrival times; related work for missed turns |
-| `bondavalli2010freshness` | Related work for the outbox: deciding whether a delayed message is still fresh enough to send |
-| `haseeb2025fairordering` | Related work for merging offline and online tickets (#77) |
+| `kleppmann2019localfirst` | Main related work for RQ1: local-first software, where the device keeps working and syncs later |
+| `haseeb2025fairordering` | Related work for merging offline and online tickets |
+| `bondavalli2010freshness` | Related work for holding texts (RQ3): deciding whether a delayed message is still fresh enough to send |
+| `walker2022edwait` | Why we don't claim our predictor transfers: wait-time models did not transfer between hospitals |
+| `li2023outpatientwait` | Precedent for gradient boosting on outpatient waits (intelligent component section) |
+| `feng2023servicetime` | The real consultation times we check the simulator against |
+| `dogru2023interruptions` | Patient notification under walk-ins and no-shows; background for "come now" texts |
+| `chen2025unpunctuality` | Uncertain arrival times; background for the travel band |
 
 **Not used:**
 - "An Architecture for Large-Scale Time-Aware Notification Delivery" (IEEE, 2026): no record found under that title. Leave it out unless someone finds a DOI.
-- Chen, Hong et al. (2019), "Healthcare scheduling policies in a sequence-number based appointment system for outpatients' arrivals: Early, on time, or late?": the title exists, but the journal and findings were not confirmed. Check before citing; it would fit the recall rule.
+- Chen, Hong et al. (2019), "Healthcare scheduling policies in a sequence-number based appointment system for outpatients' arrivals: Early, on time, or late?": the title exists, but the journal and findings were not confirmed. Check before citing.
 - The "Tommy" system named in the literature notes is from the same group's follow-up (arXiv 2602.09148, Feb 2026), not the HotNets paper. Cite the follow-up if we describe Tommy.
 
 ## Options we rejected
 
-- **Keep question 1 as worded:** it is close to Dogru et al., and if gradient boosting does not win there is little to report.
-- **Make stale texts after an outage, or offline merge fairness, the main question:** both are real, but they turn the paper into a distributed-systems paper two weeks before the draft is due. They stay as design sections and related work.
-- **Question 3 (travel time) on its own:** it is folded into Part 1 through the travel band.
+- **"Come now" notification policies on simulated days (this decision's first version):** every result would rest on simulated data, which is Micheal's objection. It is also close to Dogru et al. (2023).
+- **Test the predictors on a real public dataset:** neither dataset we found records waits (see Context). Walk-in X-ray in the Rambam data gives total time in the unit, not the wait alone. It stays an optional extra if SEELab access is quick, not on the critical path.
+- **A pilot at a real clinic to collect waits:** December demand is low ([F6](../docs/ux/research/findings.md)), consent and ethics approval take longer than the 13 days left, and the live pilot is out of scope.
+- **Gradient boosting against the baselines as the main question:** on simulated days the naive rule is already accurate, and a corrected M/M/c matches it (#72). That is a likely "no" on data we generated ourselves.
 
 ## Consequences
 
-- **Henry (#9):** the generator needs patients who wait at home, travel time per band with its spread, and the "come now" policies above. This is the "remote waiting" step his README already plans. Part 2 needs the four changed conditions as generator settings. The M/M/c fixes in #72 matter, because M/M/c is one of the predictors compared.
-- **Micheal (#13):** the outline's method and evaluation sections follow Parts 1 and 2. Related work starts from the table above.
-- **Eric and Kobina:** no change to the build. The travel band (already in contract v0.2) and the outbox are what the policies use.
+- **The triad the lecturer asked for:**
+  - **Software engineering:** the offline-first design and the experiment.
+  - **Security and privacy:** idempotent replay, masked numbers on the device, and no patient data needed.
+  - **AI:** the predictor section and ablation A3.
+  - The AI part is now smaller than the brief's example ("build an AI model"), so the paper must state the link plainly.
+- **Kobina:** the real HTTP client (#18) is now on the critical path, with the Playwright harness and the ablation settings.
+- **Eric:** writes the oracle checks from the contract, and the fresh database per run.
+- **Henry:** the analysis of the runs, plus the predictor section from #72. The "remote waiting" generator work and Part 2's generator settings from the first version are no longer needed.
+- **Micheal:** method and results follow the experiment plan. Related work starts from the table above.
 - The status becomes "accepted" when Micheal agrees.
 
 ## AI use
 
-Claude Code checked each reference from Micheal's search against the publisher or an index, drafted the research question from the poll, the search and the #72 results, and wrote this file and the BibTeX.
+**1 Dec:** Claude Code checked each reference from Micheal's search against the publisher or an index, drafted the first question from the poll, the search and the #72 results, and wrote this file and the BibTeX.
+
+**5 Dec:** Claude Code checked the Guangzhou and Rambam datasets for wait times, rewrote this decision around the offline board study, and added and checked two references. Joseph chose the new question.
