@@ -40,3 +40,4 @@ Make the parts work as one system for the 10 Dec checkpoint. Rubric: Integration
 ## Log
 
 - 2026-11-14: Plan created with the repository setup.
+- 2026-12-05: Step 1 for the frontend: `src/api/http.ts` replaces the mock when `VITE_API_BASE_URL` is set; `scripts/demo.sh` runs it all with one command; 9 integration tests and a CI workflow. Works against the stacked backend PRs (#70 to #95); the boxes are ticked once those are on `main`.

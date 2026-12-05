@@ -1,0 +1,63 @@
+name: integration
+# #18: the real frontend HTTP client against the real backend and PostgreSQL, with no mock.
+# It skips until the backend's queue endpoints are on the branch (backend/app/staff_api.py, from #70),
+# so it is green before then and starts checking as soon as they land.
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  board-and-backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: twen_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/twen_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Backend endpoints present?
+        id: has
+        run: |
+          if [ -f backend/app/staff_api.py ] && [ -f frontend/src/api/http.ts ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; else echo "Backend queue endpoints not on this branch yet; skipping."; fi
+      - uses: actions/setup-python@v5
+        if: steps.has.outputs.yes == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - uses: actions/setup-node@v4
+        if: steps.has.outputs.yes == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Start the backend with a seeded staff token
+        if: steps.has.outputs.yes == 'true'
+        working-directory: backend
+        run: |
+          pip install -r requirements.txt
+          alembic upgrade head
+          echo "TWEN_STAFF_TOKEN=$(python -m app.seed demo-opd 'Demo District Hospital OPD' B staff-ci)" >> "$GITHUB_ENV"
+          nohup uvicorn app.main:app --port 8000 > ../uvicorn.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && exit 0; sleep 1; done
+          cat ../uvicorn.log; exit 1
+      - name: Integration tests (frontend client against the backend)
+        if: steps.has.outputs.yes == 'true'
+        working-directory: frontend
+        env:
+          TWEN_API_URL: http://localhost:8000
+        run: |
+          npm ci
+          npx vitest run backend.integration
+      - name: Backend log
+        if: failure() && steps.has.outputs.yes == 'true'
+        run: cat uvicorn.log

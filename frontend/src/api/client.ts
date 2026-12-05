@@ -1,8 +1,9 @@
 // The ONE place the screens get data from. Screens call `api.*` and never fetch directly.
-// Today `api` is the in-memory mock. When Eric's backend is ready (#18), point `api` at an HTTP
-// client with the same methods, and nothing else in the app changes.
+// With VITE_API_BASE_URL set (e.g. `/api`, which Vite passes on to the backend), `api` is the real backend (#18).
+// Without it, `api` is the in-memory mock, so the board still runs with no backend at all.
 import type { Clinic, DeskTicketCreate, OverrideInput, PublicTicket, QueueEvent, QueueResponse, Ticket, TicketStatus, WebTicketInput } from './types'
 import { createMockApi } from './mock'
+import { createHttpApi } from './http'
 import { failWhenOffline } from '../offline/failWhenOffline'
 
 /**
@@ -52,8 +53,16 @@ export interface TwenApi {
   getWebTicket(ticketId: string): Promise<PublicTicket>
 }
 
-// Wrapped so the mock fails like a real network call when the browser is offline.
-export const api: TwenApi = failWhenOffline(createMockApi())
+/** The staff token, from `.env.local` (VITE_STAFF_TOKEN) for the demo; login is out of scope (contract). */
+export const STAFF_TOKEN_KEY = 'twen-staff-token'
+const staffToken = () =>
+  (typeof localStorage !== 'undefined' && localStorage.getItem(STAFF_TOKEN_KEY)) || import.meta.env.VITE_STAFF_TOKEN
+
+const apiUrl: string | undefined = import.meta.env.VITE_API_BASE_URL
+
+// The mock is wrapped so it fails like a real network call when the browser is offline.
+// The HTTP client needs no wrapper: its fetch calls fail by themselves.
+export const api: TwenApi = apiUrl ? createHttpApi({ baseUrl: apiUrl, staffToken }) : failWhenOffline(createMockApi())
 
 /** The clinic this staff account belongs to. There is no clinic picker, by decision. */
 export const CLINIC_ID = 'demo-opd'
