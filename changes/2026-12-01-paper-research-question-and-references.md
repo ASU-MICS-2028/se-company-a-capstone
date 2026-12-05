@@ -38,6 +38,7 @@ On 5 Dec Micheal raised that the results would rest on simulated data. Neither p
 | Reference check and BibTeX | Claude Code | Looked up each reference; found one with no record and one unconfirmed; wrote the BibTeX | Joseph read the assistant's summary and ran the tests |
 | Research question and decision | Claude Code | Drafted the question from the poll, the search and the #72 results | Joseph chose to build on directions 1 and 4 and read the summary |
 | Research question rewrite and two new references (5 Dec) | Claude Code | Checked the Guangzhou and Rambam datasets for wait times, rewrote the decision around the offline board study, checked the two new references against Crossref | Joseph chose the offline-board study after the two public datasets turned out to have no waits, and read the summary |
+| Oracle checks moved to Joseph (5 Dec, Sprint 4 planning) | Claude Code | Updated the Consequences line to match the Sprint 4 backlog | Joseph read the full Sprint 4 backlog and agreed the items, owners and the moves off Eric |
 
 ## How to check it
 

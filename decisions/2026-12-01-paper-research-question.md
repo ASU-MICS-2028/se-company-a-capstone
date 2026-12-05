@@ -66,7 +66,7 @@ The BibTeX is in [`paper/references.bib`](../paper/references.bib). The first si
   - **AI:** the predictor section and ablation A3.
   - The AI part is now smaller than the brief's example ("build an AI model"), so the paper must state the link plainly.
 - **Kobina:** the real HTTP client (#18) is now on the critical path, with the Playwright harness and the ablation settings.
-- **Eric:** writes the oracle checks from the contract, and the fresh database per run.
+- **Eric:** the fresh database per run and the event export. **Joseph** writes the oracle checks from the contract (moved off Eric in Sprint 4 planning), and the backend offline rules (#76).
 - **Henry:** the analysis of the runs, plus the predictor section from #72. The "remote waiting" generator work and Part 2's generator settings from the first version are no longer needed.
 - **Micheal:** method and results follow the experiment plan. Related work starts from the table above.
 - The status becomes "accepted" when Micheal agrees.
