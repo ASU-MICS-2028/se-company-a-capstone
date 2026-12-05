@@ -21,7 +21,7 @@ python3 -m venv .venv
 |---|---|
 | `generator.py` | Simulates one clinic day: hourly Poisson arrivals with a dawn peak and a Monday effect, doctor absences, lognormal consultation times, first-come-first-served with several doctors |
 | `tests/test_generator.py` | Checks the rules of the simulation (nobody seen before arriving, one patient per doctor at a time, about 475 patients a day, and bad settings refused) |
-| `port.py` | Copy of the predictor port from the interface doc (PR #56). Keep it the same as the doc |
+| `port.py` | Copy of the predictor port from `docs/architecture/predictor-interface.md`. Keep it the same as the doc |
 | `snapshots.py` | For each simulated patient: what the backend knows when they join, and their real wait |
 | `baselines.py` | Naive rule and M/M/c ([range decision](../decisions/2026-11-28-mmc-baseline-range.md)) |
 | `evaluate.py` | Scores the methods on 50 test days: `.venv/bin/python evaluate.py` (about 40 s) |
@@ -32,9 +32,9 @@ python3 -m venv .venv
 | Method | MAE (min) | Within 15 min | Inside range |
 |---|---|---|---|
 | naive | 8.4 | 0.839 | 0.923 |
-| mmc | 33.6 | 0.603 | 0.323 |
+| mmc | 8.3 | 0.840 | 0.549 |
 
-The naive rule is nearly perfect because the simulation is too simple: everyone waits at the clinic, nobody leaves, and doctors never pause ([learning](../learnings/a-simple-simulation-makes-the-naive-rule-almost-perfect.md)).
+M/M/c (fixed on 5 Dec after review) is as accurate as naive with a range a third as wide (12.6 against 42.1 minutes). Both are nearly perfect because the simulation is too simple: everyone waits at the clinic, nobody leaves, and doctors never pause ([learning](../learnings/a-simple-simulation-makes-the-naive-rule-almost-perfect.md)).
 
 ## Open question
 

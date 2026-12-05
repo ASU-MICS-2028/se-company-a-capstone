@@ -19,21 +19,29 @@ The usual M/M/c formula (Erlang C) only works when patients arrive more slowly t
 
 Inputs: c = `staff_on_duty`, arrival rate λ = `arrival_rate_per_hour` ÷ 60, service rate μ = 1 ÷ `mean_service_minutes`.
 
-- **If λ < cμ (the doctors keep up):** use steady-state Erlang C. The chance of waiting more than t minutes is C · e^(−(cμ − λ)t). Return its 25th and 75th percentiles.
-- **If λ ≥ cμ (overloaded):** there is no steady state, so use the place in line. With k = `position` − 1 people ahead: if k < c, return 0 to 0. Otherwise the wait is the time for k − c + 1 consultations to finish at rate cμ (an Erlang distribution). Return its 25th and 75th percentiles.
+`position` counts only people waiting, never anyone already with a doctor (`Ticket.position` in the contract), so k = `position` − 1 people are ahead.
+
+- **If nobody is ahead (k = 0) and λ < cμ (the doctors keep up):** use steady-state Erlang C. The chance of waiting more than t minutes is C · e^(−(cμ − λ)t). Return its 25th and 75th percentiles.
+- **Otherwise (anyone ahead, or overloaded):** use the place in line. With all c doctors busy, consultations end at rate cμ, and this patient starts at the (k + 1)th ending. So the wait is the time for k + 1 consultations to finish at rate cμ (an Erlang distribution). Return its 25th and 75th percentiles.
 
 The low end is rounded down and the high end up, to whole minutes. Code: `intelligence/baselines.py`.
 
 ## Options we rejected
 
 - **Steady-state Erlang C only:** it has no answer for most of the morning, when waits are longest.
+- **Steady-state Erlang C whenever λ < cμ, even with people ahead** (our first version): it ignores the line, so after a busy morning it predicted almost no wait while the backlog was still there. On the test days that branch averaged 61 minutes of error.
+- **k − c + 1 consultations, and 0 to 0 when k < c** (our first version): wrong by c patients, because `position` already leaves out the people with a doctor.
 - **Return the naive rule when overloaded:** then the "M/M/c" results would partly be the naive rule's results, and the comparison in the paper would be muddled.
 - **The mean wait ± a fixed band:** the queueing formula already gives the full spread of waits, so a made-up band throws information away.
 
 ## Consequences
 
 - Eric's #51 adapter should follow these rules, or we agree on a change here first.
-- Steady-state M/M/c ignores the place in line, so it is weak when the queue is long but the hour is quiet. That is a known limit of the method (proposal risk 2), and we report it.
+- With the place in line, M/M/c scores about as well as the naive rule (MAE 8.3 against 8.4 minutes) with a range a third as wide. So the paper cannot call it a weak baseline.
+
+## History
+
+- 2026-12-05: Fixed two errors Joseph Etse found in review of #72: the overloaded rule used k − c + 1 instead of k + 1, and the stable rule ignored people ahead. M/M/c MAE went from 33.6 to 8.3 minutes.
 
 ## AI use
 

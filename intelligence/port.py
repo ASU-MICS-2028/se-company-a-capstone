@@ -1,4 +1,4 @@
-"""The predictor port, copied from docs/architecture/predictor-interface.md (PR #56).
+"""The predictor port, copied from docs/architecture/predictor-interface.md.
 
 Keep this file the same as that doc. If the doc changes, change this file to match.
 """

@@ -6,7 +6,7 @@ import pytest
 
 from baselines import MMcPredictor, NaivePredictor, erlang_c, erlang_quantile
 from evaluate import score
-from generator import ClinicConfig, simulate_day
+from generator import ClinicConfig, ClinicDay, Visit, simulate_day
 from port import FEATURE_ORDER, QueueSnapshot, WaitRange
 from snapshots import DEFAULT_MEAN_SERVICE_MINUTES, Example, build_examples
 
@@ -36,6 +36,11 @@ def test_erlang_c_worked_example():
     assert erlang_c(2, 1.0) == pytest.approx(1 / 3)
 
 
+def test_erlang_c_review_example():
+    # Joseph's hand example in the #72 review: c = 2, lambda = 10/h, mu = 6/h gives 0.7576
+    assert erlang_c(2, 10 / 6) == pytest.approx(0.7576, abs=1e-4)
+
+
 def test_erlang_c_with_no_load_is_zero():
     assert erlang_c(4, 0.0) == 0.0
 
@@ -62,8 +67,23 @@ def test_mmc_overloaded_uses_position():
     assert far.low_minutes > near.high_minutes
 
 
-def test_mmc_overloaded_with_a_free_doctor_predicts_no_wait():
-    assert MMcPredictor().predict(snap(position=2, staff=3, arrivals=100.0)) == WaitRange(0, 0, "mmc")
+def test_mmc_waits_for_ahead_plus_one_endings_when_all_doctors_are_busy():
+    # Review example: 5 doctors, 10-minute consultations, 9 ahead, overloaded.
+    # The patient starts at the 10th ending; endings come at 5 x 1/10 = 0.5 a minute.
+    r = MMcPredictor().predict(snap(position=10, staff=5, mean=10.0, arrivals=100.0))
+    assert r == WaitRange(15, 24, "mmc")
+
+
+def test_mmc_fewer_ahead_than_doctors_still_waits_when_overloaded():
+    # The old rule said 0-0 here, though every doctor is busy.
+    r = MMcPredictor().predict(snap(position=5, staff=5, mean=5.0, arrivals=100.0))
+    assert r.high_minutes > 0
+
+
+def test_mmc_uses_the_line_even_in_a_quiet_hour():
+    # 40 ahead, only 20 arrivals in the last hour: the old rule predicted 0-2.
+    r = MMcPredictor().predict(snap(position=41, staff=3, mean=5.0, arrivals=20.0))
+    assert r.low_minutes >= 50
 
 
 def test_every_range_is_valid_on_random_snapshots():
@@ -96,15 +116,23 @@ def test_examples_describe_the_moment_each_patient_joins():
         assert e.snapshot.arrival_rate_per_hour >= 1  # includes this patient
 
 
-def test_position_counts_people_still_waiting():
-    # One doctor, fixed 10-minute consultations, three patients arriving together:
-    # each one has everybody before them still waiting.
-    cfg = ClinicConfig(doctors_scheduled=1, absence_probability=0, sd_service_minutes=0,
-                       mean_service_minutes=10)
-    day = simulate_day(1, cfg, seed=1)
+def test_position_counts_only_people_still_waiting():
+    # A day built by hand: one doctor, 10-minute consultations.
+    #   P0 joins at 0, seen 0-10.  P1 joins at 1, seen 10-20.
+    #   P2 joins at 2, seen 20-30. P3 joins at 15, seen 30-40.
+    # At 1, P0 is already with the doctor, so P1 is first in line (position 1).
+    # At 15, P0 and P1 have started; only P2 is waiting, so P3 is position 2.
+    # Counting everyone who joined earlier would give 1, 2, 3, 4 instead.
+    day = ClinicDay(weekday=1, doctors_on_duty=1, visits=[
+        Visit(0, 0.0, 0.0, 10.0, 0),
+        Visit(1, 1.0, 10.0, 20.0, 0),
+        Visit(2, 2.0, 20.0, 30.0, 0),
+        Visit(3, 15.0, 30.0, 40.0, 0),
+    ])
     examples = build_examples(day)
-    late = [e for e in examples if e.actual_wait > 60]
-    assert late and all(e.snapshot.position > 6 for e in late)
+    assert [e.snapshot.position for e in examples] == [1, 1, 2, 2]
+    assert [e.actual_wait for e in examples] == [0.0, 9.0, 18.0, 15.0]
+    assert [e.snapshot.recent_service_rate for e in examples] == [0, 0, 0, 1]  # P0 finished at 10
 
 
 def test_empty_day_gives_no_examples():

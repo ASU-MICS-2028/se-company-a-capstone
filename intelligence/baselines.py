@@ -59,21 +59,25 @@ def erlang_quantile(shape: int, rate: float, p: float) -> float:
 class MMcPredictor:
     """M/M/c with c = staff on duty, arrival rate from the last hour, service rate from the rolling mean.
 
-    - Stable (arrivals slower than the doctors can see them): steady-state Erlang C.
+    `position` counts only people waiting (nobody already with a doctor), so k = position - 1 people
+    are ahead in the line.
+
+    - Nobody ahead and the doctors keep up (lambda < c*mu): steady-state Erlang C.
       P(wait > t) = C * exp(-(c*mu - lambda) * t), and the range is its 25th to 75th percentile.
-    - Overloaded (arrivals as fast or faster): there is no steady state, so we use the patient's place
-      in line instead. With k people ahead and all c doctors busy, the wait is the time for
-      k - c + 1 consultations to finish at rate c*mu (an Erlang distribution).
+    - Anyone ahead, or overloaded: use the place in line. With all c doctors busy, consultations end
+      at rate c*mu, and this patient starts at the (k + 1)th ending. So the wait is the time for
+      k + 1 consultations to finish at rate c*mu (an Erlang distribution).
     """
 
     def predict(self, s: QueueSnapshot) -> WaitRange:
         c = s.staff_on_duty
         mu = 1.0 / s.mean_service_minutes  # consultations per minute per doctor
         lam = s.arrival_rate_per_hour / 60.0  # arrivals per minute
-        if lam < c * mu:
+        ahead = s.position - 1
+        if ahead == 0 and lam < c * mu:
             low, high = self._steady_state(c, lam, mu)
         else:
-            low, high = self._given_position(c, mu, s.position - 1)
+            low, high = self._given_position(c, mu, ahead)
         return WaitRange(math.floor(low), max(math.ceil(high), math.floor(low)), "mmc")
 
     @staticmethod
@@ -89,7 +93,5 @@ class MMcPredictor:
 
     @staticmethod
     def _given_position(c: int, mu: float, ahead: int) -> tuple[float, float]:
-        if ahead < c:
-            return 0.0, 0.0  # a doctor is (about to be) free
-        shape, rate = ahead - c + 1, c * mu
+        shape, rate = ahead + 1, c * mu  # this patient starts at the (ahead + 1)th consultation ending
         return erlang_quantile(shape, rate, LOW_QUANTILE), erlang_quantile(shape, rate, HIGH_QUANTILE)

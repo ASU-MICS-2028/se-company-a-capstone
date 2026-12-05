@@ -23,9 +23,9 @@ First results (test set, 24,679 patients):
 | Method | MAE (min) | Within 15 min | Inside range | Range width (min) |
 |---|---|---|---|---|
 | naive | 8.4 | 0.839 | 0.923 | 42.1 |
-| mmc | 33.6 | 0.603 | 0.323 | 18.2 |
+| mmc | 8.3 | 0.840 | 0.549 | 12.6 |
 
-The naive rule is nearly perfect because the simulation is too simple ([learning](../learnings/a-simple-simulation-makes-the-naive-rule-almost-perfect.md)).
+Both baselines are nearly perfect because the simulation is too simple. M/M/c's first version scored 33.6 minutes because of two bugs Joseph found in review (see the [decision](../decisions/2026-11-28-mmc-baseline-range.md) history) ([learning](../learnings/a-simple-simulation-makes-the-naive-rule-almost-perfect.md)).
 
 ## Why
 

@@ -10,7 +10,7 @@ issue: "#9"
 
 ## What happened
 
-We scored the two baselines on 24,679 simulated patients (50 test days). The naive rule (people ahead × mean consultation ÷ doctors) was off by only 8.4 minutes on average, and 84% of its guesses were within 15 minutes. M/M/c was off by 33.6 minutes.
+We scored the two baselines on 24,679 simulated patients (50 test days). The naive rule (people ahead × mean consultation ÷ doctors) was off by only 8.4 minutes on average, and 84% of its guesses were within 15 minutes. M/M/c, once it used the place in line, was off by 8.3 minutes.
 
 ## What we learned
 
