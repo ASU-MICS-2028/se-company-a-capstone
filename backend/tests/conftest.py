@@ -70,9 +70,10 @@ class Board:
     def get(self, path, token=None, **params):
         return self.client.get(path, params=params, headers=self.headers(token=token))
 
-    def desk(self, phone=None, band=None, off_site=False, **kw):
-        body = {"phone": phone, "travelBand": band, "language": "en", "waitOffSite": off_site}
-        return self.post(f"/clinics/{self.clinic}/tickets", body, **kw)
+    def desk(self, phone=None, band=None, off_site=False, key=None, token=None, **fields):
+        """A desk ticket. Extra fields go in the body: id, code and occurredAt for an offline walk-in (v0.2.1)."""
+        body = {"phone": phone, "travelBand": band, "language": "en", "waitOffSite": off_site, **fields}
+        return self.post(f"/clinics/{self.clinic}/tickets", body, key=key, token=token)
 
     def queue(self, **params):
         return self.get(f"/clinics/{self.clinic}/queue", **params).json()["tickets"]
@@ -86,6 +87,6 @@ def board(database):
     """Tables at head and empty, then one clinic (demo-opd, prefix B) and one nurse (staff-ama)."""
     command.upgrade(Config(str(ALEMBIC_INI)), "head")
     with database.begin() as conn:
-        conn.execute(text("truncate idempotency_keys, events, tickets, ticket_counters, staff_users, clinics"))
+        conn.execute(text("truncate board_presence, idempotency_keys, events, tickets, ticket_counters, staff_users, clinics"))
         token = add_staff(conn, "demo-opd", "staff-ama")
     return Board(TestClient(app), token)
