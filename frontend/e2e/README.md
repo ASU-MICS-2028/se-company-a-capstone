@@ -54,7 +54,8 @@ npm run test:experiment
 | Setting | Meaning | Default |
 |---|---|---|
 | `TWEN_API_URL` | The API, reached directly (for the health check) | none: the experiment skips |
-| `TWEN_API_VIA_PROXY` | What the board build calls (`VITE_API_BASE_URL`): Toxiproxy's listen port | `http://localhost:18000` |
+| `TWEN_API_VIA_PROXY` | Where the board's `/api` goes (its preview server's `TWEN_API_TARGET`): Toxiproxy's listen port | `http://localhost:18000` |
+| `TWEN_STAFF_TOKEN` | The staff token, passed to the build as `VITE_STAFF_TOKEN` (from `python -m app.seed`) | none |
 | `TWEN_API_UPSTREAM` | The API as Toxiproxy reaches it | `host.docker.internal:8000` |
 | `TOXIPROXY_URL` | Toxiproxy's control API | `http://localhost:8474` |
 | `TWEN_CELLS` | Cells to run, comma-separated | all 16 |
@@ -72,8 +73,9 @@ Each run writes `runs/<cell>/<run>/` (and `<run>-ref/` for the no-outage referen
 ## Known limits
 
 - **Not yet run against real Toxiproxy.** The fault code is tested against a fake of its HTTP API. The first real run is the pilot.
-- **Chromium may resend a POST by itself** when a reused connection is reset before any reply. With `lost-replies`
-  the API can then see the same request twice even with no board retry. With idempotency keys that is harmless; for
-  ablation A1 it means some duplicates come from the browser, not the board. Report it as such.
+- **The browser sees a 502, not a dropped connection.** The board calls `/api` on its own server (#18; the backend has
+  no CORS), and that server's proxy talks to Toxiproxy. So a cut or a lost reply reaches the board as a 502/504 from
+  the preview server. The board treats any 5xx as "no connection, try later", the same as a network error, so the
+  outbox behaves the same. The paper should say the fault is injected between the board's server and the API.
 - **The ablation settings are named here but not read by the board yet.** That code goes in the board's outbox (#78)
   once it merges.

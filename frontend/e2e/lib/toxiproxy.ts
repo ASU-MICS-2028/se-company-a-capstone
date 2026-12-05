@@ -1,6 +1,6 @@
 // A small client for Toxiproxy's HTTP API (https://github.com/Shopify/toxiproxy#http-api).
-// Toxiproxy sits between the board and the API, so the browser sees real network failures:
-// refused connections, connections reset mid-reply and slow replies. Not a flag inside the app.
+// Toxiproxy sits between the board's server and the API and breaks the link for real: refused
+// connections, connections reset mid-reply and slow replies. Not a flag inside the app.
 
 export interface ProxyConfig {
   name: string

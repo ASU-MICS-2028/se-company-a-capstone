@@ -29,9 +29,8 @@ The experiment plan (PR #92) gives Kobina the Playwright harness, the Toxiproxy 
 
 ## Consequences
 
-- The board's HTTP client (#18) must read its API address from `VITE_API_BASE_URL`, so the harness can point it at Toxiproxy.
+- The board's HTTP client (#18) calls `/api` on its own server, which passes it on to `TWEN_API_TARGET`. The harness sets that to Toxiproxy. The browser then sees a cut as a 502 from that server rather than a dropped connection; the board treats both as "try later", and the paper says where the fault sits.
 - If the board renames its IndexedDB store (`twen-staff-board`, store `board`, key `outbox`), the tap log breaks. The smoke test catches that.
-- Chromium can resend a POST by itself after a reset connection, so in ablation A1 some duplicates may come from the browser. The paper says so.
 
 ## AI use
 
