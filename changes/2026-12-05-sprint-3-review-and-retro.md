@@ -4,7 +4,7 @@ date: 2026-12-05
 owner: Joseph Etse
 contributors: none yet (team retro answers to follow)
 issue: "#15"
-pr: "#PRNUM"
+pr: "#93"
 ai_used: yes
 ---
 
