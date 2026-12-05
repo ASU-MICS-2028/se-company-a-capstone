@@ -49,7 +49,10 @@ describe.skipIf(!url || !token)('the board and the patient page against the real
     expect(done.status).toBe('seen')
     expect((await api.getWebTicket(joined.id)).status).toBe('seen')
 
-    const events = await api.listEvents(CLINIC, 0)
+    // The backend answers at most 100 events a page, so read on from the last seq, as the board does.
+    const events = []
+    for (let page = await api.listEvents(CLINIC, 0); page.length; page = await api.listEvents(CLINIC, page[page.length - 1].seq))
+      events.push(...page)
     const ours = events.filter((e) => e.ticketId === joined.id).map((e) => e.type)
     expect(ours).toEqual(expect.arrayContaining(['joined', 'arrived', 'called', 'seen']))
   })
