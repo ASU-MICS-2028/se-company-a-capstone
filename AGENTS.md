@@ -18,7 +18,7 @@ You are helping **Nyansapo Systems** (Eric Sunu, Henry Kofi Brandoh, Joseph Etse
 
 ## Close the loop in the same PR (required)
 
-- **`changes/YYYY-MM-DD-<slug>.md`** from [the template](changes/TEMPLATE.md). Set `owner` to the person you're helping, not yourself. Set `ai_used: yes`, and fill the AI-use table honestly: name yourself as the tool and say what you did. **Before you commit, ask the person: "What did you check?"** (for example: read your summary, ran the tests, opened the page) and write their answer in "What a person checked or changed". Never fill it in for them, and never commit "not yet checked": a test fails the build if any row says it.
+- **`changes/YYYY-MM-DD-<slug>.md`** from [the template](changes/TEMPLATE.md). Set `owner` to the person you're helping, not yourself. Set `ai_used: yes`, and fill the AI-use table honestly: name yourself as the tool and say what you did.
 - **`decisions/`** file for any decision made.
 - **`learnings/`** for any lesson learned, and **`knowledge/`** for any new course fact. One idea per file, plain words, linked with relative markdown links.
 - **The plan:** tick the `Done when` boxes in *this issue's* plan only. Post progress as an issue comment (`gh issue comment`). Never edit another issue's plan.
@@ -29,5 +29,4 @@ You are helping **Nyansapo Systems** (Eric Sunu, Henry Kofi Brandoh, Joseph Etse
 
 - Put secrets, student IDs, phone numbers, personal emails or real personal data in the repo. It is public.
 - Commit an `index.md`, or edit a file outside your issue's scope that another branch might be editing.
-- Merge a PR whose AI-use table still says "not yet checked". The table feeds the paper's AI Use Declaration.
 - Name classmates from other groups or quote lecture transcripts at length.

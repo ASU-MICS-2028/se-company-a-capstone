@@ -3,7 +3,7 @@ issue: 11
 title: Quality plan: test plan, CI pipeline and risk register
 workstream: quality
 owner: Joseph Etse
-status: todo
+status: in-progress
 milestone: M2 Core demo
 depends_on: none
 ---
@@ -18,7 +18,7 @@ The quality engineering evidence. Rubric: Testing and Quality (5%), Code Quality
 
 ## Done when
 
-- [ ] Test plan covering unit, integration, system and acceptance tests, mapped to requirements
+- [x] Test plan covering unit, integration, system and acceptance tests, mapped to requirements
 - [ ] GitHub Actions CI running tests and lint on every PR
 - [ ] Risk assessment and mitigation register
 
@@ -40,3 +40,4 @@ The quality engineering evidence. Rubric: Testing and Quality (5%), Code Quality
 ## Log
 
 - 2026-11-14: Plan created with the repository setup.
+- 2026-12-03: Test plan v1 in `docs/quality/test-plan.md`: four levels, environments, an inventory of the 160 tests on `main` (counted by running them), 10 acceptance scenarios, a requirements mapping to re-key when #5 merges, and the non-functional checks. CI (`code.yml`) and the risk register are already on `main`.
