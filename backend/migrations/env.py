@@ -10,7 +10,8 @@ if context.config.config_file_name is not None:
     # Keep loggers that already exist (the app's), so running migrations from a test doesn't silence them.
     fileConfig(context.config.config_file_name, disable_existing_loggers=False)
 
-# #50 sets this to the tables' MetaData, so `alembic revision --autogenerate` can compare them.
+# No ORM models, so nothing to autogenerate from: migrations are written by hand from docs/architecture/data-model.md
+# (decisions/2026-11-28-write-the-queue-sql-by-hand-with-no-orm-models.md).
 target_metadata = None
 
 # Simplification: online mode only (no `alembic upgrade --sql` scripts). Add offline mode if we need SQL files to review.

@@ -201,14 +201,26 @@ describe('recall', () => {
     expect((await api.callNext(C))?.id).toBe(t.id)
   })
 
-  it('a retry with the same key gives the same answer; a new tap on a ticket that is no longer at the desk is refused (409)', async () => {
+  it('a retry with the same key gives the same answer; a new tap on a ticket already recalled changes nothing (200, as in #70)', async () => {
     const { api, byCode } = setup()
     const t = await byCode('B-005')
     const first = await api.recallTicket(t.id, 'same')
     const again = await api.recallTicket(t.id, 'same')
     expect(again).toEqual(first)
-    await expect(api.recallTicket(t.id, 'fresh')).rejects.toMatchObject({ status: 409 })
+    const fresh = await api.recallTicket(t.id, 'fresh')
+    expect(fresh.status).toBe('arrived')
+    expect(fresh.position).toBe(first.position)
     expect((await api.listEvents(C)).filter((e) => e.type === 'recalled')).toHaveLength(1)
+  })
+
+  it('a refused request repeated with the same key gets the same refusal, even after the ticket changes (as in #70)', async () => {
+    const { api, byCode } = setup()
+    const t = await byCode('B-011')
+    await expect(api.markSeen(t.id, 'k')).rejects.toMatchObject({ status: 409 })
+    await api.markArrived(t.id)
+    await api.callTicket(t.id)
+    await expect(api.markSeen(t.id, 'k')).rejects.toMatchObject({ status: 409 })
+    expect((await api.markSeen(t.id, 'other')).status).toBe('seen')
   })
 
   it('refuses a ticket that is not at the desk (409)', async () => {
@@ -227,5 +239,71 @@ describe('move up reasons (contract: fixed list)', () => {
     await expect(api.overridePosition(id, { reason: 'correction', toPosition: 1, note: '  ' })).rejects.toMatchObject({ status: 422 })
     for (const reason of ['pregnant', 'older_person', 'disability', 'emergency'] as const)
       await expect(api.overridePosition(id, { reason, toPosition: 1 })).resolves.toMatchObject({ position: 1 })
+  })
+})
+
+describe('occurredAt (decision #77)', () => {
+  it('keeps a past time staff tapped, but refuses one in the future or before the ticket was issued (422)', async () => {
+    const api = createMockApi({ delayMs: 0, now: () => NOW })
+    const [t] = (await api.getQueue(C)).tickets.filter((x) => x.code === 'B-011')
+    const before = new Date(Date.parse(t.issuedAt) - 60_000).toISOString()
+    const future = new Date(NOW + 2 * 60_000).toISOString()
+    await expect(api.markArrived(t.id, undefined, future)).rejects.toMatchObject({ status: 422 })
+    await expect(api.markArrived(t.id, undefined, before)).rejects.toMatchObject({ status: 422 })
+    const soon = new Date(NOW + 50_000).toISOString() // within the 1 minute of leeway (contract v0.2.1)
+    expect((await api.markArrived(t.id, undefined, soon)).arrivedAt).toBe(soon)
+  })
+
+  it('the log keeps the time the API wrote it; occurredAt sets the step time (contract v0.2.1)', async () => {
+    let clock = NOW
+    const api = createMockApi({ delayMs: 0, now: () => clock })
+    const [t] = (await api.getQueue(C)).tickets.filter((x) => x.code === 'B-011')
+    const tapped = new Date(NOW).toISOString()
+    clock += 30 * 60_000
+    expect((await api.markArrived(t.id, undefined, tapped)).arrivedAt).toBe(tapped)
+    const [logged] = (await api.listEvents(C)).filter((e) => e.type === 'arrived')
+    expect(logged.at).toBe(new Date(clock).toISOString())
+  })
+
+  it('refuses an action dated before today’s midnight close with 409', async () => {
+    const issuedYesterday = seedTickets(NOW - 24 * 60 * 60_000)
+    const api = createMockApi({ delayMs: 0, now: () => NOW, tickets: issuedYesterday })
+    const [t] = (await api.getQueue(C)).tickets.filter((x) => x.status === 'waiting')
+    const yesterday = new Date(NOW - 20 * 60 * 60_000).toISOString()
+    await expect(api.markArrived(t.id, undefined, yesterday)).rejects.toMatchObject({ status: 409, problem: { type: 'urn:twen:problem:day-closed' } })
+  })
+
+  it('the day closes at midnight in Accra, which is UTC, whatever the laptop’s time zone', async () => {
+    const justAfter = Date.parse('2026-12-01T00:30:00Z')
+    const issued = seedTickets(Date.parse('2026-11-30T22:00:00Z'))
+    const api = createMockApi({ delayMs: 0, now: () => justAfter, tickets: issued })
+    const [t] = (await api.getQueue(C)).tickets.filter((x) => x.status === 'waiting')
+    await expect(api.markArrived(t.id, undefined, '2026-11-30T23:50:00Z')).rejects.toMatchObject({ problem: { type: 'urn:twen:problem:day-closed' } })
+    expect((await api.markArrived(t.id, undefined, '2026-12-01T00:10:00Z')).status).toBe('arrived')
+  })
+
+  it('a refused move is a ticket conflict that carries the ticket as it is now', async () => {
+    const api = createMockApi({ delayMs: 0, now: () => NOW })
+    const waiting = (await api.getQueue(C, ['waiting'])).tickets[0]
+    await expect(api.callTicket(waiting.id)).rejects.toMatchObject({
+      status: 409,
+      problem: { type: 'urn:twen:problem:ticket-conflict', ticket: { id: waiting.id, status: 'waiting' } },
+    })
+  })
+
+  it('the events poll takes the board’s count of taps still to send, and refuses a bad one', async () => {
+    const api = createMockApi({ delayMs: 0, now: () => NOW })
+    await expect(api.listEvents(C, 0, 3)).resolves.toBeInstanceOf(Array)
+    await expect(api.listEvents(C, 0, -1)).rejects.toMatchObject({ status: 422 })
+  })
+
+  it('call: a repeat answers 200, anything but arrived is a conflict (409)', async () => {
+    const api = createMockApi({ delayMs: 0, now: () => NOW })
+    const all = (await api.getQueue(C, ['waiting', 'arrived', 'called', 'seen'])).tickets
+    const arrived = all.find((x) => x.status === 'arrived')!
+    expect((await api.callTicket(arrived.id)).status).toBe('called')
+    expect((await api.callTicket(arrived.id)).status).toBe('called')
+    await expect(api.callTicket(all.find((x) => x.status === 'seen')!.id)).rejects.toMatchObject({ status: 409 })
+    await expect(api.callTicket(all.find((x) => x.status === 'waiting')!.id)).rejects.toMatchObject({ status: 409 })
   })
 })

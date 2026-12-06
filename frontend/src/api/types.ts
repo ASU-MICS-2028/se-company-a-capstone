@@ -13,6 +13,12 @@ export type Clinic = S['Clinic']
 export type QueueEvent = S['Event']
 export type OverrideInput = S['OverrideInput']
 export type DeskTicketInput = S['DeskTicketInput']
+/**
+ * A desk ticket as the board sends it. `id` is made on the device, so a replay can't issue it twice.
+ * `code` is only sent for a ticket issued offline, from the reserved block B-901 to B-999.
+ * Both are contract additions agreed on #77.
+ */
+export type DeskTicketCreate = DeskTicketInput & { id?: string; code?: string }
 export type WebTicketInput = S['WebTicketInput']
 export type PublicTicket = S['PublicTicket']
 export type Problem = S['Problem']
