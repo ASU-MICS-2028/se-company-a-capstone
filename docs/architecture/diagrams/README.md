@@ -13,7 +13,7 @@ Each view answers one question about Twɛn ([several views of one system](../../
 | C4-3 | Components of the API and the worker | [c4.md](../c4.md#level-3-components-of-the-api-and-the-worker) | Core, routes, predictor and data module built; USSD, delivery reports, outbox and SMS designed |
 | UC-1 | Use cases: patients and the outside systems | [use-cases.md](use-cases.md#figure-uc-1-patients-and-the-outside-systems) | Web join built; USSD and texts designed |
 | UC-2 | Use cases: clinic staff | [use-cases.md](use-cases.md#figure-uc-2-clinic-staff) | Mostly built. Not built: login by role (#91), service status (#54), the three numbers. The board has no cancel button or settings screen yet |
-| SD-1 | Sequence: join by USSD | [sequences.md](sequences.md#figure-sd-1-join-the-queue-by-ussd) | Designed (#53) |
+| SD-1 | Sequence: join by USSD | [sequences.md](sequences.md#figure-sd-1-join-the-queue-by-ussd) | Built in PR #105 (#53), in review |
 | SD-2 | Sequence: the "come now" text through the outbox | [sequences.md](sequences.md#figure-sd-2-the-come-now-text-through-the-outbox) | Designed (#52) |
 | SD-3 | Sequence: two nurses call next at the same moment | [sequences.md](sequences.md#figure-sd-3-two-nurses-call-next-at-the-same-moment) | Built |
 | SD-4 | Sequence: the offline board replays its taps | [sequences.md](sequences.md#figure-sd-4-the-offline-board-replays-its-taps-on-reconnect) | Built |
@@ -32,6 +32,8 @@ Each view answers one question about Twɛn ([several views of one system](../../
 - **C4-1 and C4-2** draw the whole system as designed, and their captions name what is not built. A dotted arrow there is a step done in person.
 
 The outbox delivers at least once, so a patient may sometimes get the same text twice; no figure promises a single send.
+
+**USSD, 6 Dec.** The USSD adapter (#53) was built in PR #105 while these figures were drawn. SD-1 follows that code. The other figures still mark USSD as designed; they become built when #105 merges.
 
 ## Which figure shows which requirement
 

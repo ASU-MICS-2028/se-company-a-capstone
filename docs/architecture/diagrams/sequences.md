@@ -6,14 +6,14 @@ A sequence diagram shows who talks to whom, in what order, during one scenario (
 
 | Figure | Scenario | Built? |
 |---|---|---|
-| [SD-1](#figure-sd-1-join-the-queue-by-ussd) | A patient joins by USSD | **Designed:** the USSD adapter is [#53](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/53). The queue core and predictor it calls are built. |
+| [SD-1](#figure-sd-1-join-the-queue-by-ussd) | A patient joins by USSD | **Built in PR #105**, in review: the USSD adapter is [#53](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/53). The queue core and predictor it calls are built. |
 | [SD-2](#figure-sd-2-the-come-now-text-through-the-outbox) | The "come now" text through the outbox and the worker | **Designed:** the worker, the SMS adapter and the delivery report route are [#52](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/52). The rule for holding texts is built. |
 | [SD-3](#figure-sd-3-two-nurses-call-next-at-the-same-moment) | Two nurses call next at the same moment | **Built and tested** |
 | [SD-4](#figure-sd-4-the-offline-board-replays-its-taps-on-reconnect) | The offline staff board replays its taps on reconnect | **Built and tested**, except that no worker yet obeys the text hold |
 
 ## Figure SD-1: join the queue by USSD
 
-**Figure SD-1:** a patient on a basic phone dials the clinic's code, picks a travel band and gets a ticket with a time range, in three screens. It matters because USSD is the only way in for a patient with no smartphone or data, and the gateway gives us 10 seconds per screen. **Designed** (#53), from the contract's `ussdCallback`.
+**Figure SD-1:** a patient on a basic phone dials the clinic's code, picks a travel band and gets a ticket with a time range, in three screens. It matters because USSD is the only way in for a patient with no smartphone or data, and the gateway gives us 10 seconds per screen. **Built in PR #105** (#53, in review on 6 Dec), to the contract's `ussdCallback`; this figure follows that code.
 
 **Covers:** FR01, FR06, FR07, FR08, UST01, USE03, USE04, USE05, ACC01, NFR01, NFR03, NFR08, SEC08, CON08.
 
@@ -22,7 +22,7 @@ sequenceDiagram
     autonumber
     actor P as Patient<br/>(basic phone)
     participant AT as Africa's Talking<br/>(USSD gateway, sandbox)
-    participant U as USSD adapter in the API<br/>[designed, issue 53]
+    participant U as USSD adapter in the API<br/>[built in PR 105]
     participant Q as Queue core<br/>(queue.py)
     participant PR as Predictor port<br/>(predictor.py)
     participant DB as PostgreSQL
@@ -30,29 +30,31 @@ sequenceDiagram
     P->>AT: Dials the clinic's USSD code
     AT->>U: POST /gateway/{secret}/ussd (sessionId, phoneNumber, text empty)
     Note over U: Checks the path secret in constant time (403 if wrong).<br/>Logs the route template, never the secret.
-    U->>Q: Does this phone hold an active ticket?
-    Q->>DB: Find the phone's open ticket at this clinic
-    DB-->>Q: None
     U-->>AT: CON Twen: clinic name. 1 Join the queue, 2 Check my ticket
     AT-->>P: Menu screen
     P->>AT: Picks 1
     AT->>U: POST /gateway/{secret}/ussd (text "1")
+    U->>Q: Does this phone hold an active ticket?
+    Q->>DB: Find the phone's open ticket at this clinic
+    DB-->>Q: None
     U-->>AT: CON How long does it take you to get here? Four travel bands
     AT-->>P: Travel band screen
     P->>AT: Picks 3 (30 to 60 min)
     AT->>U: POST /gateway/{secret}/ussd (text "1*3")
+    U->>DB: Claim the retry key: join plus a hash of the sessionId, scope ussd
     U->>Q: Issue a USSD ticket (phone, travel band 30_60)
     Q->>DB: Lock the clinic row first, close any ticket from an earlier day
     Q->>DB: Take the day's next number, insert the ticket (ussd, waiting),<br/>append a joined event (actor patient, no phone in it)
     Q->>PR: predict(snapshot), in the same process
     PR-->>Q: WaitRange (low and high minutes, method)
-    Q->>DB: Commit
+    Q->>DB: Commit, storing the answer under the retry key
     Q-->>U: Ticket B-047, 26th in line, expected 10:30 to 11:00
-    U-->>AT: END Ticket B-047. 26th in line. Expected 10:30-11:00.<br/>Leave home by 9:30. We will SMS you when to leave.
+    U-->>AT: END Ticket B-047. 26th in line. Expected 10:30-11:00.<br/>Leave home by 09:30. We will SMS you when to leave.
     AT-->>P: Last screen, the session ends
 
-    opt The same phone dials again while its ticket is open
-        U->>Q: Does this phone hold an active ticket?
+    opt The gateway retries the last step, or the phone dials again
+        U->>DB: Same session: the retry key returns the stored answer
+        U->>Q: New session: does this phone hold an active ticket?
         Q-->>U: Yes, B-047
         U-->>AT: The same ticket, no second one
     end
@@ -60,10 +62,10 @@ sequenceDiagram
 
 ### Notes on Figure SD-1
 
-- **Each reply within 10 s, at most 160 characters** (NFR01, CON08). That is why the predictor runs in the same process with a 50 ms budget and a naive fallback (steps 17 and 18, NFR03): a network call to a model server could cost the patient the session.
-- **No duplicates** (FR06, NFR08). The phone rule needs no session table: a repeated or retried last step finds the open ticket (the `opt` box). A unique index in the database catches two joins from the same phone at the same instant.
-- **Not drawn:** the contract's menu starts with a language screen. With [English only](../../../decisions/2026-12-03-english-only-twi-is-a-future-feature.md), #53 may drop it (USE03), so the figure shows the three screens that stay. "Check my ticket" and "Cancel" are the same exchange with a different menu choice (FR02). The ticket screen's "Leave home by" line comes from the [button phones get everything](../../../decisions/2026-12-03-button-phones-get-everything-smartphones-get.md) decision (USE05); the contract's example does not have it yet.
-- **The web join** follows the same steps 14 to 20 through `POST /clinics/{clinicId}/web-tickets` (built, FR03). It adds rate limits (NFR19) and answers 409 without naming the existing ticket (SEC04).
+- **Each reply within 10 s, at most 160 characters** (NFR01, CON08). That is why the predictor runs in the same process with a 50 ms budget and a naive fallback (steps 18 and 19, NFR03): a network call to a model server could cost the patient the session.
+- **No duplicates** (FR06, NFR08). Two guards (the `opt` box). A retried step in the same session gets the stored answer, through a retry key made from the session id (step 14), the same `Idempotency-Key` table the board uses. A new session from a phone that already holds an open ticket, from any channel, is shown that ticket. The phone rule alone is not enough: a late retry that arrives after the first ticket was closed would issue a second one (PR #105's guard test shows it). A unique index in the database catches two joins from the same phone at the same instant.
+- **No language screen:** with [English only](../../../decisions/2026-12-03-english-only-twi-is-a-future-feature.md), PR #105 drops it (USE03) and contract v0.2.2 says so, so joining takes the three screens drawn. "Check my ticket" and "Cancel" are the same exchange with a different menu choice (FR02). The ticket screen's "Leave home by" line comes from the [button phones get everything](../../../decisions/2026-12-03-button-phones-get-everything-smartphones-get.md) decision (USE05); contract v0.2.2's example has it (PR #105).
+- **The web join** follows the same steps 15 to 21 through `POST /clinics/{clinicId}/web-tickets` (built, FR03). It adds rate limits (NFR19) and answers 409 without naming the existing ticket (SEC04).
 
 ## Figure SD-2: the "come now" text through the outbox
 

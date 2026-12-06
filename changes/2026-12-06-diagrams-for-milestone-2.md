@@ -39,6 +39,7 @@ The lecturer asked for several kinds of diagram besides the architecture, and th
 | Part of the change | Tool | What the AI did |
 |---|---|---|
 | 13 new figures (the 12 in `diagrams/` and C4-3), their keys, the figure list, the deployment assumptions in `c4.md`, both plans, this file | Claude Code | Read the backend and offline-board code, the contract, the data model and the decisions, then drew each figure from them and wrote the text. In C4-1 and C4-2 (drafted on 27 Nov) it only added the Covers lines and the not-built notes, and fixed stale lines. Tagged each figure with requirement IDs and built the requirement table with a script. Rendered every Mermaid block with the Mermaid CLI and checked every relative link and anchor |
+| SD-1 corrected to match the USSD code | Claude Code | A second Claude Code pass read SD-1 against PR #105's code and moved the active-ticket check after the first menu choice, added the session retry key (the phone rule alone does not stop a late retry), and marked USSD as built in PR #105. Re-rendered with the Mermaid CLI: no errors |
 
 ## How to check it
 
