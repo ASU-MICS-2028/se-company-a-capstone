@@ -78,8 +78,8 @@ Chart: [sprint-3.svg](burndown/sprint-3.svg), drawn by [burndown.py](burndown/bu
 | 2 | Tue 1 Dec | 59 | 83 |
 | 3 | Wed 2 Dec | 47 | 83 |
 | 4 | Thu 3 Dec | 36 | 83 |
-| 5 | Fri 4 Dec | 24 | |
-| 6 | Sat 5 Dec | 12 | |
-| 7 | Sun 6 Dec | 0 | |
+| 5 | Fri 4 Dec | 24 | 71 |
+| 6 | Sat 5 Dec | 12 | 66 |
+| 7 | Sun 6 Dec | 0 | 27 |
 
 Nothing committed has merged by 3 Dec. The only merge to `main` since the sprint started is the midnight-close decision (PR #75, 30 Nov 04:50), which supports item 2 but doesn't finish it. An item counts as burned only when its PR is merged.
