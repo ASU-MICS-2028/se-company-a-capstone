@@ -4,7 +4,7 @@ date: 2026-12-06
 owner: Kobina Opei Jr.
 contributors: Joseph Etse, Eric Sunu
 issue: "#10"
-pr: "#<PR number, once open>"
+pr: "#102"
 ai_used: yes
 ---
 
