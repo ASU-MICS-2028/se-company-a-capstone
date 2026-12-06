@@ -23,7 +23,7 @@ function setup(store = memoryStore()) {
 
 let n = 0
 const at = () => new Date(clock).toISOString()
-const act = (kind: Exclude<Command['kind'], 'override'>, ticketId: string, code: string): Command => ({ kind, ticketId, code, key: `key-${++n}`, occurredAt: at() })
+const act = (kind: Exclude<Command['kind'], 'override' | 'create'>, ticketId: string, code: string): Command => ({ kind, ticketId, code, key: `key-${++n}`, occurredAt: at() })
 
 async function ready(s: ReturnType<typeof setup>) {
   await s.sync.refresh()

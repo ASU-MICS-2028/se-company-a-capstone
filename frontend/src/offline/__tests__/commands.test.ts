@@ -11,7 +11,7 @@ const tickets = () => seedTickets(NOW)
 const id = (code: string) => tickets().find((t) => t.code === code)!.id
 
 let n = 0
-const cmd = (kind: Exclude<Command['kind'], 'override'>, code: string): Command => ({ kind, ticketId: id(code), code, key: `k${++n}`, occurredAt: at })
+const cmd = (kind: Exclude<Command['kind'], 'override' | 'create'>, code: string): Command => ({ kind, ticketId: id(code), code, key: `k${++n}`, occurredAt: at })
 const move = (code: string, toPosition: number): Command => ({
   kind: 'override',
   ticketId: id(code),
