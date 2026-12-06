@@ -93,7 +93,7 @@ erDiagram
         timestamptz updated_at
     }
     idempotency_keys {
-        text scope PK "staff user id, or web"
+        text scope PK "staff user id, web or ussd"
         text key PK "the Idempotency-Key header"
         bytea request_hash
         smallint status_code
@@ -388,7 +388,7 @@ create table idempotency_keys (
 create index idempotency_keys_by_age on idempotency_keys (created_at);
 ```
 
-- **Keys are scoped** to the staff user who sent them, or to `web` for the anonymous join. Two clients that happen to pick the same key then don't collide.
+- **Keys are scoped** to the staff user who sent them, to `web` for the anonymous join, or to `ussd` for the USSD menu (#53). Two clients that happen to pick the same key then don't collide.
 - **`request_hash`** is a SHA-256 of the method, the route, the path parameters and the body. The same key with a different hash means the key was reused for a different request, so the answer is 422.
 - **The response is stored whole**, including `call-next`'s 204 with no body, so a retry gets exactly the first answer.
 - **128 characters** is the contract's `maxLength` for the header.
@@ -549,7 +549,8 @@ Every field the contract returns, and where it comes from. *Derived* means compu
 | SMS delivery report `id`, `status`, `failureReason` | `sms_outbox.provider_message_id`, `status` (mapped as the contract says), `last_error` |
 | `DeskTicketInput.waitOffSite` | Not stored: it picks the starting status (`waiting` or `arrived`) |
 | `OverrideInput.reason`, `note`, `toPosition` | The `override` event's `data`; `toPosition` sets `tickets.queue_key` and `overridden` |
-| USSD `sessionId`, `serviceCode`, `networkCode` | Not stored. The phone rule makes repeats safe without a session table |
+| USSD `sessionId` | Not stored as is. A SHA-256 of it, with `join:` or `cancel:` in front, is the `idempotency_keys.key` under scope `ussd`. The one-ticket-per-phone rule alone does not make a late retry safe ([learning](../../learnings/one-ticket-per-phone-does-not-make-a-late-ussd-retry-safe.md)) |
+| USSD `serviceCode`, `networkCode` | Not stored. One USSD code serves one clinic, set in config ([decision](../../decisions/2026-12-06-the-ussd-code-serves-one-clinic-set-in-config.md)) |
 
 ### Derived, not stored
 
