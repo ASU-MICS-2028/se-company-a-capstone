@@ -3,7 +3,7 @@ issue: 15
 title: Scrum records: sprint backlogs, burndown charts and retrospectives
 workstream: scrum
 owner: Joseph Etse
-status: todo
+status: in-progress
 milestone: M3 Final and ASERC
 depends_on: #3
 ---
@@ -39,3 +39,4 @@ Keep the Scrum evidence current. Rubric: Planning and Tracking (5%), Team Collab
 ## Log
 
 - 2026-11-14: Plan created with the repository setup.
+- 2026-12-03: Sprint 2 review and retro, Sprint 3 backlog (reconstructed on 3 Dec), burndowns for Sprints 1–3 (`docs/scrum/burndown/`) and the first board export. Sprint 1 retro placeholders filled where evidence exists. No Done-when box is fully met yet: Sprint 1 has no backlog snapshot, Sprints 1 and 3 have no retro, Sprint 4 hasn't run, and the final board export is due at the end.
