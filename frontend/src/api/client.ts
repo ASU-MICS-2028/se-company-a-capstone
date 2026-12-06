@@ -1,35 +1,50 @@
 // The ONE place the screens get data from. Screens call `api.*` and never fetch directly.
-// Today `api` is the in-memory mock. When Eric's backend is ready (#18), point `api` at an HTTP
-// client with the same methods, and nothing else in the app changes.
-import type { Clinic, OverrideInput, PublicTicket, QueueEvent, QueueResponse, Ticket, TicketStatus, WebTicketInput } from './types'
+// With VITE_API_BASE_URL set (e.g. `/api`, which Vite passes on to the backend), `api` is the real backend (#18).
+// Without it, `api` is the in-memory mock, so the board still runs with no backend at all.
+import type { Clinic, DeskTicketCreate, OverrideInput, PublicTicket, QueueEvent, QueueResponse, Ticket, TicketStatus, WebTicketInput } from './types'
 import { createMockApi } from './mock'
+import { createHttpApi } from './http'
+import { failWhenOffline } from '../offline/failWhenOffline'
 
 /**
  * Every staff write takes an optional `idempotencyKey` (the contract's `Idempotency-Key` header).
  * Sending the same key again returns the first answer instead of acting twice, which makes a retry
- * on a weak network safe. The board makes one key per tap and reuses it only to retry that tap.
+ * on a weak network safe. The board makes one key per tap and reuses it for every resend of that tap.
+ *
+ * Every staff write also takes an optional `occurredAt`: when staff tapped. After an outage the board
+ * sends its saved actions late, and the log must keep the real time (decision PR #77, a contract addition).
  */
 export interface TwenApi {
   /** GET /clinics/{clinicId} */
   getClinic(clinicId: string): Promise<Clinic>
   /** GET /clinics/{clinicId}/queue. Defaults to the active tickets, in calling order. */
   getQueue(clinicId: string, statuses?: TicketStatus[]): Promise<QueueResponse>
-  /** GET /clinics/{clinicId}/events?after= */
-  listEvents(clinicId: string, after?: number): Promise<QueueEvent[]>
+  /**
+   * GET /clinics/{clinicId}/events?after=&pending=. `pending` is sent only by the front desk's board:
+   * how many taps it still has to send (contract v0.2.1). Above 0, the cloud holds "come now" texts.
+   */
+  listEvents(clinicId: string, after?: number, pending?: number): Promise<QueueEvent[]>
   /** POST /clinics/{clinicId}/queue/call-next. Null means 204: nobody has checked in. */
   callNext(clinicId: string, idempotencyKey?: string): Promise<Ticket | null>
+  /**
+   * POST /tickets/{ticketId}/call: call THIS ticket (a contract addition, decision PR #77). The board
+   * chooses who is next from its own copy, so replaying it after an outage calls the same person.
+   */
+  callTicket(ticketId: string, idempotencyKey?: string, occurredAt?: string): Promise<Ticket>
   /** POST /tickets/{ticketId}/arrived (check in) */
-  markArrived(ticketId: string, idempotencyKey?: string): Promise<Ticket>
+  markArrived(ticketId: string, idempotencyKey?: string, occurredAt?: string): Promise<Ticket>
   /** POST /tickets/{ticketId}/seen (done) */
-  markSeen(ticketId: string, idempotencyKey?: string): Promise<Ticket>
+  markSeen(ticketId: string, idempotencyKey?: string, occurredAt?: string): Promise<Ticket>
   /** POST /tickets/{ticketId}/no-show (missed). Always a staff decision. */
-  markNoShow(ticketId: string, idempotencyKey?: string): Promise<Ticket>
+  markNoShow(ticketId: string, idempotencyKey?: string, occurredAt?: string): Promise<Ticket>
   /** At desk → Arrived, behind everyone who is here. Not repeatable: a fresh key per tap. */
-  recallTicket(ticketId: string, idempotencyKey?: string): Promise<Ticket>
+  recallTicket(ticketId: string, idempotencyKey?: string, occurredAt?: string): Promise<Ticket>
   /** POST /tickets/{ticketId}/override (move up, with a reason that is logged) */
-  overridePosition(ticketId: string, input: OverrideInput, idempotencyKey?: string): Promise<Ticket>
+  overridePosition(ticketId: string, input: OverrideInput, idempotencyKey?: string, occurredAt?: string): Promise<Ticket>
+  /** POST /clinics/{clinicId}/tickets: issue a ticket at the desk (with `id` and, offline, `code`: #77). */
+  createTicket(clinicId: string, input: DeskTicketCreate, idempotencyKey?: string, occurredAt?: string): Promise<Ticket>
   /** POST /tickets/{ticketId}/cancel */
-  cancelTicket(ticketId: string, idempotencyKey?: string): Promise<Ticket>
+  cancelTicket(ticketId: string, idempotencyKey?: string, occurredAt?: string): Promise<Ticket>
 
   // Patient web page: no login (contract tag `patient`).
   /** POST /clinics/{clinicId}/web-tickets. 409 if the phone already has a ticket (the answer says no more). */
@@ -38,7 +53,16 @@ export interface TwenApi {
   getWebTicket(ticketId: string): Promise<PublicTicket>
 }
 
-export const api: TwenApi = createMockApi()
+/** The staff token, from `.env.local` (VITE_STAFF_TOKEN) for the demo; login is out of scope (contract). */
+export const STAFF_TOKEN_KEY = 'twen-staff-token'
+const staffToken = () =>
+  (typeof localStorage !== 'undefined' && localStorage.getItem(STAFF_TOKEN_KEY)) || import.meta.env.VITE_STAFF_TOKEN
+
+const apiUrl: string | undefined = import.meta.env.VITE_API_BASE_URL
+
+// The mock is wrapped so it fails like a real network call when the browser is offline.
+// The HTTP client needs no wrapper: its fetch calls fail by themselves.
+export const api: TwenApi = apiUrl ? createHttpApi({ baseUrl: apiUrl, staffToken }) : failWhenOffline(createMockApi())
 
 /** The clinic this staff account belongs to. There is no clinic picker, by decision. */
 export const CLINIC_ID = 'demo-opd'

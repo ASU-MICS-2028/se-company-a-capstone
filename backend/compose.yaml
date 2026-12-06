@@ -5,6 +5,8 @@ name: twen
 services:
   db:
     image: postgres:16
+    # terse: PostgreSQL's own log leaves out its DETAIL lines, which list a refused row, phone number included.
+    command: ["postgres", "-c", "log_error_verbosity=terse"]
     environment:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: twen_test
