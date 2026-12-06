@@ -4,7 +4,7 @@ date: 2026-12-06
 owner: Liza Aikins
 contributors: none
 issue: "#29"
-pr: "#<PR number, once open>"
+pr: "#101"
 ai_used: yes
 ---
 
