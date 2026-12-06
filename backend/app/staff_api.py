@@ -139,14 +139,16 @@ def respond(status: int, body) -> Response:
     return JSONResponse(body, status_code=status, media_type=media)
 
 
-def write(request: Request, staff: Staff, key: str | None, payload: BaseModel | None,
+def write(request: Request, scope: str, clinic_id: str, key: str | None, payload: BaseModel | None,
           work: Callable[[Connection], tuple[int, object]]) -> Response:
     """Run one staff write in one transaction, honouring Idempotency-Key (data model, Ticket moves and repeats).
 
     With a key, the request first claims it. A repeat with the same request gets the stored answer; the same key
     on a different request gets 422. Two copies at the same instant: the second waits on the first one's claim,
     then replays its answer. A key older than 24 hours is claimed afresh, so no clean-up job is needed yet.
-    Any answer is stored, a 409 too, because a repeated key returns "the first response".
+    Any answer is stored, a 409 too, because a repeated key returns "the first response". A 429 is the exception:
+    it says "try again later", so it is never stored, or the retry after the wait would get the 429 again.
+    `scope` is the staff user's id, or "web" for the patient page (data model open question 7).
     """
     # Every field, set or defaulted, so {"language": "en"} and {"language": "en", "phone": null} are one request.
     body = payload.model_dump_json() if payload else ""
@@ -160,29 +162,31 @@ def write(request: Request, staff: Staff, key: str | None, payload: BaseModel | 
                       created_at = now()
                   where k.created_at < now() - interval '24 hours'
                 returning k.key
-            """), {"scope": staff.id, "key": key, "hash": request_hash}).first()
+            """), {"scope": scope, "key": key, "hash": request_hash}).first()
             if claimed is None:
                 stored = conn.execute(text("""
                     select request_hash, status_code, response_body from idempotency_keys
                     where scope = :scope and key = :key
-                """), {"scope": staff.id, "key": key}).one()
+                """), {"scope": scope, "key": key}).one()
                 if bytes(stored.request_hash) != request_hash:
                     raise ApiError(422, "Idempotency-Key reused", "This key was already used for a different request.")
                 return respond(stored.status_code, stored.response_body)
         # Lock the clinic (and close an earlier day) before the savepoint, so a 409 below can't undo the close.
-        queue.lock_clinic(conn, staff.clinic_id)
+        queue.lock_clinic(conn, clinic_id)
         try:
             # A savepoint, so an answer like 409 undoes any half-done work but the key still records it.
             with conn.begin_nested():
                 status, result = work(conn)
         except ApiError as exc:
+            if exc.status == 429:
+                raise  # rolls the whole transaction back, the key's claim included
             status, result = exc.status, exc.body
         if key is not None:
             conn.execute(text("""
                 update idempotency_keys set status_code = :status, response_body = cast(:body as jsonb)
                 where scope = :scope and key = :key
             """), {"status": status, "body": None if result is None else json.dumps(result),
-                   "scope": staff.id, "key": key})
+                   "scope": scope, "key": key})
     return respond(status, result)
 
 
@@ -200,7 +204,7 @@ def update_clinic_settings(clinicId: ClinicId, body: ClinicSettingsInput, reques
                            key: IdempotencyKey = None):
     own_clinic(clinicId, staff)
     changes = body.model_dump(exclude_unset=True)
-    return write(request, staff, key, body, lambda conn: (200, queue.update_settings(conn, clinicId, staff.id, changes)))
+    return write(request, staff.id, staff.clinic_id, key, body, lambda conn: (200, queue.update_settings(conn, clinicId, staff.id, changes)))
 
 
 # --- Tickets and the queue ------------------------------------------------------------------------------
@@ -209,7 +213,7 @@ def update_clinic_settings(clinicId: ClinicId, body: ClinicSettingsInput, reques
 def create_ticket(clinicId: ClinicId, body: DeskTicketInput, request: Request, staff: StaffUser,
                   key: IdempotencyKey = None):
     own_clinic(clinicId, staff)
-    return write(request, staff, key, body, lambda conn: (201, queue.create_desk_ticket(
+    return write(request, staff.id, staff.clinic_id, key, body, lambda conn: (201, queue.create_desk_ticket(
         conn, clinicId, staff.id, body.phone, body.travelBand, body.language, body.waitOffSite)))
 
 
@@ -235,7 +239,7 @@ def call_next(clinicId: ClinicId, request: Request, staff: StaffUser, key: Idemp
         called = queue.call_next(conn, clinicId, staff.id)
         return (204, None) if called is None else (200, called)
 
-    return write(request, staff, key, None, work)
+    return write(request, staff.id, staff.clinic_id, key, None, work)
 
 
 @router.get("/clinics/{clinicId}/events", operation_id="listEvents")
@@ -256,7 +260,7 @@ def get_ticket(ticket_id: TicketId, staff: StaffUser):
 
 def move_route(name: str):
     def route(ticket_id: TicketId, request: Request, staff: StaffUser, key: IdempotencyKey = None):
-        return write(request, staff, key, None,
+        return write(request, staff.id, staff.clinic_id, key, None,
                      lambda conn: (200, queue.move(conn, staff.clinic_id, staff.id, ticket_id, name)))
     return route
 
@@ -270,5 +274,5 @@ for path, name, operation in [("arrived", "arrived", "markArrived"), ("seen", "s
 @router.post("/tickets/{ticketId}/override", operation_id="overridePosition")
 def override_position(ticket_id: TicketId, body: OverrideInput, request: Request, staff: StaffUser,
                       key: IdempotencyKey = None):
-    return write(request, staff, key, body, lambda conn: (200, queue.override(
+    return write(request, staff.id, staff.clinic_id, key, body, lambda conn: (200, queue.override(
         conn, staff.clinic_id, staff.id, ticket_id, body.reason, body.toPosition, body.note)))

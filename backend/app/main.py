@@ -6,21 +6,23 @@ from http import HTTPStatus
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from sqlalchemy import text
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import OperationalError, SQLAlchemyError
 from starlette.exceptions import HTTPException
 
-from app import staff_api
+from app import staff_api, web_api
 from app.db import engine
 from app.queue import ApiError
 
 log = logging.getLogger(__name__)
 app = FastAPI(title="Twɛn Queue API")
 app.include_router(staff_api.router)
+app.include_router(web_api.router)
 
 
 @app.exception_handler(ApiError)
 def api_error(request: Request, exc: ApiError):
     response = staff_api.respond(exc.status, exc.body)
+    response.headers.update(exc.headers)  # Retry-After on a 429
     if exc.status == 401:
         response.headers["WWW-Authenticate"] = "Bearer"
     return response
@@ -33,6 +35,20 @@ def server_error(request: Request, exc: Exception):
     log.error("unhandled error on %s %s", request.method, request.scope.get("route").path
               if request.scope.get("route") else "?", exc_info=exc)
     return staff_api.respond(500, ApiError(500, "Internal error").body)
+
+
+@app.exception_handler(OperationalError)
+def database_error(request: Request, exc: OperationalError):
+    """503 if the database can't be reached or cut the connection, so the client knows to retry.
+
+    PostgreSQL gives each error a code. No code means we never got through; 08 is a failed connection; 57P is a
+    server shutting down or starting up. Anything else (a deadlock, a cancelled query) is ours, so it stays a 500.
+    """
+    code = getattr(exc.orig, "sqlstate", None)
+    if code is None or code.startswith(("08", "57P")):
+        log.warning("database unreachable: %s", exc.orig)
+        return staff_api.respond(503, ApiError(503, "Database unreachable", "Try again in a moment.").body)
+    return server_error(request, exc)
 
 
 @app.exception_handler(HTTPException)
