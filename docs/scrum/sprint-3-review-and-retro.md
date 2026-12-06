@@ -1,11 +1,11 @@
 # Sprint 3 review and retrospective (30 Nov–6 Dec 2026)
 
-**Written:** Sat 5 Dec 2026, by Joseph Etse (Scrum Master), from GitHub evidence: merge dates, PR reviews and commits. Updated Sun 6 Dec after the backend chain, #95 and the offline board stack merged. The sprint ends Sun 6 Dec at 23:59; anything else merged before then is added at the close.
+**Written:** Sat 5 Dec 2026, by Joseph Etse (Scrum Master), from GitHub evidence: merge dates, PR reviews and commits. Updated Sun 6 Dec after the backend chain, #95, the offline board stack, #86, #79 and #99 merged. The sprint ends Sun 6 Dec at 23:59; anything else merged before then is added at the close.
 **Review:** team-only, as in every sprint so far. Dr. Ebo, our PO, has given the team full authority over its work, so the team accepts its own work at the review. "Done" means the item's Done-when is met in the repo.
 **Retrospective:** run on WhatsApp, like Sprint 1's. The "went well / didn't / actions" below come from the evidence. Each person's own answers go under "Team input" once they reply.
 
 **Sprint goal:** a thin slice working end to end on the real backend: a ticket joined by USSD or web reaches the staff board, the board keeps working offline, a "come now" SMS goes out through the outbox, and each ticket shows a predicted wait. In parallel, finish the requirements and the design artifacts the docs package needs.
-**Goal met?** **No.** The backend half of the slice reached `main` on 6 Dec: data model, tickets and the state machine, web join, the predictor port and the offline rules. So did the offline board (#77, #78, #83, #84). The board on the real backend (#97) is still open, and USSD and SMS are not started. USSD (#53) and SMS (#52) are not started. Of the design artifacts, the requirements are in review (#86); personas and wireframes are not started.
+**Goal met?** **No.** The backend half of the slice reached `main` on 6 Dec: data model, tickets and the state machine, web join, the predictor port and the offline rules. So did the offline board (#77, #78, #83, #84). The board on the real backend (#97, a Sprint 4 item) merged the same evening. USSD and SMS are not started, so no ticket joins by USSD and no "come now" text goes out. USSD (#53) and SMS (#52) are not started. Of the design artifacts, the requirements are in review (#86); personas and wireframes are not started.
 
 ## Committed items
 
@@ -26,10 +26,10 @@
 | 13 | Offline board, step 1: outbox | Kobina | 3 | **Done** 6 Dec | #78 |
 | 14 | Offline board, step 2: opens offline | Kobina | 3 | **Done** 6 Dec | #83 |
 | 15 | Offline board, step 3: walk-ins offline | Kobina | 3 | **Done** 6 Dec | #84 |
-| 16 | Requirements matrix | Liza | 5 | Not done, in review | #86 (drafted 3 Dec). Liza pushed her changes on 6 Dec (101 requirements, scenarios S1–S9) |
-| 17 | Personas and low-fi wireframes | Liza | 5 | Not done | Not started in the repo |
+| 16 | Requirements matrix | Liza | 5 | **Done** 6 Dec | #86: 101 requirements and scenarios S1–S9, with Liza's changes |
+| 17 | Personas and low-fi wireframes | Liza | 5 | Not done, half | Personas and the as-is journey map merged 6 Dec (#99). Low-fi wireframes of the built screens are in the team Figma file, not yet in the repo |
 | 18 | Hi-fi wireframes | Liza, Kobina | 3 | Not done | Not started |
-| 19 | Paper: research question and references | Joseph | 2 | Not done | #79, rewritten 5 Dec around the offline board study. Waits for Micheal |
+| 19 | Paper: research question and references | Joseph | 2 | **Done** 6 Dec | #79, rewritten 5 Dec around the offline board study |
 | 20 | Test plan mapped to the requirements | Joseph | 5 | **Done** 4 Dec | #90 |
 | 21 | Availability and reliability | Joseph | 5 | **Done** 4 Dec | #88, with a measured load test (p95 66 ms) |
 | 22 | Scrum records | Joseph | 2 | **Done** 4 Dec | #87 |
@@ -49,12 +49,11 @@ Stretch: service status (#54), not started.
 | | Points |
 |---|---|
 | Committed | 83 |
-| Done by 6 Dec | **49** (items 1–6, 10, 12–15, 20–22) |
-| Waiting on someone else's review or push | 7 (items 16, 19) |
+| Done by 6 Dec | **56** (items 1–6, 10, 12–16, 19–22) |
 
-- **Velocity: 49 points**, against 21 in Sprint 2. 32 of the 49 merged on the last day, once the person-checked rule was dropped (#98).
+- **Velocity: 56 points**, against 21 in Sprint 2. 39 of the 56 merged on the last day, once the person-checked rule was dropped (#98).
 - **The commitment was four times Sprint 2's velocity**, and the backlog was written down on day 4. The backlog said so when it was written.
-- **Burndown:** [sprint-3.svg](burndown/sprint-3.svg). Flat at 83 from 30 Nov to 3 Dec, then 71 on 4 Dec, 66 on 5 Dec and 34 on 6 Dec.
+- **Burndown:** [sprint-3.svg](burndown/sprint-3.svg). Flat at 83 from 30 Nov to 3 Dec, then 71 on 4 Dec, 66 on 5 Dec and 27 on 6 Dec.
 - **Open PRs on 5 Dec: 13**, 12 of them on committed items. Eight can only merge after another PR: #70 after #62, #77 and #78 after #80, #83 after #78, #84 after #83, and #81 and #82 after #70 (they include its commits). By the evening of 6 Dec, #62, #70, #80, #81, #82 and #95 had merged in that order, then Kobina's #77, #78, #83 and #84.
 - **PR authors this sprint:** Eric, Kobina and Joseph opened PRs. Henry's PR (#72) dates from Sprint 2; he finished it on 5 Dec. Liza contributed her first review (#86). Micheal's literature search fed #79.
 

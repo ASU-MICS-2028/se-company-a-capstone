@@ -62,7 +62,9 @@ SPRINTS = {
             (3, date(2026, 12, 6)),  # 14 offline board step 2, PR #83
             (3, date(2026, 12, 6)),  # 15 offline board step 3, PR #84
         ]
-        + [(p, None) for p in (5, 5, 3, 2)]  # 16-19 not merged
+        + [(5, date(2026, 12, 6))]  # 16 requirements matrix, PR #86
+        + [(p, None) for p in (5, 3)]  # 17-18: personas merged (#99), wireframes not
+        + [(2, date(2026, 12, 6))]  # 19 research question, PR #79
         + [
             (5, date(2026, 12, 4)),  # 20 test plan, PR #90
             (5, date(2026, 12, 4)),  # 21 availability and reliability, PR #88
@@ -134,6 +136,6 @@ if __name__ == "__main__":
     a1, a2, a3, a4 = (svg(k, v) for k, v in SPRINTS.items())
     assert a1 == [6, 6, 6, 0, 0, 0, 0, 0], a1
     assert a2 == [41, 33, 28, 28, 28, 25, 25, 25, 20], a2   # 21 of 41 points done
-    assert a3 == [83, 83, 83, 83, 83, 71, 66, 34], a3  # 49 of 83 points done by 6 Dec
+    assert a3 == [83, 83, 83, 83, 83, 71, 66, 27], a3  # 56 of 83 points done by 6 Dec
     assert a4 == [38], a4                           # sprint not started
     print("wrote", ", ".join(f"{k}.svg" for k in SPRINTS))
