@@ -770,13 +770,17 @@ components:
         |---|---|---|
         | `waiting` | `notified` (the "come now" SMS was queued), `arrived`, `cancelled` | system; staff; staff or patient |
         | `notified` | `arrived`, `no_show`, `cancelled` | staff; staff; staff or patient |
-        | `arrived` | `called` (by call-next), `cancelled` | staff |
+        | `arrived` | `called` (by call-next, or by `POST /tickets/{id}/call` on a chosen ticket, v0.2.1), `cancelled` | staff |
         | `called` | `seen`, `no_show`, `arrived` (recall: did not answer, called again later) | staff |
         | `seen`, `no_show`, `cancelled` | nothing: the ticket is closed | |
 
         Desk tickets start as `arrived`, unless issued with `waitOffSite: true`. A ticket keeps its place in calling
         order while it is `waiting`, `notified` or `arrived`; only `arrived` tickets can be called. A recalled ticket goes
         back to `arrived`, behind every ticket that is `arrived` at that moment.
+
+        At midnight Accra time the system cancels every ticket still `waiting`, `notified`, `arrived` or `called`, with
+        reason `end_of_day` (decision 2026-11-30-close-open-tickets-at-midnight). This is the only way `called` becomes
+        `cancelled`.
       enum: [waiting, notified, arrived, called, seen, no_show, cancelled]
 
     TravelBand:
