@@ -73,7 +73,8 @@ What the ticket lines say, by status:
 | `backend/app/queue.py` | `move()` takes an optional `actor`, so a patient's cancel logs `actor: patient`. New `active_ticket()`: the phone's active ticket, from any channel. |
 | `backend/app/main.py` | One line: include the USSD router. |
 | `backend/tests/test_ussd.py` (new) | 45 tests. |
-| `docs/architecture/openapi.yaml` | v0.2.2: the `ussdCallback` description and examples only. |
+| `docs/architecture/openapi.yaml` | v0.2.2, descriptions only: the `ussdCallback` description and examples; then, from a second check, the `Language` line (Twi is no longer a Should) and the `TicketStatus` table (the midnight close, and the call on a chosen ticket). |
+| `docs/architecture/data-model.md` | The `ussd` key scope, and the field map row for the USSD session id. |
 | `backend/README.md` | The USSD section: variables, a curl session, the sandbox steps. |
 
 ## Choices made where the contract is silent

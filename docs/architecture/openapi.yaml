@@ -8,8 +8,9 @@ info:
     v0.2.1 (#76) adds optional fields, one endpoint and two event types for the offline staff board (see "Offline
     staff board" below). A client that doesn't use them sees no change, apart from the cloud's daily ceiling of 900
     and a 503 (it was a 500) when the database is down.
-    v0.2.2 (#53) changes only the description of `ussdCallback`: English only, so the USSD menu has no language
-    screen; the ticket screens say when to leave home; and a failure still answers 200 with an apology.
+    v0.2.2 (#53) changes descriptions only, no fields: in `ussdCallback`, English only, so the USSD menu has no language
+    screen; the ticket screens say when to leave home; and a failure still answers 200 with an apology. `Language` no
+    longer calls Twi a Should, and the `TicketStatus` table names the midnight close and the call on a chosen ticket.
     After that, any change needs a `decisions/` file and a version bump. It follows the proposed scope cut
     (decisions/2026-11-23-cut-scope-to-fit-milestone-2.md, with web booking kept by #58): one clinic, USSD, web
     and desk tickets, an online staff board, an SMS outbox, and predicted waits from the baselines.
