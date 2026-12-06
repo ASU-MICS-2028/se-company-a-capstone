@@ -13,7 +13,7 @@ ai_used: yes
 ## What changed
 
 - `docs/scrum/sprint-3-review-and-retro.md`:
-  - every committed item with its result and evidence (12 of 83 points done by 5 Dec);
+  - every committed item with its result and evidence (38 of 83 points done by 6 Dec);
   - the work done outside the backlog;
   - the Sprint 2 actions, checked;
   - what went well, what didn't, and seven proposed actions for Sprint 4;
@@ -40,12 +40,13 @@ The sprint ends Sun 6 Dec, and Sprint 4 planning (7–10 Dec) needs the review f
 
 ## AI use
 
-| Part of the change | Tool | What the AI did | What a person checked or changed |
-|---|---|---|---|
-| Review, retro and burndown | Claude Code | Gathered merge dates, reviews and commits from GitHub, wrote the review and retro from that evidence, updated the burndown script and redrew the chart | Joseph read the full review and retro and agreed the proposed actions |
-| Sprint 4 backlog and demo script | Claude Code | Drafted the backlog from the Sprint 3 review, the open PRs and issues, the experiment plan and the Milestone 2 date; checked that the backend PRs don't yet implement the offline rules | Joseph read the full Sprint 4 backlog and agreed the items, owners and the moves off Eric |
-| Kobina's retro answers in the Team input table | Claude Code | Copied Kobina's WhatsApp answers into his row, word for word | Joseph compared the row with Kobina's message |
-| Sprint 3 numbers after #72 merged (5 Dec) | Claude Code | Marked item 10 done, moved points done from 12 to 17 and the 5 Dec burndown from 71 to 66, and redrew the chart | Joseph read the assistant's summary |
+| Part of the change | Tool | What the AI did |
+|---|---|---|
+| Review, retro and burndown | Claude Code | Gathered merge dates, reviews and commits from GitHub, wrote the review and retro from that evidence, updated the burndown script and redrew the chart |
+| Sprint 4 backlog and demo script | Claude Code | Drafted the backlog from the Sprint 3 review, the open PRs and issues, the experiment plan and the Milestone 2 date; checked that the backend PRs don't yet implement the offline rules |
+| Kobina's retro answers in the Team input table | Claude Code | Copied Kobina's WhatsApp answers into his row, word for word |
+| Sprint 3 numbers after #72 merged (5 Dec) | Claude Code | Marked item 10 done, moved points done from 12 to 17 and the 5 Dec burndown from 71 to 66, and redrew the chart |
+| Sprint 3 numbers after the backend chain and #95 merged (6 Dec) | Claude Code | Marked items 1–6 done, moved points done from 17 to 38 and the 6 Dec burndown to 45, and redrew the chart |
 
 ## How to check it
 

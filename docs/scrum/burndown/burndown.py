@@ -41,11 +41,19 @@ SPRINTS = {
         ],
     ),
     "sprint-3": dict(
-        title="Sprint 3 (30 Nov–6 Dec), up to 5 Dec: story points remaining",
+        title="Sprint 3 (30 Nov–6 Dec): story points remaining",
         unit="points (83 committed, estimated on 3 Dec)",
-        start=date(2026, 11, 30), end=date(2026, 12, 6), today=date(2026, 12, 5),
-        # Sizes match sprint-3-backlog.md. Items 1-19 not merged by 5 Dec, except 10.
-        items=[(p, None) for p in (3, 5, 2, 5, 3, 3, 5, 5, 8)]
+        start=date(2026, 11, 30), end=date(2026, 12, 6), today=date(2026, 12, 6),
+        # Sizes match sprint-3-backlog.md.
+        items=[
+            (3, date(2026, 12, 6)),  # 1 data model, PR #62
+            (5, date(2026, 12, 6)),  # 2 tickets, queue, state machine, PR #70
+            (2, date(2026, 12, 6)),  # 3 contract v0.2.1, PR #80
+            (5, date(2026, 12, 6)),  # 4 merge after an outage (backend), PR #95
+            (3, date(2026, 12, 6)),  # 5 web join and ticket status, PR #81
+            (3, date(2026, 12, 6)),  # 6 predictor port, PR #82
+        ]
+        + [(p, None) for p in (5, 5, 8)]  # 7-9 not merged
         + [(5, date(2026, 12, 5))]  # 10 naive and M/M/c baselines, PR #72
         + [(p, None) for p in (1, 2, 3, 3, 3, 5, 5, 3, 2)]
         + [
@@ -119,6 +127,6 @@ if __name__ == "__main__":
     a1, a2, a3, a4 = (svg(k, v) for k, v in SPRINTS.items())
     assert a1 == [6, 6, 6, 0, 0, 0, 0, 0], a1
     assert a2 == [41, 33, 28, 28, 28, 25, 25, 25, 20], a2   # 21 of 41 points done
-    assert a3 == [83, 83, 83, 83, 83, 71, 66], a3  # 17 of 83 points done by 5 Dec
+    assert a3 == [83, 83, 83, 83, 83, 71, 66, 45], a3  # 38 of 83 points done by 6 Dec
     assert a4 == [38], a4                           # sprint not started
     print("wrote", ", ".join(f"{k}.svg" for k in SPRINTS))
