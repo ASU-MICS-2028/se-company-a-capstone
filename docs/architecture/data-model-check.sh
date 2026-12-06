@@ -102,11 +102,14 @@ expect_eq "after cancelling, the same phone may join again" "$(issue ussd waitin
 expect_err "web ticket without a phone is refused" \
   "insert into tickets (clinic_id, number, channel, status, language) values ('demo-opd', 900, 'web', 'waiting', 'en')" "check constraint"
 
-echo "--- ceiling of 999"
-q "update ticket_counters set last_number = 999" >/dev/null
+echo "--- the cloud stops at 900; 901 to 999 are the offline board's"
+q "update ticket_counters set last_number = 900" >/dev/null
 out=$(issue desk arrived null null)
-case "$out" in *ticket_counters_last_number_check*) pass "ticket 1000 is refused by the counter's check";; *) fail "ticket 1000" "$out";; esac
+case "$out" in *ticket_counters_last_number_check*) pass "the cloud's ticket 901 is refused by the counter's check";; *) fail "cloud ticket 901" "$out";; esac
 q "update ticket_counters set last_number = 4" >/dev/null
+expect_eq "the board's offline walk-in 950 fits the tickets table" \
+  "$(q "insert into tickets (clinic_id, number, channel, status, language, arrived_at) values ('demo-opd', 950, 'desk', 'arrived', 'en', now()) returning number")" "950"
+q "delete from tickets where number = 950" >/dev/null
 
 echo "--- status and timestamps agree"
 expect_err "called without called_at is refused" \
