@@ -27,7 +27,11 @@ MOVES = {
     "no_show": ({"notified", "called"}, "no_show", "no_show"),
     "cancel": ({"waiting", "notified", "arrived"}, "cancelled", "cancelled"),
     "recall": ({"called"}, "arrived", "recalled"),
+    "call": ({"arrived"}, "called", "called"),  # v0.2.1: the offline board's replay of a call, on its chosen ticket
 }
+STAMP = {"arrived": "arrived_at", "called": "called_at"}  # the step time a move sets; the closing moves set closed_at
+CLOCK_LEEWAY = timedelta(minutes=1)  # how far ahead of the server a board's occurredAt may be (decision, #76)
+QUIET_FOR = timedelta(minutes=2)  # the front desk board silent this long holds new "come now" texts
 
 # PR #56: before the day's first consultation ends, the mean service time is 17.5 minutes (survey F9: 10 to 25).
 DEFAULT_SERVICE_MINUTES = float(os.environ.get("TWEN_DEFAULT_SERVICE_MINUTES", "17.5"))
@@ -150,8 +154,12 @@ def clinic(conn: Connection, clinic_id: str) -> dict:
         select c.*,
           (select count(*) from tickets t
              where t.clinic_id = c.id and t.status in ('waiting', 'notified', 'arrived')) as waiting_count,
-          {MEAN_MINUTES_SQL}
-        from clinics c where c.id = :clinic_id
+          {MEAN_MINUTES_SQL},
+          case when (b.last_seen_at at time zone 'Africa/Accra')::date = (now() at time zone 'Africa/Accra')::date
+               then b.last_seen_at end as board_last_seen_at,
+          b.texts_held_since
+        from clinics c left join board_presence b on b.clinic_id = c.id
+        where c.id = :clinic_id
     """), {"clinic_id": clinic_id, "n": MEAN_OVER_LAST}).first()
     if row is None:
         raise ApiError(404, "Clinic not found")
@@ -165,6 +173,8 @@ def clinic(conn: Connection, clinic_id: str) -> dict:
         "meanServiceMinutes": mean,
         "waitingCount": row.waiting_count,
         "status": None,  # ponytail: service status is #54 (a Should); null until it is built
+        "boardLastSeenAt": iso(row.board_last_seen_at),
+        "textsHeldSince": iso(row.texts_held_since),
     }
 
 
@@ -284,11 +294,35 @@ def close_if_stale(conn: Connection, clinic_id: str) -> None:
 
 
 def create_desk_ticket(conn: Connection, clinic_id: str, staff_id: str, phone: str | None,
-                       travel_band: str | None, language: str, wait_off_site: bool) -> dict:
+                       travel_band: str | None, language: str, wait_off_site: bool, offline_id=None,
+                       offline_code: str | None = None, occurred_at: datetime | None = None) -> tuple[int, dict]:
+    """A desk ticket: 201 and the new ticket. A replayed walk-in whose `id` exists is 200 and that ticket.
+
+    The board sends its own `id` with every walk-in (#77). With a `code` it was made offline (901 to 999); without
+    one, the cloud gives it the day's next number and keeps the board's id.
+    """
     if wait_off_site and not (phone and travel_band):
         raise ApiError(422, "Validation failed", "waitOffSite needs a phone and a travelBand.")
-    return issue_ticket(conn, clinic_id, "desk", "waiting" if wait_off_site else "arrived", phone, travel_band,
-                        language, staff_id)
+    status = "waiting" if wait_off_site else "arrived"
+    if offline_id is None:
+        check_occurred(conn, clinic_id, occurred_at)
+        return 201, issue_ticket(conn, clinic_id, "desk", status, phone, travel_band, language, staff_id, occurred_at)
+    lock_clinic(conn, clinic_id)
+    owner = conn.execute(text("select clinic_id from tickets where id = :id"), {"id": offline_id}).scalar()
+    if owner == clinic_id:
+        return 200, ticket(conn, clinic_id, offline_id)  # a replay: harmless even without its key
+    if owner is not None:
+        raise ApiError(422, "Validation failed", "This id is already used.")
+    if offline_code is None:  # made online: the cloud's next number, the board's id
+        check_occurred(conn, clinic_id, occurred_at)
+        return 201, issue_ticket(conn, clinic_id, "desk", status, phone, travel_band, language, staff_id, occurred_at,
+                                 offline_id)
+    prefix, _, number = offline_code.partition("-")
+    if prefix != conn.execute(text("select ticket_prefix from clinics where id = :c"), {"c": clinic_id}).scalar():
+        raise ApiError(422, "Validation failed", f"The code must use this clinic's prefix, not {prefix}.")
+    check_occurred(conn, clinic_id, occurred_at)
+    return 201, issue_ticket(conn, clinic_id, "desk", status, phone, travel_band, language, staff_id, occurred_at,
+                             offline_id, int(number))
 
 
 def create_web_ticket(conn: Connection, clinic_id: str, phone: str, travel_band: str, language: str) -> dict:
@@ -312,30 +346,59 @@ def seconds_to_accra_midnight(conn: Connection) -> int:
     """)).scalar_one()
 
 
+OFFLINE_INSERT = """
+    insert into tickets (id, clinic_id, number, channel, status, phone, travel_band, language, issued_at, queue_key,
+                         arrived_at)
+    select :id, :clinic_id, :number, :channel, :status, :phone, :travel_band, :language, t.at,
+           extract(epoch from t.at), case when :arrived then t.at end
+    from (select coalesce(cast(:issued as timestamptz), now()) as at) t
+    returning id
+"""
+
 def issue_ticket(conn: Connection, clinic_id: str, channel: str, status: str, phone: str | None,
-                 travel_band: str | None, language: str, staff_id: str | None) -> dict:
-    """Take the day's next number and insert the ticket. Desk, web (and later USSD, #53) all come through here."""
+                 travel_band: str | None, language: str, staff_id: str | None, issued_at: datetime | None = None,
+                 offline_id=None, offline_number: int | None = None) -> dict:
+    """Take the day's next number and insert the ticket. Desk, web (and later USSD, #53) all come through here.
+
+    A walk-in from the board brings its own id (v0.2.1). One made offline also brings its number (901 to 999)
+    and skips the counter. `issued_at` is
+    when the tap happened; it also sets the ticket's place in line, so a walk-in made offline at 10:42 stands
+    behind someone who joined at 10:41, not behind everyone who joined during the outage.
+    """
     lock_clinic(conn, clinic_id)
     try:
         # A savepoint: if the phone already has a ticket, only this insert (and its counter step) rolls back.
         with conn.begin_nested():
-            ticket_id = conn.execute(text("""
+            if offline_number is not None:
+                ticket_id = conn.execute(text(OFFLINE_INSERT), {
+                    "id": offline_id, "clinic_id": clinic_id, "number": offline_number, "channel": channel,
+                    "status": status, "phone": phone, "travel_band": travel_band, "language": language,
+                    "issued": issued_at, "arrived": status == "arrived"}).scalar_one()
+            else:
+                ticket_id = conn.execute(text("""
                 with n as (
                   insert into ticket_counters as c (clinic_id, service_day, last_number)
                   values (:clinic_id, (now() at time zone 'Africa/Accra')::date, 1)
                   on conflict (clinic_id, service_day) do update set last_number = c.last_number + 1
                   returning last_number
                 )
-                insert into tickets (clinic_id, number, channel, status, phone, travel_band, language, arrived_at)
-                select :clinic_id, n.last_number, :channel, :status, :phone, :travel_band, :language,
-                       case when :arrived then now() end
-                from n
+                insert into tickets (id, clinic_id, number, channel, status, phone, travel_band, language, issued_at,
+                                     queue_key, arrived_at)
+                select coalesce(cast(:id as uuid), gen_random_uuid()), :clinic_id, n.last_number, :channel, :status, :phone, :travel_band, :language, t.at,
+                       extract(epoch from t.at), case when :arrived then t.at end
+                from n, (select coalesce(cast(:issued as timestamptz), now()) as at) t
                 returning id
-            """), {"clinic_id": clinic_id, "channel": channel, "status": status, "phone": phone,
-                   "travel_band": travel_band, "language": language, "arrived": status == "arrived"}).scalar_one()
+                """), {"id": offline_id, "clinic_id": clinic_id, "channel": channel, "status": status, "phone": phone,
+                       "travel_band": travel_band, "language": language, "issued": issued_at,
+                       "arrived": status == "arrived"}).scalar_one()
     except IntegrityError as exc:
-        # ponytail: ticket 1000 of the day also lands here and goes out as a 500 (data model open question 2)
-        if getattr(exc.orig.diag, "constraint_name", None) != "tickets_one_active_per_phone":
+        constraint = getattr(exc.orig.diag, "constraint_name", None)
+        if constraint == "tickets_clinic_id_service_day_number_key" and offline_number is not None:
+            raise ApiError(409, "Code already taken", f"Another ticket already has code {code_of(conn, clinic_id, offline_number)} today.",
+                           type="urn:twen:problem:code-taken") from None
+        # ponytail: the cloud's ticket 901 of the day also lands here and goes out as a 500 (data model open
+        # question 2). 901 to 999 are the offline board's (v0.2.1).
+        if constraint != "tickets_one_active_per_phone":
             raise
         if channel != "desk":  # staff aren't signed in, so say nothing about the ticket the number holds
             raise ApiError(409, "Phone already has a ticket", "This number is already in the queue. Dial the USSD "
@@ -374,10 +437,44 @@ def public_json(t: dict) -> dict:
     return {name: t[name] for name in PUBLIC_FIELDS}
 
 
+def code_of(conn: Connection, clinic_id: str, number: int) -> str:
+    prefix = conn.execute(text("select ticket_prefix from clinics where id = :c"), {"c": clinic_id}).scalar()
+    return f"{prefix}-{number:03d}"
+
+
+def check_occurred(conn: Connection, clinic_id: str, occurred_at: datetime | None, ticket_row: Row | None = None):
+    """The contract's rules for `occurredAt` (v0.2.1). No occurredAt means now, which always passes.
+
+    More than a minute ahead of the server: 422. Before today's service day: 409 day-closed, with the ticket, so a
+    replay can't reopen what the midnight close ended. Before the ticket was issued: 422.
+    """
+    if occurred_at is None:
+        return
+    row = conn.execute(text("""
+        select cast(:at as timestamptz) > now() + :leeway as ahead,
+          (cast(:at as timestamptz) at time zone 'Africa/Accra')::date < (now() at time zone 'Africa/Accra')::date
+            as old_day
+    """), {"at": occurred_at, "leeway": CLOCK_LEEWAY}).one()
+    if row.ahead:
+        raise ApiError(422, "Validation failed", "occurredAt is more than one minute in the future.")
+    if row.old_day:
+        extra = {"ticket": ticket(conn, clinic_id, ticket_row.id)} if ticket_row else {}
+        raise ApiError(409, "Day has closed", "This happened before today.", type="urn:twen:problem:day-closed",
+                       **extra)
+    if ticket_row is not None and occurred_at < ticket_row.issued_at:
+        raise ApiError(422, "Validation failed", "occurredAt is before the ticket was issued.")
+
+
+def conflict(conn: Connection, clinic_id: str, ticket_id, detail: str) -> ApiError:
+    """A move the state table refuses: 409 ticket-conflict, with the ticket as it is now (v0.2.1)."""
+    return ApiError(409, "Invalid transition", detail, type="urn:twen:problem:ticket-conflict",
+                    ticket=ticket(conn, clinic_id, ticket_id))
+
+
 def lock_ticket(conn: Connection, clinic_id: str, ticket_id) -> Row:
     """Lock one ticket until commit. A second tap on the same ticket waits here, then sees the new status."""
     row = conn.execute(text("""
-        select id, status, queue_key from tickets
+        select id, status, queue_key, issued_at from tickets
         where id = :ticket_id and clinic_id = :clinic_id
         for no key update
     """), {"ticket_id": ticket_id, "clinic_id": clinic_id}).first()
@@ -386,25 +483,31 @@ def lock_ticket(conn: Connection, clinic_id: str, ticket_id) -> Row:
     return row
 
 
-def move(conn: Connection, clinic_id: str, staff_id: str, ticket_id, name: str) -> dict:
-    """arrived, seen, no_show, cancel or recall, by the state table."""
+def move(conn: Connection, clinic_id: str, staff_id: str, ticket_id, name: str,
+         occurred_at: datetime | None = None) -> dict:
+    """arrived, seen, no_show, cancel, recall or call, by the state table.
+
+    `occurred_at` (v0.2.1) sets the step time; the event's `at` stays the server's time. It is checked before the
+    state, so a tap from yesterday on a ticket the midnight close ended is day-closed, not a conflict.
+    """
     leaves_from, target, event_type = MOVES[name]
     lock_clinic(conn, clinic_id)
     t = lock_ticket(conn, clinic_id, ticket_id)
+    check_occurred(conn, clinic_id, occurred_at, t)
     if t.status not in leaves_from:
         if is_repeat(name, t.status):
             return ticket(conn, clinic_id, ticket_id)
         code = ticket(conn, clinic_id, ticket_id)["code"]
-        raise ApiError(409, "Invalid transition", f"Ticket {code} is '{t.status}'; cannot {name.replace('_', '-')}.")
+        raise conflict(conn, clinic_id, ticket_id, f"Ticket {code} is '{t.status}'; cannot {name.replace('_', '-')}.")
 
     data = {}
     if name == "recall":
         recall_place(conn, clinic_id, t)
         conn.execute(text("update tickets set status = 'arrived' where id = :id"), {"id": ticket_id})
     else:
-        stamp = "arrived_at" if target == "arrived" else "closed_at"
-        conn.execute(text(f"update tickets set status = :target, {stamp} = now() where id = :id"),
-                     {"target": target, "id": ticket_id})
+        stamp = STAMP.get(target, "closed_at")  # from the fixed map, never from the request
+        conn.execute(text(f"update tickets set status = :target, {stamp} = coalesce(cast(:at as timestamptz), now()) "
+                          "where id = :id"), {"target": target, "id": ticket_id, "at": occurred_at})
     after = ticket(conn, clinic_id, ticket_id)
     if name == "recall":
         data = {"toPosition": after["position"]}
@@ -476,12 +579,14 @@ def recall_place(conn: Connection, clinic_id: str, t: Row) -> None:
 
 
 def override(conn: Connection, clinic_id: str, staff_id: str, ticket_id, reason: str, to_position: int,
-             note: str | None) -> dict:
+             note: str | None, occurred_at: datetime | None = None) -> dict:
+    """Move a ticket in line. `occurred_at` is checked but sets nothing: an override has no step time."""
     lock_clinic(conn, clinic_id)
     t = lock_ticket(conn, clinic_id, ticket_id)
+    check_occurred(conn, clinic_id, occurred_at, t)
     if t.status not in IN_LINE:
         code = ticket(conn, clinic_id, ticket_id)["code"]
-        raise ApiError(409, "Invalid transition", f"Ticket {code} is '{t.status}'; only a ticket in line can move.")
+        raise conflict(conn, clinic_id, ticket_id, f"Ticket {code} is '{t.status}'; only a ticket in line can move.")
     from_position = ticket(conn, clinic_id, ticket_id)["position"]
     others = line_without(conn, clinic_id, ticket_id)
     k = min(to_position, len(others) + 1)
@@ -506,3 +611,49 @@ def update_settings(conn: Connection, clinic_id: str, staff_id: str, changes: di
     data = {field: {"from": getattr(old, columns[field]), "to": value} for field, value in changes.items()}
     append_event(conn, clinic_id, "settings_changed", None, staff_id, data)
     return clinic(conn, clinic_id)
+
+
+# --- Holding "come now" texts (v0.2.1) ------------------------------------------------------------------
+
+def record_board_poll(conn: Connection, clinic_id: str, pending: int) -> None:
+    """The front desk board's events poll carries `pending`: record it as seen. No clinic lock (decision, #76)."""
+    conn.execute(text("""
+        insert into board_presence as b (clinic_id, last_seen_at, pending) values (:c, now(), :p)
+        on conflict (clinic_id) do update set last_seen_at = now(), pending = excluded.pending
+    """), {"c": clinic_id, "p": pending})
+
+
+def texts_on_hold(conn: Connection, clinic_id: str) -> bool:
+    """True while new "come now" texts must wait. The SMS worker (#52) asks this before each send.
+
+    Held if the front desk board was seen today and then went quiet for two minutes, or reported `pending` above 0.
+    No board seen today means never held. A change is recorded once: `textsHeldSince` and a texts_held event, then
+    a texts_resumed event when it ends. Only a change takes the clinic lock (to log its event), so polls stay cheap.
+    """
+    row = conn.execute(text("""
+        select texts_held_since is not null as held,
+          (last_seen_at at time zone 'Africa/Accra')::date = (now() at time zone 'Africa/Accra')::date
+            and (last_seen_at < now() - :quiet or pending > 0) as should_hold,
+          pending
+        from board_presence where clinic_id = :c
+    """), {"c": clinic_id, "quiet": QUIET_FOR}).first()
+    if row is None or row.held == row.should_hold:
+        return bool(row and row.held)
+    lock_clinic(conn, clinic_id)  # clinic first, then the presence row, like every write
+    if row.should_hold:
+        changed = conn.execute(text("""
+            update board_presence set texts_held_since = now() where clinic_id = :c and texts_held_since is null
+            returning pending
+        """), {"c": clinic_id}).first()
+        if changed:
+            append_event(conn, clinic_id, "texts_held", None, None,
+                         {"reason": "pending" if changed.pending > 0 else "quiet", "pending": changed.pending})
+    else:
+        changed = conn.execute(text("""
+            update board_presence b set texts_held_since = null
+            from board_presence old where b.clinic_id = :c and old.clinic_id = :c and b.texts_held_since is not null
+            returning old.texts_held_since
+        """), {"c": clinic_id}).first()
+        if changed:
+            append_event(conn, clinic_id, "texts_resumed", None, None, {"heldSince": iso(changed.texts_held_since)})
+    return row.should_hold

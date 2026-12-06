@@ -6,7 +6,10 @@ endpoints, SQLAlchemy 2 with the psycopg 3 driver, Alembic migrations and Postgr
 
 It serves `GET /health`, the staff board's endpoints from #50 (the clinic and its settings, desk tickets, the
 queue, call-next, the ticket moves (arrived, seen, no-show, recall, cancel, override) and the event log), and the
-patient web page's join and status endpoints from #59, with a predicted wait on every ticket in line (#51). USSD
+patient web page's join and status endpoints from #59, with a predicted wait on every ticket in line (#51), and the
+offline staff board's rules from contract v0.2.1 (#76): `occurredAt` on staff writes, "call this ticket", walk-ins made
+offline (`B-901` to `B-999`), conflicts that carry the ticket, and holding "come now" texts while the front desk's
+board is quiet or still sending. The SMS worker (#52) asks `queue.texts_on_hold()` before each send. USSD
 (#53), the SMS outbox (#52) and service status (#54) come next, so `smsStatus`, `holdUntil` and `Clinic.status` are
 null for now. What each move is allowed to do, cell by cell, is in
 [`plans/50-tickets-queue-and-the-state-machine.md`](../plans/50-tickets-queue-and-the-state-machine.md).
@@ -23,9 +26,9 @@ null for now. What each move is allowed to do, cell by cell, is in
 | `app/queue.py` | The queue rules and every query, as plain SQL from the data model. |
 | `app/seed.py` | Makes a clinic and a staff user, and prints the staff token once. |
 | `app/db.py` | The one database engine, built from `DATABASE_URL`. The API and Alembic both use it. |
-| `migrations/` | Alembic. `0001` is an empty baseline; `0002` adds the queue tables, copied from `docs/architecture/data-model.md`. |
+| `migrations/` | Alembic. `0001` is an empty baseline; `0002` adds the queue tables, copied from `docs/architecture/data-model.md`; `0003` the offline board's (cloud counter capped at 900, `board_presence`, two event types). |
 | `alembic.ini` | Alembic settings. It has no database URL: that comes from `DATABASE_URL`. |
-| `tests/` | pytest: `/health`, the contract-drift check, the migrations, the queue (`test_queue.py`, one test per cell of the state table) the web routes (`test_web.py`) and the predicted waits (`test_predictor.py`). |
+| `tests/` | pytest: `/health`, the contract-drift check, the migrations, the queue (`test_queue.py`, one test per cell of the state table) the web routes (`test_web.py`) the predicted waits (`test_predictor.py`) and the offline board's rules (`test_offline.py`, one test per rule and a whole outage replayed twice). |
 | `compose.yaml` | A local PostgreSQL 16 with the same user, password and database as CI. |
 | `requirements.txt` | Pinned dependencies. CI installs this file plus ruff and pytest, nothing else. |
 | `pytest.ini`, `ruff.toml` | Make plain `pytest -q` (in `backend/`) and `ruff check backend` (from the repo root) work as in CI. |
