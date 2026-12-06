@@ -450,3 +450,71 @@ small.muted,
 .feedback:focus {
   outline: none;
 }
+
+/* Offline board (decision PR #77): the connection bar, unsent actions in the log, refused actions. */
+.sync-bar {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  background: var(--color-ok-wash);
+  color: var(--color-ok-ink);
+  font-weight: 600;
+}
+.sync-bar--offline {
+  background: var(--color-urgent-wash);
+  color: var(--color-urgent-ink);
+}
+.sync-bar--empty {
+  display: none;
+}
+.log__pending {
+  margin-bottom: 10px !important;
+}
+.tag--pending {
+  background: var(--color-urgent-wash);
+  color: var(--color-urgent-ink);
+}
+.refusals h2 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+.refusals p {
+  margin: 0 0 10px;
+}
+.refusals ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.refusals li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* "This laptop": the front-desk switch, at the foot of the board. */
+.device {
+  margin-top: 16px;
+}
+.device h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.device .check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600;
+  min-height: 44px;
+}
+.device .check input {
+  width: 20px;
+  height: 20px;
+}
+.device p {
+  margin: 4px 0 0;
+}

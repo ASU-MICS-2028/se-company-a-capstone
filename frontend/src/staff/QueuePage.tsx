@@ -1,12 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { api as defaultApi, CLINIC_ID, newIdempotencyKey, type TwenApi } from '../api/client'
-import { ApiError, type Channel, type OverrideInput, type Ticket } from '../api/types'
+import { api as defaultApi, newIdempotencyKey, type TwenApi } from '../api/client'
+import type { Channel, OverrideInput, Ticket } from '../api/types'
 import { formatDay, formatRange, formatTime } from '../lib/format'
+import { describeCommand, nextToCall, type Command } from '../offline/commands'
+import type { BoardStore } from '../offline/store'
 import { describeEvent, rowActions } from './actions'
+import { FrontDeskSwitch } from './FrontDeskSwitch'
 import { MoveUpDialog } from './MoveUpDialog'
+import { OfflineBar, Refusals } from './OfflineBar'
 import { boardOrder, CHANNEL_LABEL, STATUS_FILTERS, STATUS_LABEL, ticketNote } from './status'
 import { StaffLayout } from './StaffLayout'
-import { useQueue } from './useQueue'
+import { useBoard } from './useBoard'
 
 type FilterLabel = (typeof STATUS_FILTERS)[number]['label']
 
@@ -23,12 +27,30 @@ interface Props {
   api?: TwenApi
   refreshMs?: number
   now?: () => number
+  /** Where the local copy is kept. Tests pass a memory store; the app uses IndexedDB. */
+  store?: BoardStore
 }
+
+/** A command before it gets its key and time. (Omit on each kind of command, not on their union.) */
+type WithoutKeyAndTime<C> = C extends unknown ? Omit<C, 'key' | 'occurredAt'> : never
+type Action = WithoutKeyAndTime<Command>
 
 type Feedback = { text: string; urgent: boolean }
 
-export function QueuePage({ api = defaultApi, refreshMs, now = Date.now }: Props) {
-  const { state, refreshError, reload } = useQueue(api, refreshMs)
+export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }: Props) {
+  const { view, sync, tab } = useBoard(api, refreshMs, store, now)
+  const state = useMemo(
+    () =>
+      view.snapshot
+        ? ({ kind: 'ready', clinic: view.snapshot.clinic, tickets: view.tickets, events: view.snapshot.events, updatedAt: view.snapshot.savedAt } as const)
+        : view.loadError
+          ? ({ kind: 'error', message: view.loadError } as const)
+          : view.started && !view.online
+            ? ({ kind: 'error', message: 'There is no connection, and this laptop has no saved copy of today’s queue yet.' } as const)
+            : ({ kind: 'loading' } as const),
+    [view],
+  )
+  const reload = () => sync.refresh()
   const [filter, setFilter] = useState<FilterLabel>('All')
   const [channel, setChannel] = useState<Channel | 'all'>('all')
   const [busy, setBusy] = useState<string | null>(null)
@@ -62,49 +84,50 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now }: Props
   const lineLength = all.filter((t) => t.position !== null).length
 
   /**
-   * Runs one staff action. One idempotency key per tap: if the network drops the answer, the
-   * action is retried once with the SAME key, so it can't happen twice.
+   * Runs one staff action through the outbox (decision PR #77): it is saved on this laptop with its
+   * own idempotency key, shown at once, and sent. Offline, it waits and is sent when the connection is back.
    */
-  async function run<T>(id: string, act: (key: string) => Promise<T>, done: (result: T) => Feedback) {
+  async function run(action: Action, done: () => string) {
     // Buttons stay focusable while busy (aria-disabled), so a second tap is ignored here instead.
     if (inFlight.current) return false
     inFlight.current = true
-    const key = newIdempotencyKey()
-    setBusy(id)
+    setBusy(action.ticketId)
     setFeedback(null)
     try {
-      let result: T
-      try {
-        result = await act(key)
-      } catch (e) {
-        if (e instanceof ApiError) throw e
-        result = await act(key) // network failure: try once more, same key
+      const outcome = await sync.perform({ ...action, key: newIdempotencyKey(), occurredAt: new Date(now()).toISOString() } as Command)
+      if (outcome.kind === 'refused') {
+        setFeedback({ text: `That didn’t work. ${outcome.reason}`, urgent: true })
+        return false
       }
-      setFeedback(done(result))
+      const text = done()
+      const later = sync.current.signedOut ? 'when you sign in again' : 'when the connection is back'
+      setFeedback(outcome.kind === 'saved' ? { text: `${text} Saved on this laptop. It will be sent ${later}.`, urgent: false } : { text, urgent: false })
       return true
-    } catch (e) {
-      const why = e instanceof ApiError ? (e.problem.detail ?? e.problem.title) : 'Check the connection and try again.'
-      setFeedback({ text: `That didn’t work. ${why}`, urgent: true })
-      return false
     } finally {
       inFlight.current = false
       setBusy(null)
       setConfirmMissed(null)
-      await reload()
+      if (view.online) void reload()
       // The button that was pressed may be gone now, so keyboard users continue from the result message.
       if (!moving) feedbackRef.current?.focus()
     }
   }
 
-  const callNext = () =>
-    run('call-next', (k) => api.callNext(CLINIC_ID, k), (t) =>
-      t ? { text: `${t.code} called to the desk.`, urgent: false } : { text: 'Nobody has checked in yet.', urgent: false },
-    )
-  const checkIn = (t: Ticket) => run(t.id, (k) => api.markArrived(t.id, k), () => ({ text: `${t.code} checked in.`, urgent: false }))
-  const markDone = (t: Ticket) => run(t.id, (k) => api.markSeen(t.id, k), () => ({ text: `${t.code} marked done.`, urgent: false }))
+  const callNext = () => {
+    // The board chooses who is next from its own copy, so the same person is called online or offline.
+    const t = nextToCall(sync.current.tickets)
+    if (!t) {
+      setFeedback({ text: 'Nobody has checked in yet.', urgent: false })
+      feedbackRef.current?.focus()
+      return
+    }
+    return run({ kind: 'call', ticketId: t.id, code: t.code }, () => `${t.code} called to the desk.`)
+  }
+  const checkIn = (t: Ticket) => run({ kind: 'arrived', ticketId: t.id, code: t.code }, () => `${t.code} checked in.`)
+  const markDone = (t: Ticket) => run({ kind: 'seen', ticketId: t.id, code: t.code }, () => `${t.code} marked done.`)
   const recall = (t: Ticket) =>
-    run(t.id, (k) => api.recallTicket(t.id, k), () => ({ text: `${t.code} recalled. They’re back behind those who are here.`, urgent: false }))
-  const markMissed = (t: Ticket) => run(t.id, (k) => api.markNoShow(t.id, k), () => ({ text: `${t.code} marked missed.`, urgent: false }))
+    run({ kind: 'recall', ticketId: t.id, code: t.code }, () => `${t.code} recalled. They’re back behind those who are here.`)
+  const markMissed = (t: Ticket) => run({ kind: 'no_show', ticketId: t.id, code: t.code }, () => `${t.code} marked missed.`)
 
   const openMove = (t: Ticket, button: HTMLElement) => {
     opener.current = button
@@ -116,15 +139,28 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now }: Props
   }
   const submitMove = async (input: OverrideInput) => {
     const t = moving!
-    const ok = await run(t.id, (k) => api.overridePosition(t.id, input, k), (r) => ({
-      text: `${t.code} moved to place ${r.position}.`,
-      urgent: false,
-    }))
+    const ok = await run({ kind: 'override', ticketId: t.id, code: t.code, input, fromPosition: t.position ?? null }, () => {
+      const place = sync.current.tickets.find((x) => x.id === t.id)?.position
+      return `${t.code} moved to place ${place}.`
+    })
     if (ok) closeMove()
   }
 
   const codeOf = (id: string) => all.find((t) => t.id === id)?.code
   const today = new Date(now())
+
+  if (tab === 'elsewhere')
+    return (
+      <StaffLayout>
+        <header className="staff-header">
+          <h1>Today’s queue</h1>
+        </header>
+        <div className="card notice" role="status">
+          <h2>The board is open in another tab</h2>
+          <p>Use that tab, so changes go out in the right order. If you close it, this tab takes over by itself.</p>
+        </div>
+      </StaffLayout>
+    )
 
   return (
     <StaffLayout>
@@ -134,6 +170,9 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now }: Props
         </p>
         <h1>Today’s queue</h1>
       </header>
+
+      <OfflineBar view={view} />
+      <Refusals refusals={view.refusals} onDismiss={(key) => void sync.dismiss(key)} />
 
       {state.kind === 'loading' && <p role="status">Loading the queue…</p>}
 
@@ -188,12 +227,6 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now }: Props
                   </select>
                 </label>
               </div>
-
-              {refreshError && (
-                <p className="notice notice--urgent" role="status">
-                  Could not refresh. Showing the list from {formatTime(state.updatedAt)}.
-                </p>
-              )}
 
               {shown.length === 0 ? (
                 <p className="queue__empty">No patients here right now.</p>
@@ -264,7 +297,17 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now }: Props
 
           <aside className="card log" aria-labelledby="log-title">
             <h2 id="log-title">Logged today</h2>
-            {state.events.length === 0 ? (
+            {view.outbox.length > 0 && (
+              <ol className="log__pending" aria-label="Waiting to send">
+                {[...view.outbox].reverse().map((c) => (
+                  <li key={c.key}>
+                    <span className="mono muted">{formatTime(c.occurredAt)}</span> <span>{describeCommand(c)}</span>{' '}
+                    <span className="tag tag--pending">Not sent yet</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {state.events.length === 0 && view.outbox.length === 0 ? (
               <p className="muted">Nothing yet. Every staff action shows here.</p>
             ) : (
               <ol>
@@ -283,6 +326,7 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now }: Props
       )}
 
       {moving && <MoveUpDialog ticket={moving} lineLength={lineLength} busy={busy !== null} onSubmit={(i) => void submitMove(i)} onClose={closeMove} />}
+      <FrontDeskSwitch />
     </StaffLayout>
   )
 }
