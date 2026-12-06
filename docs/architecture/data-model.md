@@ -1,8 +1,8 @@
 # Data model: tables, keys and the ERD
 
-**Status:** draft for [#47](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/47), part of [#7](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/7). It follows API contract v0.2 ([`openapi.yaml`](openapi.yaml), merged in #55). The stack is PostgreSQL 16 with SQLAlchemy 2 and Alembic, as proposed in the [backend stack decision](../../decisions/2026-11-24-backend-stack-sync-fastapi-and-postgres.md). There is no database port: the queue code talks to these tables directly.
+**Status:** draft for [#47](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/47), part of [#7](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/7). It follows API contract v0.2.1 ([`openapi.yaml`](openapi.yaml), v0.2 merged in #55, the offline board additions in #80). The stack is PostgreSQL 16 with SQLAlchemy 2 and Alembic, as proposed in the [backend stack decision](../../decisions/2026-11-24-backend-stack-sync-fastapi-and-postgres.md). There is no database port: the queue code talks to these tables directly.
 
-**What this gives the backend.** Eight tables, and the database rules that keep the queue honest even when two nurses tap at once or a weak network repeats a request. The SQL in each table section is the real schema: [`data-model-check.sh`](data-model-check.sh) reads it from this file, loads it into PostgreSQL 16 and proves each rule (40 checks). Migration `0002` (#50, PR #70) copies the six tables the queue needs; `sms_outbox` and `service_status` come with #52 and #54. **Once a table is in a migration, the migration is the source of truth**, and a change to it lands in a new migration and in this file in the same pull request.
+**What this gives the backend.** Nine tables, and the database rules that keep the queue honest even when two nurses tap at once or a weak network repeats a request. The SQL in each table section is the real schema: [`data-model-check.sh`](data-model-check.sh) reads it from this file, loads it into PostgreSQL 16 and proves each rule (41 checks). Migration `0002` (#50, PR #70) copies the six tables the queue needs; migration `0003` (#76, PR #95) adds `board_presence` for the offline board, stops the cloud's counter at 900 and adds two event types; `sms_outbox` and `service_status` come with #52 and #54. **Once a table is in a migration, the migration is the source of truth**, and a change to it lands in a new migration and in this file in the same pull request.
 
 ## The ERD
 
@@ -15,6 +15,7 @@ erDiagram
     clinics ||--o{ ticket_counters : "numbers each day"
     clinics ||--o{ tickets : issues
     clinics ||--o{ events : logs
+    clinics ||--o| board_presence : "hears from its front desk board"
     tickets ||--o{ events : "is the subject of"
     staff_users ||--o{ events : "acts in"
     tickets ||--o| sms_outbox : "gets a come-now SMS"
@@ -46,14 +47,14 @@ erDiagram
     ticket_counters {
         text clinic_id PK, FK
         date service_day PK
-        integer last_number "1 to 999"
+        integer last_number "1 to 900, the cloud's numbers"
     }
     tickets {
         uuid id PK "random, also the web link"
         text clinic_id FK, UK
         timestamptz issued_at
         date service_day UK "Accra date of issued_at"
-        integer number UK "1 to 999"
+        integer number UK "1 to 999, 901 up made offline"
         text channel "ussd, web or desk"
         text status "seven states"
         text phone "E.164, one active per clinic"
@@ -91,6 +92,12 @@ erDiagram
         text last_error
         timestamptz created_at
         timestamptz updated_at
+    }
+    board_presence {
+        text clinic_id PK, FK
+        timestamptz last_seen_at "last poll with pending"
+        integer pending "taps still to send"
+        timestamptz texts_held_since "null while texts go out"
     }
     idempotency_keys {
         text scope PK "staff user id, or web"
@@ -175,13 +182,13 @@ create table service_status (
 
 ### 4. `ticket_counters`
 
-**Why it exists.** Ticket codes like `B-047` restart at 001 each day, per clinic, up to 999. Something has to hand out the next number exactly once, even when the desk, USSD and the web page issue tickets at the same moment.
+**Why it exists.** Ticket codes like `B-047` restart at 001 each day, per clinic. The cloud hands out 001 to 900; 901 to 999 belong to the front desk board when it makes walk-in tickets offline (migration `0003`, contract v0.2.1). Something has to hand out the next number exactly once, even when the desk, USSD and the web page issue tickets at the same moment.
 
 ```sql
 create table ticket_counters (
   clinic_id   text not null references clinics (id),
   service_day date not null,
-  last_number integer not null check (last_number between 1 and 999),
+  last_number integer not null check (last_number between 1 and 900),  -- 901 to 999: the offline board's
   primary key (clinic_id, service_day)
 );
 ```
@@ -303,7 +310,8 @@ create table events (
   clinic_id text not null references clinics (id),
   seq       bigint not null check (seq >= 1),
   type      text not null check (type in ('joined', 'notified', 'arrived', 'called', 'recalled', 'seen',
-              'no_show', 'cancelled', 'override', 'sms_updated', 'status_changed', 'settings_changed')),
+              'no_show', 'cancelled', 'override', 'sms_updated', 'status_changed', 'settings_changed',
+              'texts_held', 'texts_resumed')),
   ticket_id uuid references tickets (id),
   at        timestamptz not null default now(),
   actor     text not null check (actor in ('patient', 'staff', 'system')),
@@ -312,7 +320,7 @@ create table events (
 
   primary key (clinic_id, seq),
   check ((actor = 'staff') = (actor_id is not null)),
-  check ((type in ('status_changed', 'settings_changed')) = (ticket_id is null))
+  check ((type in ('status_changed', 'settings_changed', 'texts_held', 'texts_resumed')) = (ticket_id is null))
 );
 
 create index events_by_ticket on events (ticket_id);
@@ -330,7 +338,7 @@ create trigger events_append_only before update or delete on events
 
 - **The primary key `(clinic_id, seq)` is the unique (clinic, seq) rule**, and it also serves the board's poll (`where clinic_id = :c and seq > :after order by seq`).
 - **`actor_id` is set exactly when `actor` is staff.** Then an override can't be logged without the nurse who did it, and a patient or system event can't claim to be a nurse.
-- **Clinic events have no ticket**: `status_changed` and `settings_changed` have a null `ticket_id`, and every other type must have one.
+- **Clinic events have no ticket**: `status_changed`, `settings_changed`, `texts_held` and `texts_resumed` have a null `ticket_id`, and every other type must have one. The last two record when "come now" texts were held back for the offline board and when they restarted (migration `0003`).
 - **Append-only is enforced, not just agreed.** The trigger (a function the database runs on each change) refuses any `update` or `delete` on `events`. `truncate` still works, so tests can empty the table.
 - **`data`** holds the type's details, as the contract describes: an override's reason, the from and to positions, or a setting's old and new value. Nothing searches inside it, so it has no index. It never holds a phone number, symptoms or a diagnosis.
 
@@ -394,6 +402,23 @@ create index idempotency_keys_by_age on idempotency_keys (created_at);
 - **128 characters** is the contract's `maxLength` for the header.
 - `created_at` is indexed so the clean-up can delete keys older than 24 hours quickly (open question 7).
 
+### 9. `board_presence`
+
+**Why it exists.** When the front desk's board loses the network, it keeps working and replays its taps later ([offline rules](../../decisions/2026-12-01-offline-replay-backend-rules.md)). While it is away, or still has taps to send, the cloud must not text "come now" to a patient the board may already have called or moved. This row is how the cloud knows: the board's events poll sends `pending` (how many taps it still has to send), and the poll stamps the time. Added by migration `0003` (#76, PR #95).
+
+```sql
+create table board_presence (
+  clinic_id        text primary key references clinics (id),
+  last_seen_at     timestamptz not null,
+  pending          integer not null check (pending >= 0),
+  texts_held_since timestamptz
+);
+```
+
+- **Texts are held** while `pending` is above 0, or once the board has been quiet for two minutes after polling today (`QUIET_FOR` in `backend/app/queue.py`). `texts_held_since` is set when the hold starts and cleared when it ends, each with a `texts_held` or `texts_resumed` event. The SMS worker (#52) asks `queue.texts_on_hold` before each send.
+- **It is its own table, not columns on `clinics`,** so a poll never waits for the clinic lock that every write takes first. The board polls every few seconds; the clinic row is the busiest lock in the system.
+- **No row means no front desk board has polled**, and texts are never held.
+
 ## How the database enforces the rules
 
 ### One active ticket per phone
@@ -404,7 +429,7 @@ The backend still looks first, to give the nice answer (USSD returns the existin
 
 ### Ticket codes
 
-`unique (clinic_id, service_day, number)` makes a code unique within one clinic and one day. `ticket_counters` hands out the numbers ([section 4](#4-ticket_counters)). The unique constraint is the second line of defence if a bug ever inserts a number by hand.
+`unique (clinic_id, service_day, number)` makes a code unique within one clinic and one day. `ticket_counters` hands out the numbers ([section 4](#4-ticket_counters)). The unique constraint is the second line of defence if a bug ever inserts a number by hand. It is the first line for offline walk-ins: the front desk board picks its own number from 901 to 999, and a number already used today fails the constraint, which the backend answers with 409 `code-taken`.
 
 ### Event seq equals commit order
 
@@ -534,6 +559,8 @@ Every field the contract returns, and where it comes from. *Derived* means compu
 | `Clinic.meanServiceMinutes` | Derived: mean of `closed_at - called_at` over recent `seen` tickets (`tickets_recently_seen`) |
 | `Clinic.waitingCount` | Derived: a count of the clinic's tickets; which statuses count is open question 4 |
 | `Clinic.status` | The `service_status` row, or null if there is none |
+| `Clinic.boardLastSeenAt`, `textsHeldSince` | `board_presence.last_seen_at` and `texts_held_since`; null if the board hasn't polled |
+| Events poll `pending` | Stored in `board_presence.pending` on each poll from the front desk board |
 | `ServiceStatus.prescriberIn`, `note`, `updatedAt` | `service_status.prescriber_in`, `note`, `updated_at` |
 | `Ticket.id`, `clinicId`, `channel`, `status`, `travelBand`, `language` | `tickets.id`, `clinic_id`, `channel`, `status`, `travel_band`, `language` |
 | `Ticket.code` | Derived: `clinics.ticket_prefix`, a hyphen, and `tickets.number` padded to three digits |
@@ -578,7 +605,7 @@ The contract leaves these open. Each has a proposed answer for the review.
 
 ## How to check it
 
-[`data-model-check.sh`](data-model-check.sh) loads every `create` block from this file into PostgreSQL 16 and runs 40 checks, including the races above with two sessions at once. It works in its own schema (`twen_dm_check`) and drops it at the end, so it never touches other tables.
+[`data-model-check.sh`](data-model-check.sh) loads every `create` block from this file into PostgreSQL 16 and runs 41 checks, including the races above with two sessions at once. It works in its own schema (`twen_dm_check`) and drops it at the end, so it never touches other tables.
 
 ```bash
 docker run -d --rm --name twen-pg16 -e POSTGRES_PASSWORD=postgres -p 55432:5432 postgres:16
