@@ -344,7 +344,7 @@ create trigger events_append_only before update or delete on events
 
 ### 7. `sms_outbox`
 
-**Why it exists.** The "come now" SMS must never be lost and never sent twice, but the SMS provider can't be called inside the request that changes the ticket (a slow provider would freeze the board). So the worker moves the ticket to `notified` and inserts the message row in one transaction (PR #57), and sends the row in a later step. This is the transactional outbox ([note](../../knowledge/transactional-outbox.md)).
+**Why it exists.** The "come now" SMS must never be lost, and should go out once (delivery is at least once: a rare crash or timeout can send it twice, see [The outbox key](#the-outbox-key-and-what-really-stops-a-second-sms)), but the SMS provider can't be called inside the request that changes the ticket (a slow provider would freeze the board). So the worker moves the ticket to `notified` and inserts the message row in one transaction (PR #57), and sends the row in a later step. This is the transactional outbox ([note](../../knowledge/transactional-outbox.md)).
 
 ```sql
 create table sms_outbox (
