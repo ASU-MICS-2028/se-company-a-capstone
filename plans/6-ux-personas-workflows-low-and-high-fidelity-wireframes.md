@@ -3,7 +3,7 @@ issue: 6
 title: UX: personas, workflows, low- and high-fidelity wireframes
 workstream: requirements-ux
 owner: Liza Aikins
-status: todo
+status: in-progress
 milestone: M2 Core demo
 depends_on: #1
 ---
@@ -18,7 +18,7 @@ The UX artifacts for the docs package. Rubric: Requirements and UX Design (5%); 
 
 ## Done when
 
-- [ ] Two or more personas, including one with an accessibility need
+- [x] Two or more personas, including one with an accessibility need
 - [ ] User flow for each core story
 - [ ] Low-fi wireframes, then high-fi (Figma)
 - [ ] Usability and accessibility considerations listed (WCAG points we meet)
@@ -42,3 +42,4 @@ The UX artifacts for the docs package. Rubric: Requirements and UX Design (5%); 
 ## Log
 
 - 2026-11-14: Plan created with the repository setup.
+- 2026-12-06: Personas (Adwoa, Kwame and Maame Akosua, Nurse Comfort) and the as-is journey map in `docs/ux/`. Adwoa's language changed (decision of 6 Dec).

@@ -34,9 +34,9 @@ The AI section feeds the ACM paper's AI Use Declaration, so be specific and hone
 
 <!-- If ai_used is no, write "None." and delete the table. -->
 
-| Part of the change | Tool | What the AI did | What a person checked or changed |
-|---|---|---|---|
-| <e.g. unit tests for /orders> | <e.g. Claude Code> | <e.g. drafted 12 test cases> | <e.g. Liza ran them, fixed 2 wrong expectations> |
+| Part of the change | Tool | What the AI did |
+|---|---|---|
+| <e.g. unit tests for /orders> | <e.g. Claude Code> | <e.g. drafted 12 test cases> |
 
 ## How to check it
 

@@ -12,3 +12,6 @@ export const formatDay = (d: Date) => dayFmt.format(d).replace(',', '')
 
 /** "10:30 to 10:45". A range, never one time, as the contract asks. No dashes (style rule). */
 export const formatRange = (fromIso: string, toIso: string) => `${formatTime(fromIso)} to ${formatTime(toIso)}`
+
+/** The masked form the contract uses for a phone number: "+233 24*****11". The full number is never shown or stored on the board. */
+export const maskPhone = (e164: string) => `${e164.slice(0, 4)} ${e164.slice(4, 6)}*****${e164.slice(-2)}`
