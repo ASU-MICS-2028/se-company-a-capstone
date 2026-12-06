@@ -3,7 +3,7 @@ issue: 48
 title: C4 diagrams (levels 1 to 3) and deployment assumptions
 workstream: architecture
 owner: Eric Sunu
-status: in-progress
+status: done
 milestone: M2 Core demo
 depends_on: "#45, #47"
 ---
@@ -20,9 +20,9 @@ Draw the system at three zoom levels and say where each part runs, so the team, 
 
 - [x] Level 1, system context: patient, staff, Africa's Talking, and Twɛn.
 - [x] Level 2, containers: API, outbox worker, PostgreSQL, staff board. The patient web page is drawn too, because web booking came back in [#58](https://github.com/ASU-MICS-2028/se-company-a-capstone/pull/58) after this issue was written.
-- [ ] Level 3, components of the API: the core and its adapters (SMS, USSD, predictor, database).
-- [ ] Deployment assumptions: where each container runs for development and for the demo, and what happens when the network or the SMS provider is down.
-- [ ] Diagrams kept as editable source (for example Mermaid) in `docs/architecture/`. Levels 1 and 2 are Mermaid in `docs/architecture/c4.md`; tick this when level 3 and the deployment view are there too.
+- [x] Level 3, components of the API: the core and its adapters (SMS, USSD, predictor, database). Figure C4-3; the database is a data module, not a port, as the style decision says.
+- [x] Deployment assumptions: where each container runs for development and for the demo, and what happens when the network or the SMS provider is down. In `c4.md`, with Figures DP-1 and DP-2 in `diagrams/deployment.md`. The demo host is planned, not running.
+- [x] Diagrams kept as editable source (for example Mermaid) in `docs/architecture/`. Levels 1 to 3 are Mermaid in `docs/architecture/c4.md`, and the deployment view in `docs/architecture/diagrams/deployment.md`.
 
 ## Inputs and outputs
 
@@ -44,3 +44,4 @@ Draw the system at three zoom levels and say where each part runs, so the team, 
 ## Log
 
 - 2026-11-27: Levels 1 and 2 drafted in `docs/architecture/c4.md`, following PRs #55, #56, #57 and #62.
+- 2026-12-06: Level 3 and the deployment assumptions added with #85; every box ticked.
