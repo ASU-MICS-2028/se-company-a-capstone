@@ -3,7 +3,7 @@ issue: 29
 title: "User research: survey, interviews, observation and competitor review"
 workstream: requirements-ux
 owner: Liza Aikins
-status: todo
+status: in-progress
 milestone: M2 Core demo
 depends_on: none
 ---
@@ -21,7 +21,7 @@ Run the Discover stage of the double diamond, so personas, requirements (#5) and
 - [ ] Survey sent, with at least 20 responses
 - [x] ~~6-12 interviews~~ Two interviews (P01, S01), notes in `docs/ux/research/interviews/`. We stopped at two: see [decision](../decisions/2026-11-23-stop-interviews-use-survey-and-literature.md)
 - [x] At least one clinic staff interview (S01)
-- [ ] Competitor review table
+- [x] Competitor review table (`docs/ux/research/competitor-review.md`)
 - [ ] `docs/ux/research/findings.md`: top needs, surprises, changes to personas and requirements
 
 ## Inputs and outputs
@@ -48,3 +48,4 @@ Run the Discover stage of the double diamond, so personas, requirements (#5) and
 
 - 2026-11-18: Plan created; owner Liza Aikins (Product Owner); everyone runs interviews.
 - 2026-11-23: Two interviews done at a health centre (P01 by Henry and Kobina, S01 by Joseph and Liza). We decided to stop at two and lean on the survey and the published studies; `findings.md` started.
+- 2026-12-06: Competitor review: GHS online booking, BawaHealth, Wavetec at Nyaho, Waitwhile, Qminder, QLess and NHIS `*929#`, each from a source read on 6 Dec.
