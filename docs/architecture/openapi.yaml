@@ -797,7 +797,7 @@ components:
     Language:
       type: string
       enum: [en, tw]
-      description: The language for messages. Twi templates are a Should, so until they exist, `tw` falls back to English.
+      description: The language for messages. Every message is in English for now; Twi is a possible later feature (decisions/2026-12-03-english-only-twi-is-a-future-feature.md), so `tw` falls back to English.
 
     WaitRange:
       type: object
