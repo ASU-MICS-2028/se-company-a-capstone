@@ -23,13 +23,13 @@ cd "$ROOT/backend"
 # The database keeps only a hash of each token, so a token is printed once. Reuse the saved one if the
 # backend still accepts it; otherwise seed a new staff user (a fresh id, since ids can't repeat).
 token="$(sed -n 's/^VITE_STAFF_TOKEN=//p' "$ENV_FILE" 2>/dev/null || true)"
-.venv/bin/uvicorn app.main:app --port 8000 > "$ROOT/backend/uvicorn.log" 2>&1 &
+.venv/bin/uvicorn app.main:app --port 8000 > "${TMPDIR:-/tmp}/twen-uvicorn.log" 2>&1 &
 BACKEND=$!
 stop() { kill $BACKEND ${FRONTEND:-} 2>/dev/null || true; }
 trap stop EXIT
 trap 'exit 130' INT TERM
 for _ in $(seq 1 30); do curl -sf localhost:8000/health > /dev/null && break; sleep 1; done
-curl -sf localhost:8000/health > /dev/null || { cat "$ROOT/backend/uvicorn.log"; exit 1; }
+curl -sf localhost:8000/health > /dev/null || { cat "${TMPDIR:-/tmp}/twen-uvicorn.log"; exit 1; }
 if [ -z "$token" ] || [ "$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $token" localhost:8000/clinics/demo-opd)" != 200 ]; then
   token="$(.venv/bin/python -m app.seed demo-opd 'Demo District Hospital OPD' B "staff-$(date +%s)")"
   printf 'VITE_API_BASE_URL=/api\nVITE_STAFF_TOKEN=%s\n' "$token" > "$ENV_FILE"
