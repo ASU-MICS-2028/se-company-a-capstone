@@ -53,7 +53,9 @@ SPRINTS = {
             (3, date(2026, 12, 6)),  # 5 web join and ticket status, PR #81
             (3, date(2026, 12, 6)),  # 6 predictor port, PR #82
         ]
-        + [(p, None) for p in (5, 5, 8)]  # 7-9 not merged
+        + [(5, None)]  # 7 outbox and SMS, not started
+        + [(5, date(2026, 12, 6))]  # 8 USSD, PR #105
+        + [(8, date(2026, 12, 6))]  # 9 diagrams, PR #106
         + [(5, date(2026, 12, 5))]  # 10 naive and M/M/c baselines, PR #72
         + [(1, None)]  # 11 sample CSV
         + [
@@ -63,7 +65,8 @@ SPRINTS = {
             (3, date(2026, 12, 6)),  # 15 offline board step 3, PR #84
         ]
         + [(5, date(2026, 12, 6))]  # 16 requirements matrix, PR #86
-        + [(p, None) for p in (5, 3)]  # 17-18: personas merged (#99), wireframes not
+        + [(5, date(2026, 12, 6))]  # 17 personas (#99) and low-fi wireframes (#100)
+        + [(3, None)]  # 18 hi-fi wireframes
         + [(2, date(2026, 12, 6))]  # 19 research question, PR #79
         + [
             (5, date(2026, 12, 4)),  # 20 test plan, PR #90
@@ -136,6 +139,6 @@ if __name__ == "__main__":
     a1, a2, a3, a4 = (svg(k, v) for k, v in SPRINTS.items())
     assert a1 == [6, 6, 6, 0, 0, 0, 0, 0], a1
     assert a2 == [41, 33, 28, 28, 28, 25, 25, 25, 20], a2   # 21 of 41 points done
-    assert a3 == [83, 83, 83, 83, 83, 71, 66, 27], a3  # 56 of 83 points done by 6 Dec
+    assert a3 == [83, 83, 83, 83, 83, 71, 66, 9], a3  # 74 of 83 points done by 6 Dec
     assert a4 == [38], a4                           # sprint not started
     print("wrote", ", ".join(f"{k}.svg" for k in SPRINTS))
