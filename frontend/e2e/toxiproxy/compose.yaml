@@ -1,0 +1,20 @@
+# Toxiproxy between the board and the API (experiment plan #92, "Set-up").
+#   Board (browser) -> localhost:18000 (Toxiproxy) -> the API on the host at :8000
+#   Toxiproxy's control API: localhost:8474 (the harness breaks and heals the link through it).
+# Start:  docker compose -f frontend/e2e/toxiproxy/compose.yaml up -d
+# Stop:   docker compose -f frontend/e2e/toxiproxy/compose.yaml down
+# Run the API on the host as usual (backend/README.md). For several stacks in parallel, give each its
+# own TWEN_PROXY_PORT and TWEN_TOXIPROXY_API_PORT. The harness re-creates the proxy before every run
+# (lib/stack.ts), with the upstream from TWEN_API_UPSTREAM, so toxiproxy.json is only the starting state.
+name: twen-toxiproxy
+services:
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.12.0
+    command: ["-host=0.0.0.0", "-config=/config/toxiproxy.json"]
+    ports:
+      - "${TWEN_TOXIPROXY_API_PORT:-8474}:8474"
+      - "${TWEN_PROXY_PORT:-18000}:18000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # lets the container reach the API on the host, on Linux too
+    volumes:
+      - ./toxiproxy.json:/config/toxiproxy.json:ro

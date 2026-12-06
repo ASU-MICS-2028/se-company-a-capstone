@@ -21,10 +21,10 @@ jobs:
         run: python3 -m unittest discover -s tests
       - name: PR does not edit a generated index (the bot rebuilds them on main)
         if: github.event_name == 'pull_request'
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        # HEAD is the PR merged into today's main, so HEAD^1 is main: the diff is exactly what the PR adds.
+        # (The event's base.sha can be older than main, and then the bot's own index rebuilds showed up here.)
         run: |
-          touched=$(git diff --name-only "$BASE_SHA"...HEAD | grep -E '(^|/)index\.md$' || true)
+          touched=$(git diff --name-only HEAD^1 HEAD | grep -E '(^|/)index\.md$' || true)
           if [ -n "$touched" ]; then
             echo "Remove these from your PR (run: git checkout origin/main -- <file>):"
             echo "$touched"
