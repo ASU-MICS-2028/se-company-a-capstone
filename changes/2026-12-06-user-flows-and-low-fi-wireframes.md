@@ -4,7 +4,7 @@ date: 2026-12-06
 owner: Liza Aikins
 contributors: Joseph Etse (drew the first seven wireframes and the wireframe kit in Figma)
 issue: "#6"
-pr: "#<PR number, once open>"
+pr: "#100"
 ai_used: yes
 ---
 
