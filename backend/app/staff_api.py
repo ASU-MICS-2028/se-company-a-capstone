@@ -161,14 +161,21 @@ def respond(status: int, body) -> Response:
 
 def write(request: Request, scope: str, clinic_id: str, key: str | None, payload: BaseModel | None,
           work: Callable[[Connection], tuple[int, object]]) -> Response:
-    """Run one staff write in one transaction, honouring Idempotency-Key (data model, Ticket moves and repeats).
+    """run_once, answered as JSON. The USSD menu (#53) calls run_once itself, because it answers in plain text."""
+    return respond(*run_once(request, scope, clinic_id, key, payload, work))
+
+
+def run_once(request: Request, scope: str, clinic_id: str, key: str | None, payload: BaseModel | None,
+             work: Callable[[Connection], tuple[int, object]]) -> tuple[int, object]:
+    """Run one write in one transaction, honouring Idempotency-Key (data model, Ticket moves and repeats).
+    Returns the status and the body: the stored ones, if the key was used before.
 
     With a key, the request first claims it. A repeat with the same request gets the stored answer; the same key
     on a different request gets 422. Two copies at the same instant: the second waits on the first one's claim,
     then replays its answer. A key older than 24 hours is claimed afresh, so no clean-up job is needed yet.
     Any answer is stored, a 409 too, because a repeated key returns "the first response". A 429 is the exception:
     it says "try again later", so it is never stored, or the retry after the wait would get the 429 again.
-    `scope` is the staff user's id, or "web" for the patient page (data model open question 7).
+    `scope` is the staff user's id, "web" for the patient page (data model open question 7), or "ussd".
     """
     # Every field, set or defaulted, so {"language": "en"} and {"language": "en", "phone": null} are one request.
     body = payload.model_dump_json() if payload else ""
@@ -190,7 +197,7 @@ def write(request: Request, scope: str, clinic_id: str, key: str | None, payload
                 """), {"scope": scope, "key": key}).one()
                 if bytes(stored.request_hash) != request_hash:
                     raise ApiError(422, "Idempotency-Key reused", "This key was already used for a different request.")
-                return respond(stored.status_code, stored.response_body)
+                return stored.status_code, stored.response_body
         # Lock the clinic (and close an earlier day) before the savepoint, so a 409 below can't undo the close.
         queue.lock_clinic(conn, clinic_id)
         try:
@@ -207,7 +214,7 @@ def write(request: Request, scope: str, clinic_id: str, key: str | None, payload
                 where scope = :scope and key = :key
             """), {"status": status, "body": None if result is None else json.dumps(result),
                    "scope": scope, "key": key})
-    return respond(status, result)
+    return status, result
 
 
 # --- Clinic ---------------------------------------------------------------------------------------------

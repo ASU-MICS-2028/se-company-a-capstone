@@ -1,13 +1,16 @@
 openapi: 3.1.0
 info:
   title: Twɛn Queue API
-  version: 0.2.1
+  version: 0.2.2
   summary: Virtual OPD queue for one clinic. USSD, web and desk tickets, a staff board, and "come now" SMS.
   description: |
     **Status:** v0.2 (#44). It is frozen once Kobina (#10), Henry (#9) and Joseph (#12) approve its pull request.
     v0.2.1 (#76) adds optional fields, one endpoint and two event types for the offline staff board (see "Offline
     staff board" below). A client that doesn't use them sees no change, apart from the cloud's daily ceiling of 900
     and a 503 (it was a 500) when the database is down.
+    v0.2.2 (#53) changes descriptions only, no fields: in `ussdCallback`, English only, so the USSD menu has no language
+    screen; the ticket screens say when to leave home; and a failure still answers 200 with an apology. `Language` no
+    longer calls Twi a Should, and the `TicketStatus` table names the midnight close and the call on a chosen ticket.
     After that, any change needs a `decisions/` file and a version bump. It follows the proposed scope cut
     (decisions/2026-11-23-cut-scope-to-fit-milestone-2.md, with web booking kept by #58): one clinic, USSD, web
     and desk tickets, an online staff board, an SMS outbox, and predicted waits from the baselines.
@@ -581,26 +584,34 @@ paths:
       operationId: ussdCallback
       summary: USSD session callback (Africa's Talking format)
       description: |
-        The provider posts once for each step of the session. `text` is the user's inputs so far, joined by `*`.
-        Reply with plain text: `CON ...` to show a menu, or `END ...` to finish.
+        The provider posts once for each step of the session. `text` is the user's inputs so far, joined by `*`
+        (empty on the first step, and wrong inputs stay in it). Reply with plain text: `CON ...` to show a menu, or
+        `END ...` to finish.
 
-        Menu:
-        1. Language: 1 English, 2 Twi
-        2. Show the clinic's service status (Should), then: 1 Join queue, 2 Check my ticket
-        3. Join: "How long does it take you to get here, including waiting for transport?" 1 Under 15 min, 2 15-30 min, 3 30-60 min, 4 Over 1 hour
-        4. END with ticket code, position and expected time range, and "We will SMS you when to leave."
-        5. Check my ticket: code, position and expected time range, then 1 Cancel my ticket
+        Menu (v0.2.2). Messages are English only (decisions/2026-12-03-english-only-twi-is-a-future-feature.md), so
+        there is no language screen. The service status screen (#54) is a Should and comes later.
+        1. The clinic's name, then: 1 Join the queue, 2 Check my ticket
+        2. Join: "How long does it take you to get here, including waiting for transport?" 1 Under 15 min, 2 15-30 min, 3 30-60 min, 4 Over 1 hour
+        3. END with ticket code, position, expected time range, when to leave home (the start of the range minus the top of the travel band), and "We will SMS you when to leave."
+        4. Check my ticket: the same, then 1 Cancel my ticket. A patient may cancel a `waiting` or `notified` ticket
+           (see `TicketStatus`), so an `arrived` or `called` ticket's screen ends with no cancel choice.
 
-        Dialling again with the same phone returns the existing active ticket instead of issuing a second one.
-        A repeated or retried request for the same session step never creates a second ticket.
+        A wrong choice shows the same screen again with a short note. Dialling again with the same phone returns the
+        existing active ticket instead of issuing a second one, whichever channel issued it.
+        A repeated or retried request for the same session step never creates a second ticket or a second cancel:
+        each join and cancel is stored under a key made from `sessionId`, as with `Idempotency-Key`.
+
+        **Errors.** If anything fails on our side (the database is down, say), the answer is still 200 with `END` and
+        a short apology, not the 503 of the other routes: the provider shows its own network error for any other
+        answer, and the patient would not know to try again.
 
         **Length.** Every reply, including the `CON ` or `END ` prefix, is at most 160 characters. Write menus with
-        plain hyphens and "Twen" (not dashes or "Twɛn"), so English text stays in the GSM 7-bit alphabet. Twi needs
-        ɛ and ɔ, which are outside it, and on some networks that cuts the space sharply. Check every Twi screen in
-        the sandbox (#53) and shorten it if needed.
+        plain hyphens and "Twen" (not dashes or "Twɛn"), so the text stays in the GSM 7-bit alphabet. Twi, if it is
+        added later, needs ɛ and ɔ, which are outside it and on some networks cut the space sharply.
 
-        **Secret.** Compare the path secret in constant time. Access logs must record the route template
-        (`/gateway/{secret}/ussd`), never the raw path, so the secret never reaches a log.
+        **Secret.** Compare the path secret in constant time, and refuse every call while none is configured. Access
+        logs must record the route template (`/gateway/{secret}/ussd`), never the raw path, so the secret never
+        reaches a log.
       security: []
       requestBody:
         required: true
@@ -623,7 +634,9 @@ paths:
               schema: { type: string, maxLength: 160 }
               examples:
                 menu: { value: "CON Twen: Demo District Hospital OPD\n1. Join the queue\n2. Check my ticket" }
-                done: { value: "END Ticket B-047. 26th in line. Expected 10:30-11:00. We will SMS you when to leave." }
+                done: { value: "END Ticket B-047. 26th in line. Expected 10:30-11:00. Leave home by 09:30. We will SMS you when to leave." }
+                check: { value: "CON Ticket B-047. 26th in line. Expected 10:30-11:00. Leave home by 09:30. We will SMS you when to leave.\n1. Cancel my ticket" }
+                failed: { value: "END Sorry, Twen has a problem right now. Please try again in a few minutes." }
         "403": { description: Wrong gateway secret }
 
   /gateway/{secret}/sms-delivery:
@@ -758,13 +771,17 @@ components:
         |---|---|---|
         | `waiting` | `notified` (the "come now" SMS was queued), `arrived`, `cancelled` | system; staff; staff or patient |
         | `notified` | `arrived`, `no_show`, `cancelled` | staff; staff; staff or patient |
-        | `arrived` | `called` (by call-next), `cancelled` | staff |
+        | `arrived` | `called` (by call-next, or by `POST /tickets/{id}/call` on a chosen ticket, v0.2.1), `cancelled` | staff |
         | `called` | `seen`, `no_show`, `arrived` (recall: did not answer, called again later) | staff |
         | `seen`, `no_show`, `cancelled` | nothing: the ticket is closed | |
 
         Desk tickets start as `arrived`, unless issued with `waitOffSite: true`. A ticket keeps its place in calling
         order while it is `waiting`, `notified` or `arrived`; only `arrived` tickets can be called. A recalled ticket goes
         back to `arrived`, behind every ticket that is `arrived` at that moment.
+
+        At midnight Accra time the system cancels every ticket still `waiting`, `notified`, `arrived` or `called`, with
+        reason `end_of_day` (decision 2026-11-30-close-open-tickets-at-midnight). This is the only way `called` becomes
+        `cancelled`.
       enum: [waiting, notified, arrived, called, seen, no_show, cancelled]
 
     TravelBand:
@@ -785,7 +802,7 @@ components:
     Language:
       type: string
       enum: [en, tw]
-      description: The language for messages. Twi templates are a Should, so until they exist, `tw` falls back to English.
+      description: The language for messages. Every message is in English for now; Twi is a possible later feature (decisions/2026-12-03-english-only-twi-is-a-future-feature.md), so `tw` falls back to English.
 
     WaitRange:
       type: object

@@ -9,9 +9,9 @@ queue, call-next, the ticket moves (arrived, seen, no-show, recall, cancel, over
 patient web page's join and status endpoints from #59, with a predicted wait on every ticket in line (#51), and the
 offline staff board's rules from contract v0.2.1 (#76): `occurredAt` on staff writes, "call this ticket", walk-ins made
 offline (`B-901` to `B-999`), conflicts that carry the ticket, and holding "come now" texts while the front desk's
-board is quiet or still sending. The SMS worker (#52) asks `queue.texts_on_hold()` before each send. USSD
-(#53), the SMS outbox (#52) and service status (#54) come next, so `smsStatus`, `holdUntil` and `Clinic.status` are
-null for now. What each move is allowed to do, cell by cell, is in
+board is quiet or still sending. The SMS worker (#52) asks `queue.texts_on_hold()` before each send. It also serves
+the USSD menu (#53): join, check and cancel from a button phone (see "USSD" below). The SMS outbox (#52) and service
+status (#54) come next, so `smsStatus`, `holdUntil` and `Clinic.status` are null for now. What each move is allowed to do, cell by cell, is in
 [`plans/50-tickets-queue-and-the-state-machine.md`](../plans/50-tickets-queue-and-the-state-machine.md).
 
 ## What each file does
@@ -21,6 +21,8 @@ null for now. What each move is allowed to do, cell by cell, is in
 | `app/main.py` | The app: `/health`, and the error handlers that answer in `application/problem+json`. |
 | `app/staff_api.py` | The staff routes: the token check, `Idempotency-Key`, and turning answers into responses. Each route matches an operation in the contract. |
 | `app/web_api.py` | The patient web page's routes: join with no login, and the ticket's status link. Rate-limited. |
+| `app/ussd_api.py` | The USSD menu: one route that Africa's Talking calls at each step, and every screen's text. |
+| `app/gateway.py` | What the two gateway callbacks share: the path secret check, and the access-log filter that hides it. |
 | `app/predictor.py` | The predictor port and its adapters (naive, M/M/c, and a stub for the learned model), with the fallback to naive. |
 | `app/limits.py` | The in-memory rate limits for the web routes. |
 | `app/queue.py` | The queue rules and every query, as plain SQL from the data model. |
@@ -28,7 +30,7 @@ null for now. What each move is allowed to do, cell by cell, is in
 | `app/db.py` | The one database engine, built from `DATABASE_URL`. The API and Alembic both use it. |
 | `migrations/` | Alembic. `0001` is an empty baseline; `0002` adds the queue tables, copied from `docs/architecture/data-model.md`; `0003` the offline board's (cloud counter capped at 900, `board_presence`, two event types). |
 | `alembic.ini` | Alembic settings. It has no database URL: that comes from `DATABASE_URL`. |
-| `tests/` | pytest: `/health`, the contract-drift check, the migrations, the queue (`test_queue.py`, one test per cell of the state table) the web routes (`test_web.py`) the predicted waits (`test_predictor.py`) and the offline board's rules (`test_offline.py`, one test per rule and a whole outage replayed twice). |
+| `tests/` | pytest: `/health`, the contract-drift check, the migrations, the queue (`test_queue.py`, one test per cell of the state table) the web routes (`test_web.py`) the predicted waits (`test_predictor.py`), the offline board's rules (`test_offline.py`, one test per rule and a whole outage replayed twice) and the USSD menu (`test_ussd.py`, including every screen at its longest). |
 | `compose.yaml` | A local PostgreSQL 16 with the same user, password and database as CI. |
 | `requirements.txt` | Pinned dependencies. CI installs this file plus ruff and pytest, nothing else. |
 | `pytest.ini`, `ruff.toml` | Make plain `pytest -q` (in `backend/`) and `ruff check backend` (from the repo root) work as in CI. |
@@ -115,6 +117,53 @@ every request comes from the proxy, so uvicorn must read the real address from `
 default, but only for a proxy on the same machine (`127.0.0.1` or `::1`, checked on uvicorn 0.54), which suits a tunnel run on the laptop. For a proxy
 elsewhere, name its address: `uvicorn app.main:app --forwarded-allow-ips=<proxy address>`. Never use `*` on a server
 that the internet can reach directly, or anyone can send a false address and dodge the limits.
+
+## USSD
+
+`POST /gateway/{secret}/ussd` is the callback Africa's Talking calls at each step of a USSD session. It needs two
+environment variables:
+
+| Variable | Default | What it does |
+|---|---|---|
+| `TWEN_GATEWAY_SECRET` | none | The secret in the callback URL. **Unset or empty, every call is refused (403).** One secret serves both gateway callbacks (`/ussd` here, `/sms-delivery` in #52). Make one with `python -c "import secrets; print(secrets.token_urlsafe(32))"`, keep it out of the repo, and never paste it in an issue. |
+| `TWEN_USSD_CLINIC_ID` | `demo-opd` | The clinic the USSD code serves ([decision](../decisions/2026-12-06-the-ussd-code-serves-one-clinic-set-in-config.md)). |
+
+uvicorn's access log shows `/gateway/{secret}/ussd`, never the secret (`app/gateway.py`). The phone number never goes
+into a log, an event or a stored answer. When anything fails, the patient still gets a screen: 200 with
+`END Sorry, ...`, and the log line `ussd: could not answer` ([decision](../decisions/2026-12-06-ussd-failures-answer-200-with-an-apology.md)).
+The screens, their lengths and the choices behind them are in
+[`plans/53-ussd-callback-and-menu.md`](../plans/53-ussd-callback-and-menu.md).
+
+### Try it on your laptop
+
+Start the API with a secret (`export TWEN_GATEWAY_SECRET=<your secret>` before `uvicorn`), then play a session with
+curl. Use `--data-urlencode`: in a form body a bare `+` means a space. The number is made up.
+
+```bash
+U=http://localhost:8000/gateway/$TWEN_GATEWAY_SECRET/ussd
+ussd() { curl -s "$U" --data-urlencode sessionId=$1 --data-urlencode "serviceCode=*384*1234#" \
+           --data-urlencode phoneNumber=+233244000111 --data-urlencode "text=$2"; echo; }
+ussd s1 ""      # the first screen
+ussd s1 "1"     # the travel band question
+ussd s1 "1*3"   # 30 to 60 minutes: the ticket
+ussd s2 "2"     # a new session: check my ticket
+ussd s2 "2*1"   # cancel it
+```
+
+### In the Africa's Talking sandbox (not done yet: needs an account)
+
+1. Open an Africa's Talking account and go to its sandbox app. In the sandbox, create a USSD channel: pick a service
+   code (something like `*384*1234#`).
+2. Start the database and the API on your laptop as above, with `TWEN_GATEWAY_SECRET` set, and seed the clinic
+   (`python -m app.seed demo-opd "Demo District Hospital OPD" B staff-demo`).
+3. Start the tunnel to the API's port: `ngrok http 8000`. The free plan gives the account one fixed dev domain
+   ([decision](../decisions/2026-11-24-dev-tunnel-and-an-always-on-free-demo-host.md)).
+4. Set the channel's callback URL to `https://<your ngrok domain>/gateway/<your secret>/ussd`.
+5. Open the sandbox's phone simulator, enter a made-up number, and dial the service code. Play a whole session: join,
+   dial again (it shows the same ticket), check, cancel.
+6. Check: every screen fits the simulator's display; the board shows the ticket's masked phone as `+233 24*****11`
+   (so the `+` arrived); the uvicorn log shows `/gateway/{secret}/ussd`. ngrok's own inspector (`localhost:4040`)
+   does show the full URL and the phone number: it runs only on your laptop, so don't share screenshots of it.
 
 ## The database URL
 

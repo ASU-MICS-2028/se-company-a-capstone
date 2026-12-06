@@ -429,6 +429,17 @@ def web_ticket(conn: Connection, ticket_id) -> dict:
     return public_json(ticket(conn, clinic_id, ticket_id))
 
 
+def active_ticket(conn: Connection, clinic_id: str, phone: str) -> dict | None:
+    """The phone's active ticket at this clinic, from any channel, or None (USSD, #53). There is at most one: the
+    unique index tickets_one_active_per_phone. Callers close an earlier day's tickets first (lock_clinic or
+    close_if_stale), so a ticket left open from yesterday is never shown as today's."""
+    ticket_id = conn.execute(text("""
+        select id from tickets
+        where clinic_id = :c and phone = :phone and status in ('waiting', 'notified', 'arrived', 'called')
+    """), {"c": clinic_id, "phone": phone}).scalar()
+    return None if ticket_id is None else ticket(conn, clinic_id, ticket_id)
+
+
 PUBLIC_FIELDS = ("id", "code", "status", "position", "predictedWait", "holdUntil", "travelBand", "phoneMasked")
 
 
@@ -483,12 +494,14 @@ def lock_ticket(conn: Connection, clinic_id: str, ticket_id) -> Row:
     return row
 
 
-def move(conn: Connection, clinic_id: str, staff_id: str, ticket_id, name: str,
-         occurred_at: datetime | None = None) -> dict:
+def move(conn: Connection, clinic_id: str, staff_id: str | None, ticket_id, name: str,
+         occurred_at: datetime | None = None, actor: str | None = None) -> dict:
     """arrived, seen, no_show, cancel, recall or call, by the state table.
 
     `occurred_at` (v0.2.1) sets the step time; the event's `at` stays the server's time. It is checked before the
     state, so a tap from yesterday on a ticket the midnight close ended is day-closed, not a conflict.
+    `actor` is "patient" for a cancel from the USSD menu (#53), which has no staff id; the caller checks the patient
+    may make that move.
     """
     leaves_from, target, event_type = MOVES[name]
     lock_clinic(conn, clinic_id)
@@ -511,7 +524,7 @@ def move(conn: Connection, clinic_id: str, staff_id: str, ticket_id, name: str,
     after = ticket(conn, clinic_id, ticket_id)
     if name == "recall":
         data = {"toPosition": after["position"]}
-    append_event(conn, clinic_id, event_type, ticket_id, staff_id, data)
+    append_event(conn, clinic_id, event_type, ticket_id, staff_id, data, actor)
     return after
 
 
