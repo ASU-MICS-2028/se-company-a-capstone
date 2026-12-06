@@ -1,0 +1,18 @@
+{
+  "name": "twen-experiment-harness",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Playwright + Toxiproxy harness for the offline board experiment (#92). Its own package so it never touches frontend/package.json.",
+  "scripts": {
+    "test:unit": "playwright test -c playwright.unit.config.ts",
+    "test:smoke": "playwright test --project=smoke",
+    "test:experiment": "playwright test --project=experiment",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.15.30",
+    "typescript": "~5.8.3"
+  }
+}
