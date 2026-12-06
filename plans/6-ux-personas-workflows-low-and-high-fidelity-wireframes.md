@@ -19,7 +19,7 @@ The UX artifacts for the docs package. Rubric: Requirements and UX Design (5%); 
 ## Done when
 
 - [x] Two or more personas, including one with an accessibility need
-- [ ] User flow for each core story
+- [x] User flow for each core story
 - [ ] Low-fi wireframes, then high-fi (Figma)
 - [ ] Usability and accessibility considerations listed (WCAG points we meet)
 
@@ -43,3 +43,4 @@ The UX artifacts for the docs package. Rubric: Requirements and UX Design (5%); 
 
 - 2026-11-14: Plan created with the repository setup.
 - 2026-12-06: Personas (Adwoa, Kwame and Maame Akosua, Nurse Comfort) and the as-is journey map in `docs/ux/`. Adwoa's language changed (decision of 6 Dec).
+- 2026-12-06: User flows for the nine core stories (`docs/ux/user-flows.md`). Low-fi wireframes complete in Figma (Joseph's seven plus eight by Liza: USSD menu, remaining ticket states, sign-in, today's service, mark-missed confirm), exported to `docs/ux/wireframes/`. Hi-fi next.
