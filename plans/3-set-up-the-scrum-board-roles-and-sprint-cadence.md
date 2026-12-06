@@ -3,7 +3,7 @@ issue: 3
 title: Set up the Scrum board, roles and sprint cadence
 workstream: scrum
 owner: Joseph Etse
-status: todo
+status: in-progress
 milestone: M1 Proposal
 depends_on: none
 ---
@@ -19,7 +19,7 @@ Run the project as Scrum from day one, so the evidence for Scrum Project Managem
 ## Done when
 
 - [ ] GitHub Project board with Backlog / Sprint / In progress / Review / Done, holding every issue
-- [ ] Roles (Product Owner, Scrum Master, Developers) recorded in `decisions/`
+- [x] Roles (Product Owner, Scrum Master, Developers) recorded in `decisions/`
 - [ ] Sprint length, planning, stand-up and retro times agreed and written down
 - [ ] Sprint 1 backlog chosen
 
@@ -41,3 +41,4 @@ Run the project as Scrum from day one, so the evidence for Scrum Project Managem
 ## Log
 
 - 2026-11-14: Plan created with the repository setup.
+- 2026-12-03: Checked against the board export (`docs/scrum/board/2026-12-03-board-export.md`). Roles are recorded (decisions of 18 and 23 Nov). Still open: the board has Todo / In Progress / Done instead of the five columns, and #76 and #85 are not on it; no cadence decision file (the ceremony times are only in `docs/scrum/sprint-2-backlog.md`); no Sprint 1 backlog was recorded.
