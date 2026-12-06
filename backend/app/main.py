@@ -9,7 +9,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import OperationalError, SQLAlchemyError
 from starlette.exceptions import HTTPException
 
-from app import staff_api, web_api
+from app import staff_api, ussd_api, web_api
 from app.db import engine
 from app.queue import ApiError
 
@@ -17,6 +17,7 @@ log = logging.getLogger(__name__)
 app = FastAPI(title="Twɛn Queue API")
 app.include_router(staff_api.router)
 app.include_router(web_api.router)
+app.include_router(ussd_api.router)
 
 
 @app.exception_handler(ApiError)
