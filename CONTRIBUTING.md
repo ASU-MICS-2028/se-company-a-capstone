@@ -48,7 +48,7 @@ Every file has one writer at a time. That way two PRs can't touch the same file,
 
 ## AI use
 
-AI is allowed, and must be declared (brief, section 7). We declare it per change in `changes/`: which tool, what part, what the AI did, and what a person checked or changed. The paper's AI Use Declaration is compiled from these files, so vague entries like "used AI for help" will be sent back.
+AI is allowed, and must be declared (brief, section 7). We declare it per change in `changes/`: which tool, what part, and what the AI did. The paper's AI Use Declaration is compiled from these files, so vague entries like "used AI for help" will be sent back.
 
 ## Ground rules
 

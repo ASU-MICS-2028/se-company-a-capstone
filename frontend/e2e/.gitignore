@@ -1,0 +1,4 @@
+test-results/
+runs/
+*.csv
+!fixtures/*.csv
