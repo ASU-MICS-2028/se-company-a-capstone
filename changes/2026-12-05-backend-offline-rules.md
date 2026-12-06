@@ -32,10 +32,10 @@ Issue #76, Sprint 4 item 6 (moved from Eric to Joseph at planning). The rules ar
 
 ## AI use
 
-| Part of the change | Tool | What the AI did | What a person checked or changed |
-|---|---|---|---|
-| Migration, queue rules, routes, tests, plan and README | Claude Code | Wrote them from contract v0.2.1 and the decision. Ran the 151 existing and 25 new tests (176 passed), broke ten rules one at a time and saw a test fail each time, and ran the migration down and up | Joseph read the assistant's summary of each rule |
-| Walk-in `id` without `code` (found by Kobina's #97) | Claude Code | Let a walk-in that sends only the board's `id` take the cloud's next number and keep that id, with a test (176 passed). Ran #97's integration tests against it: the 8 tests pass, and its expected-to-fail walk-in test now passes | Joseph ran pytest -q on the #95 branch and saw 176 passed |
+| Part of the change | Tool | What the AI did |
+|---|---|---|
+| Migration, queue rules, routes, tests, plan and README | Claude Code | Wrote them from contract v0.2.1 and the decision. Ran the 151 existing and 25 new tests (176 passed), broke ten rules one at a time and saw a test fail each time, and ran the migration down and up |
+| Walk-in `id` without `code` (found by Kobina's #97) | Claude Code | Let a walk-in that sends only the board's `id` take the cloud's next number and keep that id, with a test (176 passed). Ran #97's integration tests against it: the 8 tests pass, and its expected-to-fail walk-in test now passes |
 
 ## How to check it
 
