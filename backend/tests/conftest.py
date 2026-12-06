@@ -11,9 +11,18 @@ from fastapi.testclient import TestClient
 from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 
+from app import predictor
 from app.db import engine
 from app.main import app
 from app.seed import add_staff
+
+
+@pytest.fixture(autouse=True)
+def still_clock(monkeypatch):
+    """One instant per test for predicted waits, so two reads of a ticket give the same expectedFrom and expectedTo."""
+    moment = predictor.now()
+    monkeypatch.setattr(predictor, "now", lambda: moment)
+    return moment
 
 
 @pytest.fixture
