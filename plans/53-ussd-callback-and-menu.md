@@ -90,7 +90,7 @@ A reviewer can disagree with any one of these:
 8. **The access log** goes through a filter on uvicorn's access logger that rewrites any `/gateway/<anything>` path to `/gateway/{secret}`. It covers the delivery report, wrong secrets, 404s and 405s too.
 9. **The clinic name on the first screen** is cut to 40 characters and cleaned to plain letters (`Twɛn` becomes `Twen`), because it is free text in the database.
 10. **A last guard** on every reply replaces any character outside the GSM-safe set and cuts at 160, logging an error. The tests make sure it never has to.
-11. **Clock times** are Accra's (UTC+0), `HH:MM`, from the same `predictedWait` the board and web page get: the USSD screen reuses the ticket the queue builds, so the predictor is the same one.
+11. **Clock times** are Accra's (UTC+0, a fixed zone, so the app needs no time zone database, which slim Docker images can lack), `HH:MM`, from the same `predictedWait` the board and web page get: the USSD screen reuses the ticket the queue builds, so the predictor is the same one.
 
 ## How it was checked
 

@@ -18,10 +18,9 @@ import os
 import re
 import string
 from collections.abc import Callable
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Annotated
 from urllib.parse import parse_qsl
-from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import PlainTextResponse
@@ -35,7 +34,9 @@ from app.staff_api import run_once
 log = logging.getLogger("twen.ussd")
 router = APIRouter()
 
-ACCRA = ZoneInfo("Africa/Accra")  # UTC+0 all year, but named, like the web page does
+# Ghana keeps GMT (UTC+0) all year, with no daylight saving. A fixed zone needs no time zone database, which slim
+# Docker images can lack (the app would then fail at start). PostgreSQL's own 'Africa/Accra' still sets the service day.
+ACCRA = timezone(timedelta(0), "Africa/Accra")
 MAX_LENGTH = 160  # contract: every reply, the CON or END prefix included
 # Characters that are in both ASCII and the GSM 7-bit basic alphabet, so a screen never needs Unicode (which would
 # cut the space to 70 characters) or GSM's extension table (two places each: ^ { } [ ] \ | ~). Backtick is in neither.
