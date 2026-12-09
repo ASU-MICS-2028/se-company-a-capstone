@@ -79,10 +79,11 @@ with line as (
   where clinic_id = :clinic_id and status in ('waiting', 'notified', 'arrived')
   window w as (order by queue_key, id)
 )
-select t.*, c.ticket_prefix, line.position, line.arrived_ahead
+select t.*, c.ticket_prefix, line.position, line.arrived_ahead, o.status as sms_status, o.updated_at as sms_updated_at
 from tickets t
 join clinics c on c.id = t.clinic_id
 left join line on line.id = t.id
+left join sms_outbox o on o.ticket_id = t.id  -- at most one: a ticket is notified once (data model, outbox key)
 where t.clinic_id = :clinic_id and {where}
 order by t.queue_key, t.id
 """
@@ -204,8 +205,8 @@ def ticket_json(r: Row, stats: dict) -> dict:
         "travelBand": r.travel_band,
         "language": r.language,
         "predictedWait": predicted_wait(r, stats),
-        "smsStatus": None,  # ponytail: the outbox is #52; no ticket has an SMS until then
-        "smsUpdatedAt": None,
+        "smsStatus": r.sms_status,
+        "smsUpdatedAt": iso(r.sms_updated_at),
         "holdUntil": iso(r.hold_until),
         "issuedAt": iso(r.issued_at),
         "notifiedAt": iso(r.notified_at),

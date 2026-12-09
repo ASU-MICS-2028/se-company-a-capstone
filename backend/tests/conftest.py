@@ -87,6 +87,6 @@ def board(database):
     """Tables at head and empty, then one clinic (demo-opd, prefix B) and one nurse (staff-ama)."""
     command.upgrade(Config(str(ALEMBIC_INI)), "head")
     with database.begin() as conn:
-        conn.execute(text("truncate board_presence, idempotency_keys, events, tickets, ticket_counters, staff_users, clinics"))
+        conn.execute(text("truncate sms_outbox, board_presence, idempotency_keys, events, tickets, ticket_counters, staff_users, clinics"))
         token = add_staff(conn, "demo-opd", "staff-ama")
     return Board(TestClient(app), token)

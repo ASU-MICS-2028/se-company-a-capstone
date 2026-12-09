@@ -24,13 +24,15 @@ status (#54) come next, so `smsStatus`, `holdUntil` and `Clinic.status` are null
 | `app/ussd_api.py` | The USSD menu: one route that Africa's Talking calls at each step, and every screen's text. |
 | `app/gateway.py` | What the two gateway callbacks share: the path secret check, and the access-log filter that hides it. |
 | `app/predictor.py` | The predictor port and its adapters (naive, M/M/c, and a stub for the learned model), with the fallback to naive. |
+| `app/worker.py` | The "come now" SMS worker, a separate process: queues a text when a patient's turn is within their travel time, then sends it. |
+| `app/sms.py` | Sends one SMS through Nalo. The key comes from the environment, never the repo. |
 | `app/limits.py` | The in-memory rate limits for the web routes. |
 | `app/queue.py` | The queue rules and every query, as plain SQL from the data model. |
 | `app/seed.py` | Makes a clinic and a staff user, and prints the staff token once. |
 | `app/db.py` | The one database engine, built from `DATABASE_URL`. The API and Alembic both use it. |
-| `migrations/` | Alembic. `0001` is an empty baseline; `0002` adds the queue tables, copied from `docs/architecture/data-model.md`; `0003` the offline board's (cloud counter capped at 900, `board_presence`, two event types). |
+| `migrations/` | Alembic. `0001` is an empty baseline; `0002` adds the queue tables, copied from `docs/architecture/data-model.md`; `0003` the offline board's (cloud counter capped at 900, `board_presence`, two event types); `0004` the SMS outbox. |
 | `alembic.ini` | Alembic settings. It has no database URL: that comes from `DATABASE_URL`. |
-| `tests/` | pytest: `/health`, the contract-drift check, the migrations, the queue (`test_queue.py`, one test per cell of the state table) the web routes (`test_web.py`) the predicted waits (`test_predictor.py`), the offline board's rules (`test_offline.py`, one test per rule and a whole outage replayed twice) and the USSD menu (`test_ussd.py`, including every screen at its longest). |
+| `tests/` | pytest: `/health`, the contract-drift check, the migrations, the queue (`test_queue.py`, one test per cell of the state table) the web routes (`test_web.py`) the predicted waits (`test_predictor.py`), the offline board's rules (`test_offline.py`, one test per rule and a whole outage replayed twice) the USSD menu (`test_ussd.py`, including every screen at its longest), and the SMS worker and sender (`test_worker.py`, `test_sms.py`, with Nalo faked). |
 | `compose.yaml` | A local PostgreSQL 16 with the same user, password and database as CI. |
 | `requirements.txt` | Pinned dependencies. CI installs this file plus ruff and pytest, nothing else. |
 | `pytest.ini`, `ruff.toml` | Make plain `pytest -q` (in `backend/`) and `ruff check backend` (from the repo root) work as in CI. |
@@ -164,6 +166,24 @@ ussd s2 "2*1"   # cancel it
 6. Check: every screen fits the simulator's display; the board shows the ticket's masked phone as `+233 24*****11`
    (so the `+` arrived); the uvicorn log shows `/gateway/{secret}/ussd`. ngrok's own inspector (`localhost:4040`)
    does show the full URL and the phone number: it runs only on your laptop, so don't share screenshots of it.
+
+## "Come now" texts
+
+The worker is its own process, next to the API ([decision](../decisions/2026-11-24-outbox-worker-is-a-separate-polling-process.md)):
+
+```bash
+set -a; . ./.env; set +a      # NALO_SMS_API_KEY and NALO_SMS_SENDER_ID; git ignores .env
+python -m app.worker
+```
+
+Every 2 seconds it moves each `waiting` ticket with a phone to `notified` once the earliest predicted wait is within
+its travel time, queues the text in the same transaction, and sends due texts through Nalo. Nothing is queued or sent
+while the front desk board's texts are on hold (v0.2.1). A refused send is retried after 30 s, 1, 2 and 4 minutes,
+then marked `failed`. A text whose patient arrived or cancelled first is never sent. Logs name the message id, never
+the phone number. `scripts/demo.sh` starts the worker with the API.
+
+Not built yet: delivery reports (Nalo's format differs from the contract's Africa's Talking one), so a text stays
+`sent`, never `delivered`.
 
 ## The database URL
 
