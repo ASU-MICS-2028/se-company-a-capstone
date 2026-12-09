@@ -10,6 +10,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export DATABASE_URL="${DATABASE_URL:-postgresql://postgres:postgres@localhost:${TWEN_DB_PORT:-5432}/twen_test}"
 ENV_FILE="$ROOT/frontend/.env.local"   # git ignores *.local, so the token never reaches the repo
+# backend/.env (git ignores it) holds the SMS key and anything else secret. A gateway secret is made for the
+# session if none is set, so the USSD callback works locally (scripts/ussd.sh reads the same file).
+[ -f "$ROOT/backend/.env" ] && { set -a; . "$ROOT/backend/.env"; set +a; }
+export TWEN_GATEWAY_SECRET="${TWEN_GATEWAY_SECRET:-$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')}"
+printf '%s\n' "$TWEN_GATEWAY_SECRET" > "${TMPDIR:-/tmp}/twen-gateway-secret"
 
 echo "1/4 Database (PostgreSQL 16 in Docker)"
 (cd "$ROOT/backend" && docker compose up -d --wait)
