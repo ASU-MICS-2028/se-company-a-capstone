@@ -30,7 +30,10 @@ cd "$ROOT/backend"
 token="$(sed -n 's/^VITE_STAFF_TOKEN=//p' "$ENV_FILE" 2>/dev/null || true)"
 .venv/bin/uvicorn app.main:app --port 8000 > "${TMPDIR:-/tmp}/twen-uvicorn.log" 2>&1 &
 BACKEND=$!
-stop() { kill $BACKEND ${FRONTEND:-} 2>/dev/null || true; }
+# The "come now" SMS worker (#52). Without NALO_SMS_API_KEY in backend/.env it still queues texts; sending fails.
+.venv/bin/python -m app.worker > "${TMPDIR:-/tmp}/twen-worker.log" 2>&1 &
+WORKER=$!
+stop() { kill $BACKEND $WORKER ${FRONTEND:-} 2>/dev/null || true; }
 trap stop EXIT
 trap 'exit 130' INT TERM
 for _ in $(seq 1 30); do curl -sf localhost:8000/health > /dev/null && break; sleep 1; done

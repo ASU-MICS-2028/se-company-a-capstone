@@ -1,0 +1,94 @@
+"""The "come now" SMS worker (#52). Nalo is replaced by a fake, so no text is sent and no key is needed."""
+
+import pytest
+from sqlalchemy import text
+
+from app import sms, worker
+from app.db import engine
+from tests.test_web import fresh_limits, join  # noqa: F401 - fresh_limits resets the join rate limits per test
+
+PHONE = "+233244000111"
+
+
+@pytest.fixture
+def sent(monkeypatch):
+    """Every text the worker sends, as (phone, body). Set `sent.fail` to make Nalo refuse."""
+    class Sent(list):
+        fail = False
+
+    out = Sent()
+
+    def fake_send(phone, message):
+        if out.fail:
+            raise sms.SmsError("Nalo status 1702: invalid sender")
+        out.append((phone, message))
+        return f"job-{len(out)}"
+
+    monkeypatch.setattr(sms, "send", fake_send)
+    return out
+
+
+def outbox():
+    with engine.connect() as conn:
+        return conn.execute(text("select status, attempts, next_attempt_at, last_error from sms_outbox")).all()
+
+
+def test_the_first_in_line_gets_one_come_now_text(board, sent):
+    ticket = join(board, PHONE, "30_60").json()
+    worker.tick()
+    worker.tick()  # a second round sends nothing more
+    assert len(sent) == 1
+    phone, body = sent[0]
+    assert phone == PHONE and "B-001" in body and len(body) <= 160
+    t = board.queue()[0]
+    assert (t["status"], t["smsStatus"]) == ("notified", "sent")
+    assert t["notifiedAt"] and t["smsUpdatedAt"] and t["holdUntil"]
+    types = [e["type"] for e in board.events() if e["ticketId"] == ticket["id"]]
+    assert types == ["joined", "notified", "sms_updated"]
+
+
+def test_a_ticket_far_back_is_not_texted_yet(board, sent):
+    for _ in range(8):
+        board.desk()  # eight patients already at the clinic, ahead in line
+    join(board, PHONE, "under_15")
+    worker.tick()
+    assert sent == [] and outbox() == []
+    assert board.queue()[-1]["status"] == "waiting"
+
+
+def test_no_text_while_the_board_still_has_taps_to_send(board, sent):
+    board.get(f"/clinics/{board.clinic}/events", pending=2)  # the front desk board is back, outbox not empty
+    join(board, PHONE, "30_60")
+    worker.tick()
+    assert sent == []
+    board.get(f"/clinics/{board.clinic}/events", pending=0)
+    worker.tick()
+    assert len(sent) == 1
+
+
+def test_a_refused_text_is_retried_later(board, sent):
+    sent.fail = True
+    join(board, PHONE, "30_60")
+    worker.tick()
+    [(status, attempts, next_at, error)] = outbox()
+    assert (status, attempts) == ("queued", 1) and next_at is not None and "1702" in error
+    assert board.queue()[0]["smsStatus"] == "queued"
+
+
+def test_a_patient_who_arrives_first_gets_no_text(board, sent):
+    ticket = join(board, PHONE, "30_60").json()
+    with engine.begin() as conn:
+        worker.queue_due(conn, board.clinic)  # queued, not yet sent
+    board.post(f"/tickets/{ticket['id']}/arrived", {})
+    worker.tick()
+    assert sent == []
+    [(status, _, next_at, error)] = outbox()
+    assert (status, next_at) == ("failed", None) and "moved on" in error
+
+
+def test_two_workers_never_claim_the_same_text(board, sent):
+    join(board, PHONE, "30_60")
+    with engine.begin() as conn:
+        worker.queue_due(conn, board.clinic)
+    assert worker.claim() is not None
+    assert worker.claim() is None  # the first claim pushed it ahead
