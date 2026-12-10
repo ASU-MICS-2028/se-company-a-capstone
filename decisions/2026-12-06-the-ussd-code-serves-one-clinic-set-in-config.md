@@ -1,13 +1,15 @@
 ---
 title: The USSD code serves one clinic, set in configuration
 date: 2026-12-06
-status: proposed
+status: accepted
 deciders: Eric Sunu (backend owner, #8)
 issue: "#53"
 ai_used: yes
 ---
 
 # The USSD code serves one clinic, set in configuration
+
+**Accepted on 10 Dec:** Joseph approved the pull request that added it (#105, merged), and the code on `main` follows it: `TWEN_USSD_CLINIC_ID` in `backend/app/ussd_api.py`.
 
 ## Context
 

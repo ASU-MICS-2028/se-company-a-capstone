@@ -8,7 +8,7 @@ A state diagram shows the states one thing can be in and the only moves allowed 
 
 ## Figure ST-1: the ticket
 
-**Figure ST-1:** the seven statuses of a ticket (contract v0.2.1, [`TicketStatus`](../openapi.yaml)) and the 14 moves between them. **Built**, except move 3, which the outbox worker makes ([#52](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/52), designed).
+**Figure ST-1:** the seven statuses of a ticket (contract v0.2.1, [`TicketStatus`](../openapi.yaml)) and the 14 moves between them. **Built**, move 3 included: the outbox worker makes it ([#52](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/52), PR #110).
 
 **Covers:** FR02, FR05, FR09, FR10, FR11, FR12, FR13, FR14, FR15, FR17, FR21, FR25, NFR08, USE02.
 
@@ -39,9 +39,9 @@ stateDiagram-v2
 
 | Move | From | To | Who | API operation | Requirement |
 |---|---|---|---|---|---|
-| 1 | (new) | `waiting` | Patient, or records staff with `waitOffSite: true` | `ussdCallback` (designed, #53), `joinFromWeb`, `createTicket` | FR01, FR03, FR05 |
+| 1 | (new) | `waiting` | Patient, or records staff with `waitOffSite: true` | `ussdCallback` (#53), `joinFromWeb`, `createTicket` | FR01, FR03, FR05 |
 | 2 | (new) | `arrived` | Records staff | `createTicket` | FR05 |
-| 3 | `waiting` | `notified` | System: the outbox worker, when the predicted wait falls to the top of the travel band plus a buffer | none (worker, designed, #52) | FR09 |
+| 3 | `waiting` | `notified` | System: the outbox worker, once the earliest predicted wait is at or below the top of the travel band, and texts are not on hold | none: the worker (`backend/app/worker.py`, #52) | FR09 |
 | 4, 5 | `waiting` or `notified` | `arrived` | Staff | `markArrived` | FR11 |
 | 6 | `arrived` | `called` | Staff | `callNext` (first arrived ticket) or `callTicket` (the ticket the board chose) | FR12, FR22 |
 | 7 | `called` | `seen` | Staff | `markSeen` | FR13 |
@@ -74,26 +74,30 @@ The board shows five words from the prototypes instead of the contract's names (
 
 ## Figure ST-2: the "come now" text
 
-**Figure ST-2:** the life of one "come now" SMS, shown on the ticket as `smsStatus` and stored in the `sms_outbox` table. **Designed** ([#52](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/52)): today every ticket's `smsStatus` is null.
+**Figure ST-2:** the life of one "come now" SMS, shown on the ticket as `smsStatus` and stored in the `sms_outbox` table. **Built** ([#52](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/52), PR #110), sending through Nalo, except moves 5 to 7: they need delivery reports, which are not built, so today a sent text stays `sent`.
 
 **Covers:** FR09, FR20, FR24, UST07, NFR09.
 
 ```mermaid
 stateDiagram-v2
     [*] --> queued: 1. Worker moves the ticket to notified<br/>and writes the outbox row, in one transaction
-    queued --> queued: 2. Held while the front desk board<br/>is quiet or replaying, or a send<br/>failed or timed out (try again later)
-    queued --> sent: 3. Africa's Talking accepted it<br/>(the first send sets holdUntil)
-    sent --> delivered: 4. Delivery report: Success
-    sent --> failed: 5. Delivery report: Failed or Rejected
-    failed --> queued: 6. Retry with backoff
+    queued --> queued: 2. Not sent yet. Held while the front desk board<br/>is quiet or replaying, or Nalo refused it, could not<br/>be reached or timed out (next try after 30 s, 1, 2, 4 min)
+    queued --> sent: 3. Nalo accepted it<br/>(the first send sets holdUntil)
+    queued --> failed: 4. The fifth try failed, or the ticket<br/>moved on first and nothing was sent
+    sent --> delivered: 5. Delivery report Success<br/>(designed, not built)
+    sent --> failed: 6. Delivery report Failed or Rejected<br/>(designed, not built)
+    failed --> queued: 7. Retry after a failed report<br/>(designed, not built)
+    sent --> [*]
     delivered --> [*]
-    failed --> [*]: 7. Worker gives up
+    failed --> [*]
 ```
 
 ### Key for Figure ST-2
 
 - **One text per visit.** Move 1 happens only if the ticket is still `waiting`, in the same transaction that makes it `notified` (data model, "The outbox key"). A ticket moves to `notified` at most once, so it gets at most one "come now" row.
-- **At least once, so sometimes twice.** Move 2 covers a send whose answer was lost: the worker can't tell whether Africa's Talking sent it, so it tries again, and the patient may get two texts. The paper reports duplicates; it never promises them away (NFR09, [outbox worker decision](../../../decisions/2026-11-24-outbox-worker-is-a-separate-polling-process.md)).
-- **Held texts stay `queued`** (FR24). While the front desk board is quiet for two minutes or reports taps still to send, the worker sends no new "come now" text, because the cloud no longer knows who has been called. The rule is built (`texts_on_hold` in `backend/app/queue.py`); the worker that obeys it is not.
+- **At least once, so sometimes twice.** Move 2 covers a send whose answer was lost: after a timeout the worker can't tell whether Nalo sent it, so it tries again, and the patient may get two texts. The paper reports duplicates; it never promises them away (NFR09, [outbox worker decision](../../../decisions/2026-11-24-outbox-worker-is-a-separate-polling-process.md)).
+- **Held texts stay `queued`** (FR24). While the front desk board is quiet for two minutes or reports taps still to send, the worker queues no new "come now" text for that clinic and sends none of its queued ones, because the cloud no longer knows who has been called. The rule is `texts_on_hold` in `backend/app/queue.py`, and the worker obeys it (PR #110).
+- **Failed is final today** (move 4). A refused send is tried five times in all, then marked `failed`. A text whose patient arrived or was cancelled before it went out is marked `failed` at once and never sent (data model, open question 10). `last_error` on the outbox row says which.
 - **The hold window starts at move 3**, when the text is sent, not when it is queued, so a delayed text never costs the patient time (UST07).
-- **A failed text shows on the board** as "Text failed", so staff hold the place (FR20). A late report never moves a message backwards: a `Buffered` report after `Success` is ignored (contract, `smsDeliveryReport`).
+- **A failed text shows on the board** as "Text failed", so staff hold the place (FR20). While a text is still `queued` for a retry, the board shows the ticket as texted, because its status is already `notified`.
+- **Moves 5 to 7 need delivery reports.** The contract's report route takes Africa's Talking's format, and Nalo's differs, so it was not built in PR #110. When it is built, a late report must never move a message backwards: a `Buffered` report after `Success` is ignored (contract, `smsDeliveryReport`).

@@ -1,13 +1,15 @@
 ---
 title: A patient must arrive before being called, and a late patient is held by staff, never dropped automatically
 date: 2026-11-24
-status: proposed
+status: accepted
 deciders: Eric Sunu (#7), for review by Joseph Etse, Kobina Opei Jr. and Henry Kofi Brandoh
 issue: "#44"
 ai_used: yes
 ---
 
 # A patient must arrive before being called, and a late patient is held by staff, never dropped automatically
+
+**Accepted on 10 Dec:** Joseph and Kobina approved the pull request that added it (#55, merged), and the code on `main` follows it: `MOVES` in `backend/app/queue.py` lets only an arrived ticket be called.
 
 ## Context
 
