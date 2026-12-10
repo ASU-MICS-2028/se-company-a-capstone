@@ -24,8 +24,8 @@ Proposed. Confirm or swap at the rehearsal.
 3. **Fresh day:** an empty queue, so tickets start at `B-001`. To reset, stop the script, run `cd backend && docker compose down -v`, and start again.
 4. **Board on the front desk:** open `http://localhost:5173/staff`, and turn on **This is the front desk** so it can take walk-ins offline.
 5. **Two browser windows side by side:** the board (left) and the patient page `/join` (right). Close DevTools until step 5, but have Chrome's Network panel one click away.
-6. **Terminal for USSD:** in the repo, font size large. Test it: `scripts/ussd.sh test ""` must print the menu, then reset as in point 3.
-7. **Phone for the text:** the web patient in step 1 uses a real team phone, typed live and never saved anywhere in the repo, so the "come now" text arrives on it. The USSD patient uses the made-up number `+233244000111`.
+6. **Terminal for USSD:** in the repo, font size large. Run `export PHONE=<team phone>` first, then test it: `scripts/ussd.sh test ""` must print the menu, then reset as in point 3.
+7. **Phone for the text:** the web patient in step 1 uses a real team phone, typed live and never saved anywhere in the repo, so the "come now" text arrives on it. The USSD patient also uses a real team phone (Eric's), set in the terminal with `export PHONE=<number>` before the demo, never typed into the repo. The worker texts it too, so a made-up number could text a stranger; `scripts/ussd.sh` refuses to run without `PHONE`.
 8. **Backup video:** a screen recording of the rehearsal's full run, on the desktop, ready to play.
 
 ## The run
