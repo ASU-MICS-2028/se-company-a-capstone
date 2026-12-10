@@ -4,7 +4,7 @@ date: 2026-12-10
 owner: Eric Sunu
 contributors: none
 issue: "#107"
-pr: "#<PR number, once open>"
+pr: "#114"
 ai_used: yes
 ---
 
