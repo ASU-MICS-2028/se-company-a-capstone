@@ -55,6 +55,21 @@ export interface TwenApi {
 
 /** The staff token, from `.env.local` (VITE_STAFF_TOKEN) for the demo; login is out of scope (contract). */
 export const STAFF_TOKEN_KEY = 'twen-staff-token'
+
+/**
+ * On the deployed site the token is not in the bundle. Staff open `/staff#token=<token>` once per laptop: the token
+ * is saved and the fragment taken out of the address bar. A browser never sends a fragment to the server, so the
+ * token never reaches a log (decisions/2026-12-10-the-staff-token-reaches-the-board-by-a-link-fragment.md).
+ */
+export function saveTokenFromLink(): void {
+  if (typeof location === 'undefined' || typeof localStorage === 'undefined') return
+  const token = new URLSearchParams(location.hash.slice(1)).get('token')
+  if (!token) return
+  localStorage.setItem(STAFF_TOKEN_KEY, token)
+  history.replaceState(history.state, '', location.pathname + location.search)
+}
+saveTokenFromLink()
+
 const staffToken = () =>
   (typeof localStorage !== 'undefined' && localStorage.getItem(STAFF_TOKEN_KEY)) || import.meta.env.VITE_STAFF_TOKEN
 
