@@ -9,7 +9,7 @@ ai_used: yes
 
 # Priority moves use a fixed list of reasons, and a missed call puts the patient back in line
 
-**Accepted on 10 Dec:** Joseph approved the pull request that added it (#62, merged), and the code on `main` follows it: `override` and `recall_place` in `backend/app/queue.py`.
+**Accepted on 10 Dec:** Joseph and Kobina approved the pull request that added it (#55, merged), and the code on `main` follows it: `override` and `recall_place` in `backend/app/queue.py`.
 
 ## Context
 

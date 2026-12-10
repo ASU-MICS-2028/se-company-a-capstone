@@ -9,7 +9,7 @@ ai_used: yes
 
 # Treat phone numbers from the web page as unverified
 
-**Accepted on 10 Dec:** Joseph approved the pull request that added it (#62, merged), and the code on `main` follows it: the web join treats the number as unverified (`create_web_ticket` in `backend/app/queue.py`, and the contract's web join description).
+**Accepted on 10 Dec:** Joseph and Kobina approved the pull request that added it (#55, merged), and the code on `main` follows it: the web join treats the number as unverified (`create_web_ticket` in `backend/app/queue.py`, and the contract's web join description).
 
 ## Context
 

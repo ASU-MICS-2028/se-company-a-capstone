@@ -9,7 +9,7 @@ ai_used: yes
 
 # Backend stack: FastAPI with synchronous endpoints, SQLAlchemy 2, psycopg 3, Alembic and PostgreSQL 16
 
-**Accepted on 10 Dec:** Joseph approved the pull request that added it (#62, merged), and the code on `main` follows it: every endpoint in `backend/app/` is a plain `def` on FastAPI, over PostgreSQL 16 with psycopg 3 and Alembic.
+**Accepted on 10 Dec:** Joseph approved the pull request that added it (#57, merged), and the code on `main` follows it: every endpoint in `backend/app/` is a plain `def` on FastAPI, over PostgreSQL 16 with psycopg 3 and Alembic.
 
 ## Context
 

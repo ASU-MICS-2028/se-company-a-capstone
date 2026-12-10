@@ -9,7 +9,7 @@ ai_used: yes
 
 # A patient must arrive before being called, and a late patient is held by staff, never dropped automatically
 
-**Accepted on 10 Dec:** Joseph approved the pull request that added it (#62, merged), and the code on `main` follows it: `MOVES` in `backend/app/queue.py` lets only an arrived ticket be called.
+**Accepted on 10 Dec:** Joseph and Kobina approved the pull request that added it (#55, merged), and the code on `main` follows it: `MOVES` in `backend/app/queue.py` lets only an arrived ticket be called.
 
 ## Context
 

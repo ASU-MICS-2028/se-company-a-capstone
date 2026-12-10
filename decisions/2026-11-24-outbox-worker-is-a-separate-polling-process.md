@@ -9,7 +9,7 @@ ai_used: yes
 
 # The SMS outbox worker is a separate process that polls PostgreSQL
 
-**Accepted on 10 Dec:** Joseph approved the pull request that added it (#62, merged), and the code on `main` follows it: Joseph built the worker this way in PR #110 (`backend/app/worker.py`).
+**Accepted on 10 Dec:** Joseph approved the pull request that added it (#57, merged), and the code on `main` follows it: Joseph built the worker this way in PR #110 (`backend/app/worker.py`).
 
 ## Context
 

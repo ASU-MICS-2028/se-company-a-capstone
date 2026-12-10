@@ -9,7 +9,7 @@ ai_used: yes
 
 # Freeze the API contract at v0.2 once its three consumers approve it
 
-**Accepted on 10 Dec:** Joseph approved the pull request that added it (#62, merged), and the code on `main` follows it: every contract change since has been a v0.2.x version note with its own decision (v0.2.1, v0.2.2, v0.2.3).
+**Accepted on 10 Dec:** Joseph and Kobina approved the pull request that added it (#55, merged), and the code on `main` follows it: every contract change since has been a v0.2.x version note with its own decision (v0.2.1, v0.2.2, v0.2.3).
 
 ## Context
 

@@ -9,7 +9,7 @@ ai_used: yes
 
 # Twɛn is a modular monolith with a hexagonal core and a transactional outbox
 
-**Accepted on 10 Dec:** Joseph approved the pull request that added it (#62, merged), and the code on `main` follows it: the backend is one app (`backend/app/`) plus the worker process, with the predictor and the SMS sender behind their own modules.
+**Accepted on 10 Dec:** Joseph approved the pull request that added it (#57, merged), and the code on `main` follows it: the backend is one app (`backend/app/`) plus the worker process, with the predictor and the SMS sender behind their own modules.
 
 ## Context
 

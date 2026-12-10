@@ -44,7 +44,7 @@ The SMS outbox and worker merged on 9 Dec (PR #110) and sends through Nalo, not 
 | Part of the change | Tool | What the AI did |
 |---|---|---|
 | Figures, keys, data model, contract description, plans, the Nalo decision record and this file | Claude Code | Read `worker.py`, `sms.py`, migration `0004`, the tests and the board's status words, then rewrote each figure and table to match them. Compared `app.openapi()` with the contract for plan 8. Rendered every touched figure, linted the contract, ran ruff, pytest and the data model check. Eric has not yet read the result |
-| The fourteen `accepted` lines in `decisions/` | Claude Code | Found the pull request that added each decision and its approver with `git log` and `gh pr view`, and checked the named code on `main` before writing each line |
+| The fourteen `accepted` lines in `decisions/` | Claude Code | Found the pull request that added each decision with GitHub's commit-to-pull-request lookup, confirmed the file is in that pull request and who approved it, and checked the named code on `main` before writing each line. A first pass named the wrong pull request for seven files (the first merge after the commit, not the pull request that held it); fixed in the next commit |
 
 ## How to check it
 
