@@ -19,6 +19,7 @@ ai_used: yes
 - **Contract v0.2.3:** the `smsDeliveryReport` description says it is not built, because the SMS provider is Nalo. No field changed.
 - **A new decision** records Joseph's choice of Nalo from PR #110, because the contract's freeze rule asks for one with each version bump: `decisions/2026-12-10-send-texts-through-nalo-and-keep-africas-talking-for-ussd.md`.
 - **Plans:** #7, all six boxes ticked with links. #76, the design and Kobina's agreement ticked; its backend rules decision is now `accepted`, citing #95 and PR #102. #53, the sandbox box stays unticked with a note: it moved to #113. #8, four boxes ticked; the endpoints box stays open (two operations not built).
+- **Fourteen built decisions marked accepted.** Each of Eric's decisions whose pull request Joseph approved, and whose code is on `main`, now says `status: accepted`, with one line naming the pull request and where the code follows it. The hosting decision stays proposed until the VM runs (#113).
 
 ## Why
 
@@ -43,6 +44,7 @@ The SMS outbox and worker merged on 9 Dec (PR #110) and sends through Nalo, not 
 | Part of the change | Tool | What the AI did |
 |---|---|---|
 | Figures, keys, data model, contract description, plans, the Nalo decision record and this file | Claude Code | Read `worker.py`, `sms.py`, migration `0004`, the tests and the board's status words, then rewrote each figure and table to match them. Compared `app.openapi()` with the contract for plan 8. Rendered every touched figure, linted the contract, ran ruff, pytest and the data model check. Eric has not yet read the result |
+| The fourteen `accepted` lines in `decisions/` | Claude Code | Found the pull request that added each decision and its approver with `git log` and `gh pr view`, and checked the named code on `main` before writing each line |
 
 ## How to check it
 

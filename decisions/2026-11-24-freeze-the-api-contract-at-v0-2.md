@@ -1,13 +1,15 @@
 ---
 title: Freeze the API contract at v0.2 once its three consumers approve it
 date: 2026-11-24
-status: proposed
+status: accepted
 deciders: Eric Sunu (#7), with Joseph Etse (#12), Kobina Opei Jr. (#10) and Henry Kofi Brandoh (#9)
 issue: "#44"
 ai_used: yes
 ---
 
 # Freeze the API contract at v0.2 once its three consumers approve it
+
+**Accepted on 10 Dec:** Joseph approved the pull request that added it (#62, merged), and the code on `main` follows it: every contract change since has been a v0.2.x version note with its own decision (v0.2.1, v0.2.2, v0.2.3).
 
 ## Context
 

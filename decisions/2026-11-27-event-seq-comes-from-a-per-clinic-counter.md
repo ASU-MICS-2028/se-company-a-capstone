@@ -1,13 +1,15 @@
 ---
 title: Each clinic's events take their seq from a counter row, so seq order is commit order
 date: 2026-11-27
-status: proposed
+status: accepted
 deciders: Eric Sunu (#7), for review in the data model pull request
 issue: "#47"
 ai_used: yes
 ---
 
 # Each clinic's events take their seq from a counter row, so seq order is commit order
+
+**Accepted on 10 Dec:** Joseph approved the pull request that added it (#62, merged), and the code on `main` follows it: `append_event` in `backend/app/queue.py` takes the next number from `clinics.last_event_seq`.
 
 ## Context
 
