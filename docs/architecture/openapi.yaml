@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Twɛn Queue API
-  version: 0.2.2
+  version: 0.2.3
   summary: Virtual OPD queue for one clinic. USSD, web and desk tickets, a staff board, and "come now" SMS.
   description: |
     **Status:** v0.2 (#44). It is frozen once Kobina (#10), Henry (#9) and Joseph (#12) approve its pull request.
@@ -11,6 +11,8 @@ info:
     v0.2.2 (#53) changes descriptions only, no fields: in `ussdCallback`, English only, so the USSD menu has no language
     screen; the ticket screens say when to leave home; and a failure still answers 200 with an apology. `Language` no
     longer calls Twi a Should, and the `TicketStatus` table names the midnight close and the call on a chosen ticket.
+    v0.2.3 (#112) changes one description only, no fields: `smsDeliveryReport` says it is not built, because the "come
+    now" texts go out through Nalo (#110), whose delivery reports differ from the Africa's Talking format it describes.
     After that, any change needs a `decisions/` file and a version bump. It follows the proposed scope cut
     (decisions/2026-11-23-cut-scope-to-fit-milestone-2.md, with web booking kept by #58): one clinic, USSD, web
     and desk tickets, an online staff board, an SMS outbox, and predicted waits from the baselines.
@@ -646,6 +648,10 @@ paths:
       operationId: smsDeliveryReport
       summary: SMS delivery report (Africa's Talking format)
       description: |
+        **Not built.** The SMS provider is Nalo (#110), not Africa's Talking, and Nalo's delivery reports differ from
+        the format below. No route serves this path, and a sent text stays `sent`. The design below is kept for when
+        reports are built.
+
         Updates the outbox message and the ticket's `smsStatus`, and appends an `sms_updated` event so the board refreshes.
         - `Success` becomes `delivered`.
         - `Failed` or `Rejected` becomes `failed`. The worker retries with backoff, which sets the ticket back to `queued`.
