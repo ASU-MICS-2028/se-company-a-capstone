@@ -18,10 +18,13 @@ ai_used: yes
 - **Rate limits stay per patient behind Caddy:** the Compose network has a fixed subnet, and uvicorn believes `X-Forwarded-For` only from it (`FORWARDED_ALLOW_IPS`).
 - **The staff token reaches the board by a link**, `/staff#token=...`, opened once per laptop. `saveTokenFromLink()` in `frontend/src/api/client.ts` saves it and removes it from the address bar ([decision](../decisions/2026-12-10-the-staff-token-reaches-the-board-by-a-link-fragment.md)). Three tests in `frontend/src/api/__tests__/token-link.test.ts`.
 - **`deploy/README.md`**, the runbook: create the Azure VM, swap, Docker, settings, start, seed, the board link, USSD, nightly backups and a restore, logs and updates.
+- **Two learnings:** [Caddy's error log prints the path](../learnings/caddy-error-log-prints-the-path-even-with-the-access-log-off.md), and [behind a proxy, the rate limit counts the proxy's address](../learnings/behind-a-proxy-the-rate-limit-counts-the-address-the-proxy-reports.md).
 
 ## Why
 
 The lecturer wants the final demo (18 Dec) on cloud hosting, not localhost ([#113](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/113)). The [hosting decision](../decisions/2026-11-24-dev-tunnel-and-an-always-on-free-demo-host.md) chose one VM with Docker Compose, and its Azure for Students fallback applies because nobody opened Oracle by 30 Nov.
+
+One difference from that decision: it planned a certificate for the VM's bare IP address first and a hostname second. The runbook puts the hostname first (Azure's free DNS name label, then sslip.io), because Caddy gets a normal certificate for a name with no extra settings. The IP-address route is not set up.
 
 ## Who did what
 
@@ -37,6 +40,7 @@ The lecturer wants the final demo (18 Dec) on cloud hosting, not localhost ([#11
 | Token link in `client.ts`, its tests and the decision | Claude Code | Wrote the function, three tests and the decision record |
 | Caddy error-log filter | Claude Code | Found in a local test that Caddy's error log printed the gateway secret when the API was down, and added the filter |
 | Runbook | Claude Code | Wrote it; tested the backup and restore commands locally. The Azure steps have not been followed yet |
+| Learnings | Claude Code | Wrote both from what the local tests showed |
 
 ## How to check it
 

@@ -17,7 +17,7 @@ The final demo runs on a public HTTPS address, not localhost, as the lecturer as
 ## Done when
 
 - [x] A Compose file for the VM runs Caddy (HTTPS, serves the built board and patient page), the API, the outbox worker and PostgreSQL 16, which publishes no port.
-- [x] It runs locally first, end to end: join on the web, USSD through the helper, the board calls next. (USSD was played with curl, using the helper's form fields through Caddy, because `scripts/ussd.sh` points at `localhost:8000`.)
+- [x] It runs locally first, end to end: join on the web, USSD through the helper, the board calls next. (On 10 Dec, through Caddy: the web join by curl to `/api`; USSD by curl with the helper's form fields, because `scripts/ussd.sh` points at `localhost:8000`; and "Call next patient" clicked on the real board in a browser, served over `http://localhost:8080` after opening it with a `#token=` link.)
 - [x] No secret in the repo or in the built JavaScript. The staff token reaches the board without being baked into the bundle.
 - [x] A short runbook: create the VM, open ports 22, 80 and 443, copy the env file, start, seed a staff user, back up. (Written in `deploy/README.md`; not yet followed on Azure.)
 - [ ] The system runs on the VM at a public HTTPS address. (Needs Eric's Azure for Students sign-up.)

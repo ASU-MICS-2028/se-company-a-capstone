@@ -69,6 +69,10 @@ curl https://<your domain>/api/health              # {"status":"ok","database":"
 
 Compose stops with an error if `TWEN_DOMAIN`, `POSTGRES_PASSWORD` or `TWEN_GATEWAY_SECRET` is empty.
 
+If the log shows the certificate failing for the `cloudapp.azure.com` name, set `TWEN_DOMAIN=<public-ip>.sslip.io` in `.env` and run `docker compose up -d` again (sslip.io is not tried yet).
+
+**Check the rate limits see each patient.** After a few real visits, run `docker compose logs api | tail`. Each line must start with the visitor's public address. If every line starts with `172.30.113.`, the limits count everyone as one client: open an issue before the demo. (On the Mac test machine every request came from `172.30.113.1`, so this could not be checked there.)
+
 ## 5. Seed a staff user and open the board
 
 ```bash
@@ -107,11 +111,11 @@ Add these two lines. Cron needs `%` written as `\%`.
 
 A backup on the same VM is lost with the VM, so copy one to your laptop now and then: `scp twen@<your domain>:backups/twen-<date>.sql.gz .`
 
-To restore (it replaces everything):
+To restore (it replaces all the data, but keeps Caddy's certificates):
 
 ```bash
 cd ~/twen/deploy
-docker compose down -v && docker compose up -d --wait db
+docker compose down && docker volume rm twen-demo_db && docker compose up -d --wait db
 gunzip -c ~/backups/twen-<date>.sql.gz | docker compose exec -T db psql -q -U twen -d twen -v ON_ERROR_STOP=1
 docker compose up -d
 ```
@@ -121,7 +125,7 @@ docker compose up -d
 - **Logs:** `docker compose logs -f --tail 100 api worker caddy`. The API's access log shows `/gateway/{secret}/ussd`, and Caddy's error log shows `/api/gateway/HIDDEN/ussd`, so the secret never appears. Caddy keeps no access log.
 - **Update after a merge:** `cd ~/twen && git pull && cd deploy && docker compose up -d --build`. The `migrate` service runs any new migration before the API starts. The board loads the new build on its next reload.
 - **After a VM restart:** Docker should start every service again by itself (`restart: unless-stopped`). Not tried yet: check it once with `sudo reboot`.
-- **Stop:** `docker compose down` keeps the data; `docker compose down -v` deletes it. After the demo, stop the VM in the portal, so it stops using the credit.
+- **Stop:** `docker compose down` keeps the data. `docker compose down -v` deletes the data and Caddy's certificates too. After the demo, stop the VM in the portal, so it stops using the credit.
 
 ## On another Ubuntu VM (Oracle)
 
