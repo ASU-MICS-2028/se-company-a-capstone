@@ -10,13 +10,20 @@ shows a last screen and ends the session. English only, so there is no language 
 
 Joining and cancelling are writes. Each runs at most once per session: its answer is stored under a key made from
 the session id, as `Idempotency-Key` does for the board and the web page (NFR08).
+
+The same menu also answers the class's shared USSD code (*920*260#, #120) at `POST /ussd/shared`. That gateway posts
+JSON, signs it with HMAC-SHA256, and marks its web simulator's sessions `simulated`: those never join or cancel,
+because anyone can type any phone number there and the worker would text it.
 """
 
 import hashlib
+import hmac
+import json
 import logging
 import os
 import re
 import string
+import time
 from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
@@ -24,11 +31,12 @@ from urllib.parse import parse_qsl
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import PlainTextResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.engine import Connection
 
 from app import gateway, predictor, queue
 from app.db import engine
+from app.queue import ApiError
 from app.staff_api import run_once
 
 log = logging.getLogger("twen.ussd")
@@ -53,6 +61,7 @@ BAND_QUESTION = ("How long does it take you to get here, including waiting for t
                  "1. Under 15 min\n2. 15-30 min\n3. 30-60 min\n4. Over 1 hour")
 NO_TICKET = "END You have no ticket in the queue today. Dial again and choose 1 to join."
 SORRY = "END Sorry, Twen has a problem right now. Please try again in a few minutes."
+SIMULATED = "END This is the simulator, so nothing was saved. Dial from a real phone to join or cancel."
 
 
 def clinic_id() -> str:
@@ -91,7 +100,15 @@ def answer(request: Request, fields: dict[str, str]) -> str:
     if not session or phone is None:
         log.warning("ussd: a request without a session id or a usable phone number")
         return SORRY
-    screen, band, wrong = walk(fields.get("text", ""))
+    return respond(request, session, phone, fields.get("text", ""))
+
+
+def respond(request: Request, session: str, phone: str | None, text: str) -> str:
+    """The screen for this step. `phone` is None only for the shared gateway's simulator: it sees the menus, but
+    joining and cancelling stop at SIMULATED, and "check my ticket" finds nothing."""
+    screen, band, wrong = walk(text)
+    if phone is None and screen in ("join", "cancel"):
+        return SIMULATED
     clinic = clinic_id()
     if screen == "join":
         return once(request, clinic, session, "join", phone, band, lambda conn: join(conn, clinic, phone, band))
@@ -100,7 +117,7 @@ def answer(request: Request, fields: dict[str, str]) -> str:
     with engine.begin() as conn:
         name = queue.clinic(conn, clinic)["name"]  # also a 404 (so the apology) if the clinic id is wrong
         queue.close_if_stale(conn, clinic)  # so a ticket left open from yesterday isn't shown as today's
-        held = None if screen == "menu" else queue.active_ticket(conn, clinic, phone)
+        held = None if screen == "menu" or phone is None else queue.active_ticket(conn, clinic, phone)
     if screen == "menu":
         return f"CON {'Please reply 1 or 2.' + chr(10) if wrong else ''}Twen: {plain(name)}\n{MENU}"
     if screen == "band":
@@ -129,6 +146,60 @@ def walk(text: str) -> tuple[str, str | None, bool]:
         else:
             wrong = True
     return screen, None, wrong
+
+
+# --- The class's shared USSD code (#120) ------------------------------------------------------------------
+
+SHARED_SECRET_ENV = "USSD_GATEWAY_SECRET"
+MAX_AGE = 300  # seconds: the gateway's rule for how old a signed request may be
+
+
+class SharedStep(BaseModel):
+    """One screen of a session, as the shared gateway posts it (https://ussd.mesorablocks.online/#docs). `path` is
+    everything typed since the caller picked Twen, so it is our `text` split on `*`."""
+    session_id: str
+    phone: str = ""
+    path: list[str] = Field(default_factory=list)
+    simulated: bool = False
+
+
+def from_shared_gateway(secret: str, timestamp: str, signature: str, raw_body: bytes) -> bool:
+    """The gateway's check: the hex HMAC-SHA256 of `timestamp + "." + raw body`, keyed with our app secret, and a
+    timestamp at most five minutes off. No secret configured means every request is refused, never accepted."""
+    if not secret or not timestamp.isdigit() or abs(time.time() - int(timestamp)) > MAX_AGE:
+        return False
+    expected = hmac.new(secret.encode(), timestamp.encode() + b"." + raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected.encode(), signature.encode())
+
+
+async def signed_body(request: Request) -> bytes:
+    """401 unless the gateway signed this exact body. The signature covers the raw bytes, so it is checked before
+    the JSON is parsed. The secret is read on every call, like TWEN_GATEWAY_SECRET."""
+    raw = await request.body()
+    headers = request.headers
+    if not from_shared_gateway(os.environ.get(SHARED_SECRET_ENV, ""), headers.get("X-USSD-Timestamp", ""),
+                               headers.get("X-USSD-Signature", ""), raw):
+        raise ApiError(401, "Unauthorized")
+    return raw
+
+
+@router.post("/ussd/shared", operation_id="sharedUssdCallback")
+def shared_ussd(request: Request, raw: Annotated[bytes, Depends(signed_body)]) -> dict:
+    """The same menu as `ussdCallback`, in the shared gateway's JSON. Any failure still answers 200 with the apology,
+    as on the Africa's Talking route. Session ids get a prefix, so they can't meet an Africa's Talking one."""
+    try:
+        step = SharedStep.model_validate(json.loads(raw))
+        phone = None if step.simulated else phone_number(step.phone)
+        if not step.session_id or (phone is None and not step.simulated):
+            log.warning("ussd: a shared-gateway request without a session id or a usable phone number")
+            screen = SORRY
+        else:
+            screen = respond(request, f"shared:{step.session_id}", phone, "*".join(step.path))
+    except Exception as exc:
+        log.error("ussd: could not answer the shared gateway (%s)", type(exc).__name__, exc_info=exc)
+        screen = SORRY
+    screen = checked(screen)
+    return {"message": screen[4:], "end": not screen.startswith("CON ")}
 
 
 def phone_number(raw: str) -> str | None:
