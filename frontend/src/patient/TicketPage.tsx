@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 import { api as defaultApi, type TwenApi } from '../api/client'
 import { ApiError, type PublicTicket } from '../api/types'
-import { formatTime } from '../lib/format'
+import { formatTime, ordinal } from '../lib/format'
 import { PatientLayout } from './PatientLayout'
 import { BANDS, leaveAdvice, type Band } from './travel'
 
@@ -85,6 +85,8 @@ function TicketView({ ticket: t, now }: { ticket: PublicTicket; now: number }) {
       <div className="ticket-head">
         <span className="muted small-label">Your ticket</span>
         <h1 className="ticket-code mono">{t.code}</h1>
+        {/* Place in line, worded as on USSD (FR04). The contract sends null once the ticket is called or closed. */}
+        {t.position != null && <p className="small-label">{ordinal(t.position)} in line</p>}
       </div>
       {/* Read out when the card changes (e.g. "Leave now"), not on every 30-second refresh. */}
       <div aria-live="polite">
