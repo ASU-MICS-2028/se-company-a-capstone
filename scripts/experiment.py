@@ -26,6 +26,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from datetime import timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,8 +74,12 @@ def fresh_db() -> None:
         conn.execute(text("insert into staff_users (id, clinic_id, display_name, token_sha256) values (:s, :c, :s, :h)"),
                      {"s": BOARD_STAFF, "c": CLINIC, "h": hashlib.sha256(token.encode()).digest()})
         queue.lock_clinic(conn, CLINIC)
+        # Each ticket its own issue time, 10 s apart and ending now. In one transaction now() is the same for all,
+        # and the board would order ties differently on each load, so the seeded "nurse" would pick other tickets.
+        now = conn.execute(text("select now()")).scalar()
         for i in range(SEED_TICKETS):
-            queue.issue_ticket(conn, CLINIC, "web", "waiting", made_up_phone(i), "15_30", "en", None)
+            queue.issue_ticket(conn, CLINIC, "web", "waiting", made_up_phone(i), "15_30", "en", None,
+                               issued_at=now - timedelta(seconds=10 * (SEED_TICKETS - i)))
 
 
 def psql(*args: str) -> str:
@@ -93,7 +98,7 @@ def export(run: str) -> None:
                t.issued_at, t.arrived_at, t.called_at, t.closed_at
         from tickets t join clinics c on c.id = t.clinic_id order by t.number"""))
     (folder / "events.csv").write_text(psql("--csv", "-c", """
-        select seq, type, ticket_id, actor_type, actor_id, at, data->>'reason' as reason
+        select seq, type, ticket_id, actor, actor_id, at, data->>'reason' as reason
         from events order by seq"""))
 
 
@@ -178,7 +183,7 @@ def summary(folder: str) -> None:
         tickets = {t["id"]: t for t in csv.DictReader((run_dir / "tickets.csv").open())}
         events = list(csv.DictReader((run_dir / "events.csv").open()))
         board_events = [e for e in events if e["actor_id"] == "staff-board"]
-        patient_cancelled = {e["ticket_id"] for e in events if e["type"] == "cancelled" and e["actor_type"] == "patient"}
+        patient_cancelled = {e["ticket_id"] for e in events if e["type"] == "cancelled" and e["actor"] == "patient"}
         # Intent-based counts, which don't depend on stored idempotency answers (so they also hold for ablation A1).
         intended_by = {}
         for t in taps:
