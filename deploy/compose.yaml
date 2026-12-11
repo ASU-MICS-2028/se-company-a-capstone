@@ -1,0 +1,100 @@
+# The demo host (#113): one machine runs all of Twɛn. Caddy (HTTPS, the built board and patient page, /api),
+# the API, the SMS worker and PostgreSQL 16. Decision: decisions/2026-11-24-dev-tunnel-and-an-always-on-free-demo-host.md
+# Run it from this folder: docker compose up -d --build      Runbook: deploy/README.md
+# Secrets come from deploy/.env, which git ignores. Copy .env.example to .env and fill it in.
+name: twen-demo
+
+# What the three backend services share: one image. The api service builds it; migrate and worker reuse it.
+x-backend: &backend
+  image: twen-backend
+  restart: unless-stopped
+  logging:
+    options: { max-size: "10m", max-file: "3" } # the board polls all day, so cap the log files on the disk
+
+services:
+  db:
+    image: postgres:16
+    # terse: PostgreSQL's own log leaves out the DETAIL line that lists a refused row (backend/README.md).
+    command: ["postgres", "-c", "log_error_verbosity=terse"]
+    environment:
+      POSTGRES_USER: twen
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}
+      POSTGRES_DB: twen
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "twen", "-d", "twen"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    # No `ports:` on purpose. Only the containers on this network can reach PostgreSQL.
+
+  # Runs the migrations once, then stops. The API and the worker start only after it succeeds.
+  migrate:
+    <<: *backend
+    pull_policy: never # the image is ours, built by api; there is nothing to download
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+    environment:
+      DATABASE_URL: &database_url postgresql://twen:${POSTGRES_PASSWORD}@db:5432/twen
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *backend
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    # One uvicorn process: the web rate limits are counted in its memory (backend/app/limits.py).
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: *database_url
+      # Believe X-Forwarded-For only from this network, where Caddy is the only caller (the API publishes no port).
+      # Then each patient's address, not Caddy's, is the key of the web rate limits.
+      FORWARDED_ALLOW_IPS: 172.30.113.0/24
+      TWEN_GATEWAY_SECRET: ${TWEN_GATEWAY_SECRET:?set TWEN_GATEWAY_SECRET in deploy/.env}
+      TWEN_USSD_CLINIC_ID: ${TWEN_USSD_CLINIC_ID:-demo-opd}
+      PREDICTOR: ${PREDICTOR:-naive}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  worker:
+    <<: *backend
+    pull_policy: never # built by api, like migrate
+    command: ["python", "-m", "app.worker"]
+    environment:
+      DATABASE_URL: *database_url
+      PREDICTOR: ${PREDICTOR:-naive}
+      NALO_SMS_API_KEY: ${NALO_SMS_API_KEY:-}
+      NALO_SMS_SENDER_ID: ${NALO_SMS_SENDER_ID:-WSB}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  caddy:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+    image: twen-web
+    restart: unless-stopped
+    ports:
+      - "${TWEN_HTTP_PORT:-80}:80"
+      - "${TWEN_HTTPS_PORT:-443}:443"
+    environment:
+      TWEN_DOMAIN: ${TWEN_DOMAIN:?set TWEN_DOMAIN in deploy/.env}
+    volumes:
+      - caddy_data:/data # the certificates: kept, so a rebuild does not ask Let's Encrypt for new ones
+      - caddy_config:/config
+    depends_on:
+      - api
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.113.0/24 # fixed, so FORWARDED_ALLOW_IPS above can name it
+
+volumes:
+  db:
+  caddy_data:
+  caddy_config:
