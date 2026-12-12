@@ -315,6 +315,19 @@ describe('the copy on the laptop', () => {
     expect(asked).toEqual([0, undefined])
   })
 
+  it('ablation A4 (experiment builds only): the front desk never reports pending', async () => {
+    vi.stubEnv('VITE_ABLATE_TEXT_HOLD', '1')
+    try {
+      const s = setup()
+      const asked: (number | undefined)[] = []
+      const api: TwenApi = { ...s.api, listEvents: (id, after, pending) => (asked.push(pending), s.api.listEvents(id, after, pending)) }
+      await new BoardSync(api, memoryStore(), 'demo-opd', now, () => true).refresh()
+      expect(asked).toEqual([undefined])
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
+
   it('works with the browser’s real storage (IndexedDB)', async () => {
     const name = `test-${Math.random()}`
     const s = setup(indexedDbStore(name))

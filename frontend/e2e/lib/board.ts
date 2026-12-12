@@ -45,7 +45,9 @@ export class Board {
 
   /** Wait until the board is ready for the next tap (buttons are aria-disabled while one is in flight). */
   async idle() {
-    await expect(this.page.getByRole('button', { name: 'Call next patient' })).not.toHaveAttribute('aria-disabled', 'true')
+    // 60 s, not Playwright's default 5 s: under lost replies the board holds its buttons while a send waits on the
+    // dropped reply (first real Toxiproxy runs, 11 Dec), and a nurse would wait too. The wait is part of the run time.
+    await expect(this.page.getByRole('button', { name: 'Call next patient' })).not.toHaveAttribute('aria-disabled', 'true', { timeout: 60_000 })
   }
 
   /** `at` is the harness's own clock, read just before the tap that makes the command. */
