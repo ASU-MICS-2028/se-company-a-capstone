@@ -204,7 +204,13 @@ def summary(folder: str) -> None:
                                and tid in tickets and tickets[tid]["status"] != expect.get(tid))
         # The plan's measure: final state against the no-outage reference run with the same seed.
         ref = run_dir.parent / f"{run_dir.name}-ref" / "tickets.csv"
-        silent_ref = ""
+        silent_ref = ref_shift = ""
+        ref_intended = ref.parent / "intended.json"
+        if ref_intended.exists() and (run_dir / "intended.json").exists():
+            # The script picks who to tap by place on screen, so a list changed by the cloud (seen online,
+            # not offline) makes the reference tap a neighbour. Count those taps: they explain vs_ref.
+            a, b = (json.loads(f.read_text()) for f in (run_dir / "intended.json", ref_intended))
+            ref_shift = sum(1 for x, y in zip(a, b) if (x["action"], x["code"]) != (y["action"], y["code"]))
         if ref.exists():
             ref_by_code = {t["code"]: t["status"] for t in csv.DictReader(ref.open())}
             silent_ref = sum(1 for t in tickets.values() if t["id"] not in conflict_tickets
@@ -218,6 +224,7 @@ def summary(folder: str) -> None:
                      "refusals_by_state_table": len(should_refuse),
                      "patient_cancels": len(patient_cancelled),
                      "silent_diff_intent": len(silent_intent), "silent_diff_vs_ref": silent_ref,
+                     "ref_taps_differ": ref_shift,
                      "ts_max_abs_s": max((float(r["max_abs_s"]) for r in ts.values()), default=""),
                      "holds": len(holds),
                      "hold_s_total": round(sum(float(h["seconds"] or 0) for h in holds), 1),
@@ -225,7 +232,8 @@ def summary(folder: str) -> None:
                      "note": ""})
     fields = ["run", "cell", "fault", "size", "ablation", "seed", "intended", "board_mismatches", "lost", "duplicated",
               "duplicated_by_intent", "conflicts_expected_409", "conflicts_shown", "refusals_by_state_table",
-              "patient_cancels", "silent_diff_intent", "silent_diff_vs_ref", "ts_max_abs_s", "catch_up_s", "holds",
+              "patient_cancels", "silent_diff_intent", "silent_diff_vs_ref", "ref_taps_differ",
+              "ts_max_abs_s", "catch_up_s", "holds",
               "hold_s_total", "hold_open_at_end", "note"]
     w = csv.DictWriter(sys.stdout, fields, extrasaction="ignore")
     w.writeheader()

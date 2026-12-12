@@ -1,0 +1,55 @@
+1. Lost: a tap with no answer stored, or a 2xx with no event for it
+key,action,ticket_id,status_code
+2. Duplicated: more board events of a kind on a ticket than taps that were applied
+ticket_id,type,events,applied
+3. Conflicts the board should list (compare with "Couldn't apply after the outage")
+key,action,ticket_id,type,now
+4. Timestamp error in seconds: step time minus the real tap time (0 with occurredAt; ablation A3 is not)
+action,taps,mean_abs_s,max_abs_s
+arrived,29,0.02,0.03
+call,32,1.37,18.50
+no_show,3,0.03,0.03
+seen,26,0.02,0.03
+5. Text holds: each hold and how long it lasted (H5)
+held_at,reason,resumed_at,seconds
+6. Final state, for the silent-difference check: save this from both the outage run and its reference run
+code,status,called
+B-122,seen,t
+B-123,seen,t
+B-124,seen,t
+B-125,seen,t
+B-126,seen,t
+B-127,no_show,t
+B-128,seen,t
+B-129,seen,t
+B-130,seen,t
+B-131,seen,t
+B-132,seen,t
+B-133,seen,t
+B-134,seen,t
+B-135,seen,t
+B-136,seen,t
+B-137,seen,t
+B-138,seen,t
+B-139,seen,t
+B-140,seen,t
+B-141,seen,t
+B-142,seen,t
+B-143,seen,t
+B-144,seen,t
+B-145,seen,t
+B-146,no_show,t
+B-147,seen,t
+B-148,seen,t
+B-149,seen,t
+B-150,no_show,t
+B-151,waiting,f
+B-152,waiting,f
+B-153,waiting,f
+B-154,waiting,f
+B-155,waiting,f
+B-156,waiting,f
+B-157,waiting,f
+B-158,waiting,f
+B-159,waiting,f
+B-160,waiting,f
