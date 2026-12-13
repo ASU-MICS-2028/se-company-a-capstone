@@ -1,0 +1,16 @@
+{
+  "run": "flapping-100/04-ref",
+  "cell": "flapping-100",
+  "fault": "none",
+  "seed": 3028954903,
+  "outageStart": "2026-12-13T03:59:32.047Z",
+  "outageEnd": "2026-12-13T04:00:09.751Z",
+  "actionsInOutage": 97,
+  "planned": 105,
+  "skipped": 3,
+  "intended": 102,
+  "logged": 102,
+  "mismatches": 0,
+  "catchUpMs": 2,
+  "conflictsShown": 0
+}
