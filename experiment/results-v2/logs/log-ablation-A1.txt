@@ -1,0 +1,2355 @@
+
+Running 10 tests using 1 worker
+
+[WebServer] 4:59:34 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:34 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:34 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:34 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:34 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:34 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:35 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:35 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:35 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:35 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:35 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:35 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:36 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:36 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:36 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:36 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:36 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:36 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:37 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:37 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:37 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:37 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:37 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:37 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:38 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:38 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:38 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:38 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:38 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:38 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:39 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:39 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:39 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:39 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:39 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:39 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:40 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:40 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:40 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:40 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:40 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:40 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:41 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:41 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:41 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:41 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:41 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:41 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:42 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:42 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:42 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 4:59:42 AM [vite] http proxy error: /tickets/1d4d8c17-f630-41e7-bffa-10e99f88afc2/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   1 [experiment] › tests/experiment/core-grid.pw.ts:99:7 › cut-25 › run 1 (28.5s)
+[WebServer] 5:00:02 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:02 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:03 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:03 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:03 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:03 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:03 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:03 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:03 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:03 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:04 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:04 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:04 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:04 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:04 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:04 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:05 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:05 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:05 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:05 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:05 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:05 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:06 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:06 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:06 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:06 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:06 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:06 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:07 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:07 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:07 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:07 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:07 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:07 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:08 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:08 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:08 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:08 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:08 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:08 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:09 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:09 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:09 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:09 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:09 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:09 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:10 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:10 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:10 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:10 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:11 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:11 AM [vite] http proxy error: /tickets/5747a0ed-9911-433b-9fdd-780641308cfc/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   2 [experiment] › tests/experiment/core-grid.pw.ts:99:7 › cut-25 › run 2 (30.2s)
+[WebServer] 5:00:32 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:32 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:32 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:32 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:33 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:33 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:33 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:33 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:33 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:33 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:34 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:34 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:34 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:34 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:34 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:34 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:35 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:35 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:35 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:35 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:35 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:35 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:36 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:36 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:36 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:36 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:36 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:36 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:37 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:37 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:37 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:37 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:37 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:37 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:38 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:38 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:38 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:38 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:38 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:38 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:39 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:39 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:39 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:39 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:39 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:39 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:40 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:40 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:40 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:40 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:40 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:00:40 AM [vite] http proxy error: /tickets/c6ab810c-6967-4c3a-8c53-4424284e7175/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   3 [experiment] › tests/experiment/core-grid.pw.ts:99:7 › cut-25 › run 3 (28.5s)
+[WebServer] 5:01:01 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:01 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:01 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:01 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:02 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:02 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:02 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:02 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:02 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:02 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:03 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:03 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:03 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:03 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:03 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:03 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:03 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:04 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:04 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:04 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:04 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:04 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:04 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:04 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:05 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:05 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:05 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:05 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:05 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:05 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:06 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:06 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:06 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:06 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:06 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:06 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:07 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:07 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:07 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:07 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:07 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:07 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:08 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:08 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:08 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:08 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:08 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:08 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:09 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:09 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:09 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:09 AM [vite] http proxy error: /tickets/be06a167-047e-4c6d-af53-3aa2d984837a/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   4 [experiment] › tests/experiment/core-grid.pw.ts:99:7 › cut-25 › run 4 (28.3s)
+[WebServer] 5:01:29 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:29 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:29 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:29 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:30 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:30 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:30 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:30 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:30 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:30 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:31 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:31 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:31 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:31 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:31 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:31 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:32 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:32 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:32 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:32 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:32 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:32 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:32 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:32 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:33 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:33 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:33 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:33 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:33 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:33 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:34 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:34 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:34 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:34 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:34 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:34 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:35 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:35 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:35 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:35 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:35 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:35 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:36 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:36 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:36 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:36 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:36 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:36 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:37 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:37 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:37 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 5:01:37 AM [vite] http proxy error: /tickets/810db2cc-644c-40a2-9ece-c30bdb576a09/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   5 [experiment] › tests/experiment/core-grid.pw.ts:99:7 › cut-25 › run 5 (27.9s)
+[WebServer] 5:01:57 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:01:57 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:01:57 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:01:57 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:01:58 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:01:58 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:01:58 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:01:58 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:01:58 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:01:58 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:01:59 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:01:59 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:01:59 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:01:59 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:01:59 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:01:59 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:00 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:00 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:00 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:00 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:00 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:00 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:01 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:01 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:01 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:01 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:01 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:01 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:02 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:02 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:02 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:02 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:02 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:02 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:03 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:03 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:03 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:03 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:03 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:03 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:04 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:04 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:04 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:04 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:04 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:04 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:05 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:05 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:05 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:05 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:05 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:05 AM [vite] http proxy error: /tickets/7f779d82-351a-4ea2-b360-14c46f9e5631/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ✓   6 [experiment] › tests/experiment/core-grid.pw.ts:99:7 › lost-replies-25 › run 1 (29.6s)
+[WebServer] 5:02:27 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:27 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:27 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:27 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:27 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:27 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:28 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:28 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:28 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:28 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:28 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:28 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:29 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:29 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:29 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:29 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:29 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:29 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:30 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:30 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:30 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:30 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:30 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:30 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:31 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:31 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:31 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:31 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:31 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:31 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:32 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:32 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:32 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:32 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:33 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:33 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:33 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:33 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:33 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:33 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:34 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:34 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:34 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:34 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:34 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:34 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:35 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:35 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:35 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:35 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:35 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:35 AM [vite] http proxy error: /tickets/83f5621b-bae9-4717-a49f-ac75e3d0afca/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ✓   7 [experiment] › tests/experiment/core-grid.pw.ts:99:7 › lost-replies-25 › run 2 (27.4s)
+[WebServer] 5:02:54 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:54 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:54 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:54 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:54 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:54 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:55 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:55 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:55 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:55 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:56 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:56 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:56 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:56 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:56 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:56 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:57 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:57 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:57 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:57 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:57 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:57 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:58 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:58 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:58 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:58 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:58 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:58 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:59 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:59 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:59 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:02:59 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:00 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:00 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:00 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:00 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:00 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:00 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:01 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:01 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:01 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:01 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:01 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:01 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:02 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:02 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:02 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:02 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:02 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:02 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:03 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:03 AM [vite] http proxy error: /tickets/0ea5dccc-e30a-405f-ba0e-4cbeec965ebf/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ✓   8 [experiment] › tests/experiment/core-grid.pw.ts:99:7 › lost-replies-25 › run 3 (27.6s)
+[WebServer] 5:03:22 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:22 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:22 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:22 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:22 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:22 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:22 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:22 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:23 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:23 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:23 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:23 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:24 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:24 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:24 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:24 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:24 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:24 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:25 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:25 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:25 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:26 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:27 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:27 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:27 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:27 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:27 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:27 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:28 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:28 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:28 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:28 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:28 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:28 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:29 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:29 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:29 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:29 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:29 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:30 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:30 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:30 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:30 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:30 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:31 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:31 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:31 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:31 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:31 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:31 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:32 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:32 AM [vite] http proxy error: /tickets/87017857-754e-4aaa-b92f-ee537712727b/call
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ✓   9 [experiment] › tests/experiment/core-grid.pw.ts:99:7 › lost-replies-25 › run 4 (27.8s)
+[WebServer] 5:03:50 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:50 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:50 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:50 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:50 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:50 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:50 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:50 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:51 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:51 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:51 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:51 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:51 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:51 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:52 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:52 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:52 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:52 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:52 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:52 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:53 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:53 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:53 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:53 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:53 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:53 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:54 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:54 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:54 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:54 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:55 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:55 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:55 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:55 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:55 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:55 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:56 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:56 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:56 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:56 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:56 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:56 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:57 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:57 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:57 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:57 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:57 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:58 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:58 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:58 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:58 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 5:03:58 AM [vite] http proxy error: /tickets/163e0ab0-d051-42a4-80c5-5130017de9a8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ✓  10 [experiment] › tests/experiment/core-grid.pw.ts:99:7 › lost-replies-25 › run 5 (27.7s)
+
+  10 passed (4.8m)
