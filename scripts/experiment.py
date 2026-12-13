@@ -17,6 +17,7 @@ the run's database, and never reach the exported files. No SMS: the worker is no
 """
 
 import csv
+from collections import Counter
 import hashlib
 import json
 import os
@@ -210,7 +211,8 @@ def summary(folder: str) -> None:
             # The script picks who to tap by place on screen, so a list changed by the cloud (seen online,
             # not offline) makes the reference tap a neighbour. Count those taps: they explain vs_ref.
             a, b = (json.loads(f.read_text()) for f in (run_dir / "intended.json", ref_intended))
-            ref_shift = sum(1 for x, y in zip(a, b) if (x["action"], x["code"]) != (y["action"], y["code"]))
+            # Compared as multisets, not tap by tap: one skipped step would shift every pair after it.
+            ref_shift = sum((Counter((x["action"], x["code"]) for x in a) - Counter((y["action"], y["code"]) for y in b)).values())
         if ref.exists():
             ref_by_code = {t["code"]: t["status"] for t in csv.DictReader(ref.open())}
             silent_ref = sum(1 for t in tickets.values() if t["id"] not in conflict_tickets
