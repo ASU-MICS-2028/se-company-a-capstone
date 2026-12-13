@@ -8,6 +8,7 @@ import type { TwenApi } from '../api/client'
 import { ApiError, type TicketStatus } from '../api/types'
 import { applyCommand, sendCommand, withoutPhone, type Command } from './commands'
 import type { BoardStore, Refusal, Saved, Snapshot } from './store'
+import { ablated } from './ablations'
 
 // Every status, so the log can name a ticket even after it was cancelled. The filters choose what is shown.
 const ALL: TicketStatus[] = ['waiting', 'notified', 'arrived', 'called', 'seen', 'no_show', 'cancelled']
@@ -249,7 +250,8 @@ export class BoardSync {
           this.api.getQueue(this.clinicId, ALL),
           // `pending`: taps still to send (contract v0.2.1), from the front desk's board only. Above 0,
           // the cloud holds "come now" texts. Other laptops leave it out, so they don't count as the board.
-          this.api.listEvents(this.clinicId, lastSeq, this.frontDesk() ? this.view.outbox.length : undefined),
+          // A4 (experiment only, ./ablations.ts): the board never reports pending, so texts are never held.
+          this.api.listEvents(this.clinicId, lastSeq, this.frontDesk() && !ablated('TEXT_HOLD') ? this.view.outbox.length : undefined),
         ])
         // A newer refresh already answered, so this older answer is out of date.
         if (mine < this.newestApplied) return

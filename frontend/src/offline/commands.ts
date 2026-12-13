@@ -4,7 +4,9 @@
 // later, as many times as needed, without happening twice.
 import type { TwenApi } from '../api/client'
 import type { DeskTicketCreate, OverrideInput, Ticket, TicketStatus } from '../api/types'
+import { CLINIC_ID } from '../api/client'
 import { maskPhone } from '../lib/format'
+import { ablated } from './ablations'
 
 interface Base {
   /** The Idempotency-Key. Made once, when staff tap, and reused for every resend. */
@@ -30,21 +32,25 @@ export type CommandKind = Command['kind']
 
 /** Send one command to the API. "Call" names the ticket the board chose (contract addition: POST /tickets/{id}/call). */
 export function sendCommand(api: TwenApi, c: Command): Promise<unknown> {
+  // Experiment ablations only (./ablations.ts): A1 sends no Idempotency-Key, A3 no occurredAt.
+  const key = ablated('IDEMPOTENCY') ? undefined : c.key
+  const at = ablated('OCCURRED_AT') ? undefined : c.occurredAt
   switch (c.kind) {
     case 'arrived':
-      return api.markArrived(c.ticketId, c.key, c.occurredAt)
+      return api.markArrived(c.ticketId, key, at)
     case 'call':
-      return api.callTicket(c.ticketId, c.key, c.occurredAt)
+      // A2 replays "call next" (the cloud picks) instead of calling the ticket staff chose.
+      return ablated('CALL_THIS_TICKET') ? api.callNext(CLINIC_ID, key) : api.callTicket(c.ticketId, key, at)
     case 'seen':
-      return api.markSeen(c.ticketId, c.key, c.occurredAt)
+      return api.markSeen(c.ticketId, key, at)
     case 'no_show':
-      return api.markNoShow(c.ticketId, c.key, c.occurredAt)
+      return api.markNoShow(c.ticketId, key, at)
     case 'recall':
-      return api.recallTicket(c.ticketId, c.key, c.occurredAt)
+      return api.recallTicket(c.ticketId, key, at)
     case 'override':
-      return api.overridePosition(c.ticketId, c.input, c.key, c.occurredAt)
+      return api.overridePosition(c.ticketId, c.input, key, at)
     case 'create':
-      return api.createTicket(c.clinicId, c.input, c.key, c.occurredAt)
+      return api.createTicket(c.clinicId, c.input, key, at)
   }
 }
 
