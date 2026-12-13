@@ -4,7 +4,7 @@ date: 2026-12-13
 owner: Joseph
 contributors: none
 issue: "#124"
-pr: "#PR"
+pr: "#126"
 ai_used: yes
 ---
 
