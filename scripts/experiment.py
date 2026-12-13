@@ -173,7 +173,7 @@ def summary(folder: str) -> None:
         row = {"run": m["run"], "cell": m["cell"], "fault": m["fault"], "size": m["cell"].rsplit("-", 1)[-1],
                "ablation": os.environ.get("TWEN_ABLATION_LABEL", m.get("ablation", "none")), "seed": m["seed"],
                "intended": m["intended"], "board_mismatches": m["mismatches"], "catch_up_s": round(m["catchUpMs"] / 1000, 2),
-               "conflicts_shown": m["conflictsShown"]}
+               "conflicts_shown": m["conflictsShown"], "skipped": m.get("skipped", "")}
         oracle_file = run_dir / "oracle.txt"
         if not oracle_file.exists():
             rows.append({**row, "note": "no oracle output"})
@@ -230,7 +230,7 @@ def summary(folder: str) -> None:
                      "hold_s_total": round(sum(float(h["seconds"] or 0) for h in holds), 1),
                      "hold_open_at_end": sum(1 for h in holds if not h["resumed_at"]),
                      "note": ""})
-    fields = ["run", "cell", "fault", "size", "ablation", "seed", "intended", "board_mismatches", "lost", "duplicated",
+    fields = ["run", "cell", "fault", "size", "ablation", "seed", "intended", "skipped", "board_mismatches", "lost", "duplicated",
               "duplicated_by_intent", "conflicts_expected_409", "conflicts_shown", "refusals_by_state_table",
               "patient_cancels", "silent_diff_intent", "silent_diff_vs_ref", "ref_taps_differ",
               "ts_max_abs_s", "catch_up_s", "holds",

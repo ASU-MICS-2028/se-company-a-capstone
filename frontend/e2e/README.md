@@ -13,7 +13,7 @@ It is its own npm package, so it never touches `frontend/package.json`.
 | `lib/board.ts` | The board, driven by button names (Check in A-012, Call next patient, Mark done…). Writes every intended tap to `intended`. |
 | `lib/tapLog.ts` | What the board saved: its outbox writes, read from IndexedDB, so the board needs no test hooks. |
 | `lib/oracleLog.ts` | The oracle's input `taps.csv` (`key,action,ticket_id,occurred_at`), built from the harness's own taps and times. The board adds only keys and ticket UUIDs; any tap it saved on the wrong ticket, action or time (over 1 s) is a mismatch and fails the run. |
-| `lib/script.ts` | The seeded "nurse": picks taps from what is on screen. Same seed, same queue → same taps (for the reference run). |
+| `lib/script.ts` | The seeded "nurse": plans every tap (which ticket, which action) from the starting queue before the run, then taps it. Same seed → same tickets in the outage run and its reference run; a step whose ticket is gone is skipped and counted. |
 | `lib/toxiproxy.ts` | A small client for Toxiproxy's HTTP API. |
 | `lib/faults.ts` | The four faults: `cut`, `lost-replies`, `flapping`, `measured`. Stopping a fault always resets the link. |
 | `lib/trace.ts` | Reads a probe CSV from `scripts/network_probe.py` (#94) into slots for the `measured` fault. |
