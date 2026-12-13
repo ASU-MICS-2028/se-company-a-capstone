@@ -1,6 +1,7 @@
 // The sync engine: actions are saved, shown at once, sent in order, and never happen twice.
 import 'fake-indexeddb/auto'
 import type { TwenApi } from '../../api/client'
+import { createHttpApi } from '../../api/http'
 import { createMockApi } from '../../api/mock'
 import { ApiError } from '../../api/types'
 import type { Command } from '../commands'
@@ -70,6 +71,19 @@ describe('offline', () => {
     expect(s.sync.current.offlineSince).toBe(at())
     expect(t('B-011').status).toBe('arrived')
     expect(await serverStatus(s.server, 'B-011')).toBe('waiting') // the API hasn't heard yet
+  })
+
+  it('a request that never answers times out: the tap stays in the outbox with its key, board offline (#124)', async () => {
+    const server = createMockApi({ delayMs: 0, now })
+    const hang = (() => new Promise<Response>(() => {})) as unknown as typeof fetch
+    const stalled = createHttpApi({ baseUrl: '/api', fetch: hang, timeoutMs: 20 })
+    const sync = new BoardSync({ ...server, markArrived: stalled.markArrived }, memoryStore(), 'demo-opd', now)
+    await sync.refresh()
+    const id = sync.current.tickets.find((t) => t.code === 'B-011')!.id
+    const tap = act('arrived', id, 'B-011')
+    expect(await sync.perform(tap)).toEqual({ kind: 'saved' })
+    expect(sync.current.outbox.map((c) => c.key)).toEqual([tap.key])
+    expect(sync.current.online).toBe(false)
   })
 
   it('a refresh with no connection only marks the board offline, keeping the list', async () => {

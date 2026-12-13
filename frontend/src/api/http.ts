@@ -4,12 +4,15 @@
 // Errors come back the same way as from the mock, so the offline board treats them the same:
 // - The backend answered with an error: an ApiError carrying its problem+json.
 // - No answer at all (offline, server down, cut connection): fetch's own TypeError, untouched.
+// - No answer in time (a link that stalls without dropping): also a TypeError, so it is "no connection" too.
 import type { TwenApi } from './client'
 import { ApiError, type Problem, type QueueEvent } from './types'
 
 export interface HttpApiOptions {
   /** Where the API is, e.g. '/api' (the Vite proxy) or 'http://localhost:8000'. No slash at the end. */
   baseUrl: string
+  /** For tests. Defaults to REQUEST_TIMEOUT_MS. */
+  timeoutMs?: number
   /** The staff token, read on each call so a new sign-in takes effect at once. Patient calls send none. */
   staffToken?: () => string | null | undefined
   /** For tests. Defaults to the browser's fetch. */
@@ -17,6 +20,15 @@ export interface HttpApiOptions {
 }
 
 type Method = 'GET' | 'POST'
+
+/**
+ * How long one request may take before the board treats it as "no connection" (#124). A weak mobile link
+ * can stall without dropping, and with no limit the board waited for good, buttons disabled, outbox stuck.
+ * 10 s: well above the slowest answers in our MTN probe (#13, under 1 s most of the night, 11 s once),
+ * short enough that a nurse isn't left waiting. The tap stays in the outbox and is resent with the same
+ * Idempotency-Key, so a write the server did apply is not applied twice.
+ */
+export const REQUEST_TIMEOUT_MS = 10_000
 
 export function createHttpApi(options: HttpApiOptions): TwenApi {
   const base = options.baseUrl.replace(/\/+$/, '')
@@ -34,11 +46,19 @@ export function createHttpApi(options: HttpApiOptions): TwenApi {
     if (token) headers.Authorization = `Bearer ${token}`
 
     // A network failure throws TypeError here, on purpose: the offline board reads it as "no connection".
-    const response = await doFetch(`${base}${path}`, {
-      method,
-      headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
-    })
+    // A timeout is turned into the same TypeError.
+    const signal = AbortSignal.timeout(options.timeoutMs ?? REQUEST_TIMEOUT_MS)
+    const timedOut = new Promise<never>((_, reject) => signal.addEventListener('abort', () => reject(signal.reason)))
+    let response: Response
+    try {
+      response = await Promise.race([
+        doFetch(`${base}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), signal }),
+        timedOut, // ends the wait even if a fetch ignores the signal
+      ])
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'TimeoutError') throw new TypeError('Request timed out')
+      throw e
+    }
 
     if (response.status === 204) return null as T
     const text = await response.text()
