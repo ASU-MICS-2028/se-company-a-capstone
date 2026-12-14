@@ -1,13 +1,15 @@
 ---
 title: When the USSD menu fails, it still answers 200 with a short apology
 date: 2026-12-06
-status: proposed
+status: accepted
 deciders: Eric Sunu (backend owner, #8)
 issue: "#53"
 ai_used: yes
 ---
 
 # When the USSD menu fails, it still answers 200 with a short apology
+
+**Accepted on 10 Dec:** Joseph approved the pull request that added it (#105, merged), and the code on `main` follows it: `backend/app/ussd_api.py`.
 
 ## Context
 

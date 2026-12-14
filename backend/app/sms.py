@@ -10,6 +10,7 @@ Settings, from the environment (put them in backend/.env, which git ignores, and
 
 import json
 import os
+import re
 import urllib.error
 import urllib.request
 
@@ -24,6 +25,11 @@ def to_msisdn(phone: str) -> str:
     """+233244000111 or 0244000111 -> 233244000111, the form Nalo wants."""
     digits = "".join(ch for ch in phone if ch.isdigit())
     return "233" + digits[1:] if digits.startswith("0") else digits
+
+
+def scrub(detail: str) -> str:
+    """Nalo's error text goes into last_error and the log, so hide any phone number it might echo (#116)."""
+    return re.sub(r"\d{9,}", "<number>", detail)
 
 
 def send(phone: str, message: str, timeout: float = 30) -> str:
@@ -43,9 +49,9 @@ def send(phone: str, message: str, timeout: float = 30) -> str:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = json.loads(resp.read() or b"{}")
     except urllib.error.HTTPError as e:  # Nalo answered 4xx/5xx: its body says why (it never echoes the key)
-        raise SmsError(f"Nalo HTTP {e.code}: {e.read()[:200].decode(errors='replace')}") from None
+        raise SmsError(scrub(f"Nalo HTTP {e.code}: {e.read()[:200].decode(errors='replace')}")) from None
     except (OSError, ValueError) as e:  # network down, timeout (URLError is OSError), a body that isn't JSON
         raise SmsError(f"Nalo unreachable: {type(e).__name__}: {e}") from None
     if str(data.get("status")) != "1701":
-        raise SmsError(f"Nalo status {data.get('status')}: {data.get('message', '')}")
+        raise SmsError(scrub(f"Nalo status {data.get('status')}: {data.get('message', '')}"))
     return str(data.get("job_id", ""))

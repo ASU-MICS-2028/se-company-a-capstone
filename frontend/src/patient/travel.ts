@@ -16,7 +16,8 @@ export type LeaveAdvice = { kind: 'leaveAt'; at: Date } | { kind: 'leaveNow' } |
 /**
  * When to leave home: the start of the expected range, minus the top of the travel band.
  * We use the START of the range and the TOP of the band, so a patient who follows it is early, not late.
- * The patient sees only this time, never how many people are ahead (team decision, 27 Nov).
+ * The ticket page shows this time AND the patient's place in line (FR04), the same as the USSD screen
+ * ("26th in line"), so button-phone and web patients see the same thing (3 Dec decision; Joseph, 10 Dec).
  */
 export function leaveAdvice(ticket: PublicTicket, band: Band | null, now: number): LeaveAdvice {
   if (!ticket.predictedWait || !band) return { kind: 'unknown' }

@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router'
 import type { TwenApi } from '../../api/client'
 import { createMockApi } from '../../api/mock'
 import { ApiError } from '../../api/types'
+import { ordinal } from '../../lib/format'
 import { JoinPage } from '../JoinPage'
 import { TicketPage } from '../TicketPage'
 
@@ -58,7 +59,7 @@ describe('join page', () => {
     expect(screen.getByLabelText('Your phone number')).toHaveAttribute('aria-invalid', 'true')
   })
 
-  it('gives a ticket and shows when to leave home, with no count of people ahead', async () => {
+  it('gives a ticket and shows when to leave home and the place in line, as on USSD', async () => {
     const user = userEvent.setup()
     renderApp(createMockApi({ delayMs: 0, now }))
     await fillAndSend(user)
@@ -66,20 +67,22 @@ describe('join page', () => {
     expect(screen.getByText('Leave home around')).toBeInTheDocument()
     expect(screen.getByText(/Based on under 15 min travel/)).toBeInTheDocument()
     expect(screen.getByText('+233 24*****11')).toBeInTheDocument()
-    expect(document.body.textContent).not.toMatch(/ahead of you|in line|position|place \d/i)
+    expect(screen.getByText(/^\d+(st|nd|rd|th) in line$/)).toBeInTheDocument()
   })
 
-  it('sends the language picked in the corner', async () => {
+  it('is English only: no Twi switch, and texts are asked for in English', async () => {
     const user = userEvent.setup()
     const api = createMockApi({ delayMs: 0, now })
     let sent = ''
     const spy: TwenApi = { ...api, joinFromWeb: (c, input, k) => ((sent = input.language), api.joinFromWeb(c, input, k)) }
+    localStorage.setItem('twen.lang', 'tw') // an old choice on this phone must not leak through
     renderApp(spy)
-    await user.click(screen.getByRole('button', { name: 'Twi' }))
-    expect(screen.getByRole('button', { name: 'Twi' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.queryByRole('button', { name: 'Twi' })).toBeNull()
+    expect(screen.queryByRole('group', { name: 'Language for your texts' })).toBeNull()
     await fillAndSend(user)
     await screen.findByText('Leave home around')
-    expect(sent).toBe('tw')
+    expect(sent).toBe('en')
+    localStorage.removeItem('twen.lang')
   })
 
   it('explains a phone that already has a ticket', async () => {
@@ -127,8 +130,6 @@ describe('join page', () => {
   it('works with the keyboard alone', async () => {
     const user = userEvent.setup()
     renderApp(createMockApi({ delayMs: 0, now }))
-    await user.tab() // EN
-    await user.tab() // Twi
     await user.tab() // phone
     expect(screen.getByLabelText('Your phone number')).toHaveFocus()
     await user.keyboard('0244000111')
@@ -232,6 +233,16 @@ describe('ticket page', () => {
     while ((await api.getWebTicket(t.id)).status !== 'called') await api.callNext('demo-opd')
     renderApp(api, `/ticket/${t.id}`)
     expect(await screen.findByText('Go to the desk now')).toBeInTheDocument()
+    // Once called, the contract sends no position, so no place in line is shown.
+    expect(screen.queryByText(/in line$/)).toBeNull()
+  })
+
+  it('shows the exact place the API sends, worded as on USSD', async () => {
+    const api = createMockApi({ delayMs: 0, now })
+    const t = await api.joinFromWeb('demo-opd', { phone: '+233244000111', travelBand: 'under_15', language: 'en' })
+    const { position } = await api.getWebTicket(t.id)
+    renderApp(api, `/ticket/${t.id}`)
+    expect(await screen.findByText(`${ordinal(position!)} in line`)).toBeInTheDocument()
   })
 
   it('says leave soon, not leave now, when the trip is longer than the wait but no text has gone out', async () => {

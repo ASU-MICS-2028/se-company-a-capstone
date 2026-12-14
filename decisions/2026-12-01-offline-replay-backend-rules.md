@@ -1,13 +1,15 @@
 ---
 title: The backend's rules for replaying the offline staff board
 date: 2026-12-01
-status: proposed
+status: accepted
 deciders: Eric Sunu (#8), answering Kobina Opei Jr.'s offline board design (PR #77)
 issue: "#76"
 ai_used: yes
 ---
 
 # The backend's rules for replaying the offline staff board
+
+**Accepted on 10 Dec (#112):** Joseph built these rules in #95 (merged 6 Dec), and Kobina's board design was accepted against them in PR #102 (merged 6 Dec).
 
 ## Context
 

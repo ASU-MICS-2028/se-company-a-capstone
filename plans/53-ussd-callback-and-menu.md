@@ -3,7 +3,7 @@ issue: 53
 title: "USSD callback and menu: join, check and cancel from a button phone"
 workstream: backend
 owner: Eric Sunu
-status: in-progress
+status: done
 milestone: M2 Core demo
 depends_on: "#44, #50, #51"
 ---
@@ -24,7 +24,7 @@ A patient with a button phone joins the queue, checks their place and cancels, b
 - [x] Menu: join the queue, choose a travel band, check your place and predicted wait, cancel.
 - [x] Every reply fits the contract's length limit, and a test checks every screen.
 - [x] Repeated or retried requests don't create duplicate tickets.
-- [ ] Tested in the sandbox simulator through the dev tunnel. *Waiting on Eric's Africa's Talking account; the steps are in the backend README, "In the Africa's Talking sandbox".*
+- [ ] Tested in the sandbox simulator through the dev tunnel. **Not done:** the team has no Africa's Talking account. `scripts/ussd.sh` (#109) posts the same form fields to the same endpoint, and it is what the demo uses. The sandbox test moved to #113 as an optional box, because the cloud VM gives the public address the sandbox needs. The steps are still in the backend README, "In the Africa's Talking sandbox".
 - [x] The secret is compared in constant time, refused when unset, and never reaches the access log (checked on a live server).
 - [x] No full phone number in any log, event or stored answer (tested with the log captured, and on a live server).
 - [x] Contract v0.2.2: the menu without the language screen, the leave-home time, the error rule. Redocly: valid.

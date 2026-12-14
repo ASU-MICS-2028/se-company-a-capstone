@@ -8,7 +8,7 @@ A use case diagram shows who uses a system and what goals they reach with it, no
 
 ## Figure UC-1: patients and the outside systems
 
-**Figure UC-1:** what a patient can do with Twɛn on a basic phone or a smartphone, and the outside systems that take part.
+**Figure UC-1:** what a patient can do with Twɛn on a basic phone or a smartphone, and the outside systems that take part. Africa's Talking carries USSD and Nalo carries the texts (PR #110).
 
 **Covers:** FR01, FR02, FR03, FR04, FR06, FR07, FR08, FR09, FR20, FR21, FR24, FR31, ACC01, CON13, SEC12.
 
@@ -29,7 +29,8 @@ flowchart LR
         close(["UC9. Close the day<br/>at midnight"])
     end
 
-    at["<b>Africa's Talking</b><br/>[actor: outside system]<br/>USSD and SMS gateway, sandbox"]
+    at["<b>Africa's Talking</b><br/>[actor: outside system]<br/>USSD gateway, sandbox"]
+    nalo["<b>Nalo</b><br/>[actor: outside system]<br/>SMS gateway"]
     model["<b>Predictor</b><br/>[actor: swappable component]<br/>naive, M/M/c, later the learned model"]
     clock["<b>Clock</b><br/>[actor: time]<br/>midnight in Accra"]
 
@@ -53,9 +54,9 @@ flowchart LR
     join --- at
     check --- at
     cancel --- at
-    come --- at
-    update --- at
-    report --- at
+    come --- nalo
+    update --- nalo
+    report --- nalo
     predict --- model
     close --- clock
 
@@ -64,9 +65,9 @@ flowchart LR
     classDef built fill:#ffffff,stroke:#1168bd,color:#000000
     classDef designed fill:#ffffff,stroke:#1168bd,color:#000000,stroke-dasharray:5 4
     class basic,smart person
-    class at,model,clock external
-    class join,check,predict,close built
-    class cancel,come,hold,update,report designed
+    class at,nalo,model,clock external
+    class join,check,cancel,predict,come,hold,close built
+    class update,report designed
     style twen fill:none,stroke:#1168bd,stroke-width:2px
 ```
 
@@ -74,21 +75,21 @@ flowchart LR
 
 | Use case | What the patient (or system) gets | Built? | Requirements |
 |---|---|---|---|
-| UC1. Join the queue | A ticket with a code, a place and a time range, by USSD or the web page. One open ticket per phone | Web: built. USSD: designed (#53) | FR01, FR03, FR06, FR07, ACC01 |
-| UC2. Check my ticket | Code, place, time range and when to leave home: the web status page, or "Check my ticket" in USSD | Web: built. USSD: designed (#53) | FR02, FR04, USE05 |
-| UC3. Cancel my ticket | Gives the place up. Only in the USSD menu; the web page has no cancel | Designed (#53) | FR02 |
+| UC1. Join the queue | A ticket with a code, a place and a time range, by USSD or the web page. One open ticket per phone | Built: web, and USSD (#53). USSD has not yet run through Africa's Talking | FR01, FR03, FR06, FR07, ACC01 |
+| UC2. Check my ticket | Code, place, time range and when to leave home: the web status page, or "Check my ticket" in USSD | Built: web, and USSD (#53) | FR02, FR04, USE05 |
+| UC3. Cancel my ticket | Gives the place up. Only in the USSD menu; the web page has no cancel | Built (#53) | FR02 |
 | UC4. Predict the wait | A time range, never one number | Built | FR08 |
-| UC5. Get the come-now text | One SMS saying come now, timed from the travel band. The first text also says why we hold the number | Designed (#52) | FR09, SEC12, CON13 |
-| UC6. Hold new texts | No new come-now text while the cloud can't see who staff have called | Rule built, sending designed (#52) | FR24 |
+| UC5. Get the come-now text | One SMS saying come now, timed from the travel band, sent through Nalo. The first text should also say why we hold the number | Built (#52, PR #110), except the purpose notice: today's text has the ticket code and clinic name only (`body()` in `backend/app/worker.py`) | FR09, SEC12, CON13 |
+| UC6. Hold new texts | No new come-now text while the cloud can't see who staff have called | Built: the rule, and the worker that obeys it (#52) | FR24 |
 | UC7. Get an update text | A new time range when the expected time moves 15 minutes or more | Not built (Should) | FR31 |
-| UC8. Record whether a text arrived | Africa's Talking reports delivery; a failed text shows on the board | Designed (#52) | FR20 |
+| UC8. Record whether a text arrived | The SMS gateway reports delivery, and a failed text shows on the board | Not built: the contract's report route takes Africa's Talking's format, and Nalo's differs. Today the board flags a text only when the worker gives up sending it | FR20 |
 | UC9. Close the day at midnight | Every ticket still open at midnight is cancelled with reason `end_of_day` | Built | FR21 |
 
 | Relationship | Type | Why | Requirement |
 |---|---|---|---|
 | UC1 to UC4 | «include» | Every new ticket shows a time range: the USSD ticket screen, the web page and the desk ticket all carry one | FR01, FR08 |
 | UC2 to UC4 | «include» | Every check shows the current range | FR02, FR08 |
-| UC5 to UC4 | «include» | The worker texts when the predicted wait falls to the top of the travel band plus a buffer, so every come-now decision asks the predictor | FR09 |
+| UC5 to UC4 | «include» | The worker texts once the earliest predicted wait is at or below the top of the travel band, so every come-now decision asks the predictor | FR09 |
 | UC7 to UC4 | «include» | An update text is sent only when the predicted start moves 15 minutes or more | FR31 |
 | UC3 to UC2 | «extend» [picks Cancel on the check screen] | In the contract's menu, cancel is an option on the "Check my ticket" screen, so it happens only after a check | FR02 |
 | UC6 to UC5 | «extend» [front desk board quiet or still replaying] | Holding is the exception to sending, and only under that condition. It matches the "Texts on hold?" diamond in [Figure AD-1](patient-visit.md) | FR24 |

@@ -8,32 +8,32 @@ Each view answers one question about Twɛn ([several views of one system](../../
 
 | ID | What it shows | File | Built or designed |
 |---|---|---|---|
-| C4-1 | System context: Twɛn, its users, Africa's Talking | [c4.md](../c4.md#level-1-system-context) | Built, except USSD and texts (#52, #53) |
-| C4-2 | Containers: API, worker, database, board, patient page | [c4.md](../c4.md#level-2-containers) | Built, except the outbox worker (#52) |
-| C4-3 | Components of the API and the worker | [c4.md](../c4.md#level-3-components-of-the-api-and-the-worker) | Core, routes, predictor and data module built; USSD, delivery reports, outbox and SMS designed |
-| UC-1 | Use cases: patients and the outside systems | [use-cases.md](use-cases.md#figure-uc-1-patients-and-the-outside-systems) | Web join built; USSD and texts designed |
+| C4-1 | System context: Twɛn, its users, Africa's Talking (USSD) and Nalo (SMS) | [c4.md](../c4.md#level-1-system-context) | Built, except delivery reports |
+| C4-2 | Containers: API, worker, database, board, patient page | [c4.md](../c4.md#level-2-containers) | Built, except delivery reports |
+| C4-3 | Components of the API and the worker | [c4.md](../c4.md#level-3-components-of-the-api-and-the-worker) | Built, except the delivery report adapter and the learned model adapter |
+| UC-1 | Use cases: patients and the outside systems | [use-cases.md](use-cases.md#figure-uc-1-patients-and-the-outside-systems) | Built, except update texts (a Should) and delivery reports |
 | UC-2 | Use cases: clinic staff | [use-cases.md](use-cases.md#figure-uc-2-clinic-staff) | Mostly built. Not built: login by role (#91), service status (#54), the three numbers. The board has no cancel button or settings screen yet |
-| SD-1 | Sequence: join by USSD | [sequences.md](sequences.md#figure-sd-1-join-the-queue-by-ussd) | Built in PR #105 (#53), in review |
-| SD-2 | Sequence: the "come now" text through the outbox | [sequences.md](sequences.md#figure-sd-2-the-come-now-text-through-the-outbox) | Designed (#52) |
+| SD-1 | Sequence: join by USSD | [sequences.md](sequences.md#figure-sd-1-join-the-queue-by-ussd) | Built (#53, PR #105). Never yet run through Africa's Talking |
+| SD-2 | Sequence: the "come now" text through the outbox | [sequences.md](sequences.md#figure-sd-2-the-come-now-text-through-the-outbox) | Built (#52, PR #110), sending through Nalo. Delivery reports not built |
 | SD-3 | Sequence: two nurses call next at the same moment | [sequences.md](sequences.md#figure-sd-3-two-nurses-call-next-at-the-same-moment) | Built |
 | SD-4 | Sequence: the offline board replays its taps | [sequences.md](sequences.md#figure-sd-4-the-offline-board-replays-its-taps-on-reconnect) | Built |
-| AD-1 | Activity: one patient's visit, every way it can end | [patient-visit.md](patient-visit.md#figure-ad-1-one-patients-visit) | Built, except the text steps (#52) |
-| ST-1 | States: the ticket | [ticket-states.md](ticket-states.md#figure-st-1-the-ticket) | Built, except the move to `notified` (#52) |
-| ST-2 | States: the "come now" text (`smsStatus`) | [ticket-states.md](ticket-states.md#figure-st-2-the-come-now-text) | Designed (#52) |
-| DF-1 | Data flow across the trust boundaries, and where phone numbers live | [data-flow.md](data-flow.md#figure-df-1-data-across-the-boundaries) | Mixed: dotted arrows designed |
-| DP-1 | Deployment: development on a laptop | [deployment.md](deployment.md#figure-dp-1-development-today) | Running, except the ngrok agent (#53) and worker (#52) |
-| DP-2 | Deployment: the demo host | [deployment.md](deployment.md#figure-dp-2-the-demo-host-planned) | Planned: no Oracle account yet |
+| AD-1 | Activity: one patient's visit, every way it can end | [patient-visit.md](patient-visit.md#figure-ad-1-one-patients-visit) | Built |
+| ST-1 | States: the ticket | [ticket-states.md](ticket-states.md#figure-st-1-the-ticket) | Built |
+| ST-2 | States: the "come now" text (`smsStatus`) | [ticket-states.md](ticket-states.md#figure-st-2-the-come-now-text) | Built (#52, PR #110), except the moves that need delivery reports |
+| DF-1 | Data flow across the trust boundaries, and where phone numbers live | [data-flow.md](data-flow.md#figure-df-1-data-across-the-boundaries) | Built, except delivery reports (the dotted arrow) |
+| DP-1 | Deployment: development on a laptop | [deployment.md](deployment.md#figure-dp-1-development-today) | Running, the worker included. The ngrok tunnel is not set up: no Africa's Talking account |
+| DP-2 | Deployment: the demo host | [deployment.md](deployment.md#figure-dp-2-the-demo-host-planned) | Planned in #113, on the fallback host (Azure for Students) |
 
 **How each figure marks what is not built yet.** The last column above is the short answer; each caption says more. The drawing styles differ by kind of diagram:
 
 - **Flowcharts** (C4-3, AD-1, DF-1, DP-1, DP-2): a dashed border or a dotted arrow on a part means designed (or, for hosting, planned) and names its issue; solid means built and on `main`. A dashed box drawn around a group is a boundary, not a part.
 - **Use cases** (UC-1, UC-2): a dashed border on a use case means designed. Dotted arrows are «include» and «extend», as in UML.
-- **Sequences and states** (SD-1 to SD-4, ST-1, ST-2): Mermaid can't dash these, so the caption, and in sequences the participant's label (for example `[designed, issue 52]`), say what is designed.
-- **C4-1 and C4-2** draw the whole system as designed, and their captions name what is not built. A dotted arrow there is a step done in person.
+- **Sequences and states** (SD-1 to SD-4, ST-1, ST-2): Mermaid can't dash these, so the caption, and the label of the step or move itself (for example `(designed, not built)` in ST-2), say what is designed.
+- **C4-1 and C4-2** draw the whole system as designed, and their captions name what is not built. A dotted arrow there is either a step done in person or the delivery report, which is designed and not built; the label says which.
 
 The outbox delivers at least once, so a patient may sometimes get the same text twice; no figure promises a single send.
 
-**USSD, 6 Dec.** The USSD adapter (#53) was built in PR #105 while these figures were drawn. SD-1 follows that code. The other figures still mark USSD as designed; they become built when #105 merges.
+**USSD on 6 Dec, texts on 9 Dec.** The USSD adapter (#53, PR #105) and the "come now" texts (#52, PR #110) merged after these figures were drawn, and the figures were brought up to date on 10 Dec (#112). Two things changed from the design. Texts go out through **Nalo**, not Africa's Talking, because the team has a Nalo account and no Africa's Talking account. Africa's Talking remains the USSD format only: no session has gone through it yet, and the demo plays USSD with `scripts/ussd.sh` (PR #109). Delivery reports are not built, because the contract's report route takes Africa's Talking's format and Nalo's differs.
 
 ## Which figure shows which requirement
 

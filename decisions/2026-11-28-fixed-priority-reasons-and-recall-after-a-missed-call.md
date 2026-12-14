@@ -1,13 +1,15 @@
 ---
 title: Priority moves use a fixed list of reasons, and a missed call puts the patient back in line
 date: 2026-11-28
-status: proposed
+status: accepted
 deciders: Eric Sunu (#7), from Joseph Etse's review of PR #55, for review by Kobina Opei Jr. and Henry Kofi Brandoh
 issue: "#44"
 ai_used: yes
 ---
 
 # Priority moves use a fixed list of reasons, and a missed call puts the patient back in line
+
+**Accepted on 10 Dec:** Joseph and Kobina approved the pull request that added it (#55, merged), and the code on `main` follows it: `override` and `recall_place` in `backend/app/queue.py`.
 
 ## Context
 

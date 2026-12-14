@@ -11,7 +11,7 @@ import { Board } from '../../lib/board'
 import { makeFault } from '../../lib/faults'
 import { buildOracleLog, oracleCsv } from '../../lib/oracleLog'
 import { rng, RUNS_PER_CELL, seedFor, selectedCells, type Cell } from '../../lib/grid'
-import { tapActions } from '../../lib/script'
+import { planTaps, tapPlan } from '../../lib/script'
 import { env, healthyLink, missingPieces } from '../../lib/stack'
 import { parseTrace } from '../../lib/trace'
 
@@ -41,8 +41,9 @@ async function oneRun(cell: Cell, run: number, withFault: boolean, browser: impo
   test.skip(apiCalls.length === 0, 'the board made no /api call: it was built without VITE_API_BASE_URL, so it is on the mock API (#18)')
   await board.setFrontDesk(true)
 
-  const random = rng(seedFor(cell.id, run))
-  await tapActions(board, WARMUP_TAPS, random, { gapMs })
+  // The whole run's taps are fixed now, from the seeded queue, before the cloud or a fault can change it.
+  const plan = planTaps(WARMUP_TAPS + cell.outageActions, rng(seedFor(cell.id, run)), await board.codesWith('Check in'))
+  const warmUp = await tapPlan(board, plan.slice(0, WARMUP_TAPS), { gapMs })
 
   const trace = process.env.TWEN_TRACE ? parseTrace(await readFile(process.env.TWEN_TRACE, 'utf8')) : undefined
   const seed = seedFor(cell.id, run)
@@ -54,7 +55,7 @@ async function oneRun(cell: Cell, run: number, withFault: boolean, browser: impo
 
   const outageStart = new Date().toISOString()
   await fault?.start()
-  const did = await tapActions(board, cell.outageActions, random, { gapMs })
+  const outage = await tapPlan(board, plan.slice(WARMUP_TAPS), { gapMs })
   await fault?.stop()
   const outageEnd = new Date().toISOString()
   cloud?.kill('SIGTERM')
@@ -73,7 +74,9 @@ async function oneRun(cell: Cell, run: number, withFault: boolean, browser: impo
     seed: seedFor(cell.id, run),
     outageStart,
     outageEnd,
-    actionsInOutage: did,
+    actionsInOutage: outage.done,
+    planned: plan.length,
+    skipped: warmUp.skipped + outage.skipped,
     intended: board.intended.length,
     logged: board.log.taps.length,
     mismatches: mismatches.length,

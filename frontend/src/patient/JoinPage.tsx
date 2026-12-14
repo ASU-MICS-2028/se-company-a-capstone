@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { api as defaultApi, CLINIC_ID, newIdempotencyKey, type TwenApi } from '../api/client'
 import { ApiError } from '../api/types'
-import { useLanguage } from './language'
+import type { Lang } from './language'
 import { PatientLayout } from './PatientLayout'
 import { toE164 } from './phone'
 import { BANDS, type Band } from './travel'
@@ -10,7 +10,9 @@ import { BANDS, type Band } from './travel'
 /** Join today's queue from a phone browser (contract: joinFromWeb). No login, no symptoms asked. */
 export function JoinPage({ api = defaultApi }: { api?: TwenApi }) {
   const navigate = useNavigate()
-  const [lang, setLang] = useLanguage()
+  // English only for now (3 Dec decision): the Twi switch is hidden, not deleted. To bring it back, use
+  // `const [lang, setLang] = useLanguage()` and pass `lang`/`onLang` to PatientLayout.
+  const lang: Lang = 'en'
   const [phone, setPhone] = useState('')
   const [band, setBand] = useState<Band | null>(null)
   const [agreed, setAgreed] = useState(false)
@@ -60,7 +62,7 @@ export function JoinPage({ api = defaultApi }: { api?: TwenApi }) {
   }
 
   return (
-    <PatientLayout lang={lang} onLang={setLang}>
+    <PatientLayout>
       <h1>Join today’s queue</h1>
       <p className="lead">Get a ticket now, wait at home or work, and we’ll text you when to leave.</p>
       <form onSubmit={(e) => void submit(e)} noValidate className="pform">

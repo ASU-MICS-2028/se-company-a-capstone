@@ -3,7 +3,7 @@ issue: 76
 title: "Offline staff board: merge tickets and actions after an outage"
 workstream: backend
 owner: Joseph Etse (backend build, moved from Eric in Sprint 4 planning); Eric Sunu (contract and decision)
-status: in-progress
+status: done
 milestone: M2 Core demo
 depends_on: "#50 (PR #70), #47 (PR #62)"
 ---
@@ -18,11 +18,11 @@ When the clinic's internet comes back, the staff board sends what staff did offl
 
 ## Done when
 
-- [ ] A short design (decision file) covers each gap in the issue. *Draft:* [the backend's rules](../decisions/2026-12-01-offline-replay-backend-rules.md), with Kobina's design (#77).
+- [x] A short design (decision file) covers each gap in the issue: [the backend's rules](../decisions/2026-12-01-offline-replay-backend-rules.md), with Kobina's [board design](../decisions/2026-11-30-offline-staff-board-works-from-a-local-copy-and-replays-on-reconnect.md) (#77). Ticket numbers: offline walk-ins take 901 to 999 and the cloud stops at 900. Real times: `occurredAt`. Conflicts: a refused replay answers 409 with the ticket, and a walk-in whose phone already holds a ticket gets the contract's 409 naming it; the board lists both (board design, point 6). Outages over 24 hours: a tap counts only on its own service day (board design, points 4 and 8), and a tap from an earlier day answers 409 `day-closed`. Midnight close: the same `day-closed` rule. Joseph built it in #95.
 - [x] The contract gets the fields and endpoint it needs (v0.2.1, first pull request).
 - [x] A new migration gets the columns and table (`0003`, Joseph's #95). The data model doc has the same lines (#104).
 - [x] A test replays a batch of offline actions and checks the queue, the times and the log (`test_an_outage_replayed_in_order_and_then_replayed_again`).
-- [ ] Kobina agrees the board side (#10) can follow it.
+- [x] Kobina agrees the board side (#10) can follow it. PR #102 (merged 6 Dec) set his board design to `accepted`, matching contract v0.2.1.
 
 ## Steps
 

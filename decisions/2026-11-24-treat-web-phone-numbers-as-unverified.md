@@ -1,13 +1,15 @@
 ---
 title: Treat phone numbers from the web page as unverified
 date: 2026-11-24
-status: proposed
+status: accepted
 deciders: Eric Sunu (#7), for review by Joseph Etse and Kobina Opei Jr. in PR #55
 issue: "#44"
 ai_used: yes
 ---
 
 # Treat phone numbers from the web page as unverified
+
+**Accepted on 10 Dec:** Joseph and Kobina approved the pull request that added it (#55, merged), and the code on `main` follows it: the web join treats the number as unverified (`create_web_ticket` in `backend/app/queue.py`, and the contract's web join description).
 
 ## Context
 

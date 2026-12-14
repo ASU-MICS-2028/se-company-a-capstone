@@ -1,13 +1,15 @@
 ---
 title: Every write locks the clinic first, and call-next waits instead of skipping
 date: 2026-12-01
-status: proposed
+status: accepted
 deciders: Eric Sunu (#8), from Joseph Etse's review of PR #70
 issue: "#50"
 ai_used: yes
 ---
 
 # Every write locks the clinic first, and call-next waits instead of skipping
+
+**Accepted on 10 Dec:** Joseph approved the pull request that added it (#62, merged), and the code on `main` follows it: `lock_clinic` in `backend/app/queue.py`, proved by `docs/architecture/data-model-check.sh`.
 
 ## Context
 

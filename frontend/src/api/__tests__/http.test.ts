@@ -137,3 +137,19 @@ describe('HTTP API client', () => {
     expect(server.sent[0].url).toBe('/tickets/a%2F..%2Fb/seen')
   })
 })
+
+describe('HTTP API client: request timeout (#124)', () => {
+  it('gives up on a request that never answers, as "no connection" (a TypeError)', async () => {
+    const hang = vi.fn(() => new Promise<Response>(() => {})) as unknown as typeof globalThis.fetch
+    const api = createHttpApi({ baseUrl: '/api', fetch: hang, timeoutMs: 20 })
+    const error = await api.markArrived('t1', 'key-1').catch((e: unknown) => e)
+    expect(error).toBeInstanceOf(TypeError)
+    expect(error).not.toBeInstanceOf(ApiError)
+  })
+
+  it('gives every request a signal', async () => {
+    const server = fakeServer(200, { id: 'demo-opd' })
+    await createHttpApi({ baseUrl: '/api', fetch: server.fetch }).getClinic('demo-opd')
+    expect(server.sent[0].init.signal).toBeInstanceOf(AbortSignal)
+  })
+})

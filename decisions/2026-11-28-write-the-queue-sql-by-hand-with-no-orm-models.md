@@ -1,13 +1,15 @@
 ---
 title: Write the queue's SQL by hand, with no ORM models
 date: 2026-11-28
-status: proposed
+status: accepted
 deciders: Eric Sunu (#8), for review by Joseph Etse
 issue: "#50"
 ai_used: yes
 ---
 
 # Write the queue's SQL by hand, with no ORM models
+
+**Accepted on 10 Dec:** Joseph approved the pull request that added it (#70, merged), and the code on `main` follows it: `backend/app/queue.py` runs hand-written SQL through SQLAlchemy Core `text()`.
 
 ## Context
 

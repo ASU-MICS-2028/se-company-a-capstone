@@ -16,6 +16,7 @@ contract's Africa's Talking one, so a sent message stays `sent`.
 """
 
 import logging
+import os
 import time
 from datetime import timedelta
 
@@ -31,6 +32,13 @@ POLL_SECONDS = 2
 MAX_ATTEMPTS = 5
 FIRST_RETRY = timedelta(seconds=30)  # then 1, 2 and 4 minutes
 CLAIM_FOR = timedelta(minutes=2)  # a claimed message isn't due again until then, so no other worker takes it
+# Clean-up (#107). Phones on closed tickets go after PHONE_DAYS, as the 30-day decision of 3 Dec says
+# (decisions/2026-12-03-keep-phone-numbers-30-days-then-remove-them.md). Idempotency keys go after KEY_HOURS:
+# no client repeats a request a day later (data model, open question 7).
+PHONE_DAYS = int(os.environ.get("TWEN_PHONE_DAYS", "30"))
+KEY_HOURS = 24
+CLEAN_EVERY_SECONDS = 3600
+
 # The contract's travel bands and the top of each, in minutes (as holdUntil uses them).
 BAND_TOP = {"under_15": 15, "15_30": 30, "30_60": 60, "over_60": 90}
 
@@ -143,12 +151,32 @@ def tick() -> None:
         send_one(msg)
 
 
+def clean_up(conn: Connection) -> tuple[int, int]:
+    """Blank the phone on closed tickets older than PHONE_DAYS and delete old idempotency keys. Returns both counts.
+    Only closed tickets: an active ticket still needs its phone for the text. The rows are days old and closed, so no
+    request locks them, and the clinic lock is not needed."""
+    phones = conn.execute(text("""
+        update tickets set phone = null
+        where phone is not null and closed_at is not null
+          and service_day < (now() at time zone 'Africa/Accra')::date - :days
+    """), {"days": PHONE_DAYS}).rowcount
+    keys = conn.execute(text("delete from idempotency_keys where created_at < now() - make_interval(hours => :h)"),
+                        {"h": KEY_HOURS}).rowcount
+    return phones, keys
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
     log.info("worker: started, polling every %ss", POLL_SECONDS)
+    cleaned_at = None
     while True:
         try:
             tick()
+            if cleaned_at is None or time.monotonic() - cleaned_at >= CLEAN_EVERY_SECONDS:
+                with engine.begin() as conn:
+                    phones, keys = clean_up(conn)
+                log.info("worker: clean-up removed %s phones and %s idempotency keys", phones, keys)
+                cleaned_at = time.monotonic()
         except Exception:  # one bad round (database restart) must not stop the worker
             log.exception("worker: round failed")
         time.sleep(POLL_SECONDS)

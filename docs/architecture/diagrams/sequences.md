@@ -6,14 +6,14 @@ A sequence diagram shows who talks to whom, in what order, during one scenario (
 
 | Figure | Scenario | Built? |
 |---|---|---|
-| [SD-1](#figure-sd-1-join-the-queue-by-ussd) | A patient joins by USSD | **Built in PR #105**, in review: the USSD adapter is [#53](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/53). The queue core and predictor it calls are built. |
-| [SD-2](#figure-sd-2-the-come-now-text-through-the-outbox) | The "come now" text through the outbox and the worker | **Designed:** the worker, the SMS adapter and the delivery report route are [#52](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/52). The rule for holding texts is built. |
+| [SD-1](#figure-sd-1-join-the-queue-by-ussd) | A patient joins by USSD | **Built** in PR #105 (merged 6 Dec): the USSD adapter is [#53](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/53). The queue core and predictor it calls are built. No session has gone through Africa's Talking yet: the team has no account, so the route is tested by posting the same form fields (`test_ussd.py`, `scripts/ussd.sh`). |
+| [SD-2](#figure-sd-2-the-come-now-text-through-the-outbox) | The "come now" text through the outbox and the worker | **Built** in PR #110 (merged 9 Dec, [#52](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/52)): the worker, and sending through Nalo. **Not built:** delivery reports. |
 | [SD-3](#figure-sd-3-two-nurses-call-next-at-the-same-moment) | Two nurses call next at the same moment | **Built and tested** |
-| [SD-4](#figure-sd-4-the-offline-board-replays-its-taps-on-reconnect) | The offline staff board replays its taps on reconnect | **Built and tested**, except that no worker yet obeys the text hold |
+| [SD-4](#figure-sd-4-the-offline-board-replays-its-taps-on-reconnect) | The offline staff board replays its taps on reconnect | **Built and tested**, and the worker obeys the text hold (PR #110) |
 
 ## Figure SD-1: join the queue by USSD
 
-**Figure SD-1:** a patient on a basic phone dials the clinic's code, picks a travel band and gets a ticket with a time range, in three screens. It matters because USSD is the only way in for a patient with no smartphone or data, and the gateway gives us 10 seconds per screen. **Built in PR #105** (#53, in review on 6 Dec), to the contract's `ussdCallback`; this figure follows that code.
+**Figure SD-1:** a patient on a basic phone dials the clinic's code, picks a travel band and gets a ticket with a time range, in three screens. It matters because USSD is the only way in for a patient with no smartphone or data, and the gateway gives us 10 seconds per screen. **Built in PR #105** (#53, merged 6 Dec), to the contract's `ussdCallback`; this figure follows that code. Africa's Talking is drawn because the route follows its format, but no session has gone through it yet: the team has no account, so the demo plays these screens with `scripts/ussd.sh` (PR #109).
 
 **Covers:** FR01, FR06, FR07, FR08, UST01, USE03, USE04, USE05, ACC01, NFR01, NFR03, NFR08, SEC08, CON08.
 
@@ -22,7 +22,7 @@ sequenceDiagram
     autonumber
     actor P as Patient<br/>(basic phone)
     participant AT as Africa's Talking<br/>(USSD gateway, sandbox)
-    participant U as USSD adapter in the API<br/>[built in PR 105]
+    participant U as USSD adapter in the API<br/>(ussd_api.py)
     participant Q as Queue core<br/>(queue.py)
     participant PR as Predictor port<br/>(predictor.py)
     participant DB as PostgreSQL
@@ -69,50 +69,54 @@ sequenceDiagram
 
 ## Figure SD-2: the "come now" text through the outbox
 
-**Figure SD-2:** how a waiting patient gets the "come now" text. The worker decides when, queues the message in the same transaction that marks the ticket `notified`, then sends it in a separate step. It matters because the SMS provider is slow or down at times, and this design means no request ever waits on it and no message is lost: it is sent at least once. **Designed** (#52), from the [outbox worker decision](../../../decisions/2026-11-24-outbox-worker-is-a-separate-polling-process.md) and the data model's `sms_outbox`.
+**Figure SD-2:** how a waiting patient gets the "come now" text. The worker decides when, queues the message in the same transaction that marks the ticket `notified`, then sends it in a separate step. It matters because the SMS provider is slow or down at times, and this design means no request ever waits on it and no message is lost: it is sent at least once. **Built** ([#52](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/52), [PR #110](https://github.com/ASU-MICS-2028/se-company-a-capstone/pull/110)), from the [outbox worker decision](../../../decisions/2026-11-24-outbox-worker-is-a-separate-polling-process.md) and the data model's `sms_outbox`; this figure follows `backend/app/worker.py`. Texts go out through **Nalo**, not Africa's Talking: the team has a Nalo account and an approved sender ID, and no Africa's Talking account. **Not built:** delivery reports (the last note in the figure).
 
 **Covers:** FR09, FR10, FR20, FR24, NFR04, NFR09, UST07, CON13.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant W as Outbox worker<br/>[designed, issue 52]
+    participant W as Outbox worker<br/>(worker.py)
     participant PR as Predictor port<br/>(predictor.py)
     participant DB as PostgreSQL
-    participant AT as Africa's Talking<br/>(SMS, sandbox)
+    participant N as Nalo<br/>(SMS gateway)
     actor P as Patient's phone
     participant API as API
     participant B as Staff board
 
-    loop Every 1 to 2 s
-        Note over W,DB: Step A: decide and queue, in one transaction
-        W->>DB: Lock the clinic row, read the waiting tickets in calling order
-        W->>PR: predict(snapshot) for each waiting ticket
-        PR-->>W: WaitRange
-        opt Predicted wait at or below the top of the travel band plus a buffer
-            W->>DB: Move the ticket to notified, only if it is still waiting
-            W->>DB: Append the notified event, insert the outbox row (queued).<br/>Its key: ticket id, event type and event seq
+    loop Every 2 s
+        Note over W,DB: Step A, for each clinic: decide and queue, in one transaction
+        W->>DB: Lock the clinic row. Are texts on hold?
+        alt Texts on hold (front desk board quiet for 2 min, or taps still to send)
+            Note over W: Queue nothing for this clinic
+        else Not on hold
+            W->>DB: Read the waiting tickets that have a phone and a travel band
+            W->>PR: predict(snapshot) for each one
+            PR-->>W: WaitRange
+            opt Earliest predicted wait at or below the top of the travel band
+                W->>DB: Move the ticket to notified, only if it is still waiting
+                W->>DB: Append the notified event, insert the outbox row (queued).<br/>Its key: ticket id, event type and event seq
+            end
         end
         W->>DB: Commit
         Note over W,DB: Step B: send, never inside a transaction that holds the clinic
-        W->>DB: Are texts on hold? (front desk board quiet for 2 min, or taps still to send)
-        alt Texts on hold
-            Note over W: The rows stay queued. Nothing is sent.
-        else Not on hold
-            W->>DB: Claim the next due row (FOR NO KEY UPDATE SKIP LOCKED),<br/>push its next try ahead, read the phone from the ticket, commit
-            W->>AT: Send the SMS (HTTPS), with no transaction open
-            alt Africa's Talking accepts it
-                AT-->>W: Message id
-                W->>DB: Lock the clinic, then the row: sent, with the message id.<br/>First send sets holdUntil. Append sms_updated. Commit
-                AT->>P: Come now SMS
-            else Error or timeout
-                W->>DB: Attempts plus 1, next try later, still queued.<br/>After a timeout it may already have gone: at least once
+        loop Until no message is due
+            W->>DB: Claim the next due row of a clinic whose texts are not held<br/>(FOR NO KEY UPDATE SKIP LOCKED), push its next try 2 min ahead,<br/>read the phone and status from the ticket, commit
+            alt The ticket moved on (arrived or cancelled)
+                W->>DB: Mark the row failed, with no retry. Nothing is sent
+            else Still notified
+                W->>N: Send the SMS (HTTPS POST, JSON), with no transaction open
+                alt Nalo accepts it (status 1701)
+                    N-->>W: Job id
+                    W->>DB: Lock the clinic, then the row: sent, with the job id.<br/>First send sets holdUntil. Append sms_updated. Commit
+                    N->>P: Come now SMS
+                else Refused, unreachable or timed out
+                    W->>DB: Attempts plus 1, still queued, next try after 30 s, 1, 2 or 4 min.<br/>The fifth failure marks it failed and appends sms_updated
+                end
             end
         end
     end
-    AT->>API: POST /gateway/{secret}/sms-delivery (message id, status), designed, issue 52
-    API->>DB: Lock the clinic, then the row: delivered, or failed (retried later).<br/>Never backwards. Append sms_updated. Commit
-    API-->>AT: 200
+    Note over N,API: Delivery reports are not built. The contract's route takes<br/>Africa's Talking's format, and Nalo's differs. A sent text stays sent
     B->>API: GET /clinics/{clinicId}/events?after=seq (every 15 s)
     API-->>B: The sms_updated event
     Note over B: A failed text shows "Text failed", so staff hold the place
@@ -120,13 +124,16 @@ sequenceDiagram
 
 ### Notes on Figure SD-2
 
-- **The worker, not the API, moves a ticket to `notified`** (steps 4 to 6). The API only records joins and staff moves; the worker is the part that decides when to text, which makes it more of a mediator than a plain observer ([style decision](../../../decisions/2026-11-24-architecture-modular-monolith-with-hexagonal-core.md)).
-- **What stops a second text for one visit** is the guarded move in step 4: it changes the ticket only if it is still `waiting`, so a ticket gets at most one "come now" row. The unique key on the row stops a second row for the same event.
-- **What can still send it twice:** the worker crashes after Africa's Talking accepts the message (step 10) but before its own commit (step 11), or the call times out (step 13) after the provider already sent it. So delivery is **at least once**, and the paper never promises a single send. Duplicates are counted in the fault-injection test (NFR09).
-- **Why the send is outside the transaction** ([every write locks the clinic first](../../../decisions/2026-12-01-every-write-locks-the-clinic-first.md)): while a transaction holds the clinic row, every other write for the clinic waits. A 10-second SMS call there would freeze the board.
-- **The hold** (step 7, FR24) is built: `texts_on_hold` in `backend/app/queue.py`, tested by `test_the_worker_asks_texts_on_hold`. SD-4 shows when it starts and ends.
+- **The worker, not the API, moves a ticket to `notified`** (steps 5 and 6). The API only records joins and staff moves; the worker is the part that decides when to text, which makes it more of a mediator than a plain observer ([style decision](../../../decisions/2026-11-24-architecture-modular-monolith-with-hexagonal-core.md)).
+- **When to text** (step 4's answer): once the low end of the predicted range is at or below the top of the patient's travel band (15, 30, 60 or 90 minutes). There is no extra buffer.
+- **What stops a second text for one visit** is the guarded move in step 5: it changes the ticket only if it is still `waiting`, so a ticket gets at most one "come now" row. The unique key on the row stops a second row for the same event. Tested by `test_the_first_in_line_gets_one_come_now_text`.
+- **Two workers never send the same message:** the claim (step 8) skips a row another worker holds, and pushes the row's next try 2 minutes ahead. Tested by `test_two_workers_never_claim_the_same_text`.
+- **What can still send it twice:** the worker crashes after Nalo accepts the message (step 11) but before its own commit (step 12), or the call in step 10 times out after Nalo already sent it, so step 14 schedules a retry. So delivery is **at least once**, and the paper never promises a single send. The fault-injection test that would count duplicates (NFR09) is not built yet (PR #110).
+- **Why the send is outside the transaction** ([every write locks the clinic first](../../../decisions/2026-12-01-every-write-locks-the-clinic-first.md)): while a transaction holds the clinic row, every other write for the clinic waits. A Nalo call can take up to 30 s (the timeout in `backend/app/sms.py`); inside that transaction, it would freeze the board.
+- **The hold** (FR24) is checked twice: step 1 queues nothing for a held clinic, and the claim in step 8 skips its rows. The rule is `texts_on_hold` in `backend/app/queue.py` (tested by `test_the_worker_asks_texts_on_hold`), and the worker obeys it (`test_no_text_while_the_board_still_has_taps_to_send`). SD-4 shows when a hold starts and ends.
+- **A patient who arrives first gets no text** (step 9, data model open question 10). Tested by `test_a_patient_who_arrives_first_gets_no_text`.
 - **SMS is outbound only** (CON13): the patient can't reply. They check, cancel or come early through USSD, the web page or the desk.
-- **Update texts** (FR31, a Should) would use the same outbox with their own key, when the expected time moves by 15 minutes or more. Not drawn.
+- **Update texts** (FR31, a Should) would use the same outbox with their own key, when the expected time moves by 15 minutes or more. Not drawn, not built.
 
 ## Figure SD-3: two nurses call next at the same moment
 

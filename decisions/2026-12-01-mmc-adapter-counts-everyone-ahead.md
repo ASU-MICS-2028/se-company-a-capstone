@@ -1,13 +1,15 @@
 ---
 title: The backend's M/M/c adapter counts everyone ahead, and uses Erlang B for the first in line
 date: 2026-12-01
-status: proposed
+status: accepted
 deciders: Eric Sunu (#8), building on Henry Kofi Brandoh's rule (#9) and Joseph Etse's review of PR #72
 issue: "#51"
 ai_used: yes
 ---
 
 # The backend's M/M/c adapter counts everyone ahead, and uses Erlang B for the first in line
+
+**Accepted on 10 Dec:** Joseph approved the pull request that added it (#82, merged), and the code on `main` follows it: the `MMc` adapter in `backend/app/predictor.py`.
 
 ## Context
 

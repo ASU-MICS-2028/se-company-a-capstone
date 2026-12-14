@@ -1,13 +1,15 @@
 ---
 title: The USSD menu is English only, with no language screen
 date: 2026-12-06
-status: proposed
+status: accepted
 deciders: Eric Sunu (backend owner, #8)
 issue: "#53"
 ai_used: yes
 ---
 
 # The USSD menu is English only, with no language screen
+
+**Accepted on 10 Dec:** Joseph approved the pull request that added it (#105, merged), and the code on `main` follows it: `backend/app/ussd_api.py`.
 
 ## Context
 
