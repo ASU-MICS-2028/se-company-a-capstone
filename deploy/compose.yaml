@@ -54,6 +54,8 @@ services:
       # Then each patient's address, not Caddy's, is the key of the web rate limits.
       FORWARDED_ALLOW_IPS: 172.30.113.0/24
       TWEN_GATEWAY_SECRET: ${TWEN_GATEWAY_SECRET:?set TWEN_GATEWAY_SECRET in deploy/.env}
+      # The class's shared USSD code (#120). Empty means the API refuses every call on that route.
+      USSD_GATEWAY_SECRET: ${USSD_GATEWAY_SECRET:-}
       TWEN_USSD_CLINIC_ID: ${TWEN_USSD_CLINIC_ID:-demo-opd}
       PREDICTOR: ${PREDICTOR:-naive}
     depends_on:

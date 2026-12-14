@@ -40,6 +40,7 @@ One difference from that decision: it planned a certificate for the VM's bare IP
 | Token link in `client.ts`, its tests and the decision | Claude Code | Wrote the function, three tests and the decision record |
 | Caddy error-log filter | Claude Code | Found in a local test that Caddy's error log printed the gateway secret when the API was down, and added the filter |
 | Runbook | Claude Code | Wrote it; tested the backup and restore commands locally. The Azure steps have not been followed yet |
+| Shared USSD code's secret (14 Dec) | Claude Code | Passed `USSD_GATEWAY_SECRET` to the API, added it to the env example and the runbook, and checked it with `docker compose config` |
 | Learnings | Claude Code | Wrote both from what the local tests showed |
 
 ## How to check it

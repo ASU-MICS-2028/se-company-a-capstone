@@ -96,6 +96,8 @@ ussd() { curl -s "https://<your domain>/api/gateway/$SECRET/ussd" --data-urlenco
 ussd t1 ""; ussd t1 "1"; ussd t1 "1*3"   # the last one gives a ticket
 ```
 
+**A real phone, through the class's shared code `*920*260#`** (needs [PR #123](https://github.com/ASU-MICS-2028/se-company-a-capstone/pull/123) on the server): register at https://ussd.mesorablocks.online with the format **gateway** and the endpoint `https://<your domain>/api/ussd/shared`. The site shows the secret once. Put it straight into `USSD_GATEWAY_SECRET` in `deploy/.env`, then run `docker compose up -d` so the API picks it up.
+
 ## 7. Back up every night
 
 ```bash
