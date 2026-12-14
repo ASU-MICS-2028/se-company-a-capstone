@@ -21,7 +21,7 @@ status (#54) come next, so `smsStatus`, `holdUntil` and `Clinic.status` are null
 | `app/main.py` | The app: `/health`, and the error handlers that answer in `application/problem+json`. |
 | `app/staff_api.py` | The staff routes: the token check, `Idempotency-Key`, and turning answers into responses. Each route matches an operation in the contract. |
 | `app/web_api.py` | The patient web page's routes: join with no login, and the ticket's status link. Rate-limited. |
-| `app/ussd_api.py` | The USSD menu: one route that Africa's Talking calls at each step, and every screen's text. |
+| `app/ussd_api.py` | The USSD menu and every screen's text, behind two routes: Africa's Talking's form (`/gateway/{secret}/ussd`) and the class's shared code in its signed JSON (`/ussd/shared`, #120). |
 | `app/gateway.py` | What the two gateway callbacks share: the path secret check, and the access-log filter that hides it. |
 | `app/predictor.py` | The predictor port and its adapters (naive, M/M/c, and a stub for the learned model), with the fallback to naive. |
 | `app/worker.py` | The "come now" SMS worker, a separate process: queues a text when a patient's turn is within their travel time, then sends it. |
@@ -32,7 +32,7 @@ status (#54) come next, so `smsStatus`, `holdUntil` and `Clinic.status` are null
 | `app/db.py` | The one database engine, built from `DATABASE_URL`. The API and Alembic both use it. |
 | `migrations/` | Alembic. `0001` is an empty baseline; `0002` adds the queue tables, copied from `docs/architecture/data-model.md`; `0003` the offline board's (cloud counter capped at 900, `board_presence`, two event types); `0004` the SMS outbox. |
 | `alembic.ini` | Alembic settings. It has no database URL: that comes from `DATABASE_URL`. |
-| `tests/` | pytest: `/health`, the contract-drift check, the migrations, the queue (`test_queue.py`, one test per cell of the state table) the web routes (`test_web.py`) the predicted waits (`test_predictor.py`), the offline board's rules (`test_offline.py`, one test per rule and a whole outage replayed twice) the USSD menu (`test_ussd.py`, including every screen at its longest), and the SMS worker and sender (`test_worker.py`, `test_sms.py`, with Nalo faked). |
+| `tests/` | pytest: `/health`, the contract-drift check, the migrations, the queue (`test_queue.py`, one test per cell of the state table) the web routes (`test_web.py`) the predicted waits (`test_predictor.py`), the offline board's rules (`test_offline.py`, one test per rule and a whole outage replayed twice) the USSD menu (`test_ussd.py`, including every screen at its longest), the shared USSD code's signature and simulator rule (`test_shared_ussd.py`), and the SMS worker and sender (`test_worker.py`, `test_sms.py`, with Nalo faked). |
 | `compose.yaml` | A local PostgreSQL 16 with the same user, password and database as CI. |
 | `requirements.txt` | Pinned dependencies. CI installs this file plus ruff and pytest, nothing else. |
 | `pytest.ini`, `ruff.toml` | Make plain `pytest -q` (in `backend/`) and `ruff check backend` (from the repo root) work as in CI. |
@@ -166,6 +166,25 @@ ussd s2 "2*1"   # cancel it
 6. Check: every screen fits the simulator's display; the board shows the ticket's masked phone as `+233 24*****11`
    (so the `+` arrived); the uvicorn log shows `/gateway/{secret}/ussd`. ngrok's own inspector (`localhost:4040`)
    does show the full URL and the phone number: it runs only on your laptop, so don't share screenshots of it.
+
+### On the class's shared code, *920*260# (#120)
+
+Another group runs a live Nalo short code and a gateway that forwards each team's sessions
+(https://ussd.mesorablocks.online). It calls `POST /ussd/shared` with JSON signed by HMAC-SHA256
+([decision](../decisions/2026-12-11-answer-the-shared-ussd-code-in-its-own-signed-format.md)).
+
+| Variable | Default | What it does |
+|---|---|---|
+| `USSD_GATEWAY_SECRET` | none | The secret the gateway shows **once** at registration. **Unset or empty, every call is refused (401).** Put it straight into the server's environment, never the repo or an issue. |
+
+1. Deploy, so the API has public HTTPS (#113), or run `cloudflared tunnel --url http://localhost:8000` for a first test.
+2. Register at https://ussd.mesorablocks.online/#register: format **gateway**, endpoint `https://<domain>/api/ussd/shared`
+   (or `https://<tunnel>/ussd/shared` straight to uvicorn). Save the app ID and the secret.
+3. Set `USSD_GATEWAY_SECRET` and restart the API.
+4. In the site's simulator, enter the app ID and dial. The menus show, but joining and cancelling end at "This is the
+   simulator, so nothing was saved": the simulator lets anyone type any number, and the worker would text it.
+5. Dial the direct code (`*920*260*N#`) on a team phone: that session is real, makes a ticket, and gets the text.
+6. Open an issue at https://github.com/ASU-MICS-2028/shared-ussd-api/issues to go on the main menu.
 
 ## "Come now" texts
 

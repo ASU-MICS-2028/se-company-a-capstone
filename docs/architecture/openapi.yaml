@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Twɛn Queue API
-  version: 0.2.3
+  version: 0.2.4
   summary: Virtual OPD queue for one clinic. USSD, web and desk tickets, a staff board, and "come now" SMS.
   description: |
     **Status:** v0.2 (#44). It is frozen once Kobina (#10), Henry (#9) and Joseph (#12) approve its pull request.
@@ -13,6 +13,8 @@ info:
     longer calls Twi a Should, and the `TicketStatus` table names the midnight close and the call on a chosen ticket.
     v0.2.3 (#112) changes one description only, no fields: `smsDeliveryReport` says it is not built, because the "come
     now" texts go out through Nalo (#110), whose delivery reports differ from the Africa's Talking format it describes.
+    v0.2.4 (#120) adds one route, `POST /ussd/shared`: the same USSD menu for the class's shared code (*920*260#),
+    in that gateway's signed JSON format (decisions/2026-12-11-answer-the-shared-ussd-code-in-its-own-signed-format.md).
     After that, any change needs a `decisions/` file and a version bump. It follows the proposed scope cut
     (decisions/2026-11-23-cut-scope-to-fit-milestone-2.md, with web booking kept by #58): one clinic, USSD, web
     and desk tickets, an online staff board, an SMS outbox, and predicted waits from the baselines.
@@ -640,6 +642,58 @@ paths:
                 check: { value: "CON Ticket B-047. 26th in line. Expected 10:30-11:00. Leave home by 09:30. We will SMS you when to leave.\n1. Cancel my ticket" }
                 failed: { value: "END Sorry, Twen has a problem right now. Please try again in a few minutes." }
         "403": { description: Wrong gateway secret }
+
+  /ussd/shared:
+    post:
+      tags: [gateway]
+      operationId: sharedUssdCallback
+      summary: USSD session callback (the class's shared code, *920*260#)
+      description: |
+        The shared gateway (https://ussd.mesorablocks.online) posts one JSON body for each screen, once the caller has
+        picked Twen from its menu. The menu, the screens, the once-per-session writes and the 200-with-an-apology rule
+        are those of `ussdCallback`: `path` joined by `*` is that route's `text`, and `{"message", "end"}` replaces
+        `CON` (end false) and `END` (end true). `message` has no prefix and is at most 156 characters.
+
+        **Signature.** `X-USSD-Signature` is the hex HMAC-SHA256 of `X-USSD-Timestamp` (Unix seconds), a `.`, and the
+        raw body, keyed with the app secret the gateway issued (`USSD_GATEWAY_SECRET`, never in the repository).
+        A wrong signature, a timestamp more than 300 seconds off, or no secret configured gets 401.
+
+        **Simulator.** `simulated: true` comes from the gateway's web simulator, where any phone number can be typed.
+        Those sessions see the menus, but joining and cancelling end at "This is the simulator, so nothing was saved",
+        and "check my ticket" finds no ticket, so no text can go to a typed number.
+      security: []
+      parameters:
+        - { name: X-USSD-Timestamp, in: header, required: true, schema: { type: string } }
+        - { name: X-USSD-Signature, in: header, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [session_id, phone, path]
+              properties:
+                session_id: { type: string, examples: ["nalo:8f2c"] }
+                phone: { type: string, description: "International format without the +", examples: ["233244000111"] }
+                network: { type: string, examples: ["MTN"] }
+                input: { type: string, description: "The last item of path, or empty" }
+                path: { type: array, items: { type: string }, examples: [["1", "3"]] }
+                simulated: { type: boolean, default: false }
+      responses:
+        "200":
+          description: Next screen
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message, end]
+                properties:
+                  message: { type: string, maxLength: 156 }
+                  end: { type: boolean }
+              examples:
+                menu: { value: { message: "Twen: Demo District Hospital OPD\n1. Join the queue\n2. Check my ticket", end: false } }
+                simulated: { value: { message: "This is the simulator, so nothing was saved. Dial from a real phone to join or cancel.", end: true } }
+        "401": { description: "Missing or wrong signature, or an old timestamp" }
 
   /gateway/{secret}/sms-delivery:
     parameters: [ { $ref: "#/components/parameters/gatewaySecret" } ]
