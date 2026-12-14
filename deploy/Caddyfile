@@ -1,0 +1,34 @@
+# Caddy on the demo host (#113): HTTPS, the built staff board and patient page, and /api passed to the backend.
+# TWEN_DOMAIN comes from deploy/.env. For a real name Caddy gets and renews a Let's Encrypt certificate by itself;
+# for "localhost" it uses its own local certificate, which is how we test on a laptop.
+# There is no `log` directive in the site, so Caddy keeps no access log: the USSD callback's path carries the gateway
+# secret. Caddy still logs a request that fails (the API is down, say) with its path, so the filter below hides it.
+
+{
+	log {
+		format filter {
+			request>uri regexp ^/api/gateway/[^/?]+ /api/gateway/HIDDEN
+		}
+	}
+}
+
+{$TWEN_DOMAIN} {
+	encode gzip
+
+	# The same as the Vite dev proxy (frontend/vite.config.ts): /api/... goes to the backend with /api taken off.
+	# Caddy sends the caller's real address in X-Forwarded-For and drops any value the caller sent itself.
+	handle_path /api/* {
+		reverse_proxy api:8000
+	}
+
+	handle {
+		root * /srv
+		# Files under /assets/ carry a hash in their name and never change. Everything else (index.html, sw.js)
+		# is checked again on each load, so a new build reaches the board and the newest service worker is used.
+		@changing not path /assets/*
+		header @changing Cache-Control "no-cache"
+		# /staff, /join and /ticket/... are pages of one app: any path that is not a file gets index.html.
+		try_files {path} /index.html
+		file_server
+	}
+}

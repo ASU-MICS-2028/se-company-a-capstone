@@ -1,0 +1,15 @@
+# Both demo images build from the repo root (deploy/compose.yaml). Docker gets only the files listed with "!":
+# everything else stays out, so no .env, .venv, node_modules, cache or token file can reach an image.
+*
+!backend/requirements.txt
+!backend/alembic.ini
+!backend/app/
+!backend/migrations/
+!frontend/
+!deploy/Caddyfile
+**/__pycache__
+**/.env*
+**/*.local
+frontend/node_modules
+frontend/dist
+frontend/e2e
