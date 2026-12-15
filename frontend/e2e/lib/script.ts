@@ -11,8 +11,8 @@ export interface ScriptOptions {
 }
 
 export interface Step {
-  action: 'arrived' | 'call' | 'seen' | 'recall' | 'no_show'
-  /** The ticket to tap. Null for "call next": the board picks, from its own copy of the queue. */
+  action: 'arrived' | 'call' | 'seen' | 'recall' | 'no_show' | 'walk_in'
+  /** The ticket to tap. Null for "call next" (the board picks) and for a walk-in (the board numbers it). */
   code: string | null
 }
 
@@ -22,7 +22,7 @@ export interface Step {
  * queue as it would be with nothing else happening: the board calls the first one checked in (by code),
  * and a recall goes to the back of those who are here. Fewer than `n` steps if the queue runs dry.
  */
-export function planTaps(n: number, random: () => number, waiting: readonly string[]): Step[] {
+export function planTaps(n: number, random: () => number, waiting: readonly string[], { walkInShare = 0 } = {}): Step[] {
   const canCheckIn = [...waiting]
   const here: string[] = [] // checked in, in the order the board calls them
   const atDesk: string[] = []
@@ -35,7 +35,9 @@ export function planTaps(n: number, random: () => number, waiting: readonly stri
   }
   for (let i = 0; i < n; i++) {
     const r = random()
-    if (atDesk.length > 0 && r < 0.55) {
+    // Walk-ins: off unless asked for, and then the same random draw decides, so plans without them don't change.
+    if (r < walkInShare) steps.push({ action: 'walk_in', code: null })
+    else if (atDesk.length > 0 && r < 0.55) {
       const code = take(atDesk)
       const r2 = random()
       if (r2 < 0.85) steps.push({ action: 'seen', code })
@@ -54,7 +56,7 @@ export function planTaps(n: number, random: () => number, waiting: readonly stri
   return steps
 }
 
-const BUTTON = { arrived: 'Check in', seen: 'Mark done', recall: 'Recall', no_show: 'Mark missed' } as const
+const BUTTON = { arrived: 'Check in', seen: 'Mark done', recall: 'Recall', no_show: 'Mark missed', walk_in: '' } as const
 
 /**
  * Do the planned steps. A step whose ticket has no matching button on screen (the cloud cancelled it, or
@@ -66,6 +68,8 @@ export async function tapPlan(board: Board, steps: readonly Step[], { gapMs = 1_
   for (const step of steps) {
     if (step.action === 'call') {
       await board.callNext()
+    } else if (step.action === 'walk_in') {
+      await board.walkIn()
     } else if (!(await board.codesWith(BUTTON[step.action])).includes(step.code!)) {
       skipped++
       continue

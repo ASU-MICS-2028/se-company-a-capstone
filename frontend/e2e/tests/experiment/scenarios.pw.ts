@@ -170,6 +170,34 @@ const SCENARIOS: Scenario[] = [
       r.check('the online board lists nothing', 0, (await listed(room.page)).length)
     },
   },
+  {
+    id: 'X2',
+    title: 'A2 test: a consulting room calls the next patient while the front desk is offline and does the same',
+    body: async (r) => {
+      // Not in the plan's list: added after round 2 so ablation A2 ("call next" replayed instead of "call this
+      // ticket") has a case where the cloud's next patient differs from the board's (#13, round 3).
+      // Checks are the full design's expectation; an A2 build is expected to fail them.
+      const ps = pick(r, 3).sort((a, b) => a - b).map(code)
+      const deskCtx = await r.context()
+      const desk = await r.board(deskCtx)
+      const room = await r.board(await r.context(), false)
+      for (const p of ps) await desk.checkIn(p)
+      await room.goto()
+      await deskCtx.setOffline(true)
+      const roomCalled = await room.callNext()
+      const deskCalled = await desk.callNext() // the desk's copy doesn't know the room called first
+      await deskCtx.setOffline(false)
+      await desk.waitForEmptyOutbox()
+      await desk.goto()
+      const items = await listed(desk.page)
+      r.check('both boards called the same patient on screen', true, roomCalled === deskCalled && roomCalled === ps[0])
+      // "Call this ticket" on a patient already called is a repeat the API accepts with no change, so nothing is
+      // listed and nothing else moves. "Call next" (A2) calls whoever is next in the cloud instead.
+      r.check('the called patient is still the one at the desk', 'called', await statusOf(ps[0]))
+      r.check('no other patient was called by the desk’s replay', 'arrived,arrived', [await statusOf(ps[1]), await statusOf(ps[2])].join(','))
+      r.check('nothing listed', 0, items.length)
+    },
+  },
   ...(
     [
       ['S3a', 30_000, 'board clock 30 s fast', ['arrived', 'arrived'], 0],

@@ -202,6 +202,18 @@ def expected_states(taps: list[dict], start: dict[str, str]) -> tuple[dict[str, 
     return state, refused
 
 
+def dry_worker_counts(run_dir: Path, m: dict) -> dict:
+    """From dry-worker.csv, if the run had one: ticks in the outage, ticks held, and the most "come now" texts
+    that were due and not held at once during the outage (what a real worker would have sent then)."""
+    f = run_dir / "dry-worker.csv"
+    if not f.exists():
+        return {}
+    rows = [r for r in csv.DictReader(f.open()) if m["outageStart"][:19] <= r["at"][:19] <= m["outageEnd"][:19]]  # UTC ISO
+    return {"dw_ticks_outage": len(rows), "dw_ticks_held_outage": sum(r["held"] == "1" for r in rows),
+            "dw_ticks_due_unheld_outage": sum(r["held"] == "0" and r["due_now"] != "0" for r in rows),
+            "dw_max_due_unheld_outage": max((int(r["due_now"]) for r in rows if r["held"] == "0"), default=0)}
+
+
 def summary(folder: str) -> None:
     """One row per run: the raw counts the analysis needs (H1-H5). No interpretation here."""
     rows = []
@@ -236,7 +248,8 @@ def summary(folder: str) -> None:
             got_by[k] = got_by.get(k, 0) + 1
         extra = sum(max(0, n - intended_by.get(k, 0)) for k, n in got_by.items())
         conflict_tickets = {r["ticket_id"] for r in s.get("3", [])}
-        touched = {t["ticket_id"] for t in taps}
+        # Walk-in tickets have no state before the board made them, so the replay can't predict them: left out.
+        touched = {t["ticket_id"] for t in taps} - {t["ticket_id"] for t in taps if t["action"] == "create"}
         start = {tid: "waiting" for tid in touched}
         expect, should_refuse = expected_states(taps, start)
         silent_intent = sorted(tid for tid in touched
@@ -270,12 +283,17 @@ def summary(folder: str) -> None:
                      "holds": len(holds),
                      "hold_s_total": round(sum(float(h["seconds"] or 0) for h in holds), 1),
                      "hold_open_at_end": sum(1 for h in holds if not h["resumed_at"]),
+                     # Walk-ins: a repeated "create" makes a new ticket, which no per-ticket count can see (A1).
+                     "walk_ins": sum(1 for t in taps if t["action"] == "create"),
+                     "desk_tickets": sum(1 for t in tickets.values() if t["channel"] == "desk"),
+                     **dry_worker_counts(run_dir, m),
                      "note": ""})
     fields = ["run", "cell", "fault", "size", "ablation", "seed", "intended", "skipped", "board_mismatches", "lost", "duplicated",
               "duplicated_by_intent", "conflicts_expected_409", "conflicts_shown", "refusals_by_state_table",
               "patient_cancels", "silent_diff_intent", "silent_diff_vs_ref", "ref_taps_differ",
               "ts_max_abs_s", "catch_up_s", "holds",
-              "hold_s_total", "hold_open_at_end", "note"]
+              "hold_s_total", "hold_open_at_end", "walk_ins", "desk_tickets", "dw_ticks_outage",
+              "dw_ticks_held_outage", "dw_ticks_due_unheld_outage", "dw_max_due_unheld_outage", "note"]
     w = csv.DictWriter(sys.stdout, fields, extrasaction="ignore")
     w.writeheader()
     w.writerows(rows)
