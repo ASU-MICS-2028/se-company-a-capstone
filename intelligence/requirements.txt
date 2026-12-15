@@ -1,1 +1,5 @@
 numpy==2.3.4
+# The learned model. Pin the same version wherever wait_gbm.joblib is loaded (predictor-interface.md).
+scikit-learn==1.10.0
+# figures.py only
+matplotlib==3.11.2
