@@ -207,9 +207,11 @@ const SCENARIOS: Scenario[] = [
   ).map(
     ([id, skewMs, title, want, refusals]): Scenario => ({
       id,
-      title: `${title}: a check-in of a ticket issued 25 min ago and one issued just now`,
+      title: `${title}: a check-in of a ticket issued 15 min ago or more and one issued just now`,
       body: async (r) => {
-        const [old] = pick(r, 1)
+        // B-011..B-060 were issued 15 to 23 min before the run; pick() can reach tickets under 5 min old,
+        // which a board 5 min slow stamps before issue (S3c run 9 of the first batch).
+        const old = 10 + Math.floor(r.random() * 50)
         const fresh = /Ticket (B-\d{3})/.exec(helper(`join ${Math.floor(r.random() * 1000)}`))?.[1] ?? 'none'
         const ctx = await r.context()
         await ctx.clock.install({ time: Date.now() + skewMs }) // the laptop's clock, set wrong
