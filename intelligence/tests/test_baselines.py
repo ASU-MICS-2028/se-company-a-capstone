@@ -6,7 +6,7 @@ import pytest
 
 from baselines import MMcPredictor, NaivePredictor, erlang_c, erlang_quantile
 from evaluate import score
-from generator import ClinicConfig, ClinicDay, Visit, simulate_day
+from generator import SIMPLE, ClinicConfig, ClinicDay, Visit, simulate_day
 from port import FEATURE_ORDER, QueueSnapshot, WaitRange
 from snapshots import DEFAULT_MEAN_SERVICE_MINUTES, Example, build_examples
 
@@ -103,7 +103,7 @@ def test_every_range_is_valid_on_random_snapshots():
 # --- snapshots ---
 
 def test_examples_describe_the_moment_each_patient_joins():
-    day = simulate_day(1, seed=11)
+    day = simulate_day(1, SIMPLE, seed=11)
     examples = build_examples(day)
     assert len(examples) == len(day.visits)
     first = examples[0].snapshot
@@ -133,6 +133,30 @@ def test_position_counts_only_people_still_waiting():
     assert [e.snapshot.position for e in examples] == [1, 1, 2, 2]
     assert [e.actual_wait for e in examples] == [0.0, 9.0, 18.0, 15.0]
     assert [e.snapshot.recent_service_rate for e in examples] == [0, 0, 0, 1]  # P0 finished at 10
+
+
+def test_open_tickets_of_absent_patients_count_in_position_but_not_arrived_ahead():
+    # P0 took a phone ticket at 0 and reaches the clinic at 30. P1 walks in at 5; nobody else is here,
+    # so P1 is seen first. A no-show took a ticket at 2. One doctor, starts at 5.
+    day = ClinicDay(weekday=1, doctors_on_duty=1, no_shows=[2.0], visits=[
+        Visit(0, 30.0, 30.0, 40.0, 0, joined=0.0, remote=True),
+        Visit(1, 5.0, 5.0, 15.0, 0),
+    ])
+    p0, p1 = (e.snapshot for e in build_examples(day))
+    assert (p0.position, p0.arrived_ahead) == (1, 0)
+    assert (p1.position, p1.arrived_ahead) == (3, 0)  # P0 and the no-show are ahead, neither is here
+    assert [e.actual_wait for e in build_examples(day)] == [30.0, 0.0]
+
+
+def test_a_priority_patient_is_only_behind_other_priority_patients():
+    day = ClinicDay(weekday=1, doctors_on_duty=1, visits=[
+        Visit(0, 0.0, 0.0, 10.0, 0),
+        Visit(1, 1.0, 30.0, 40.0, 0),
+        Visit(2, 2.0, 10.0, 20.0, 0, priority=True),
+        Visit(3, 3.0, 20.0, 30.0, 0, priority=True),
+    ])
+    # P2 jumps P1 (position 1, not 2); P3 is behind P2 only.
+    assert [e.snapshot.position for e in build_examples(day)] == [1, 1, 1, 2]
 
 
 def test_empty_day_gives_no_examples():

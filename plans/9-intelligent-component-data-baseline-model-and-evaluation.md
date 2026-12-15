@@ -18,10 +18,10 @@ The intelligent or data-driven part the brief requires. Rubric: Intelligent/Data
 
 ## Done when
 
-- [ ] Data source chosen and documented (licence, privacy)
-- [ ] Baseline model or algorithm with an evaluation metric
-- [ ] Served behind the interface defined in #7, runnable without the rest of the system
-- [ ] A model card: what it does, how well, its limits
+- [x] Data source chosen and documented (licence, privacy)
+- [x] Baseline model or algorithm with an evaluation metric
+- [x] Served behind the interface defined in #7, runnable without the rest of the system
+- [x] A model card: what it does, how well, its limits
 
 ## Inputs and outputs
 
@@ -45,3 +45,4 @@ The intelligent or data-driven part the brief requires. Rubric: Intelligent/Data
 - 2026-11-28: Step 1 started: synthetic clinic-day generator in `intelligence/` (not yet validated against ref [1]).
 - 2026-11-28: Step 2: naive and M/M/c baselines scored (naive MAE 8.4 min, M/M/c 33.6 min). The simulation is too simple for a model to beat naive yet.
 - 2026-12-05: Fixed the two M/M/c bugs from Joseph's review of #72 (k + 1 consultations; use the line whenever anyone is ahead). M/M/c MAE 33.6 → 8.3 min.
+- 2026-12-15: Realistic generator (phone joiners, no-shows, breaks, priority moves), calibrated to Korle-Bu's 56.4%. GBM quantile, linear quantile and conformal ranges compared with both baselines on simulated days and on real call-centre data (Anonymous Bank). Served model in `intelligence/learned.py` (not wired into the backend). Model card in `docs/intelligence/model-card.md`.

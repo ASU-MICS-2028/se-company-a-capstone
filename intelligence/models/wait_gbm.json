@@ -1,0 +1,29 @@
+{
+  "feature_order": [
+    "position",
+    "arrived_ahead",
+    "staff_on_duty",
+    "mean_service_minutes",
+    "recent_service_rate",
+    "arrival_rate_per_hour",
+    "hour_of_day",
+    "weekday",
+    "naive_minutes",
+    "naive_arrived_minutes",
+    "mmc_median_minutes"
+  ],
+  "inputs": "the port's FEATURE_ORDER (8), then 3 derived by models.with_derived",
+  "low_quantile": 0.1,
+  "high_quantile": 0.9,
+  "conformal_minutes": 3.12,
+  "scikit_learn": "1.10.0",
+  "trained": "2026-12-15",
+  "training_data": "simulated, generator defaults, seeds 0-149; calibration 150-199",
+  "test": {
+    "days": 50,
+    "mae": 11.762,
+    "within_15": 0.777,
+    "cover_80": 0.797,
+    "width_80": 33.822
+  }
+}
