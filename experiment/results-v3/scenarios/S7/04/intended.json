@@ -1,0 +1,20 @@
+[
+  {
+    "seq": 1,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T01:23:03.983Z"
+  },
+  {
+    "seq": 2,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T01:23:04.080Z"
+  },
+  {
+    "seq": 3,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T01:23:04.181Z"
+  }
+]

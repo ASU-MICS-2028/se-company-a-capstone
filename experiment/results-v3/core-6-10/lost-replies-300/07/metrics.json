@@ -1,0 +1,16 @@
+{
+  "run": "lost-replies-300/07",
+  "cell": "lost-replies-300",
+  "fault": "lost-replies",
+  "seed": 2904124392,
+  "outageStart": "2026-12-15T09:26:35.999Z",
+  "outageEnd": "2026-12-15T09:28:22.861Z",
+  "actionsInOutage": 290,
+  "planned": 305,
+  "skipped": 10,
+  "intended": 295,
+  "logged": 295,
+  "mismatches": 0,
+  "catchUpMs": 22935,
+  "conflictsShown": 9
+}

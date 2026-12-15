@@ -1,0 +1,25 @@
+{
+  "run": "S3a/07",
+  "scenario": "S3a",
+  "title": "board clock 30 s fast: a check-in of a ticket issued 15 min ago or more and one issued just now",
+  "checks": [
+    {
+      "check": "old ticket: final state",
+      "expected": "arrived",
+      "observed": "arrived",
+      "pass": true
+    },
+    {
+      "check": "just-issued ticket: final state",
+      "expected": "arrived",
+      "observed": "arrived",
+      "pass": true
+    },
+    {
+      "check": "refusals listed",
+      "expected": "0",
+      "observed": "0",
+      "pass": true
+    }
+  ]
+}

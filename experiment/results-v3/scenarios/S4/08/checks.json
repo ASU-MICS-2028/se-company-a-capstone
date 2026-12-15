@@ -1,0 +1,31 @@
+{
+  "run": "S4/08",
+  "scenario": "S4",
+  "title": "outage across midnight (board clock moved past 00:00 Accra time)",
+  "checks": [
+    {
+      "check": "yesterday’s actions listed as \"from yesterday\"",
+      "expected": "3",
+      "observed": "3",
+      "pass": true
+    },
+    {
+      "check": "each listed once",
+      "expected": "3",
+      "observed": "3",
+      "pass": true
+    },
+    {
+      "check": "not sent: the tickets are still waiting",
+      "expected": "waiting,waiting,waiting",
+      "observed": "waiting,waiting,waiting",
+      "pass": true
+    },
+    {
+      "check": "no staff action reached the API",
+      "expected": "0",
+      "observed": "0",
+      "pass": true
+    }
+  ]
+}

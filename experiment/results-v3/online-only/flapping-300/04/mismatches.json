@@ -1,0 +1,402 @@
+[
+  {
+    "seq": 142,
+    "problem": "tap 142: meant arrived, board saved call"
+  },
+  {
+    "seq": 142,
+    "problem": "tap 142: meant arrived on B-075, board saved it on B-021"
+  },
+  {
+    "seq": 142,
+    "problem": "tap 142: board's occurredAt is -3238 ms from the harness's time"
+  },
+  {
+    "seq": 143,
+    "problem": "tap 143: meant arrived on B-117, board saved it on B-075"
+  },
+  {
+    "seq": 144,
+    "problem": "tap 144: meant arrived on B-137, board saved it on B-117"
+  },
+  {
+    "seq": 145,
+    "problem": "tap 145: meant arrived on B-019, board saved it on B-137"
+  },
+  {
+    "seq": 146,
+    "problem": "tap 146: meant arrived on B-002, board saved it on B-019"
+  },
+  {
+    "seq": 147,
+    "problem": "tap 147: meant arrived on B-040, board saved it on B-002"
+  },
+  {
+    "seq": 148,
+    "problem": "tap 148: meant arrived on B-089, board saved it on B-040"
+  },
+  {
+    "seq": 149,
+    "problem": "tap 149: meant call, board saved arrived"
+  },
+  {
+    "seq": 149,
+    "problem": "tap 149: meant call on B-002, board saved it on B-089"
+  },
+  {
+    "seq": 150,
+    "problem": "tap 150: meant seen, board saved call"
+  },
+  {
+    "seq": 151,
+    "problem": "tap 151: meant arrived, board saved seen"
+  },
+  {
+    "seq": 151,
+    "problem": "tap 151: meant arrived on B-030, board saved it on B-002"
+  },
+  {
+    "seq": 152,
+    "problem": "tap 152: meant arrived on B-067, board saved it on B-030"
+  },
+  {
+    "seq": 153,
+    "problem": "tap 153: meant arrived on B-078, board saved it on B-067"
+  },
+  {
+    "seq": 154,
+    "problem": "tap 154: meant arrived on B-033, board saved it on B-078"
+  },
+  {
+    "seq": 155,
+    "problem": "tap 155: meant call, board saved arrived"
+  },
+  {
+    "seq": 155,
+    "problem": "tap 155: meant call on B-019, board saved it on B-033"
+  },
+  {
+    "seq": 156,
+    "problem": "tap 156: meant arrived, board saved call"
+  },
+  {
+    "seq": 156,
+    "problem": "tap 156: meant arrived on B-055, board saved it on B-019"
+  },
+  {
+    "seq": 157,
+    "problem": "tap 157: meant arrived on B-083, board saved it on B-055"
+  },
+  {
+    "seq": 158,
+    "problem": "tap 158: meant arrived on B-024, board saved it on B-083"
+  },
+  {
+    "seq": 159,
+    "problem": "tap 159: meant arrived on B-101, board saved it on B-024"
+  },
+  {
+    "seq": 160,
+    "problem": "tap 160: meant arrived on B-150, board saved it on B-101"
+  },
+  {
+    "seq": 161,
+    "problem": "tap 161: meant arrived on B-068, board saved it on B-150"
+  },
+  {
+    "seq": 162,
+    "problem": "tap 162: meant arrived on B-072, board saved it on B-068"
+  },
+  {
+    "seq": 163,
+    "problem": "tap 163: meant call, board saved arrived"
+  },
+  {
+    "seq": 163,
+    "problem": "tap 163: meant call on B-021, board saved it on B-072"
+  },
+  {
+    "seq": 164,
+    "problem": "tap 164: meant arrived, board saved call"
+  },
+  {
+    "seq": 164,
+    "problem": "tap 164: meant arrived on B-124, board saved it on B-021"
+  },
+  {
+    "seq": 165,
+    "problem": "tap 165: meant arrived on B-112, board saved it on B-124"
+  },
+  {
+    "seq": 166,
+    "problem": "tap 166: meant call, board saved arrived"
+  },
+  {
+    "seq": 166,
+    "problem": "tap 166: meant call on B-024, board saved it on B-112"
+  },
+  {
+    "seq": 167,
+    "problem": "tap 167: meant arrived, board saved call"
+  },
+  {
+    "seq": 167,
+    "problem": "tap 167: meant arrived on B-142, board saved it on B-024"
+  },
+  {
+    "seq": 168,
+    "problem": "tap 168: meant arrived on B-134, board saved it on B-142"
+  },
+  {
+    "seq": 169,
+    "problem": "tap 169: meant arrived on B-003, board saved it on B-134"
+  },
+  {
+    "seq": 170,
+    "problem": "tap 170: meant arrived on B-062, board saved it on B-003"
+  },
+  {
+    "seq": 171,
+    "problem": "tap 171: meant call, board saved arrived"
+  },
+  {
+    "seq": 171,
+    "problem": "tap 171: meant call on B-003, board saved it on B-062"
+  },
+  {
+    "seq": 172,
+    "problem": "tap 172: meant no_show, board saved call"
+  },
+  {
+    "seq": 173,
+    "problem": "tap 173: meant arrived, board saved no_show"
+  },
+  {
+    "seq": 173,
+    "problem": "tap 173: meant arrived on B-095, board saved it on B-003"
+  },
+  {
+    "seq": 174,
+    "problem": "tap 174: meant arrived on B-085, board saved it on B-095"
+  },
+  {
+    "seq": 175,
+    "problem": "tap 175: meant arrived on B-084, board saved it on B-085"
+  },
+  {
+    "seq": 176,
+    "problem": "tap 176: meant arrived on B-098, board saved it on B-084"
+  },
+  {
+    "seq": 177,
+    "problem": "tap 177: meant arrived on B-146, board saved it on B-098"
+  },
+  {
+    "seq": 178,
+    "problem": "tap 178: meant arrived on B-025, board saved it on B-146"
+  },
+  {
+    "seq": 179,
+    "problem": "tap 179: meant arrived on B-071, board saved it on B-025"
+  },
+  {
+    "seq": 180,
+    "problem": "tap 180: meant arrived on B-016, board saved it on B-071"
+  },
+  {
+    "seq": 181,
+    "problem": "tap 181: meant call, board saved arrived"
+  },
+  {
+    "seq": 182,
+    "problem": "tap 182: meant arrived, board saved call"
+  },
+  {
+    "seq": 182,
+    "problem": "tap 182: meant arrived on B-136, board saved it on B-016"
+  },
+  {
+    "seq": 183,
+    "problem": "tap 183: meant call, board saved arrived"
+  },
+  {
+    "seq": 183,
+    "problem": "tap 183: meant call on B-025, board saved it on B-136"
+  },
+  {
+    "seq": 184,
+    "problem": "tap 184: meant call on B-028, board saved it on B-025"
+  },
+  {
+    "seq": 185,
+    "problem": "tap 185: meant seen, board saved call"
+  },
+  {
+    "seq": 185,
+    "problem": "tap 185: meant seen on B-016, board saved it on B-028"
+  },
+  {
+    "seq": 186,
+    "problem": "tap 186: meant seen on B-028, board saved it on B-016"
+  },
+  {
+    "seq": 187,
+    "problem": "tap 187: meant call, board saved seen"
+  },
+  {
+    "seq": 187,
+    "problem": "tap 187: meant call on B-029, board saved it on B-028"
+  },
+  {
+    "seq": 188,
+    "problem": "tap 188: meant seen, board saved call"
+  },
+  {
+    "seq": 188,
+    "problem": "tap 188: meant seen on B-019, board saved it on B-029"
+  },
+  {
+    "seq": 189,
+    "problem": "tap 189: meant no_show, board saved seen"
+  },
+  {
+    "seq": 189,
+    "problem": "tap 189: meant no_show on B-029, board saved it on B-019"
+  },
+  {
+    "seq": 190,
+    "problem": "tap 190: meant arrived, board saved no_show"
+  },
+  {
+    "seq": 190,
+    "problem": "tap 190: meant arrived on B-118, board saved it on B-029"
+  },
+  {
+    "seq": 191,
+    "problem": "tap 191: meant arrived on B-080, board saved it on B-118"
+  },
+  {
+    "seq": 192,
+    "problem": "tap 192: meant call, board saved arrived"
+  },
+  {
+    "seq": 192,
+    "problem": "tap 192: meant call on B-030, board saved it on B-080"
+  },
+  {
+    "seq": 193,
+    "problem": "tap 193: meant call on B-033, board saved it on B-030"
+  },
+  {
+    "seq": 194,
+    "problem": "tap 194: meant seen, board saved call"
+  },
+  {
+    "seq": 194,
+    "problem": "tap 194: meant seen on B-025, board saved it on B-033"
+  },
+  {
+    "seq": 195,
+    "problem": "tap 195: meant no_show, board saved seen"
+  },
+  {
+    "seq": 195,
+    "problem": "tap 195: meant no_show on B-024, board saved it on B-025"
+  },
+  {
+    "seq": 196,
+    "problem": "tap 196: meant arrived, board saved no_show"
+  },
+  {
+    "seq": 196,
+    "problem": "tap 196: meant arrived on B-104, board saved it on B-024"
+  },
+  {
+    "seq": 197,
+    "problem": "tap 197: meant arrived on B-107, board saved it on B-104"
+  },
+  {
+    "seq": 198,
+    "problem": "tap 198: meant arrived on B-010, board saved it on B-107"
+  },
+  {
+    "seq": 199,
+    "problem": "tap 199: meant arrived on B-048, board saved it on B-010"
+  },
+  {
+    "seq": 200,
+    "problem": "tap 200: meant arrived on B-037, board saved it on B-048"
+  },
+  {
+    "seq": 201,
+    "problem": "tap 201: meant arrived on B-011, board saved it on B-037"
+  },
+  {
+    "seq": 202,
+    "problem": "tap 202: meant arrived on B-113, board saved it on B-011"
+  },
+  {
+    "seq": 203,
+    "problem": "tap 203: meant arrived on B-127, board saved it on B-113"
+  },
+  {
+    "seq": 204,
+    "problem": "tap 204: meant arrived on B-051, board saved it on B-127"
+  },
+  {
+    "seq": 205,
+    "problem": "tap 205: meant call, board saved arrived"
+  },
+  {
+    "seq": 205,
+    "problem": "tap 205: meant call on B-010, board saved it on B-051"
+  },
+  {
+    "seq": 208,
+    "problem": "tap 208: meant arrived, board saved call"
+  },
+  {
+    "seq": 208,
+    "problem": "tap 208: meant arrived on B-026, board saved it on B-010"
+  },
+  {
+    "seq": 209,
+    "problem": "tap 209: meant arrived on B-061, board saved it on B-026"
+  },
+  {
+    "seq": 210,
+    "problem": "tap 210: meant arrived on B-129, board saved it on B-061"
+  },
+  {
+    "seq": 211,
+    "problem": "tap 211: meant call, board saved arrived"
+  },
+  {
+    "seq": 211,
+    "problem": "tap 211: meant call on B-010, board saved it on B-129"
+  },
+  {
+    "seq": 218,
+    "problem": "tap 218: meant seen, board saved call"
+  },
+  {
+    "seq": 218,
+    "problem": "tap 218: meant seen on B-033, board saved it on B-010"
+  },
+  {
+    "seq": 219,
+    "problem": "tap 219: meant seen on B-030, board saved it on B-033"
+  },
+  {
+    "seq": 220,
+    "problem": "tap 220: meant call, board saved seen"
+  },
+  {
+    "seq": 220,
+    "problem": "tap 220: meant call on B-010, board saved it on B-030"
+  },
+  {
+    "seq": -1,
+    "problem": "the board saved a command nobody tapped: call B-010 (key 79433ad2-d28a-403a-a0be-908d42ea55e8)"
+  }
+]

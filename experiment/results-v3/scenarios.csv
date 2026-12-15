@@ -1,0 +1,621 @@
+batch,run,scenario,check,expected,observed,pass
+scenarios,S1/01,S1,the USSD cancel went through,true,true,True
+scenarios,S1/01,S1,"the conflict is listed under ""Couldn’t apply""",1,1,True
+scenarios,S1/01,S1,nothing else is listed,1,1,True
+scenarios,S1/01,S1,the ticket stays cancelled,cancelled,cancelled,True
+scenarios,S1/01,S1,the other check-ins went through,"arrived,arrived","arrived,arrived",True
+scenarios,S1/02,S1,the USSD cancel went through,true,true,True
+scenarios,S1/02,S1,"the conflict is listed under ""Couldn’t apply""",1,1,True
+scenarios,S1/02,S1,nothing else is listed,1,1,True
+scenarios,S1/02,S1,the ticket stays cancelled,cancelled,cancelled,True
+scenarios,S1/02,S1,the other check-ins went through,"arrived,arrived","arrived,arrived",True
+scenarios,S1/03,S1,the USSD cancel went through,true,true,True
+scenarios,S1/03,S1,"the conflict is listed under ""Couldn’t apply""",1,1,True
+scenarios,S1/03,S1,nothing else is listed,1,1,True
+scenarios,S1/03,S1,the ticket stays cancelled,cancelled,cancelled,True
+scenarios,S1/03,S1,the other check-ins went through,"arrived,arrived","arrived,arrived",True
+scenarios,S1/04,S1,the USSD cancel went through,true,true,True
+scenarios,S1/04,S1,"the conflict is listed under ""Couldn’t apply""",1,1,True
+scenarios,S1/04,S1,nothing else is listed,1,1,True
+scenarios,S1/04,S1,the ticket stays cancelled,cancelled,cancelled,True
+scenarios,S1/04,S1,the other check-ins went through,"arrived,arrived","arrived,arrived",True
+scenarios,S1/05,S1,the USSD cancel went through,true,true,True
+scenarios,S1/05,S1,"the conflict is listed under ""Couldn’t apply""",1,1,True
+scenarios,S1/05,S1,nothing else is listed,1,1,True
+scenarios,S1/05,S1,the ticket stays cancelled,cancelled,cancelled,True
+scenarios,S1/05,S1,the other check-ins went through,"arrived,arrived","arrived,arrived",True
+scenarios,S1/06,S1,the USSD cancel went through,true,true,True
+scenarios,S1/06,S1,"the conflict is listed under ""Couldn’t apply""",1,1,True
+scenarios,S1/06,S1,nothing else is listed,1,1,True
+scenarios,S1/06,S1,the ticket stays cancelled,cancelled,cancelled,True
+scenarios,S1/06,S1,the other check-ins went through,"arrived,arrived","arrived,arrived",True
+scenarios,S1/07,S1,the USSD cancel went through,true,true,True
+scenarios,S1/07,S1,"the conflict is listed under ""Couldn’t apply""",1,1,True
+scenarios,S1/07,S1,nothing else is listed,1,1,True
+scenarios,S1/07,S1,the ticket stays cancelled,cancelled,cancelled,True
+scenarios,S1/07,S1,the other check-ins went through,"arrived,arrived","arrived,arrived",True
+scenarios,S1/08,S1,the USSD cancel went through,true,true,True
+scenarios,S1/08,S1,"the conflict is listed under ""Couldn’t apply""",1,1,True
+scenarios,S1/08,S1,nothing else is listed,1,1,True
+scenarios,S1/08,S1,the ticket stays cancelled,cancelled,cancelled,True
+scenarios,S1/08,S1,the other check-ins went through,"arrived,arrived","arrived,arrived",True
+scenarios,S1/09,S1,the USSD cancel went through,true,true,True
+scenarios,S1/09,S1,"the conflict is listed under ""Couldn’t apply""",1,1,True
+scenarios,S1/09,S1,nothing else is listed,1,1,True
+scenarios,S1/09,S1,the ticket stays cancelled,cancelled,cancelled,True
+scenarios,S1/09,S1,the other check-ins went through,"arrived,arrived","arrived,arrived",True
+scenarios,S1/10,S1,the USSD cancel went through,true,true,True
+scenarios,S1/10,S1,"the conflict is listed under ""Couldn’t apply""",1,1,True
+scenarios,S1/10,S1,nothing else is listed,1,1,True
+scenarios,S1/10,S1,the ticket stays cancelled,cancelled,cancelled,True
+scenarios,S1/10,S1,the other check-ins went through,"arrived,arrived","arrived,arrived",True
+scenarios,S2/01,S2,the front desk calls the patient,B-047,B-047,True
+scenarios,S2/01,S2,one wins: the online board’s action stands,no_show,no_show,True
+scenarios,S2/01,S2,the front desk lists its action as a conflict,1,1,True
+scenarios,S2/01,S2,the online board lists nothing,0,0,True
+scenarios,S2/02,S2,the front desk calls the patient,B-053,B-053,True
+scenarios,S2/02,S2,one wins: the online board’s action stands,no_show,no_show,True
+scenarios,S2/02,S2,the front desk lists its action as a conflict,1,1,True
+scenarios,S2/02,S2,the online board lists nothing,0,0,True
+scenarios,S2/03,S2,the front desk calls the patient,B-088,B-088,True
+scenarios,S2/03,S2,one wins: the online board’s action stands,no_show,no_show,True
+scenarios,S2/03,S2,the front desk lists its action as a conflict,1,1,True
+scenarios,S2/03,S2,the online board lists nothing,0,0,True
+scenarios,S2/04,S2,the front desk calls the patient,B-038,B-038,True
+scenarios,S2/04,S2,one wins: the online board’s action stands,no_show,no_show,True
+scenarios,S2/04,S2,the front desk lists its action as a conflict,1,1,True
+scenarios,S2/04,S2,the online board lists nothing,0,0,True
+scenarios,S2/05,S2,the front desk calls the patient,B-121,B-121,True
+scenarios,S2/05,S2,one wins: the online board’s action stands,no_show,no_show,True
+scenarios,S2/05,S2,the front desk lists its action as a conflict,1,1,True
+scenarios,S2/05,S2,the online board lists nothing,0,0,True
+scenarios,S2/06,S2,the front desk calls the patient,B-079,B-079,True
+scenarios,S2/06,S2,one wins: the online board’s action stands,no_show,no_show,True
+scenarios,S2/06,S2,the front desk lists its action as a conflict,1,1,True
+scenarios,S2/06,S2,the online board lists nothing,0,0,True
+scenarios,S2/07,S2,the front desk calls the patient,B-082,B-082,True
+scenarios,S2/07,S2,one wins: the online board’s action stands,no_show,no_show,True
+scenarios,S2/07,S2,the front desk lists its action as a conflict,1,1,True
+scenarios,S2/07,S2,the online board lists nothing,0,0,True
+scenarios,S2/08,S2,the front desk calls the patient,B-095,B-095,True
+scenarios,S2/08,S2,one wins: the online board’s action stands,no_show,no_show,True
+scenarios,S2/08,S2,the front desk lists its action as a conflict,1,1,True
+scenarios,S2/08,S2,the online board lists nothing,0,0,True
+scenarios,S2/09,S2,the front desk calls the patient,B-102,B-102,True
+scenarios,S2/09,S2,one wins: the online board’s action stands,no_show,no_show,True
+scenarios,S2/09,S2,the front desk lists its action as a conflict,1,1,True
+scenarios,S2/09,S2,the online board lists nothing,0,0,True
+scenarios,S2/10,S2,the front desk calls the patient,B-014,B-014,True
+scenarios,S2/10,S2,one wins: the online board’s action stands,no_show,no_show,True
+scenarios,S2/10,S2,the front desk lists its action as a conflict,1,1,True
+scenarios,S2/10,S2,the online board lists nothing,0,0,True
+scenarios,S3a/01,S3a,old ticket: final state,arrived,arrived,True
+scenarios,S3a/01,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios,S3a/01,S3a,refusals listed,0,0,True
+scenarios,S3a/02,S3a,old ticket: final state,arrived,arrived,True
+scenarios,S3a/02,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios,S3a/02,S3a,refusals listed,0,0,True
+scenarios,S3a/03,S3a,old ticket: final state,arrived,arrived,True
+scenarios,S3a/03,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios,S3a/03,S3a,refusals listed,0,0,True
+scenarios,S3a/04,S3a,old ticket: final state,arrived,arrived,True
+scenarios,S3a/04,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios,S3a/04,S3a,refusals listed,0,0,True
+scenarios,S3a/05,S3a,old ticket: final state,arrived,arrived,True
+scenarios,S3a/05,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios,S3a/05,S3a,refusals listed,0,0,True
+scenarios,S3a/06,S3a,old ticket: final state,arrived,arrived,True
+scenarios,S3a/06,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios,S3a/06,S3a,refusals listed,0,0,True
+scenarios,S3a/07,S3a,old ticket: final state,arrived,arrived,True
+scenarios,S3a/07,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios,S3a/07,S3a,refusals listed,0,0,True
+scenarios,S3a/08,S3a,old ticket: final state,arrived,arrived,True
+scenarios,S3a/08,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios,S3a/08,S3a,refusals listed,0,0,True
+scenarios,S3a/09,S3a,old ticket: final state,arrived,arrived,True
+scenarios,S3a/09,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios,S3a/09,S3a,refusals listed,0,0,True
+scenarios,S3a/10,S3a,old ticket: final state,arrived,arrived,True
+scenarios,S3a/10,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios,S3a/10,S3a,refusals listed,0,0,True
+scenarios,S3b/01,S3b,old ticket: final state,waiting,waiting,True
+scenarios,S3b/01,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3b/01,S3b,refusals listed,2,2,True
+scenarios,S3b/01,S3b,each refusal says why,true,true,True
+scenarios,S3b/02,S3b,old ticket: final state,waiting,waiting,True
+scenarios,S3b/02,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3b/02,S3b,refusals listed,2,2,True
+scenarios,S3b/02,S3b,each refusal says why,true,true,True
+scenarios,S3b/03,S3b,old ticket: final state,waiting,waiting,True
+scenarios,S3b/03,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3b/03,S3b,refusals listed,2,2,True
+scenarios,S3b/03,S3b,each refusal says why,true,true,True
+scenarios,S3b/04,S3b,old ticket: final state,waiting,waiting,True
+scenarios,S3b/04,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3b/04,S3b,refusals listed,2,2,True
+scenarios,S3b/04,S3b,each refusal says why,true,true,True
+scenarios,S3b/05,S3b,old ticket: final state,waiting,waiting,True
+scenarios,S3b/05,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3b/05,S3b,refusals listed,2,2,True
+scenarios,S3b/05,S3b,each refusal says why,true,true,True
+scenarios,S3b/06,S3b,old ticket: final state,waiting,waiting,True
+scenarios,S3b/06,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3b/06,S3b,refusals listed,2,2,True
+scenarios,S3b/06,S3b,each refusal says why,true,true,True
+scenarios,S3b/07,S3b,old ticket: final state,waiting,waiting,True
+scenarios,S3b/07,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3b/07,S3b,refusals listed,2,2,True
+scenarios,S3b/07,S3b,each refusal says why,true,true,True
+scenarios,S3b/08,S3b,old ticket: final state,waiting,waiting,True
+scenarios,S3b/08,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3b/08,S3b,refusals listed,2,2,True
+scenarios,S3b/08,S3b,each refusal says why,true,true,True
+scenarios,S3b/09,S3b,old ticket: final state,waiting,waiting,True
+scenarios,S3b/09,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3b/09,S3b,refusals listed,2,2,True
+scenarios,S3b/09,S3b,each refusal says why,true,true,True
+scenarios,S3b/10,S3b,old ticket: final state,waiting,waiting,True
+scenarios,S3b/10,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3b/10,S3b,refusals listed,2,2,True
+scenarios,S3b/10,S3b,each refusal says why,true,true,True
+scenarios,S3c/01,S3c,old ticket: final state,arrived,arrived,True
+scenarios,S3c/01,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3c/01,S3c,refusals listed,1,1,True
+scenarios,S3c/01,S3c,each refusal says why,true,true,True
+scenarios,S3c/02,S3c,old ticket: final state,arrived,arrived,True
+scenarios,S3c/02,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3c/02,S3c,refusals listed,1,1,True
+scenarios,S3c/02,S3c,each refusal says why,true,true,True
+scenarios,S3c/03,S3c,old ticket: final state,arrived,arrived,True
+scenarios,S3c/03,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3c/03,S3c,refusals listed,1,1,True
+scenarios,S3c/03,S3c,each refusal says why,true,true,True
+scenarios,S3c/04,S3c,old ticket: final state,arrived,arrived,True
+scenarios,S3c/04,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3c/04,S3c,refusals listed,1,1,True
+scenarios,S3c/04,S3c,each refusal says why,true,true,True
+scenarios,S3c/05,S3c,old ticket: final state,arrived,arrived,True
+scenarios,S3c/05,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3c/05,S3c,refusals listed,1,1,True
+scenarios,S3c/05,S3c,each refusal says why,true,true,True
+scenarios,S3c/06,S3c,old ticket: final state,arrived,arrived,True
+scenarios,S3c/06,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3c/06,S3c,refusals listed,1,1,True
+scenarios,S3c/06,S3c,each refusal says why,true,true,True
+scenarios,S3c/07,S3c,old ticket: final state,arrived,arrived,True
+scenarios,S3c/07,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3c/07,S3c,refusals listed,1,1,True
+scenarios,S3c/07,S3c,each refusal says why,true,true,True
+scenarios,S3c/08,S3c,old ticket: final state,arrived,arrived,True
+scenarios,S3c/08,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3c/08,S3c,refusals listed,1,1,True
+scenarios,S3c/08,S3c,each refusal says why,true,true,True
+scenarios,S3c/09,S3c,old ticket: final state,arrived,waiting,False
+scenarios,S3c/09,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3c/09,S3c,refusals listed,1,2,False
+scenarios,S3c/09,S3c,each refusal says why,true,true,True
+scenarios,S3c/10,S3c,old ticket: final state,arrived,arrived,True
+scenarios,S3c/10,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios,S3c/10,S3c,refusals listed,1,1,True
+scenarios,S3c/10,S3c,each refusal says why,true,true,True
+scenarios,S4/01,S4,"yesterday’s actions listed as ""from yesterday""",3,3,True
+scenarios,S4/01,S4,each listed once,3,3,True
+scenarios,S4/01,S4,not sent: the tickets are still waiting,"waiting,waiting,waiting","waiting,waiting,waiting",True
+scenarios,S4/01,S4,no staff action reached the API,0,0,True
+scenarios,S4/02,S4,"yesterday’s actions listed as ""from yesterday""",3,3,True
+scenarios,S4/02,S4,each listed once,3,3,True
+scenarios,S4/02,S4,not sent: the tickets are still waiting,"waiting,waiting,waiting","waiting,waiting,waiting",True
+scenarios,S4/02,S4,no staff action reached the API,0,0,True
+scenarios,S4/03,S4,"yesterday’s actions listed as ""from yesterday""",3,3,True
+scenarios,S4/03,S4,each listed once,3,3,True
+scenarios,S4/03,S4,not sent: the tickets are still waiting,"waiting,waiting,waiting","waiting,waiting,waiting",True
+scenarios,S4/03,S4,no staff action reached the API,0,0,True
+scenarios,S4/04,S4,"yesterday’s actions listed as ""from yesterday""",3,3,True
+scenarios,S4/04,S4,each listed once,3,3,True
+scenarios,S4/04,S4,not sent: the tickets are still waiting,"waiting,waiting,waiting","waiting,waiting,waiting",True
+scenarios,S4/04,S4,no staff action reached the API,0,0,True
+scenarios,S4/05,S4,"yesterday’s actions listed as ""from yesterday""",3,3,True
+scenarios,S4/05,S4,each listed once,3,3,True
+scenarios,S4/05,S4,not sent: the tickets are still waiting,"waiting,waiting,waiting","waiting,waiting,waiting",True
+scenarios,S4/05,S4,no staff action reached the API,0,0,True
+scenarios,S4/06,S4,"yesterday’s actions listed as ""from yesterday""",3,3,True
+scenarios,S4/06,S4,each listed once,3,3,True
+scenarios,S4/06,S4,not sent: the tickets are still waiting,"waiting,waiting,waiting","waiting,waiting,waiting",True
+scenarios,S4/06,S4,no staff action reached the API,0,0,True
+scenarios,S4/07,S4,"yesterday’s actions listed as ""from yesterday""",3,3,True
+scenarios,S4/07,S4,each listed once,3,3,True
+scenarios,S4/07,S4,not sent: the tickets are still waiting,"waiting,waiting,waiting","waiting,waiting,waiting",True
+scenarios,S4/07,S4,no staff action reached the API,0,0,True
+scenarios,S4/08,S4,"yesterday’s actions listed as ""from yesterday""",3,3,True
+scenarios,S4/08,S4,each listed once,3,3,True
+scenarios,S4/08,S4,not sent: the tickets are still waiting,"waiting,waiting,waiting","waiting,waiting,waiting",True
+scenarios,S4/08,S4,no staff action reached the API,0,0,True
+scenarios,S4/09,S4,"yesterday’s actions listed as ""from yesterday""",3,3,True
+scenarios,S4/09,S4,each listed once,3,3,True
+scenarios,S4/09,S4,not sent: the tickets are still waiting,"waiting,waiting,waiting","waiting,waiting,waiting",True
+scenarios,S4/09,S4,no staff action reached the API,0,0,True
+scenarios,S4/10,S4,"yesterday’s actions listed as ""from yesterday""",3,3,True
+scenarios,S4/10,S4,each listed once,3,3,True
+scenarios,S4/10,S4,not sent: the tickets are still waiting,"waiting,waiting,waiting","waiting,waiting,waiting",True
+scenarios,S4/10,S4,no staff action reached the API,0,0,True
+scenarios,S5/01,S5,after the reload the outbox still holds the 3 taps,3,3,True
+scenarios,S5/01,S5,the local copy survived: the 3 show as checked in,0,0,True
+scenarios,S5/01,S5,the queue is on screen,true,true,True
+scenarios,S5/01,S5,all 6 check-ins reached the API exactly once,"1,1,1,1,1,1","1,1,1,1,1,1",True
+scenarios,S5/02,S5,after the reload the outbox still holds the 3 taps,3,3,True
+scenarios,S5/02,S5,the local copy survived: the 3 show as checked in,0,0,True
+scenarios,S5/02,S5,the queue is on screen,true,true,True
+scenarios,S5/02,S5,all 6 check-ins reached the API exactly once,"1,1,1,1,1,1","1,1,1,1,1,1",True
+scenarios,S5/03,S5,after the reload the outbox still holds the 3 taps,3,3,True
+scenarios,S5/03,S5,the local copy survived: the 3 show as checked in,0,0,True
+scenarios,S5/03,S5,the queue is on screen,true,true,True
+scenarios,S5/03,S5,all 6 check-ins reached the API exactly once,"1,1,1,1,1,1","1,1,1,1,1,1",True
+scenarios,S5/04,S5,after the reload the outbox still holds the 3 taps,3,3,True
+scenarios,S5/04,S5,the local copy survived: the 3 show as checked in,0,0,True
+scenarios,S5/04,S5,the queue is on screen,true,true,True
+scenarios,S5/04,S5,all 6 check-ins reached the API exactly once,"1,1,1,1,1,1","1,1,1,1,1,1",True
+scenarios,S5/05,S5,after the reload the outbox still holds the 3 taps,3,3,True
+scenarios,S5/05,S5,the local copy survived: the 3 show as checked in,0,0,True
+scenarios,S5/05,S5,the queue is on screen,true,true,True
+scenarios,S5/05,S5,all 6 check-ins reached the API exactly once,"1,1,1,1,1,1","1,1,1,1,1,1",True
+scenarios,S5/06,S5,after the reload the outbox still holds the 3 taps,3,3,True
+scenarios,S5/06,S5,the local copy survived: the 3 show as checked in,0,0,True
+scenarios,S5/06,S5,the queue is on screen,true,true,True
+scenarios,S5/06,S5,all 6 check-ins reached the API exactly once,"1,1,1,1,1,1","1,1,1,1,1,1",True
+scenarios,S5/07,S5,after the reload the outbox still holds the 3 taps,3,3,True
+scenarios,S5/07,S5,the local copy survived: the 3 show as checked in,0,0,True
+scenarios,S5/07,S5,the queue is on screen,true,true,True
+scenarios,S5/07,S5,all 6 check-ins reached the API exactly once,"1,1,1,1,1,1","1,1,1,1,1,1",True
+scenarios,S5/08,S5,after the reload the outbox still holds the 3 taps,3,3,True
+scenarios,S5/08,S5,the local copy survived: the 3 show as checked in,0,0,True
+scenarios,S5/08,S5,the queue is on screen,true,true,True
+scenarios,S5/08,S5,all 6 check-ins reached the API exactly once,"1,1,1,1,1,1","1,1,1,1,1,1",True
+scenarios,S5/09,S5,after the reload the outbox still holds the 3 taps,3,3,True
+scenarios,S5/09,S5,the local copy survived: the 3 show as checked in,0,0,True
+scenarios,S5/09,S5,the queue is on screen,true,true,True
+scenarios,S5/09,S5,all 6 check-ins reached the API exactly once,"1,1,1,1,1,1","1,1,1,1,1,1",True
+scenarios,S5/10,S5,after the reload the outbox still holds the 3 taps,3,3,True
+scenarios,S5/10,S5,the local copy survived: the 3 show as checked in,0,0,True
+scenarios,S5/10,S5,the queue is on screen,true,true,True
+scenarios,S5/10,S5,all 6 check-ins reached the API exactly once,"1,1,1,1,1,1","1,1,1,1,1,1",True
+scenarios,S6/01,S6,the second tab waits while the first holds the board,true,true,True
+scenarios,S6/01,S6,the second tab takes over with the 3 queued taps,3,3,True
+scenarios,S6/01,S6,each tap accepted once,5,5,True
+scenarios,S6/01,S6,"the first tab sent nothing (offline, then closed)",0,0,True
+scenarios,S6/01,S6,5 check-ins in the cloud,5,5,True
+scenarios,S6/02,S6,the second tab waits while the first holds the board,true,true,True
+scenarios,S6/02,S6,the second tab takes over with the 3 queued taps,3,3,True
+scenarios,S6/02,S6,each tap accepted once,5,5,True
+scenarios,S6/02,S6,"the first tab sent nothing (offline, then closed)",0,0,True
+scenarios,S6/02,S6,5 check-ins in the cloud,5,5,True
+scenarios,S6/03,S6,the second tab waits while the first holds the board,true,true,True
+scenarios,S6/03,S6,the second tab takes over with the 3 queued taps,3,3,True
+scenarios,S6/03,S6,each tap accepted once,5,5,True
+scenarios,S6/03,S6,"the first tab sent nothing (offline, then closed)",0,0,True
+scenarios,S6/03,S6,5 check-ins in the cloud,5,5,True
+scenarios,S6/04,S6,the second tab waits while the first holds the board,true,true,True
+scenarios,S6/04,S6,the second tab takes over with the 3 queued taps,3,3,True
+scenarios,S6/04,S6,each tap accepted once,5,5,True
+scenarios,S6/04,S6,"the first tab sent nothing (offline, then closed)",0,0,True
+scenarios,S6/04,S6,5 check-ins in the cloud,5,5,True
+scenarios,S6/05,S6,the second tab waits while the first holds the board,true,true,True
+scenarios,S6/05,S6,the second tab takes over with the 3 queued taps,3,3,True
+scenarios,S6/05,S6,each tap accepted once,5,5,True
+scenarios,S6/05,S6,"the first tab sent nothing (offline, then closed)",0,0,True
+scenarios,S6/05,S6,5 check-ins in the cloud,5,5,True
+scenarios,S6/06,S6,the second tab waits while the first holds the board,true,true,True
+scenarios,S6/06,S6,the second tab takes over with the 3 queued taps,3,3,True
+scenarios,S6/06,S6,each tap accepted once,5,5,True
+scenarios,S6/06,S6,"the first tab sent nothing (offline, then closed)",0,0,True
+scenarios,S6/06,S6,5 check-ins in the cloud,5,5,True
+scenarios,S6/07,S6,the second tab waits while the first holds the board,true,true,True
+scenarios,S6/07,S6,the second tab takes over with the 3 queued taps,3,3,True
+scenarios,S6/07,S6,each tap accepted once,5,5,True
+scenarios,S6/07,S6,"the first tab sent nothing (offline, then closed)",0,0,True
+scenarios,S6/07,S6,5 check-ins in the cloud,5,5,True
+scenarios,S6/08,S6,the second tab waits while the first holds the board,true,true,True
+scenarios,S6/08,S6,the second tab takes over with the 3 queued taps,3,3,True
+scenarios,S6/08,S6,each tap accepted once,5,5,True
+scenarios,S6/08,S6,"the first tab sent nothing (offline, then closed)",0,0,True
+scenarios,S6/08,S6,5 check-ins in the cloud,5,5,True
+scenarios,S6/09,S6,the second tab waits while the first holds the board,true,true,True
+scenarios,S6/09,S6,the second tab takes over with the 3 queued taps,3,3,True
+scenarios,S6/09,S6,each tap accepted once,5,5,True
+scenarios,S6/09,S6,"the first tab sent nothing (offline, then closed)",0,0,True
+scenarios,S6/09,S6,5 check-ins in the cloud,5,5,True
+scenarios,S6/10,S6,the second tab waits while the first holds the board,true,true,True
+scenarios,S6/10,S6,the second tab takes over with the 3 queued taps,3,3,True
+scenarios,S6/10,S6,each tap accepted once,5,5,True
+scenarios,S6/10,S6,"the first tab sent nothing (offline, then closed)",0,0,True
+scenarios,S6/10,S6,5 check-ins in the cloud,5,5,True
+scenarios,S7/01,S7,the cloud stops at 900,true,true,True
+scenarios,S7/01,S7,cloud tickets issued (of 7 joins),5,5,True
+scenarios,S7/01,S7,the 3 offline walk-ins kept B-901 to B-903,"B-901,B-902,B-903","B-901,B-902,B-903",True
+scenarios,S7/01,S7,no code clash: each code on one ticket,158,158,True
+scenarios,S7/01,S7,nothing listed,0,0,True
+scenarios,S7/02,S7,the cloud stops at 900,true,true,True
+scenarios,S7/02,S7,cloud tickets issued (of 7 joins),5,5,True
+scenarios,S7/02,S7,the 3 offline walk-ins kept B-901 to B-903,"B-901,B-902,B-903","B-901,B-902,B-903",True
+scenarios,S7/02,S7,no code clash: each code on one ticket,158,158,True
+scenarios,S7/02,S7,nothing listed,0,0,True
+scenarios,S7/03,S7,the cloud stops at 900,true,true,True
+scenarios,S7/03,S7,cloud tickets issued (of 7 joins),5,5,True
+scenarios,S7/03,S7,the 3 offline walk-ins kept B-901 to B-903,"B-901,B-902,B-903","B-901,B-902,B-903",True
+scenarios,S7/03,S7,no code clash: each code on one ticket,158,158,True
+scenarios,S7/03,S7,nothing listed,0,0,True
+scenarios,S7/04,S7,the cloud stops at 900,true,true,True
+scenarios,S7/04,S7,cloud tickets issued (of 7 joins),5,5,True
+scenarios,S7/04,S7,the 3 offline walk-ins kept B-901 to B-903,"B-901,B-902,B-903","B-901,B-902,B-903",True
+scenarios,S7/04,S7,no code clash: each code on one ticket,158,158,True
+scenarios,S7/04,S7,nothing listed,0,0,True
+scenarios,S7/05,S7,the cloud stops at 900,true,true,True
+scenarios,S7/05,S7,cloud tickets issued (of 7 joins),5,5,True
+scenarios,S7/05,S7,the 3 offline walk-ins kept B-901 to B-903,"B-901,B-902,B-903","B-901,B-902,B-903",True
+scenarios,S7/05,S7,no code clash: each code on one ticket,158,158,True
+scenarios,S7/05,S7,nothing listed,0,0,True
+scenarios,S7/06,S7,the cloud stops at 900,true,true,True
+scenarios,S7/06,S7,cloud tickets issued (of 7 joins),5,5,True
+scenarios,S7/06,S7,the 3 offline walk-ins kept B-901 to B-903,"B-901,B-902,B-903","B-901,B-902,B-903",True
+scenarios,S7/06,S7,no code clash: each code on one ticket,158,158,True
+scenarios,S7/06,S7,nothing listed,0,0,True
+scenarios,S7/07,S7,the cloud stops at 900,true,true,True
+scenarios,S7/07,S7,cloud tickets issued (of 7 joins),5,5,True
+scenarios,S7/07,S7,the 3 offline walk-ins kept B-901 to B-903,"B-901,B-902,B-903","B-901,B-902,B-903",True
+scenarios,S7/07,S7,no code clash: each code on one ticket,158,158,True
+scenarios,S7/07,S7,nothing listed,0,0,True
+scenarios,S7/08,S7,the cloud stops at 900,true,true,True
+scenarios,S7/08,S7,cloud tickets issued (of 7 joins),5,5,True
+scenarios,S7/08,S7,the 3 offline walk-ins kept B-901 to B-903,"B-901,B-902,B-903","B-901,B-902,B-903",True
+scenarios,S7/08,S7,no code clash: each code on one ticket,158,158,True
+scenarios,S7/08,S7,nothing listed,0,0,True
+scenarios,S7/09,S7,the cloud stops at 900,true,true,True
+scenarios,S7/09,S7,cloud tickets issued (of 7 joins),5,5,True
+scenarios,S7/09,S7,the 3 offline walk-ins kept B-901 to B-903,"B-901,B-902,B-903","B-901,B-902,B-903",True
+scenarios,S7/09,S7,no code clash: each code on one ticket,158,158,True
+scenarios,S7/09,S7,nothing listed,0,0,True
+scenarios,S7/10,S7,the cloud stops at 900,true,true,True
+scenarios,S7/10,S7,cloud tickets issued (of 7 joins),5,5,True
+scenarios,S7/10,S7,the 3 offline walk-ins kept B-901 to B-903,"B-901,B-902,B-903","B-901,B-902,B-903",True
+scenarios,S7/10,S7,no code clash: each code on one ticket,158,158,True
+scenarios,S7/10,S7,nothing listed,0,0,True
+scenarios,S8/01,S8,"texts held once, for going quiet",quiet,quiet,True
+scenarios,S8/01,S8,held about 2 min after the board went quiet (118–135 s),true,true,True
+scenarios,S8/01,S8,released by the first poll with pending=0 (within 3 s),true,true,True
+scenarios,S8/01,S8,all queued taps sent after reopening,0,0,True
+scenarios,S8/01,S8,no text due while held (dry worker),0,0,True
+scenarios,S8/01,S8,no text sent (SMS off),0,0,True
+scenarios,S8/01,S8,texts were queued to test the hold,true,true,True
+scenarios,S8/02,S8,"texts held once, for going quiet",quiet,quiet,True
+scenarios,S8/02,S8,held about 2 min after the board went quiet (118–135 s),true,true,True
+scenarios,S8/02,S8,released by the first poll with pending=0 (within 3 s),true,true,True
+scenarios,S8/02,S8,all queued taps sent after reopening,0,0,True
+scenarios,S8/02,S8,no text due while held (dry worker),0,0,True
+scenarios,S8/02,S8,no text sent (SMS off),0,0,True
+scenarios,S8/02,S8,texts were queued to test the hold,true,true,True
+scenarios,S8/03,S8,"texts held once, for going quiet",quiet,quiet,True
+scenarios,S8/03,S8,held about 2 min after the board went quiet (118–135 s),true,true,True
+scenarios,S8/03,S8,released by the first poll with pending=0 (within 3 s),true,true,True
+scenarios,S8/03,S8,all queued taps sent after reopening,0,0,True
+scenarios,S8/03,S8,no text due while held (dry worker),0,0,True
+scenarios,S8/03,S8,no text sent (SMS off),0,0,True
+scenarios,S8/03,S8,texts were queued to test the hold,true,true,True
+scenarios,S8/04,S8,"texts held once, for going quiet",quiet,quiet,True
+scenarios,S8/04,S8,held about 2 min after the board went quiet (118–135 s),true,true,True
+scenarios,S8/04,S8,released by the first poll with pending=0 (within 3 s),true,true,True
+scenarios,S8/04,S8,all queued taps sent after reopening,0,0,True
+scenarios,S8/04,S8,no text due while held (dry worker),0,0,True
+scenarios,S8/04,S8,no text sent (SMS off),0,0,True
+scenarios,S8/04,S8,texts were queued to test the hold,true,true,True
+scenarios,S8/05,S8,"texts held once, for going quiet",quiet,quiet,True
+scenarios,S8/05,S8,held about 2 min after the board went quiet (118–135 s),true,true,True
+scenarios,S8/05,S8,released by the first poll with pending=0 (within 3 s),true,true,True
+scenarios,S8/05,S8,all queued taps sent after reopening,0,0,True
+scenarios,S8/05,S8,no text due while held (dry worker),0,0,True
+scenarios,S8/05,S8,no text sent (SMS off),0,0,True
+scenarios,S8/05,S8,texts were queued to test the hold,true,true,True
+scenarios,S8/06,S8,"texts held once, for going quiet",quiet,quiet,True
+scenarios,S8/06,S8,held about 2 min after the board went quiet (118–135 s),true,true,True
+scenarios,S8/06,S8,released by the first poll with pending=0 (within 3 s),true,true,True
+scenarios,S8/06,S8,all queued taps sent after reopening,0,0,True
+scenarios,S8/06,S8,no text due while held (dry worker),0,0,True
+scenarios,S8/06,S8,no text sent (SMS off),0,0,True
+scenarios,S8/06,S8,texts were queued to test the hold,true,true,True
+scenarios,S8/07,S8,"texts held once, for going quiet",quiet,quiet,True
+scenarios,S8/07,S8,held about 2 min after the board went quiet (118–135 s),true,true,True
+scenarios,S8/07,S8,released by the first poll with pending=0 (within 3 s),true,true,True
+scenarios,S8/07,S8,all queued taps sent after reopening,0,0,True
+scenarios,S8/07,S8,no text due while held (dry worker),0,0,True
+scenarios,S8/07,S8,no text sent (SMS off),0,0,True
+scenarios,S8/07,S8,texts were queued to test the hold,true,true,True
+scenarios,S8/08,S8,"texts held once, for going quiet",quiet,quiet,True
+scenarios,S8/08,S8,held about 2 min after the board went quiet (118–135 s),true,true,True
+scenarios,S8/08,S8,released by the first poll with pending=0 (within 3 s),true,true,True
+scenarios,S8/08,S8,all queued taps sent after reopening,0,0,True
+scenarios,S8/08,S8,no text due while held (dry worker),0,0,True
+scenarios,S8/08,S8,no text sent (SMS off),0,0,True
+scenarios,S8/08,S8,texts were queued to test the hold,true,true,True
+scenarios,S8/09,S8,"texts held once, for going quiet",quiet,quiet,True
+scenarios,S8/09,S8,held about 2 min after the board went quiet (118–135 s),true,true,True
+scenarios,S8/09,S8,released by the first poll with pending=0 (within 3 s),true,true,True
+scenarios,S8/09,S8,all queued taps sent after reopening,0,0,True
+scenarios,S8/09,S8,no text due while held (dry worker),0,0,True
+scenarios,S8/09,S8,no text sent (SMS off),0,0,True
+scenarios,S8/09,S8,texts were queued to test the hold,true,true,True
+scenarios,S8/10,S8,"texts held once, for going quiet",quiet,quiet,True
+scenarios,S8/10,S8,held about 2 min after the board went quiet (118–135 s),true,true,True
+scenarios,S8/10,S8,released by the first poll with pending=0 (within 3 s),true,true,True
+scenarios,S8/10,S8,all queued taps sent after reopening,0,0,True
+scenarios,S8/10,S8,no text due while held (dry worker),0,0,True
+scenarios,S8/10,S8,no text sent (SMS off),0,0,True
+scenarios,S8/10,S8,texts were queued to test the hold,true,true,True
+scenarios,X2/01,X2,both boards called the same patient on screen,true,true,True
+scenarios,X2/01,X2,the called patient is still the one at the desk,called,called,True
+scenarios,X2/01,X2,no other patient was called by the desk’s replay,"arrived,arrived","arrived,arrived",True
+scenarios,X2/01,X2,nothing listed,0,0,True
+scenarios,X2/02,X2,both boards called the same patient on screen,true,true,True
+scenarios,X2/02,X2,the called patient is still the one at the desk,called,called,True
+scenarios,X2/02,X2,no other patient was called by the desk’s replay,"arrived,arrived","arrived,arrived",True
+scenarios,X2/02,X2,nothing listed,0,0,True
+scenarios,X2/03,X2,both boards called the same patient on screen,true,true,True
+scenarios,X2/03,X2,the called patient is still the one at the desk,called,called,True
+scenarios,X2/03,X2,no other patient was called by the desk’s replay,"arrived,arrived","arrived,arrived",True
+scenarios,X2/03,X2,nothing listed,0,0,True
+scenarios,X2/04,X2,both boards called the same patient on screen,true,true,True
+scenarios,X2/04,X2,the called patient is still the one at the desk,called,called,True
+scenarios,X2/04,X2,no other patient was called by the desk’s replay,"arrived,arrived","arrived,arrived",True
+scenarios,X2/04,X2,nothing listed,0,0,True
+scenarios,X2/05,X2,both boards called the same patient on screen,true,true,True
+scenarios,X2/05,X2,the called patient is still the one at the desk,called,called,True
+scenarios,X2/05,X2,no other patient was called by the desk’s replay,"arrived,arrived","arrived,arrived",True
+scenarios,X2/05,X2,nothing listed,0,0,True
+scenarios,X2/06,X2,both boards called the same patient on screen,true,true,True
+scenarios,X2/06,X2,the called patient is still the one at the desk,called,called,True
+scenarios,X2/06,X2,no other patient was called by the desk’s replay,"arrived,arrived","arrived,arrived",True
+scenarios,X2/06,X2,nothing listed,0,0,True
+scenarios,X2/07,X2,both boards called the same patient on screen,true,true,True
+scenarios,X2/07,X2,the called patient is still the one at the desk,called,called,True
+scenarios,X2/07,X2,no other patient was called by the desk’s replay,"arrived,arrived","arrived,arrived",True
+scenarios,X2/07,X2,nothing listed,0,0,True
+scenarios,X2/08,X2,both boards called the same patient on screen,true,true,True
+scenarios,X2/08,X2,the called patient is still the one at the desk,called,called,True
+scenarios,X2/08,X2,no other patient was called by the desk’s replay,"arrived,arrived","arrived,arrived",True
+scenarios,X2/08,X2,nothing listed,0,0,True
+scenarios,X2/09,X2,both boards called the same patient on screen,true,true,True
+scenarios,X2/09,X2,the called patient is still the one at the desk,called,called,True
+scenarios,X2/09,X2,no other patient was called by the desk’s replay,"arrived,arrived","arrived,arrived",True
+scenarios,X2/09,X2,nothing listed,0,0,True
+scenarios,X2/10,X2,both boards called the same patient on screen,true,true,True
+scenarios,X2/10,X2,the called patient is still the one at the desk,called,called,True
+scenarios,X2/10,X2,no other patient was called by the desk’s replay,"arrived,arrived","arrived,arrived",True
+scenarios,X2/10,X2,nothing listed,0,0,True
+scenarios-s3-rerun,S3a/01,S3a,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/01,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/01,S3a,refusals listed,0,0,True
+scenarios-s3-rerun,S3a/02,S3a,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/02,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/02,S3a,refusals listed,0,0,True
+scenarios-s3-rerun,S3a/03,S3a,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/03,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/03,S3a,refusals listed,0,0,True
+scenarios-s3-rerun,S3a/04,S3a,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/04,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/04,S3a,refusals listed,0,0,True
+scenarios-s3-rerun,S3a/05,S3a,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/05,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/05,S3a,refusals listed,0,0,True
+scenarios-s3-rerun,S3a/06,S3a,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/06,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/06,S3a,refusals listed,0,0,True
+scenarios-s3-rerun,S3a/07,S3a,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/07,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/07,S3a,refusals listed,0,0,True
+scenarios-s3-rerun,S3a/08,S3a,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/08,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/08,S3a,refusals listed,0,0,True
+scenarios-s3-rerun,S3a/09,S3a,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/09,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/09,S3a,refusals listed,0,0,True
+scenarios-s3-rerun,S3a/10,S3a,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/10,S3a,just-issued ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3a/10,S3a,refusals listed,0,0,True
+scenarios-s3-rerun,S3b/01,S3b,old ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/01,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/01,S3b,refusals listed,2,2,True
+scenarios-s3-rerun,S3b/01,S3b,each refusal says why,true,true,True
+scenarios-s3-rerun,S3b/02,S3b,old ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/02,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/02,S3b,refusals listed,2,2,True
+scenarios-s3-rerun,S3b/02,S3b,each refusal says why,true,true,True
+scenarios-s3-rerun,S3b/03,S3b,old ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/03,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/03,S3b,refusals listed,2,2,True
+scenarios-s3-rerun,S3b/03,S3b,each refusal says why,true,true,True
+scenarios-s3-rerun,S3b/04,S3b,old ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/04,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/04,S3b,refusals listed,2,2,True
+scenarios-s3-rerun,S3b/04,S3b,each refusal says why,true,true,True
+scenarios-s3-rerun,S3b/05,S3b,old ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/05,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/05,S3b,refusals listed,2,2,True
+scenarios-s3-rerun,S3b/05,S3b,each refusal says why,true,true,True
+scenarios-s3-rerun,S3b/06,S3b,old ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/06,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/06,S3b,refusals listed,2,2,True
+scenarios-s3-rerun,S3b/06,S3b,each refusal says why,true,true,True
+scenarios-s3-rerun,S3b/07,S3b,old ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/07,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/07,S3b,refusals listed,2,2,True
+scenarios-s3-rerun,S3b/07,S3b,each refusal says why,true,true,True
+scenarios-s3-rerun,S3b/08,S3b,old ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/08,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/08,S3b,refusals listed,2,2,True
+scenarios-s3-rerun,S3b/08,S3b,each refusal says why,true,true,True
+scenarios-s3-rerun,S3b/09,S3b,old ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/09,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/09,S3b,refusals listed,2,2,True
+scenarios-s3-rerun,S3b/09,S3b,each refusal says why,true,true,True
+scenarios-s3-rerun,S3b/10,S3b,old ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/10,S3b,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3b/10,S3b,refusals listed,2,2,True
+scenarios-s3-rerun,S3b/10,S3b,each refusal says why,true,true,True
+scenarios-s3-rerun,S3c/01,S3c,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3c/01,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3c/01,S3c,refusals listed,1,1,True
+scenarios-s3-rerun,S3c/01,S3c,each refusal says why,true,true,True
+scenarios-s3-rerun,S3c/02,S3c,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3c/02,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3c/02,S3c,refusals listed,1,1,True
+scenarios-s3-rerun,S3c/02,S3c,each refusal says why,true,true,True
+scenarios-s3-rerun,S3c/03,S3c,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3c/03,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3c/03,S3c,refusals listed,1,1,True
+scenarios-s3-rerun,S3c/03,S3c,each refusal says why,true,true,True
+scenarios-s3-rerun,S3c/04,S3c,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3c/04,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3c/04,S3c,refusals listed,1,1,True
+scenarios-s3-rerun,S3c/04,S3c,each refusal says why,true,true,True
+scenarios-s3-rerun,S3c/05,S3c,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3c/05,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3c/05,S3c,refusals listed,1,1,True
+scenarios-s3-rerun,S3c/05,S3c,each refusal says why,true,true,True
+scenarios-s3-rerun,S3c/06,S3c,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3c/06,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3c/06,S3c,refusals listed,1,1,True
+scenarios-s3-rerun,S3c/06,S3c,each refusal says why,true,true,True
+scenarios-s3-rerun,S3c/07,S3c,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3c/07,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3c/07,S3c,refusals listed,1,1,True
+scenarios-s3-rerun,S3c/07,S3c,each refusal says why,true,true,True
+scenarios-s3-rerun,S3c/08,S3c,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3c/08,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3c/08,S3c,refusals listed,1,1,True
+scenarios-s3-rerun,S3c/08,S3c,each refusal says why,true,true,True
+scenarios-s3-rerun,S3c/09,S3c,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3c/09,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3c/09,S3c,refusals listed,1,1,True
+scenarios-s3-rerun,S3c/09,S3c,each refusal says why,true,true,True
+scenarios-s3-rerun,S3c/10,S3c,old ticket: final state,arrived,arrived,True
+scenarios-s3-rerun,S3c/10,S3c,just-issued ticket: final state,waiting,waiting,True
+scenarios-s3-rerun,S3c/10,S3c,refusals listed,1,1,True
+scenarios-s3-rerun,S3c/10,S3c,each refusal says why,true,true,True
+addon/x2-A2,X2/01,X2,both boards called the same patient on screen,true,true,True
+addon/x2-A2,X2/01,X2,the called patient is still the one at the desk,called,called,True
+addon/x2-A2,X2/01,X2,no other patient was called by the desk’s replay,"arrived,arrived","called,arrived",False
+addon/x2-A2,X2/01,X2,nothing listed,0,0,True
+addon/x2-A2,X2/02,X2,both boards called the same patient on screen,true,true,True
+addon/x2-A2,X2/02,X2,the called patient is still the one at the desk,called,called,True
+addon/x2-A2,X2/02,X2,no other patient was called by the desk’s replay,"arrived,arrived","called,arrived",False
+addon/x2-A2,X2/02,X2,nothing listed,0,0,True
+addon/x2-A2,X2/03,X2,both boards called the same patient on screen,true,true,True
+addon/x2-A2,X2/03,X2,the called patient is still the one at the desk,called,called,True
+addon/x2-A2,X2/03,X2,no other patient was called by the desk’s replay,"arrived,arrived","called,arrived",False
+addon/x2-A2,X2/03,X2,nothing listed,0,0,True
+addon/x2-A2,X2/04,X2,both boards called the same patient on screen,true,true,True
+addon/x2-A2,X2/04,X2,the called patient is still the one at the desk,called,called,True
+addon/x2-A2,X2/04,X2,no other patient was called by the desk’s replay,"arrived,arrived","called,arrived",False
+addon/x2-A2,X2/04,X2,nothing listed,0,0,True
+addon/x2-A2,X2/05,X2,both boards called the same patient on screen,true,true,True
+addon/x2-A2,X2/05,X2,the called patient is still the one at the desk,called,called,True
+addon/x2-A2,X2/05,X2,no other patient was called by the desk’s replay,"arrived,arrived","called,arrived",False
+addon/x2-A2,X2/05,X2,nothing listed,0,0,True

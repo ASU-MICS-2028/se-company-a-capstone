@@ -1,0 +1,31 @@
+{
+  "run": "S5/07",
+  "scenario": "S5",
+  "title": "page reloaded during the outage",
+  "checks": [
+    {
+      "check": "after the reload the outbox still holds the 3 taps",
+      "expected": "3",
+      "observed": "3",
+      "pass": true
+    },
+    {
+      "check": "the local copy survived: the 3 show as checked in",
+      "expected": "0",
+      "observed": "0",
+      "pass": true
+    },
+    {
+      "check": "the queue is on screen",
+      "expected": "true",
+      "observed": "true",
+      "pass": true
+    },
+    {
+      "check": "all 6 check-ins reached the API exactly once",
+      "expected": "1,1,1,1,1,1",
+      "observed": "1,1,1,1,1,1",
+      "pass": true
+    }
+  ]
+}

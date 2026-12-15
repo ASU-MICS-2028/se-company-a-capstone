@@ -1,0 +1,14 @@
+[
+  {
+    "seq": 1,
+    "problem": "tap 1: board's occurredAt is 81991038 ms from the harness's time"
+  },
+  {
+    "seq": 2,
+    "problem": "tap 2: board's occurredAt is 81991015 ms from the harness's time"
+  },
+  {
+    "seq": 3,
+    "problem": "tap 3: board's occurredAt is 81991028 ms from the harness's time"
+  }
+]

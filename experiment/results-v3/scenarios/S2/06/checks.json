@@ -1,0 +1,31 @@
+{
+  "run": "S2/06",
+  "scenario": "S2",
+  "title": "two boards: the front desk offline, a consulting room online, both act on one patient",
+  "checks": [
+    {
+      "check": "the front desk calls the patient",
+      "expected": "B-079",
+      "observed": "B-079",
+      "pass": true
+    },
+    {
+      "check": "one wins: the online board’s action stands",
+      "expected": "no_show",
+      "observed": "no_show",
+      "pass": true
+    },
+    {
+      "check": "the front desk lists its action as a conflict",
+      "expected": "1",
+      "observed": "1",
+      "pass": true
+    },
+    {
+      "check": "the online board lists nothing",
+      "expected": "0",
+      "observed": "0",
+      "pass": true
+    }
+  ]
+}
