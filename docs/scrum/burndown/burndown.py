@@ -77,9 +77,48 @@ SPRINTS = {
     "sprint-4": dict(
         title="Sprint 4 (7–10 Dec): story points remaining",
         unit="points (38 committed, planned on 5 Dec)",
-        start=date(2026, 12, 7), end=date(2026, 12, 10), today=date(2026, 12, 6),
-        # Sizes match sprint-4-backlog.md, items 1-12. Add each merge date as it lands.
-        items=[(p, None) for p in (1, 1, 1, 1, 5, 5, 5, 5, 5, 5, 3, 1)],
+        start=date(2026, 12, 7), end=date(2026, 12, 10), today=date(2026, 12, 10),
+        # Sizes match sprint-4-backlog.md. Items merged on 6 Dec, before the sprint
+        # began, count from the end of Mon 7 (the first point after "start").
+        items=[
+            (1, date(2026, 12, 6)),  # 1  backend chain #62 #70 #80 #81 #82
+            (1, date(2026, 12, 6)),  # 2  offline board stack #77 #78 #83 #84
+            (1, date(2026, 12, 6)),  # 3  requirements, PR #86 with Liza's review
+            (1, None),               # 4  research question: #79 merged, no approval from Micheal on record
+            (5, date(2026, 12, 6)),  # 5  board on the real backend, PR #97, #18 closed by #103
+            (5, date(2026, 12, 6)),  # 6  backend offline rules, PR #95
+            (5, None),               # 7  USSD: menu in #105, but no simulator session
+            (5, date(2026, 12, 9)),  # 8  outbox, worker and SMS, PR #110 (18:22)
+            (5, date(2026, 12, 6)),  # 9  diagrams, PR #106
+            (5, None),               # 10 wireframes from the built screens (#6 open)
+            (3, None),               # 11 usability test (#30 open)
+            (1, None),               # 12 demo script #109 merged; rehearsal not on record
+        ],
+    ),
+    "sprint-5": dict(
+        title="Sprint 5 (11–18 Dec): story points remaining",
+        unit="points (47 committed, estimated on 15 Dec)",
+        start=date(2026, 12, 11), end=date(2026, 12, 18), today=date(2026, 12, 15),
+        # Sizes match sprint-5-backlog.md. Add each merge date as it lands.
+        items=[
+            (1, date(2026, 12, 11)),  # 1  place in line, PR #122
+            (1, date(2026, 12, 13)),  # 2  request timeout, PR #126
+            (3, date(2026, 12, 13)),  # 3  experiment round 1, PR #125
+            (1, date(2026, 12, 13)),  # 4  same tickets tapped, PR #127
+            (2, date(2026, 12, 13)),  # 5  experiment round 2, PR #128
+            (2, None),                # 6  experiment round 3, no PR yet
+            (3, date(2026, 12, 15)),  # 7  experiment analysis, PR #129
+            (5, date(2026, 12, 15)),  # 8  wait-time model, PR #130
+            (3, date(2026, 12, 14)),  # 9  deploy files and runbook, PR #117
+            (2, None),                # 10 live on the VM (#113)
+            (3, date(2026, 12, 14)),  # 11 shared USSD code route, PR #123
+            (2, None),                # 12 a real dial on *920*260# (#120)
+            (8, None),                # 13 paper (#13)
+            (5, None),                # 14 ASERC talk (#16)
+            (3, None),                # 15 ethics and AI use (#14)
+            (2, None),                # 16 Scrum records (#15)
+            (1, date(2026, 12, 15)),  # 17 stale issues #2 #3 #11 #17 closed (07:20)
+        ],
     ),
 }
 
@@ -136,9 +175,10 @@ def svg(name, s):
 
 
 if __name__ == "__main__":
-    a1, a2, a3, a4 = (svg(k, v) for k, v in SPRINTS.items())
+    a1, a2, a3, a4, a5 = (svg(k, v) for k, v in SPRINTS.items())
     assert a1 == [6, 6, 6, 0, 0, 0, 0, 0], a1
     assert a2 == [41, 33, 28, 28, 28, 25, 25, 25, 20], a2   # 21 of 41 points done
     assert a3 == [83, 83, 83, 83, 83, 71, 66, 9], a3  # 74 of 83 points done by 6 Dec
-    assert a4 == [38], a4                           # sprint not started
+    assert a4 == [38, 20, 20, 15, 15], a4           # 23 of 38 points done by 10 Dec
+    assert a5 == [47, 46, 46, 39, 33, 24], a5       # 23 of 47 points done by 15 Dec
     print("wrote", ", ".join(f"{k}.svg" for k in SPRINTS))
