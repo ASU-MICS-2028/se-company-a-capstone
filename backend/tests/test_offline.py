@@ -6,6 +6,7 @@ Times come from this machine's clock, which is the database's clock in the test 
 import uuid
 from datetime import UTC, datetime, timedelta
 
+import pytest
 from sqlalchemy import text
 
 from app.db import engine
@@ -13,7 +14,15 @@ from tests.test_queue import PROBLEM, back_a_day
 
 
 def ago(minutes: float) -> datetime:
-    return datetime.now(UTC) - timedelta(minutes=minutes)
+    """A moment `minutes` ago. Accra is UTC+0, so the service day is the UTC date.
+
+    A tap meant for today that would land on another day (just after or before midnight) would get 409 day-closed
+    for the wrong reason, so the test skips instead of failing. Taps a whole day back are meant for yesterday."""
+    now = datetime.now(UTC)
+    moment = now - timedelta(minutes=minutes)
+    if abs(minutes) < 24 * 60 and moment.date() != now.date():
+        pytest.skip("too close to midnight: this backdated tap would fall on another service day")
+    return moment
 
 
 def at(moment: datetime) -> str:
