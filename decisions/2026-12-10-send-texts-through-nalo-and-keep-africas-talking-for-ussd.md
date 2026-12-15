@@ -1,7 +1,7 @@
 ---
 title: Send the "come now" texts through Nalo, and keep Africa's Talking's format for USSD only
 date: 2026-12-10
-status: accepted
+status: superseded by 2026-12-15-send-texts-through-the-shared-class-gateway.md
 deciders: Joseph Etse, in PR #110 (#52); recorded by Eric Sunu for contract v0.2.3 (#112)
 issue: "#112"
 ai_used: yes
