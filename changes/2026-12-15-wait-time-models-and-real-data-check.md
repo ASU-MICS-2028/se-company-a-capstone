@@ -4,7 +4,7 @@ date: 2026-12-15
 owner: Joseph Etse
 contributors: Henry Kofi Brandoh (first generator, baselines and evaluation this builds on)
 issue: "#9"
-pr: "#<to fill>"
+pr: "#130"
 ai_used: yes
 ---
 
