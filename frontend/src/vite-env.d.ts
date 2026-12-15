@@ -10,6 +10,7 @@ interface ImportMetaEnv {
   readonly VITE_ABLATE_CALL_THIS_TICKET?: string
   readonly VITE_ABLATE_OCCURRED_AT?: string
   readonly VITE_ABLATE_TEXT_HOLD?: string
+  readonly VITE_ABLATE_ONLINE_ONLY?: string
 }
 
 interface ImportMeta {

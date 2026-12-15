@@ -109,7 +109,7 @@ export class Board {
 
   /** A walk-in at the desk (#84). Offline it gets B-901 onwards. */
   async walkIn({ phone }: { phone?: string } = {}) {
-    await this.page.getByRole('button', { name: 'New walk-in' }).click()
+    await this.page.getByRole('button', { name: 'New walk-in', exact: true }).click()
     const dialog = this.page.getByRole('dialog', { name: 'New walk-in' })
     if (phone) await dialog.getByLabel('Phone (optional)').fill(phone)
     const at = new Date()
