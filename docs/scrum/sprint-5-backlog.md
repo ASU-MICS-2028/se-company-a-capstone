@@ -11,7 +11,7 @@
 
 Points use the same Fibonacci scale: 1 is a few hours and 8 is most of a week for one person.
 
-Some of this sprint's work was taken over by the Scrum Master with AI help (Claude Code), because the team was out of time: the request timeout (#126, issue assigned to Kobina), the experiment analysis (#129, planned for Henry in the Sprint 4 backlog), the wait-time model (#130, #9 is assigned to Henry and Micheal) and the shared USSD route (#123, #120 is assigned to Eric). Each PR's `changes/` file says what the AI did.
+Some of this sprint's work was taken over by the Scrum Master with AI help (Claude Code), because the team was out of time: the request timeout (#126, issue assigned to Kobina), the experiment analysis (#129, planned for Henry in the Sprint 4 backlog), the wait-time model (#130, #9 is assigned to Henry and Micheal) and the shared USSD route (#123, #120 is assigned to Eric). Each PR's `changes/` file says what the AI did. On 15 Dec the paper (#13) also moved to Joseph, and Micheal became its reviewer.
 
 ## Committed
 
@@ -29,7 +29,7 @@ Some of this sprint's work was taken over by the Scrum Master with AI help (Clau
 | 10 | Twɛn runs on the VM at a public HTTPS address | #113 | Eric | 2 | The last required box of #113 ticked | Not done; needs Eric's Azure for Students sign-up |
 | 11 | The USSD menu answers the shared code `*920*260#` | #120, #123 | Joseph | 3 | #123 merged with tests | **Done** 14 Dec 18:43 |
 | 12 | A real phone dials `*920*260#` and joins; the ticket shows on the board | #120 | Eric | 2 | Route registered at the shared gateway, pointing at the VM; a dial from a team phone works | Not done; needs item 10 |
-| 13 | Paper: full draft, then final, written by the students | #13 | Micheal | 8 | The paper is in `paper/` and submitted | Not in the repo yet: `paper/` holds only `references.bib` |
+| 13 | Paper: full draft, then final. Drafted with AI help (allowed by the lecturer on 14 Dec), then checked and reworded by the team | #13 | Joseph (Micheal reviews) | 8 | The paper is in `paper/` and submitted | Not in the repo yet: `paper/` holds only `references.bib` |
 | 14 | ASERC talk: slides, recorded backup demo, practice run on 17 Dec | #16 | Micheal | 5 | Every box in #16 ticked | Not started on GitHub |
 | 15 | Ethics, social impact and the AI-use declaration | #14 | Kobina | 3 | Every box in #14 ticked | Not started on GitHub |
 | 16 | Scrum records: Sprint 4 review and retro, this backlog, burndowns | #15 | Joseph | 2 | This PR merged | PR open |
@@ -39,8 +39,8 @@ Some of this sprint's work was taken over by the Scrum Master with AI help (Clau
 
 | Owner | Committed points | Done by 15 Dec |
 |---|---|---|
-| Joseph | 23 | 19 |
-| Micheal | 13 | 0 |
+| Joseph | 31 | 19 |
+| Micheal | 5 | 0 |
 | Eric | 7 | 3 |
 | Kobina | 4 | 1 |
 | Henry | 0 | 0 |
