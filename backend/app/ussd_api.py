@@ -155,7 +155,7 @@ MAX_AGE = 300  # seconds: the gateway's rule for how old a signed request may be
 
 
 class SharedStep(BaseModel):
-    """One screen of a session, as the shared gateway posts it (https://ussd.mesorablocks.online/#docs). `path` is
+    """One screen of a session, as the shared gateway posts it (https://kit.mesorablocks.online/#docs). `path` is
     everything typed since the caller picked Twen, so it is our `text` split on `*`."""
     session_id: str
     phone: str = ""

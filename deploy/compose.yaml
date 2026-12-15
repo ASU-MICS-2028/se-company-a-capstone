@@ -68,8 +68,8 @@ services:
     environment:
       DATABASE_URL: *database_url
       PREDICTOR: ${PREDICTOR:-naive}
-      NALO_SMS_API_KEY: ${NALO_SMS_API_KEY:-}
-      NALO_SMS_SENDER_ID: ${NALO_SMS_SENDER_ID:-WSB}
+      USSD_GATEWAY_APP_ID: ${USSD_GATEWAY_APP_ID:-}
+      USSD_GATEWAY_SECRET: ${USSD_GATEWAY_SECRET:-}
     depends_on:
       migrate: { condition: service_completed_successfully }
 

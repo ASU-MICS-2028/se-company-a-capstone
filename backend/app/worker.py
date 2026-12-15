@@ -6,13 +6,13 @@ Every POLL_SECONDS it does two things (decisions/2026-11-24-outbox-worker-is-a-s
    phone is moved to `notified` once the earliest predicted wait is within its travel time, and its message row is
    inserted in the same transaction (the transactional outbox). The guarded move means each ticket is texted once.
 2. **Send.** It claims one due message at a time (`skip locked`, so two workers never take the same row), sends it
-   through Nalo with no transaction open, and records the result in a second transaction. A failed send is retried
+   through the class gateway (`app/sms.py`) with no transaction open, and records the result in a second transaction. A failed send is retried
    with backoff, MAX_ATTEMPTS in all. A message whose ticket moved on (arrived, cancelled) before it went out is
    marked failed and never sent (data model, open question 10).
 
-Delivery is at least once, not exactly once: a crash after Nalo accepts a message but before our commit sends it
-again on the next claim. Delivery reports (`delivered`) are not handled yet: Nalo's report format differs from the
-contract's Africa's Talking one, so a sent message stays `sent`.
+Delivery is at least once, not exactly once: a crash after the gateway accepts a message but before our commit sends it
+again on the next claim. Delivery reports (`delivered`) are not handled yet: the class gateway offers
+none, so a sent message stays `sent`.
 """
 
 import logging

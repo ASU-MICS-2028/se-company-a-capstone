@@ -52,7 +52,7 @@ git clone https://github.com/ASU-MICS-2028/se-company-a-capstone.git twen
 cd twen/deploy
 cp .env.example .env && chmod 600 .env
 openssl rand -hex 32   # run twice: one value for POSTGRES_PASSWORD, one for TWEN_GATEWAY_SECRET
-nano .env              # set TWEN_DOMAIN, the two secrets and, for real texts, NALO_SMS_API_KEY
+nano .env              # set TWEN_DOMAIN, the two secrets and, for real texts, USSD_GATEWAY_APP_ID
 ```
 
 Until the deploy PR is merged, run `git checkout 113-deploy-cloud-vm` after the clone. Never paste `.env` or any value from it into an issue, a chat or a slide.
@@ -96,7 +96,7 @@ ussd() { curl -s "https://<your domain>/api/gateway/$SECRET/ussd" --data-urlenco
 ussd t1 ""; ussd t1 "1"; ussd t1 "1*3"   # the last one gives a ticket
 ```
 
-**A real phone, through the class's shared code `*920*260#`** (needs [PR #123](https://github.com/ASU-MICS-2028/se-company-a-capstone/pull/123) on the server): register at https://ussd.mesorablocks.online with the format **gateway** and the endpoint `https://<your domain>/api/ussd/shared`. The site shows the secret once. Put it straight into `USSD_GATEWAY_SECRET` in `deploy/.env`, then run `docker compose up -d` so the API picks it up.
+**A real phone, through the class's shared code `*920*260#`** (needs [PR #123](https://github.com/ASU-MICS-2028/se-company-a-capstone/pull/123) on the server): register at https://kit.mesorablocks.online with the format **gateway** and the endpoint `https://<your domain>/api/ussd/shared`. The site shows the app ID, and the secret once. Put them straight into `USSD_GATEWAY_APP_ID` and `USSD_GATEWAY_SECRET` in `deploy/.env` (the worker uses both to send texts), then run `docker compose up -d` so the API picks it up.
 
 ## 7. Back up every night
 
@@ -145,4 +145,4 @@ docker compose -p twen-local --env-file /tmp/twen-local.env down -v
 docker rmi twen-backend twen-web
 ```
 
-For `localhost`, Caddy makes its own certificate, so use `curl -k`. Leave `NALO_SMS_API_KEY` empty, so no real text is sent.
+For `localhost`, Caddy makes its own certificate, so use `curl -k`. Leave `USSD_GATEWAY_APP_ID` empty, so no real text is sent.

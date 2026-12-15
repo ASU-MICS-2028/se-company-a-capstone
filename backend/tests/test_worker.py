@@ -1,4 +1,4 @@
-"""The "come now" SMS worker (#52). Nalo is replaced by a fake, so no text is sent and no key is needed."""
+"""The "come now" SMS worker (#52). The SMS gateway is replaced by a fake, so no text is sent and no key is needed."""
 
 import pytest
 from sqlalchemy import text
@@ -12,7 +12,7 @@ PHONE = "+233244000111"
 
 @pytest.fixture
 def sent(monkeypatch):
-    """Every text the worker sends, as (phone, body). Set `sent.fail` to make Nalo refuse."""
+    """Every text the worker sends, as (phone, body). Set `sent.fail` to make the gateway refuse."""
     class Sent(list):
         fail = False
 
@@ -20,7 +20,7 @@ def sent(monkeypatch):
 
     def fake_send(phone, message):
         if out.fail:
-            raise sms.SmsError("Nalo status 1702: invalid sender")
+            raise sms.SmsError("gateway HTTP 403: SMS not switched on")
         out.append((phone, message))
         return f"job-{len(out)}"
 
@@ -71,7 +71,7 @@ def test_a_refused_text_is_retried_later(board, sent):
     join(board, PHONE, "30_60")
     worker.tick()
     [(status, attempts, next_at, error)] = outbox()
-    assert (status, attempts) == ("queued", 1) and next_at is not None and "1702" in error
+    assert (status, attempts) == ("queued", 1) and next_at is not None and "403" in error
     assert board.queue()[0]["smsStatus"] == "queued"
 
 
