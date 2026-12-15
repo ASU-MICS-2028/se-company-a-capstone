@@ -17,6 +17,9 @@ import { parseTrace } from '../../lib/trace'
 
 const runs = Number(process.env.TWEN_RUNS ?? RUNS_PER_CELL)
 const gapMs = Number(process.env.TWEN_GAP_MS ?? 1_000)
+// S9, real-time outages: a longer gap between taps during the outage of the fault run only. The warm-up and
+// the reference run keep TWEN_GAP_MS, so the reference stays quick (its final queue does not depend on time).
+const outageGapMs = Number(process.env.TWEN_OUTAGE_GAP_MS ?? gapMs)
 const outDir = process.env.TWEN_OUT ?? 'runs'
 const WARMUP_TAPS = 5
 
@@ -55,7 +58,7 @@ async function oneRun(cell: Cell, run: number, withFault: boolean, browser: impo
 
   const outageStart = new Date().toISOString()
   await fault?.start()
-  const outage = await tapPlan(board, plan.slice(WARMUP_TAPS), { gapMs })
+  const outage = await tapPlan(board, plan.slice(WARMUP_TAPS), { gapMs: withFault ? outageGapMs : gapMs })
   await fault?.stop()
   const outageEnd = new Date().toISOString()
   cloud?.kill('SIGTERM')
@@ -95,7 +98,8 @@ async function oneRun(cell: Cell, run: number, withFault: boolean, browser: impo
 
 for (const cell of selectedCells()) {
   test.describe(cell.id, () => {
-    for (let run = 1; run <= runs; run++) {
+    // TWEN_RUN_FROM adds runs to a cell later (e.g. 6 to 10) without redoing the first ones: seeds follow the run number.
+    for (let run = Number(process.env.TWEN_RUN_FROM ?? 1); run <= runs; run++) {
       test(`run ${run}`, async ({ browser }) => {
         test.skip(missing.length > 0, `Not ready: ${missing.join('; ')}`)
         await oneRun(cell, run, true, browser)

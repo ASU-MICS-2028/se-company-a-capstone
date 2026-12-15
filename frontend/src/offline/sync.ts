@@ -44,6 +44,9 @@ const isSignedOut = (e: unknown) => e instanceof ApiError && (e.status === 401 |
 const reasonOf = (e: unknown) =>
   e instanceof ApiError ? (e.problem.detail ?? e.problem.title) : e instanceof Error ? e.message : 'Unknown error.'
 
+/** Online-only comparison board (experiment only): what staff see when a tap fails for want of a connection. */
+export const NOT_SENT = 'Not saved: no connection. Do it again when the connection is back.'
+
 export const FROM_YESTERDAY = 'From yesterday. Not sent, because that day’s queue closed at midnight.'
 
 /**
@@ -162,6 +165,7 @@ export class BoardSync {
    */
   async perform(c: Command): Promise<Outcome> {
     await this.start()
+    if (ablated('ONLINE_ONLY')) return this.performOnlineOnly(c)
     // Sent at once, with nothing ahead of it: a refusal is shown to staff there and then, not listed.
     const immediate = this.view.online && this.view.outbox.length === 0 && !this.sending
     await this.commit({ outbox: [...this.view.outbox, c], sentAfterOutage: 0 })
@@ -176,6 +180,32 @@ export class BoardSync {
       await this.commit({ refusals: this.view.refusals.filter((r) => r.command.key !== c.key) })
     }
     return { kind: 'refused', reason: refused.reason }
+  }
+
+  /**
+   * The plan's online-only comparison board (experiment builds only, ./ablations.ts): one try, never kept.
+   * A tap that fails is listed for staff to redo by hand. It still passes through the outbox for a moment,
+   * because that is where the experiment's tap log reads every tap.
+   */
+  private async performOnlineOnly(c: Command): Promise<Outcome> {
+    await this.commit({ outbox: [...this.view.outbox, c] })
+    let error: unknown = null
+    try {
+      await sendCommand(this.api, c)
+    } catch (e) {
+      error = e
+    }
+    const reason = error === null ? null : isTemporary(error) ? NOT_SENT : reasonOf(error)
+    if (error === null) this.sentCount++
+    const snapshot = this.view.snapshot && error === null ? { ...this.view.snapshot, tickets: applyCommand(this.view.snapshot.tickets, c) } : this.view.snapshot
+    await this.commit({
+      outbox: this.view.outbox.filter((x) => x.key !== c.key),
+      snapshot,
+      refusals: reason === null ? this.view.refusals : [...this.view.refusals, { command: withoutPhone(c), reason }],
+    })
+    if (error !== null && isTemporary(error)) this.goOffline()
+    else this.goOnline()
+    return reason === null ? { kind: 'sent' } : { kind: 'refused', reason }
   }
 
   /** Send the outbox, oldest first, one at a time. Only one send runs at once. */

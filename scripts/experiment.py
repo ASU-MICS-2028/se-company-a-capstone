@@ -117,23 +117,62 @@ def sections(text: str) -> dict[str, list[dict]]:
     return {k: list(csv.DictReader(v)) if v else [] for k, v in out.items()}
 
 
+def ussd(session: str, phone: str, text_so_far: str) -> str:
+    """One USSD request through the gateway, as a patient's phone would make it. Returns the menu text, or ''."""
+    api = os.environ["TWEN_API_URL"].rstrip("/")
+    body = urllib.parse.urlencode({"sessionId": session, "serviceCode": "*384*1234#", "phoneNumber": phone,
+                                   "text": text_so_far}).encode()
+    try:
+        return urllib.request.urlopen(f"{api}/gateway/{os.environ['TWEN_GATEWAY_SECRET']}/ussd", body, timeout=5).read().decode()
+    except OSError:
+        return ""  # the API is up for the cloud side; a failure here is logged by the API, not the experiment
+
+
+def set_counter(n: int) -> None:
+    """Scenario S7: move today's ticket counter, so the cloud is close to its 900 ceiling."""
+    database_url()
+    from app.db import engine
+    from sqlalchemy import text
+
+    with engine.begin() as conn:
+        conn.execute(text("update ticket_counters set last_number = :n where clinic_id = :c"), {"n": n, "c": CLINIC})
+
+
+def dry_worker(out: str) -> None:
+    """Scenario S8, with no SMS ever: every 2 s, the worker's own queue step (tickets due a "come now" text are
+    moved to notified and their message rows queued in sms_outbox) and its hold check, but never its send step.
+    Writes one row per tick: whether texts are held, messages queued, and how many the worker would send now.
+    Runs until the harness kills it."""
+    database_url()
+    from app import queue, worker  # the real worker module; its send step (sms.send) is never called here
+    from app.db import engine
+    from sqlalchemy import text
+
+    with open(out, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["at", "held", "queued", "due_now", "sent"])
+        while True:
+            with engine.begin() as conn:
+                worker.queue_due(conn, CLINIC)
+                held = queue.texts_on_hold(conn, CLINIC)
+                row = conn.execute(text("""
+                    select count(*) filter (where status = 'queued') as queued,
+                      count(*) filter (where status = 'queued' and next_attempt_at <= now() and not exists (
+                        select 1 from board_presence b where b.clinic_id = o.clinic_id and b.texts_held_since is not null)) as due,
+                      count(*) filter (where status <> 'queued') as sent, now() as at
+                    from sms_outbox o where clinic_id = :c"""), {"c": CLINIC}).one()
+            w.writerow([row.at.isoformat(), int(held), row.queued, row.due, row.sent])
+            f.flush()
+            time.sleep(2)
+
+
 def cloud() -> None:
     """The rest of the world during the outage: USSD joins every few seconds and, in a third of runs (by seed),
     patient cancels by USSD on waiting tickets the board may be about to act on. Runs until the harness kills it."""
     seed = int(os.environ.get("TWEN_SEED", "0"))
     rnd = random.Random(seed)
-    api = os.environ["TWEN_API_URL"].rstrip("/")
-    secret = os.environ["TWEN_GATEWAY_SECRET"]
     cancels = sorted(rnd.sample(range(SEED_TICKETS // 3), 3)) if seed % 3 == 0 else []
     joins = 0
-
-    def ussd(session: str, phone: str, text_so_far: str) -> None:
-        body = urllib.parse.urlencode({"sessionId": session, "serviceCode": "*384*1234#", "phoneNumber": phone,
-                                       "text": text_so_far}).encode()
-        try:
-            urllib.request.urlopen(f"{api}/gateway/{secret}/ussd", body, timeout=5).read()
-        except OSError:
-            pass  # the API is up for the cloud side; a failure here is logged by the API, not the experiment
 
     step = 0
     while True:
@@ -252,5 +291,13 @@ if __name__ == "__main__":
             cloud()
         case ["summary", folder]:
             summary(folder)
+        case ["cancel", n]:  # the patient of seeded ticket n (B-(n+1)) cancels by USSD
+            print(ussd(f"cancel-{n}-{time.time_ns()}", made_up_phone(int(n)), "2*1"))
+        case ["join", n]:  # a new patient joins by USSD
+            print(ussd(f"join-{n}-{time.time_ns()}", made_up_phone(70_000 + int(n)), "1*2"))
+        case ["set-counter", n]:
+            set_counter(int(n))
+        case ["dry-worker", out]:
+            dry_worker(out)
         case _:
             sys.exit(__doc__)

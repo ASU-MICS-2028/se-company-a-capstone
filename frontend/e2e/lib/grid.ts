@@ -23,6 +23,8 @@ export const ABLATIONS = {
   A2: { env: 'VITE_ABLATE_CALL_THIS_TICKET', removes: '"Call this ticket" (replays "call next" instead)' },
   A3: { env: 'VITE_ABLATE_OCCURRED_AT', removes: 'occurredAt (the server stamps its own time)' },
   A4: { env: 'VITE_ABLATE_TEXT_HOLD', removes: 'The text hold (the board never reports pending changes)' },
+  // Not one rule but all of them: the plan's online-only comparison board (no outbox, one try per tap).
+  O: { env: 'VITE_ABLATE_ONLINE_ONLY', removes: 'The offline mode: an online-only board' },
 } as const
 export type AblationId = keyof typeof ABLATIONS
 
