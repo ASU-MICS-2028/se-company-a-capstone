@@ -11,6 +11,10 @@
 <text x="540.0" y="348" text-anchor="middle">Wed 09</text>
 <text x="700.0" y="348" text-anchor="middle">Thu 10</text>
 <line x1="60.0" y1="72.0" x2="700.0" y2="330.0" stroke="#888" stroke-dasharray="6 4" stroke-width="2"/>
-<polyline points="60.0,72.0" fill="none" stroke="#c0392b" stroke-width="3"/>
+<polyline points="60.0,72.0 220.0,194.2 380.0,194.2 540.0,228.2 700.0,228.2" fill="none" stroke="#c0392b" stroke-width="3"/>
 <circle cx="60.0" cy="72.0" r="4" fill="#c0392b"/><text x="60.0" y="63.0" text-anchor="middle">38</text>
+<circle cx="220.0" cy="194.2" r="4" fill="#c0392b"/><text x="220.0" y="185.2" text-anchor="middle">20</text>
+<circle cx="380.0" cy="194.2" r="4" fill="#c0392b"/><text x="380.0" y="185.2" text-anchor="middle">20</text>
+<circle cx="540.0" cy="228.2" r="4" fill="#c0392b"/><text x="540.0" y="219.2" text-anchor="middle">15</text>
+<circle cx="700.0" cy="228.2" r="4" fill="#c0392b"/><text x="700.0" y="219.2" text-anchor="middle">15</text>
 <line x1="60" x2="90" y1="378" y2="378" stroke="#888" stroke-dasharray="6 4" stroke-width="2"/><text x="96" y="382">ideal</text><line x1="160" x2="190" y1="378" y2="378" stroke="#c0392b" stroke-width="3"/><text x="196" y="382">actual (end of day)</text></svg>

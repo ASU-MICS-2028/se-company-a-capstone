@@ -95,7 +95,7 @@ Chart: [sprint-4.svg](burndown/sprint-4.svg), drawn by [burndown.py](burndown/bu
 
 | Day | Date | Ideal | Actual |
 |---|---|---|---|
-| 1 | Mon 7 Dec | 28.5 | |
-| 2 | Tue 8 Dec | 19 | |
-| 3 | Wed 9 Dec | 9.5 | |
-| 4 | Thu 10 Dec | 0 | |
+| 1 | Mon 7 Dec | 28.5 | 20 |
+| 2 | Tue 8 Dec | 19 | 20 |
+| 3 | Wed 9 Dec | 9.5 | 15 |
+| 4 | Thu 10 Dec | 0 | 15 |
