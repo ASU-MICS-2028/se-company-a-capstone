@@ -60,11 +60,15 @@ export function seedFor(cellId: string, run: number): number {
   return h >>> 0
 }
 
+/** Cells outside the plan's grid, added after round 2's analysis (#13): lost replies on many requests. */
+export const EXTRA_CELLS: Cell[] = [25, 100].map((n) => ({ id: `lost-replies-many-${n}`, outageActions: n, fault: 'lost-replies-many' }))
+
 /** Pick the run's cells from env, e.g. TWEN_CELLS=cut-5,lost-replies-25. Empty means all 16. */
 export function selectedCells(env = process.env.TWEN_CELLS): Cell[] {
   if (!env) return CORE_GRID
   const wanted = env.split(',').map((s) => s.trim())
-  const unknown = wanted.filter((w) => !CORE_GRID.some((c) => c.id === w))
-  if (unknown.length) throw new Error(`unknown cell(s): ${unknown.join(', ')}. Known: ${CORE_GRID.map((c) => c.id).join(', ')}`)
-  return CORE_GRID.filter((c) => wanted.includes(c.id))
+  const known = [...CORE_GRID, ...EXTRA_CELLS]
+  const unknown = wanted.filter((w) => !known.some((c) => c.id === w))
+  if (unknown.length) throw new Error(`unknown cell(s): ${unknown.join(', ')}. Known: ${known.map((c) => c.id).join(', ')}`)
+  return known.filter((c) => wanted.includes(c.id))
 }
