@@ -1,0 +1,130 @@
+# Paper checklist: every claim, its source, and a box to tick
+
+Issue #13. The draft in `main.tex` was written by Claude Code. The lecturer allowed this on 14 Dec, provided we check every fact and reword the text ourselves. Tick a box only when you have opened the source, matched the claim to it, and reworded the sentence in your own words.
+
+Each line in `main.tex` that states a fact has a `% src:` comment naming the same source.
+
+"Lit report" means Joseph's literature and datasets report ("Twɛn literature and datasets.md", 10 Dec). It is not in the repo. Ask Joseph for a copy.
+
+## Still to do before submission (the `\todo` markers in the PDF)
+
+- [ ] Round 3 (blue text, "confirm round 3"): S1 to S8 and X2, 10 runs each, 109 of 110 passed; the failure was a test-script bug (ticket too new for the 5-minute-slow clock case), being rerun. Online-only board, 5 runs per cell: cut-300 lost 1,127 of 1,152 taps, 732 tickets wrong; flapping-300 lost 729 of 1,248; lost-replies-300 lost 0, but 1,119 saved taps shown as "not saved"; flapping "duplicates" (10 at size 100, 37 at size 300) are taps saved after the reply was cut. Source: Joseph, 15 Dec. **Not in the repo yet.** Once `experiment/results-v3/` is merged, check each number against it and remove the markers.
+- [ ] Describe X2 and the online-only build (Evaluation, "Runs").
+- [ ] Fair A1 test: lost replies on many actions, including recalls and walk-ins (Results, RQ2). Pending.
+- [ ] H4: measured cells on working-day MTN traces with real cuts (Results, RQ3). Pending.
+- [ ] ACM Digital Library query for gaps 1 to 3 ("intermittent connectivity clinic", "local-first invariants"; PaPoC, COMPASS, ICTD, CHI).
+- [ ] UX evaluation lines (heuristic evaluation, walkthrough, SUS) if #30 has results.
+- [ ] Henry: confirm the notice to the Technion SEE team was sent.
+- [ ] Name the target 2027 ACM conference (plans/13 "Done when").
+- [ ] Each author confirms in the AI-use declaration that they checked and reworded their sections.
+- [ ] Agree the author order (now alphabetical by surname) and the title.
+
+## Abstract and introduction
+
+- [ ] Korle-Bu: 56.4% of 274 sampled outpatients waited 120 min or more; Monday visits and early-morning arrival went with longer waits; times self-reported in an interviewer questionnaire; authors call for digital queue management. Source: lit report "Waiting-time statistics"; Elemoah et al. 2025; `docs/ux/research/findings.md`.
+- [ ] Cape Coast: unstable internet (about 58%) and erratic power (55%) named as LHIMS problems. Source: lit report; Amoateng and Achampong 2024.
+- [ ] October 2025 LHIMS breakdown: Komfo Anokye, Ejisu and Suntreso back to folders and exercise books, long queues, lost records. Source: lit report; MyJoyOnline, 24 Oct 2025.
+- [ ] Our survey: two staff respondents said cuts are weekly, one monthly. Source: `docs/ux/research/findings.md` F11 (B7). Check that B7 is the staff survey.
+- [ ] The health centre we visited runs on paper. Source: findings.md F5, F11.
+- [ ] What Twɛn does (USSD, web, front desk; ticket, predicted wait, one "come now" text). Source: `README.md` "What we're building".
+- [ ] RQ1 to RQ3 wording. Source: `docs/quality/offline-board-experiment.md` "Research questions".
+- [ ] 140 outage runs; 15,505 taps; 0 lost, 0 duplicated; bound 1.93e-04; 76 conflicts all shown. Source: `experiment/analysis/RESULTS.md` H1, H2 and RQ1 tables.
+- [ ] A2/A3: largest step-time error bigger in every paired run, up to 13.2 s (13.222 round 1, 13.23 round 2). Source: RESULTS.md ablations table.
+- [ ] Catch-up at most 33.1 s. Source: RESULTS.md RQ3 table (results-v2 lost-replies-300 max 33.11).
+- [ ] Call centre: GBM 25% lower MAE than naive. Source: `intelligence/RESULTS.md` real-data notes.
+
+## Background and related work
+
+Only sources the lit report marks V or V-abs are cited, plus the eight in the existing `references.bib` (checked by the team on 1 and 5 Dec, `decisions/2026-12-01-paper-research-question.md`). Every DOI below resolved on doi.org on 15 Dec.
+
+- [ ] Kleppmann 2019 (local-first). The lit report marks it M (DOI not re-checked); the repo decision says it was checked on 1 Dec, and the DOI resolved on 15 Dec.
+- [ ] Baquero 2017 (pure op-based CRDTs, arXiv 1710.04469), V.
+- [ ] Peritext 2022: convergence does not guarantee the user's intent survives. V.
+- [ ] Simba (EuroSys 2015) and Go et al. (FAST 2015): real mobile apps mishandle consistency under failure. V. Go et al. has no DOI in the bib; the authors are from memory, so check them on the USENIX page.
+- [ ] Alquraan et al. OSDI 2018: most partition failures deterministic, triggered by isolating a single node; partial partitions a separate class. V. Authors from memory: check them on the USENIX page.
+- [ ] Elle (Kingsbury and Alvaro): checks a recorded history. V. The lit report says the year and author order are disputed (2020 vs 2021); we cite the arXiv version, 2020.
+- [ ] Stoica et al. SOSP 2024: 70 incidents traced to retry bugs. V.
+- [ ] "Exactly-once = at-least-once delivery plus deduplication": a general statement with no citation (lit report theme map).
+- [ ] PWAs: Biørn-Hansen 2017, Majchrzak 2018. V.
+- [ ] Hybrid logical clocks: Kulkarni 2014. V. Haseeb 2025 and Bondavalli 2010 from the existing bib.
+- [ ] Twɛn orders events by a per-clinic counter. Source: `decisions/2026-11-27-event-seq-comes-from-a-per-clinic-counter.md`.
+- [ ] CHT docs quote ("a natural and unavoidable part of working in a distributed system"), saved changes can disappear. V. Check the quote on the page.
+- [ ] DHIS2 deletes sync-error records after 24 h by default. V-abs.
+- [ ] Google Open Health Stack offline sync guideline. V.
+- [ ] Upwelling (conflict UI for documents). V. Cited as Ink & Switch; add the named authors if the page lists them.
+- [ ] "None of these sources reports a measured rate of duplicates or lost actions". Source: lit report summary and gap 1.
+- [ ] Walker 2022 (models did not transfer), Li 2023 (gradient boosting, children's hospital): existing bib.
+- [ ] Ang 2016: more than 30% lower MSE than the best rolling average, queueing estimates as features. V.
+- [ ] Kuo 2020: ANN, SVM and gradient boosting about the same, about 20% lower MSE. V.
+- [ ] Curtis 2018: elastic net beat gradient boosting at a walk-in radiography facility. V.
+- [ ] Sun 2012: quantile regression, median absolute error 11.9 min. V.
+- [ ] Pak 2021: report the share underpredicted. V.
+- [ ] Koenker and Bassett 1978, Gneiting and Raftery 2007, Romano 2019 (arXiv; the NeurIPS venue was "from memory" in the lit report, so we cite arXiv). V.
+- [ ] Green 2006: Erlang C and its limits. V (volume number from memory in the lit report; the bib has the book and pages from Crossref).
+- [ ] Afrane and Appah 2014: only Ghanaian OPD queueing paper found; planned doctor numbers (8 against 5 on duty). V. Low-tier journal.
+- [ ] Armony 2009 and Dong 2019: corrected DOIs (10.1287/opre.1080.0533, 10.1287/mnsc.2018.3048). Dong: volume 65, issue 5, 2019 per the lit report (issue from memory); Crossref gives the online date as 2018.
+- [ ] Thompson 1996: actual wait did not predict satisfaction; perceived wait and information did. V.
+- [ ] Linde 2019: one-way SMS trials in Africa "vary widely in effect" (the lit report gives I² of 85%). V.
+- [ ] Six gaps, each "we found no…". Source: lit report "Six gaps". Wording kept to "we found no".
+- [ ] Not cited, on purpose: the 30 to 35 million OPD visits figure, IdempotencyBench, the IODA 7,026 h figure, the IETF Idempotency-Key draft (no status in the lit report), Bailis I-confluence and other "M" sources, Afrobarometer and WHO figures (snippet grade).
+
+## System design and architecture
+
+- [ ] Modular monolith, hexagonal core, ports for SMS and predictor only; transactional outbox; at-least-once delivery. Source: `decisions/2026-11-24-architecture-modular-monolith-with-hexagonal-core.md`.
+- [ ] Synchronous endpoints, one transaction per request; clinic row locked first; two nurses call two different patients. Source: `decisions/2026-11-24-backend-stack-sync-fastapi-and-postgres.md`, `decisions/2026-12-01-every-write-locks-the-clinic-first.md`.
+- [ ] React and TypeScript PWA polling the event log. Source: README badges; architecture decision.
+- [ ] Local copy, outbox, Idempotency-Key, occurredAt (one minute leeway, 422; day-closed 409), call this ticket, ticket-conflict 409, B-901 to B-999 and the 900 ceiling, text hold (two minutes quiet or pending above 0; resume on pending=0). Source: `decisions/2026-11-30-offline-staff-board-works-from-a-local-copy-and-replays-on-reconnect.md`, `decisions/2026-12-01-offline-replay-backend-rules.md`.
+- [ ] 10 s request limit since round 2. Source: `experiment/results-v2/README.md` (#126).
+- [ ] Availability: 0.966 cloud-only, 0.9989 with the offline board (demo host), 0.9795 worst case. Source: `docs/quality/availability-and-reliability.md`.
+- [ ] Predictor port inputs and output. Source: `docs/intelligence/model-card.md`. Naive rule and ±25% band: `docs/architecture/predictor-interface.md`. GBM not wired into the backend: model card.
+
+## Methodology
+
+- [ ] Six people, four sprints 16 Nov to 10 Dec (16–22 Nov, 23–29 Nov, 30 Nov–6 Dec, 7–10 Dec), instructor as Product Owner. Source: `docs/scrum/` backlogs and retro; `decisions/2026-11-23-product-owner-is-the-instructor.md`.
+- [ ] Double Diamond inside Scrum. Source: `decisions/2026-11-18-double-diamond-inside-scrum.md`.
+- [ ] CI: lint, unit tests, contract lint, integration tests. Source: `.github/workflows/`.
+- [ ] Two interviews on 23 Nov; surveys closed with 7 responses (3 patients, 3 staff, 1 administrator). Source: findings.md.
+- [ ] F5, F11, F14 as stated. Source: findings.md.
+- [ ] Offline board moved to Must on 29 Nov. Source: offline board decision "Context".
+- [ ] "One clinic sends a few writes a second": from the clinic-lock decision ("At a few writes a second for one clinic").
+
+## Evaluation
+
+- [ ] H1 to H5 wording. Source: offline-board-experiment.md.
+- [ ] Set-up: Playwright, Toxiproxy, USSD joins every 2 to 6 s, cancels in a third of runs (seed % 3 == 0), PostgreSQL 17.12, reset before every pass, no SMS worker, two passes per run, 150 seeded tickets. Source: `experiment/results/README.md`.
+- [ ] Taps every 250 ms; 300-action outage lasted 103 to 137 s. Source: `experiment/analysis/CAVEATS.md`.
+- [ ] Oracle written by someone who did not build the board. Source: offline-board-experiment.md "Measures".
+- [ ] Bound formula 1 − 0.05^(1/n); exact Wilcoxon, paired by cell and seed. Source: RESULTS.md.
+- [ ] Round 1: 16 cells × 5, ablations on cut-25 and lost-replies-25 × 5. Round 2: 12 cells, two fixes. Source: results READMEs.
+- [ ] Deviations. Source: results/README.md "Deviations"; CAVEATS.md.
+
+## Results
+
+- [ ] Table 1 numbers (15,505; 8,384; 76; 140 runs; bounds 0.000193, 0.000357, 0.039, 0.021). Source: RESULTS.md RQ1 table, "all rounds" rows, and the per-run note.
+- [ ] silent_diff_vs_ref: 1,733 in round 1 (script artefact), 24 in round 2, all in the 5 runs with patient cancels. Source: CAVEATS.md; results-v2/README.md.
+- [ ] A2/A3: 10 of 10 pairs, p = 0.002 each round. Full design p50 0.02 s, p99 0.047 s (round 2). A3 median 8.2 s (8.223), max 13.2 s. A2 p90 8.6 s (8.635). Source: RESULTS.md ablation and tap-time tables, results-v2 rows.
+- [ ] "In a real outage the stored time would move by the outage length": **our inference from the mechanism**, not measured. Decide whether to keep it.
+- [ ] A1: exactly one action reached the server in each lost-replies pass; always arrived, call, seen or no_show; recall and walk-ins not repeat-safe. Source: CAVEATS.md.
+- [ ] A4 ran where holds never happen. Source: CAVEATS.md.
+- [ ] Catch-up: all within 60 s; max 33.1 s; round 2 cut-300 median 24.1 s (24.12); flapping 100/300 about 0 s; 5-action cells about 11.5 s against about 5 s. Source: RESULTS.md RQ3; CAVEATS.md.
+- [ ] Holds: 30 (18 quiet, 12 pending); 24 closed, all by the time the outbox emptied, longest 1.2 s (1.209); 6 open at export, started within about 0.2 s. Source: RESULTS.md H5, holds table; CAVEATS.md.
+- [ ] Probe: 13,711 checks, 38.1 h, 98.1% success (0.98133), median 187 ms (187.3), p99 1,019 ms (1019.03), 5 bursts of 30 s or more, longest 1,891 s on Mon 14 Dec afternoon; 1.7 working-day hours; 249 of 256 failures were name lookups. Source: RESULTS.md "Network profile"; CAVEATS.md. **The probe snapshot was taken 15 Dec 00:29; rerun the analysis with the full working day if it has been updated.**
+- [ ] Simulated days: 475 tickets, 5 doctors, 5-min consultations (Afrane and Appah via the proposal); 56.5% against 56.4%; 150/50/50 days; 23,602 test patients. Source: model card; intelligence/RESULTS.md.
+- [ ] GBM 11.76 (11.8), naive 34.19 (34.2), M/M/c 34.13 (34.1); 80% coverage 0.797; 66% gain is an upper bound; naive with the true 5 min scored 3.50 against GBM 3.8 on the simple generator; ranking holds in every setting; phone joiners 7.6 to 16.6. Source: intelligence/RESULTS.md.
+- [ ] Call centre: Jan–Aug 214,373 calls, Sep–Oct calibration, Nov–Dec 59,879 calls; mean wait 1.11, median 0.33, 39.6% answered at once; MAE 0.65 / 0.87 / 0.70; 25% and 7%; linear quantile 0.66; M/M/c beat naive here. Source: intelligence/RESULTS.md.
+- [ ] Table 2 numbers. Source: model card "How well it works".
+
+## Discussion, ethics, threats, conclusion
+
+- [ ] A2 did not call the wrong patient because with fixed tickets and few cancels the server's "next" matched the nurse. Source: CAVEATS.md.
+- [ ] Early-morning effect the wrong way; 8.5% called before the range starts; not validated at a Ghanaian clinic. Source: model card "Limits".
+- [ ] Text hold costs; no time limit; front-desk laptop must stay open. Source: backend rules decision, "Consequences".
+- [ ] No real patient data; generated numbers; counts only; fake SMS adapter. Source: offline-board-experiment.md; results/README.md.
+- [ ] Call-centre data holds customer ids and agents' first names; kept outside the repo; acknowledge and notify the SEE team. Source: `decisions/2026-12-15-check-the-models-on-real-call-centre-data.md`.
+- [ ] Masked numbers on the device; numbers removed after 30 days; purpose notice; Act 843 (health data is special personal data). Source: offline board decision; `decisions/2026-12-03-*`; proposal §9.
+- [ ] Web join: Ghanaian mobile numbers only, rate limit per client and per phone, daily cap per clinic; unverified numbers never reveal another ticket. Source: `decisions/2026-11-24-treat-web-phone-numbers-as-unverified.md`.
+- [ ] No triage; fixed priority reasons; reasons never reach the model. Source: proposal §9; findings F12; model card.
+- [ ] Threats list. Source: CAVEATS.md; lit report "Threats to validity"; offline-board-experiment.md.
+- [ ] "A time-and-motion record of a Ghanaian OPD queue, which we did not find in the literature". Source: lit report gap 6.
+- [ ] Acknowledgement wording (Ilan Guedj and Avi Mandelbaum, Technion SEE Center). Source: call-centre decision.
+- [ ] AI-use declaration matches what happened (see `changes/2026-12-15-acm-paper-full-draft.md`).
