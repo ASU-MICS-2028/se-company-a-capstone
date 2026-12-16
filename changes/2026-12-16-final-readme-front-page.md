@@ -4,7 +4,7 @@ date: 2026-12-16
 owner: Joseph Etse
 contributors: none
 issue: "none (the final README for Milestone 3; no issue owns it)"
-pr: "#PR"
+pr: "#148"
 ai_used: yes
 ---
 
