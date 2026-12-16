@@ -36,8 +36,7 @@
 
 Patients at Ghanaian outpatient departments (OPDs) wait for hours. At Korle-Bu Teaching Hospital, 56.4% of 274 sampled outpatients said they waited 120 minutes or more ([ethics notes, section 2](docs/ethics/README.md)). Each morning the patient decides when to leave home, and the nurse at the desk decides who is called next. Twɛn gives the patient a ticket from any phone (USSD on `*920*260#`, or the web), a predicted wait, and one "come now" text when their turn is near. It gives the nurse a staff board that keeps working through a network cut and sends every tap once the link is back. **Our research question is whether that offline board really keeps the queue correct when the network fails.**
 
-**Status:** final submission for Milestone 3. We present at the Ashesi Software Engineering Research Conference (ASERC) on 18 Dec 2026. The paper is in [`paper/`](paper/main.pdf). The demo runs on one cloud VM ([deploy/README.md](deploy/README.md)): `<demo URL>`.
-<!-- TODO: put the VM's address in place of <demo URL> here and in "The artefact" once Joseph has it up. -->
+**Status:** final submission for Milestone 3. We present at the Ashesi Software Engineering Research Conference (ASERC) on 18 Dec 2026. The paper is in [`paper/`](paper/main.pdf). The demo runs on one cloud VM ([deploy/README.md](deploy/README.md)): <https://34.155.161.246.sslip.io>.
 
 ## Why this matters
 
@@ -363,7 +362,7 @@ A queue ticket shows that someone is seeking care at a named clinic on a named d
 
 <!-- GIF: demo (deck clip: live demo; or a screen recording of the board going offline, a check-in queued, the link back, the outbox emptying, and a USSD join on *920*260#). Alt text draft: "The staff board goes offline, shows 'Offline since', queues three taps, comes back online and sends them, and lists one clash under 'Couldn't apply after the outage'." -->
 
-**Live demo:** `<demo URL>` (patients open `/join`, staff open `/staff`). It runs on one VM with Docker Compose, as set out in [deploy/README.md](deploy/README.md).
+**Live demo:** <https://34.155.161.246.sslip.io>. Patients open [`/join`](https://34.155.161.246.sslip.io/join). Staff open [`/staff`](https://34.155.161.246.sslip.io/staff) and sign in; staff accounts are given out by the team on request. It runs on one VM with Docker Compose, as set out in [deploy/README.md](deploy/README.md).
 
 <p float="left" align="center">
   <img src="docs/ux/wireframes/patient-ticket-leave-home-around.png" width="300" alt="Wireframe of the patient ticket page: ticket B-015, 'Leave home around 10:20', based on 30 to 60 minutes of travel, with texts going to a masked number ending 0111.">
