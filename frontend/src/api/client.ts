@@ -1,7 +1,7 @@
 // The ONE place the screens get data from. Screens call `api.*` and never fetch directly.
 // With VITE_API_BASE_URL set (e.g. `/api`, which Vite passes on to the backend), `api` is the real backend (#18).
 // Without it, `api` is the in-memory mock, so the board still runs with no backend at all.
-import type { Clinic, DeskTicketCreate, OverrideInput, PublicTicket, QueueEvent, QueueResponse, Ticket, TicketStatus, WebTicketInput } from './types'
+import type { Clinic, DeskTicketCreate, LoginResult, OverrideInput, PublicTicket, QueueEvent, QueueResponse, ServiceStatus, ServiceStatusInput, Ticket, TicketStatus, WebTicketInput } from './types'
 import { createMockApi } from './mock'
 import { createHttpApi } from './http'
 import { failWhenOffline } from '../offline/failWhenOffline'
@@ -45,6 +45,14 @@ export interface TwenApi {
   createTicket(clinicId: string, input: DeskTicketCreate, idempotencyKey?: string, occurredAt?: string): Promise<Ticket>
   /** POST /tickets/{ticketId}/cancel */
   cancelTicket(ticketId: string, idempotencyKey?: string, occurredAt?: string): Promise<Ticket>
+  /** PUT /clinics/{clinicId}/status: today's service, prescriber in or away (#54). Online only. */
+  setServiceStatus(clinicId: string, input: ServiceStatusInput, idempotencyKey?: string): Promise<ServiceStatus>
+
+  // Staff sign in and out (contract v0.2.5, #91).
+  /** POST /auth/login. 401 for a wrong account or password. */
+  login(username: string, password: string): Promise<LoginResult>
+  /** POST /auth/logout: ends this session on the server. */
+  logout(): Promise<void>
 
   // Patient web page: no login (contract tag `patient`).
   /** POST /clinics/{clinicId}/web-tickets. 409 if the phone already has a ticket (the answer says no more). */
@@ -53,8 +61,13 @@ export interface TwenApi {
   getWebTicket(ticketId: string): Promise<PublicTicket>
 }
 
-/** The staff token, from `.env.local` (VITE_STAFF_TOKEN) for the demo; login is out of scope (contract). */
+/**
+ * The staff token. Sign-in (#91) saves it here. Before login there were two other ways in, and both still work:
+ * `VITE_STAFF_TOKEN` in `.env.local` (the demo script and the experiment harness) and a `#token=` link.
+ */
 export const STAFF_TOKEN_KEY = 'twen-staff-token'
+/** Who signed in, as login returned it, for the sidebar and for hiding what the role may not do. */
+export const STAFF_PROFILE_KEY = 'twen-staff-profile'
 
 /**
  * On the deployed site the token is not in the bundle. Staff open `/staff#token=<token>` once per laptop: the token
@@ -66,11 +79,12 @@ export function saveTokenFromLink(): void {
   const token = new URLSearchParams(location.hash.slice(1)).get('token')
   if (!token) return
   localStorage.setItem(STAFF_TOKEN_KEY, token)
+  localStorage.removeItem(STAFF_PROFILE_KEY) // a link's token is not the account that signed in before
   history.replaceState(history.state, '', location.pathname + location.search)
 }
 saveTokenFromLink()
 
-const staffToken = () =>
+export const staffToken = () =>
   (typeof localStorage !== 'undefined' && localStorage.getItem(STAFF_TOKEN_KEY)) || import.meta.env.VITE_STAFF_TOKEN
 
 const apiUrl: string | undefined = import.meta.env.VITE_API_BASE_URL

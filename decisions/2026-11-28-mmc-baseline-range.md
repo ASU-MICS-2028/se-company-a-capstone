@@ -21,13 +21,14 @@ Inputs: c = `staff_on_duty`, arrival rate λ = `arrival_rate_per_hour` ÷ 60, se
 
 `position` counts only people waiting, never anyone already with a doctor (`Ticket.position` in the contract), so k = `position` − 1 people are ahead.
 
-- **If nobody is ahead (k = 0) and λ < cμ (the doctors keep up):** use steady-state Erlang C. The chance of waiting more than t minutes is C · e^(−(cμ − λ)t). Return its 25th and 75th percentiles.
+- **If nobody is ahead (k = 0) and λ < cμ (the doctors keep up):** a doctor may be free. All c doctors are busy with chance B = Erlang B(c, λ/μ), and then the wait is one consultation at rate cμ. So the chance of waiting more than t minutes is B · e^(−cμt). Return its 25th and 75th percentiles.
 - **Otherwise (anyone ahead, or overloaded):** use the place in line. With all c doctors busy, consultations end at rate cμ, and this patient starts at the (k + 1)th ending. So the wait is the time for k + 1 consultations to finish at rate cμ (an Erlang distribution). Return its 25th and 75th percentiles.
 
 The low end is rounded down and the high end up, to whole minutes. Code: `intelligence/baselines.py`.
 
 ## Options we rejected
 
+- **Steady-state Erlang C for the first in line** (our version until 14 Dec): Erlang C is the wait of a random newcomer, who usually finds a queue. For the first in line we know nobody is waiting, and it could tell them a longer wait than the second in line.
 - **Steady-state Erlang C only:** it has no answer for most of the morning, when waits are longest.
 - **Steady-state Erlang C whenever λ < cμ, even with people ahead** (our first version): it ignores the line, so after a busy morning it predicted almost no wait while the backlog was still there. On the test days that branch averaged 61 minutes of error.
 - **k − c + 1 consultations, and 0 to 0 when k < c** (our first version): wrong by c patients, because `position` already leaves out the people with a doctor.
@@ -42,6 +43,8 @@ The low end is rounded down and the high end up, to whole minutes. Code: `intell
 ## History
 
 - 2026-12-05: Fixed two errors Joseph Etse found in review of #72: the overloaded rule used k − c + 1 instead of k + 1, and the stable rule ignored people ahead. M/M/c MAE went from 33.6 to 8.3 minutes.
+
+- 2026-12-14: Eric Sunu pointed out (issue #9) that the backend uses Erlang B for the first in line, and our baseline used Erlang C. Switched `baselines.py` to Erlang B so the paper scores the predictor the app ships. M/M/c MAE stays 8.3 minutes; "inside range" 0.549 → 0.547.
 
 ## AI use
 

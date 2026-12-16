@@ -20,6 +20,18 @@ const headersOf = (s: Sent) => s.init.headers as Record<string, string>
 const ticket = { id: 't1', code: 'B-001', status: 'arrived' }
 
 describe('HTTP API client', () => {
+  it('signs in without a staff token, and sets today’s service with one (v0.2.5)', async () => {
+    const server = fakeServer(200, { token: 'new' })
+    const api = createHttpApi({ baseUrl: '/api', staffToken: () => 'old', fetch: server.fetch })
+    await api.login('nurse', 'pw')
+    await api.setServiceStatus('demo-opd', { prescriberIn: false, note: 'Nurses are in.' }, 'key-2')
+    const [login, status] = server.sent
+    expect([login.url, login.init.method, headersOf(login).Authorization]).toEqual(['/api/auth/login', 'POST', undefined])
+    expect(JSON.parse(login.init.body as string)).toEqual({ username: 'nurse', password: 'pw' })
+    expect([status.url, status.init.method, headersOf(status).Authorization]).toEqual(['/api/clinics/demo-opd/status', 'PUT', 'Bearer old'])
+    expect(headersOf(status)['Idempotency-Key']).toBe('key-2')
+  })
+
   it('sends the staff token, the idempotency key and the tap time on a move', async () => {
     const server = fakeServer(200, ticket)
     const api = createHttpApi({ baseUrl: '/api/', staffToken: () => 'tok', fetch: server.fetch })

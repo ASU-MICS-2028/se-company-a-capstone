@@ -23,7 +23,7 @@ from datetime import timedelta
 from sqlalchemy import text
 from sqlalchemy.engine import Connection, Row
 
-from app import queue, sms
+from app import queue, sms, ussd_api
 from app.db import engine
 
 log = logging.getLogger("twen.worker")
@@ -43,9 +43,22 @@ CLEAN_EVERY_SECONDS = 3600
 BAND_TOP = {"under_15": 15, "15_30": 30, "30_60": 60, "over_60": 90}
 
 
-def body(code: str, clinic_name: str) -> str:
-    """The text, in plain GSM characters (no "ɛ"), well under 160. English only (decision of 3 Dec)."""
-    return f"Twen: it is time to come. Ticket {code} at {clinic_name}. Please come now and show this text at the desk."
+SMS_LENGTH = 160  # one text in the GSM 7-bit alphabet
+
+
+def body(code: str, clinic_name: str, status: tuple[bool, str | None] | None = None) -> str:
+    """The text, in plain GSM characters (no "ɛ"), one SMS (160) for a clinic name up to 30 characters. English only
+    (decision of 3 Dec). It is the only text a patient gets, so it carries the purpose notice that SEC12 requires
+    (decisions/2026-12-03-purpose-notice-on-the-web-page-and-in-the-first-text.md): USSD and desk patients never see
+    the web page's notice. When staff have set the prescriber away today (#54), it says "Doctor away today." and the
+    notice is shortened to make room. Staff's note is left out of the text (it is on the USSD menu), so neither the
+    notice nor the away line is ever cut."""
+    name = ussd_api.plain(clinic_name)
+    if status and not status[0]:
+        return (f"Twen: come now. Ticket {code} at {name}. Doctor away today. Show this at the desk. "
+                "Number kept for this visit only, deleted in 30 days.")
+    return (f"Twen: come now. Ticket {code} at {name}. Show this text at the desk. "
+            "We keep your number only for this visit and delete it after 30 days.")
 
 
 def queue_due(conn: Connection, clinic_id: str) -> int:
@@ -54,6 +67,7 @@ def queue_due(conn: Connection, clinic_id: str) -> int:
     if queue.texts_on_hold(conn, clinic_id):
         return 0
     name = conn.execute(text("select name from clinics where id = :c"), {"c": clinic_id}).scalar_one()
+    status = queue.service_line(conn, clinic_id)
     stats = queue.rates(conn, clinic_id)
     rows = conn.execute(text(queue.TICKETS_SQL.format(
         where="t.status = 'waiting' and t.phone is not null and t.travel_band is not null")),
@@ -73,7 +87,7 @@ def queue_due(conn: Connection, clinic_id: str) -> int:
         conn.execute(text("""
             insert into sms_outbox (clinic_id, ticket_id, event_type, event_seq, body)
             select :c, :t, 'notified', last_event_seq, :body from clinics where id = :c
-        """), {"c": clinic_id, "t": r.id, "body": body(f"{r.ticket_prefix}-{r.number:03d}", name)})
+        """), {"c": clinic_id, "t": r.id, "body": body(f"{r.ticket_prefix}-{r.number:03d}", name, status)})
         queued += 1
     return queued
 

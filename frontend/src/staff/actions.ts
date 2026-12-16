@@ -50,7 +50,7 @@ export function describeEvent(e: QueueEvent, codeOf: (ticketId: string) => strin
   const code = (e.ticketId && codeOf(e.ticketId)) ?? 'A ticket'
   const who = e.actorId ? (STAFF_NAMES[e.actorId] ?? e.actorId) : null
   const by = who ? ` By ${who}${who.endsWith('.') ? '' : '.'}` : ''
-  const d = (e.data ?? {}) as { reason?: OverrideInput['reason']; note?: string | null; fromPosition?: number; toPosition?: number }
+  const d = (e.data ?? {}) as { reason?: OverrideInput['reason']; note?: string | null; fromPosition?: number; toPosition?: number; prescriberIn?: boolean }
   switch (e.type) {
     case 'joined':
       // Staff-issued joins are desk tickets. USSD and web joins are not staff actions, so not logged here.
@@ -71,6 +71,10 @@ export function describeEvent(e: QueueEvent, codeOf: (ticketId: string) => strin
       const reason = d.reason ? ` Reason: ${SHORT_REASON[d.reason]}.` : ''
       const note = d.note ? ` Note: ${d.note}.` : ''
       return `${code} moved from place ${d.fromPosition} to ${d.toPosition}.${reason}${note}${by}`
+    }
+    case 'status_changed': {
+      const note = d.note ? ` Note: ${d.note}${d.note.endsWith('.') ? '' : '.'}` : ''
+      return `Today’s service: prescriber ${d.prescriberIn ? 'in' : 'away'}.${note}${by}`
     }
     default:
       return null

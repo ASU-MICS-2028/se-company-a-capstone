@@ -37,7 +37,7 @@ CLINIC = "demo-opd"
 BOARD_STAFF = "staff-board"
 SEED_TICKETS = int(os.environ.get("TWEN_SEED_TICKETS", "150"))
 OUT = Path(os.environ.get("TWEN_OUT", "runs"))
-TABLES = "sms_outbox, board_presence, idempotency_keys, events, tickets, ticket_counters, staff_users, clinics"
+TABLES = "sms_outbox, board_presence, staff_sessions, service_status, idempotency_keys, events, tickets, ticket_counters, staff_users, clinics"
 # The same transitions as the contract's state table (backend/app/queue.py MOVES), keyed by the harness's actions.
 MOVES = {"arrived": ({"waiting", "notified"}, "arrived"), "call": ({"arrived"}, "called"),
          "seen": ({"called"}, "seen"), "no_show": ({"notified", "called"}, "no_show"),

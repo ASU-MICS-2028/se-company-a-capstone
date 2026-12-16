@@ -73,13 +73,33 @@ If the log shows the certificate failing for the `cloudapp.azure.com` name, set 
 
 **Check the rate limits see each patient.** After a few real visits, run `docker compose logs api | tail`. Each line must start with the visitor's public address. If every line starts with `172.30.113.`, the limits count everyone as one client: open an issue before the demo. (On the Mac test machine every request came from `172.30.113.1`, so this could not be checked there.)
 
-## 5. Seed a staff user and open the board
+## 5. Seed the staff accounts and open the board
 
 ```bash
-docker compose exec api python -m app.seed demo-opd "Demo District Hospital OPD" B staff-eric
+docker compose exec api python -m app.seed accounts demo-opd "Demo District Hospital OPD" B
 ```
 
-It prints a token once. On each staff laptop, open `https://<your domain>/staff#token=<that token>` once. The board saves the token and removes it from the address bar ([decision](../decisions/2026-12-10-the-staff-token-reaches-the-board-by-a-link-fragment.md)). Give each laptop its own staff id (`staff-desk`, `staff-nurse`), because ids can't repeat. Send each link to one person directly.
+It makes one login account per role, `nurse`, `records` and `admin` (what each may do is in
+[backend/README.md](../backend/README.md#staff-login-and-roles)), and prints a made-up password for each, once.
+Copy them into the team's password manager straight away, never into the repo, an issue, a chat group or a slide.
+To choose the passwords yourself instead, put them in the shell without echoing them (so they stay out of the
+history), and pass them through by name:
+
+```bash
+read -rs TWEN_PASSWORD_NURSE; export TWEN_PASSWORD_NURSE    # and the same for RECORDS and ADMIN
+docker compose exec -e TWEN_PASSWORD_NURSE -e TWEN_PASSWORD_RECORDS -e TWEN_PASSWORD_ADMIN \
+  api python -m app.seed accounts demo-opd "Demo District Hospital OPD" B
+```
+
+Run it again to set new passwords; that also signs those accounts out. Staff open `https://<your domain>/staff`,
+which sends them to the sign-in page. A signed-in laptop keeps the board working offline; sign-in itself needs the
+connection, and lasts 24 hours.
+
+The token link from before login still works, for a laptop that must not depend on a password:
+`docker compose exec api python -m app.seed demo-opd "Demo District Hospital OPD" B staff-desk` prints a token once,
+and `https://<your domain>/staff#token=<that token>` saves it on that laptop
+([decision](../decisions/2026-12-10-the-staff-token-reaches-the-board-by-a-link-fragment.md)). Such a token acts as
+`admin`. Give each laptop its own staff id, because ids can't repeat, and send each link to one person directly.
 
 Patients open `https://<your domain>/join`.
 

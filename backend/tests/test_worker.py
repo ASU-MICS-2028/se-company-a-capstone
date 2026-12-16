@@ -40,6 +40,7 @@ def test_the_first_in_line_gets_one_come_now_text(board, sent):
     assert len(sent) == 1
     phone, body = sent[0]
     assert phone == PHONE and "B-001" in body and len(body) <= 160
+    assert "delete it after 30 days" in body  # the purpose notice (SEC12) reaches USSD and desk patients too
     t = board.queue()[0]
     assert (t["status"], t["smsStatus"]) == ("notified", "sent")
     assert t["notifiedAt"] and t["smsUpdatedAt"] and t["holdUntil"]
@@ -92,3 +93,13 @@ def test_two_workers_never_claim_the_same_text(board, sent):
         worker.queue_due(conn, board.clinic)
     assert worker.claim() is not None
     assert worker.claim() is None  # the first claim pushed it ahead
+
+
+@pytest.mark.parametrize("clinic", ["Demo District Hospital OPD", "X" * 30])
+def test_the_text_says_why_we_keep_the_number_and_fits_one_sms(clinic):
+    """SEC12: the only text a patient gets says what the number is for and when it goes, in one 160-character SMS
+    for a clinic name up to 30 characters. Plain GSM characters, so the gateway doesn't switch to 70-character parts."""
+    body = worker.body("B-047", clinic)
+    assert "only for this visit" in body and "30 days" in body
+    assert len(body) <= 160
+    assert body.isascii()
