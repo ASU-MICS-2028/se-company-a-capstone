@@ -79,6 +79,8 @@ Columns are the people who might struggle. Our personas are in brackets ([person
 
 ## Still missing
 
+What we propose to do about these, plus getting back to a closed ticket page, is in [accessibility proposals](accessibility-proposals.md).
+
 1. **Masked phone numbers are read as "star star star".** A screen reader reads "+233 24\*\*\*\*\*11" symbol by symbol. Proposal for the frontend: give it a spoken name such as "number ending 11" ([learning](../../learnings/2026-12-16-masked-phone-numbers-are-read-out-as-stars.md)).
 2. **No test with a real screen reader yet.** One run with TalkBack on Android through join, ticket and "your turn" would confirm the Figma notes before ASERC.
 3. **A deaf patient with a button phone at the desk.** Staff call the ticket number out loud. A patient on the web page sees "It's your turn", but a patient on USSD gets no text at that moment. Options: show called numbers on a screen at the desk, or send a short text when called. Not decided.

@@ -17,6 +17,7 @@ ai_used: yes
   - the WCAG 2.2 AA points we meet, linked to ACC01–ACC10
   - five things still missing
 - In Figma, the hi-fi page has a new section, "Accessibility · screen-reader notes". It covers six key screens: join, join with errors, ticket "leave home", ticket "your turn", the staff board and the walk-in dialog. On each, blue numbered badges show the order a screen reader reads the screen, and a card says what it reads out.
+- New `docs/ux/accessibility-proposals.md`: five proposals for Kobina and Joseph, with suggested priorities. None is agreed yet: spoken names for masked numbers, getting back to a closed ticket page, a text size button, telling deaf patients it's their turn, and a Twi voice call as future work.
 - One learning: masked phone numbers are read out as "star star star".
 - Plan #6: the accessibility box is ticked.
 
@@ -40,6 +41,7 @@ This brings the ideas from our visually impaired and ADHD cafeteria work into Tw
 |---|---|---|
 | `docs/ux/accessibility.md` | Claude Code (Claude Opus 5.5) | Read the frontend code and the course notes, then drafted the table, the WCAG list and the gaps |
 | Figma screen-reader notes | Claude Code (Claude Opus 5.5) | Wrote the reading-order notes from the code and added the section with the Figma plugin API |
+| `docs/ux/accessibility-proposals.md` | Claude Code (Claude Opus 5.5) | Found the missing ticket link while checking the code, and drafted the five proposals with sizes; Liza chose to propose all five |
 | Learning file | Claude Code (Claude Opus 5.5) | Spotted the masked-number problem while writing the notes and drafted the learning |
 
 ## How to check it
