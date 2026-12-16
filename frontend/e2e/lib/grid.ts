@@ -61,7 +61,11 @@ export function seedFor(cellId: string, run: number): number {
 }
 
 /** Cells outside the plan's grid, added after round 2's analysis (#13): lost replies on many requests. */
-export const EXTRA_CELLS: Cell[] = [25, 100].map((n) => ({ id: `lost-replies-many-${n}`, outageActions: n, fault: 'lost-replies-many' }))
+export const EXTRA_CELLS: Cell[] = [
+  ...[25, 100].map((n): Cell => ({ id: `lost-replies-many-${n}`, outageActions: n, fault: 'lost-replies-many' })),
+  // H4 (#13): the measured trace replayed from the start of one of its failure runs, so every run has a real outage.
+  { id: 'measured-burst-100', outageActions: 100, fault: 'measured' },
+]
 
 /** Pick the run's cells from env, e.g. TWEN_CELLS=cut-5,lost-replies-25. Empty means all 16. */
 export function selectedCells(env = process.env.TWEN_CELLS): Cell[] {

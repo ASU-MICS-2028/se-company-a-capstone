@@ -1,0 +1,848 @@
+
+Running 1 test using 1 worker
+
+[WebServer] 9:54:43 PM [vite] http proxy error: /clinics/demo-opd/events?after=526&pending=0
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 9:54:43 PM [vite] http proxy error: /clinics/demo-opd/queue?status=waiting%2Cnotified%2Carrived%2Ccalled%2Cseen%2Cno_show%2Ccancelled
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 9:54:43 PM [vite] http proxy error: /clinics/demo-opd
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 9:54:44 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:44 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:44 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:44 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:45 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:45 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:45 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:45 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:45 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:45 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:46 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:46 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:46 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:46 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:46 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:46 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:47 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:47 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:47 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:47 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:47 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:47 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:54:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:55:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:55:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:55:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:55:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:55:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:55:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:55:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:55:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:56:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:56:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:56:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:56:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:56:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:56:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:56:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:56:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:57:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:57:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:57:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:57:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:57:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:57:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:57:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:57:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:58:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:58:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:58:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:58:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:58:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:58:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:58:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:58:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:59:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:59:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:59:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:59:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:59:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:59:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:59:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 9:59:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:09:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:09:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:09:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:09:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:09:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:09:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:09:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:09:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:10:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:10:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:10:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:10:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:10:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:10:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:10:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:10:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:11:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:11:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:11:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:11:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:11:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:11:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:11:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:11:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:12:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:12:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:12:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:12:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:12:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:12:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:12:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:12:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:13:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:13:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:13:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:13:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:13:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:13:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:13:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:13:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:14:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:14:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:14:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:14:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:14:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:14:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:14:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:14:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:15:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:15:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:15:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:15:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:15:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:15:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:15:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:15:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:16:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:16:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:16:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:16:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:16:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:16:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:16:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:16:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:17:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:17:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:17:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:17:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:17:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:17:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:17:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:17:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:18:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:18:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:18:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:18:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:18:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:18:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:18:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:18:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:19:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:19:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:19:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:19:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:19:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:19:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:19:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:19:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:20:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:20:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:20:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:20:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:20:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:20:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:20:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:20:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:21:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:21:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:21:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:21:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:21:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:21:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:21:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:21:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:22:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:22:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:22:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:22:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:22:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:22:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:22:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:22:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:23:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:23:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:23:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:23:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:23:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:23:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:23:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:23:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:24:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:24:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:24:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:24:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:24:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:24:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:24:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:24:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:25:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:25:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:25:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:25:26 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:25:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:25:41 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:25:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:25:56 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:26:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:26:11 PM [vite] http proxy error: /tickets/52543648-f225-4e46-8102-517a48279f95/call
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  1 [experiment] › tests/experiment/core-grid.pw.ts:121:7 › measured-300 › run 10 (38.1m)
+
+  Slow test file: [experiment] › tests/experiment/core-grid.pw.ts (38.1m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 passed (38.3m)

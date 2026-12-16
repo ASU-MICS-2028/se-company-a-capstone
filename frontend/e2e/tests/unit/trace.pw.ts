@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { describeTrace, parseTrace } from '../../lib/trace'
+import { describeTrace, failureStarts, parseTrace } from '../../lib/trace'
 
 const header = 'at_utc,network,ok,status,rtt_ms,error'
 
@@ -35,4 +35,10 @@ test('describe: share of failures and median round trip', () => {
     medianRttMs: 200,
   })
   expect(describeTrace([]).medianRttMs).toBeNull()
+})
+
+test('failure starts: the first failed slot of each run of failures', () => {
+  const s = (ok: boolean) => ({ ok, rttMs: ok ? 100 : 0, durationMs: 10_000 })
+  expect(failureStarts([s(false), s(false), s(true), s(false), s(true), s(true), s(false), s(false)])).toEqual([0, 3, 6])
+  expect(failureStarts([s(true), s(true)])).toEqual([])
 })

@@ -1,0 +1,16 @@
+{
+  "run": "measured-5/10-ref",
+  "cell": "measured-5",
+  "fault": "none",
+  "seed": 3001914505,
+  "outageStart": "2026-12-16T16:28:49.656Z",
+  "outageEnd": "2026-12-16T16:28:51.405Z",
+  "actionsInOutage": 5,
+  "planned": 10,
+  "skipped": 0,
+  "intended": 10,
+  "logged": 10,
+  "mismatches": 0,
+  "catchUpMs": 7,
+  "conflictsShown": 0
+}

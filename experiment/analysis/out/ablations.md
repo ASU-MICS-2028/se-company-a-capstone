@@ -168,3 +168,69 @@
 | results-v2 | A4 | holds | cut-25 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
 | results-v2 | A4 | holds | lost-replies-25 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
 | results-v2 | A4 | holds | pooled | 10 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 10 | 0 |  |
+| results-v3 | A1 | duplicated_by_intent | lost-replies-many-100 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
+| results-v3 | A1 | duplicated_by_intent | lost-replies-many-25 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
+| results-v3 | A1 | duplicated_by_intent | pooled | 10 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 10 | 0 |  |
+| results-v3 | A1 | silent_diff_intent | lost-replies-many-100 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
+| results-v3 | A1 | silent_diff_intent | lost-replies-many-25 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
+| results-v3 | A1 | silent_diff_intent | pooled | 10 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 10 | 0 |  |
+| results-v3 | A1 | silent_diff_vs_ref | lost-replies-many-100 | 5 | 8.0 | 6.8 | 10.0 | 11.0 | 4 | 0 | 1 |  |
+| results-v3 | A1 | silent_diff_vs_ref | lost-replies-many-25 | 5 | 1.2 | 1.8 | 2.0 | 3.0 | 1 | 1 | 3 |  |
+| results-v3 | A1 | silent_diff_vs_ref | pooled | 10 | 4.6 | 4.3 | 10.0 | 11.0 | 5 | 1 | 4 | 0.6523 |
+| results-v3 | A1 | conflicts_shown | lost-replies-many-100 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
+| results-v3 | A1 | conflicts_shown | lost-replies-many-25 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
+| results-v3 | A1 | conflicts_shown | pooled | 10 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 10 | 0 |  |
+| results-v3 | A1 | server_err_max_s | lost-replies-many-100 | 5 | 0.038 | 0.04 | 0.046 | 0.064 | 1 | 1 | 3 |  |
+| results-v3 | A1 | server_err_max_s | lost-replies-many-25 | 5 | 0.034 | 0.046 | 0.039 | 0.106 | 3 | 0 | 2 |  |
+| results-v3 | A1 | server_err_max_s | pooled | 10 | 0.036 | 0.043 | 0.046 | 0.106 | 4 | 1 | 5 | 0.7344 |
+| results-v3 | A1 | catch_up_s | lost-replies-many-100 | 5 | 1.286 | 1.46 | 6.41 | 7.27 | 1 | 2 | 2 |  |
+| results-v3 | A1 | catch_up_s | lost-replies-many-25 | 5 | 0.722 | 0.824 | 3.58 | 4.09 | 2 | 2 | 1 |  |
+| results-v3 | A1 | catch_up_s | pooled | 10 | 1.004 | 1.142 | 6.41 | 7.27 | 3 | 4 | 3 | 1.0 |
+| results-v3 | A1 | holds | lost-replies-many-100 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
+| results-v3 | A1 | holds | lost-replies-many-25 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
+| results-v3 | A1 | holds | pooled | 10 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 10 | 0 |  |
+| results-v3 | A1+A2 | duplicated_by_intent | lost-replies-many-100 | 5 | 16.8 | 0.0 | 23.0 | 0.0 | 5 | 0 | 0 |  |
+| results-v3 | A1+A2 | duplicated_by_intent | lost-replies-many-25 | 5 | 5.2 | 0.0 | 9.0 | 0.0 | 4 | 1 | 0 |  |
+| results-v3 | A1+A2 | duplicated_by_intent | pooled | 10 | 11.0 | 0.0 | 23.0 | 0.0 | 9 | 1 | 0 | 0.0039 |
+| results-v3 | A1+A2 | silent_diff_intent | lost-replies-many-100 | 5 | 14.0 | 0.0 | 23.0 | 0.0 | 5 | 0 | 0 |  |
+| results-v3 | A1+A2 | silent_diff_intent | lost-replies-many-25 | 5 | 3.8 | 0.0 | 6.0 | 0.0 | 4 | 1 | 0 |  |
+| results-v3 | A1+A2 | silent_diff_intent | pooled | 10 | 8.9 | 0.0 | 23.0 | 0.0 | 9 | 1 | 0 | 0.0039 |
+| results-v3 | A1+A2 | silent_diff_vs_ref | lost-replies-many-100 | 5 | 26.25 | 6.8 | 31.0 | 11.0 | 4 | 0 | 0 |  |
+| results-v3 | A1+A2 | silent_diff_vs_ref | lost-replies-many-25 | 5 | 5.8 | 1.8 | 7.0 | 3.0 | 4 | 0 | 1 |  |
+| results-v3 | A1+A2 | silent_diff_vs_ref | pooled | 10 | 14.889 | 4.3 | 31.0 | 11.0 | 8 | 0 | 1 |  |
+| results-v3 | A1+A2 | conflicts_shown | lost-replies-many-100 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
+| results-v3 | A1+A2 | conflicts_shown | lost-replies-many-25 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
+| results-v3 | A1+A2 | conflicts_shown | pooled | 10 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 10 | 0 |  |
+| results-v3 | A1+A2 | server_err_max_s | lost-replies-many-100 | 5 | 7.104 | 0.04 | 15.528 | 0.064 | 5 | 0 | 0 |  |
+| results-v3 | A1+A2 | server_err_max_s | lost-replies-many-25 | 5 | 0.987 | 0.046 | 2.506 | 0.106 | 5 | 0 | 0 |  |
+| results-v3 | A1+A2 | server_err_max_s | pooled | 10 | 4.045 | 0.043 | 15.528 | 0.106 | 10 | 0 | 0 | 0.002 |
+| results-v3 | A1+A2 | catch_up_s | lost-replies-many-100 | 5 | 0.01 | 1.46 | 0.02 | 7.27 | 2 | 2 | 1 |  |
+| results-v3 | A1+A2 | catch_up_s | lost-replies-many-25 | 5 | 0.732 | 0.824 | 3.63 | 4.09 | 2 | 2 | 1 |  |
+| results-v3 | A1+A2 | catch_up_s | pooled | 10 | 0.371 | 1.142 | 3.63 | 7.27 | 4 | 4 | 2 | 1.0 |
+| results-v3 | A1+A2 | holds | lost-replies-many-100 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
+| results-v3 | A1+A2 | holds | lost-replies-many-25 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
+| results-v3 | A1+A2 | holds | pooled | 10 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 10 | 0 |  |
+| results-v3 | A4 | duplicated_by_intent | cut-100 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
+| results-v3 | A4 | duplicated_by_intent | lost-replies-100 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
+| results-v3 | A4 | duplicated_by_intent | pooled | 10 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 10 | 0 |  |
+| results-v3 | A4 | silent_diff_intent | cut-100 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
+| results-v3 | A4 | silent_diff_intent | lost-replies-100 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
+| results-v3 | A4 | silent_diff_intent | pooled | 10 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 10 | 0 |  |
+| results-v3 | A4 | silent_diff_vs_ref | cut-100 | 5 | 7.6 | 20.4 | 11.0 | 32.0 | 1 | 0 | 4 |  |
+| results-v3 | A4 | silent_diff_vs_ref | lost-replies-100 | 5 | 9.4 | 18.6 | 16.0 | 36.0 | 0 | 3 | 2 |  |
+| results-v3 | A4 | silent_diff_vs_ref | pooled | 10 | 8.5 | 19.5 | 16.0 | 36.0 | 1 | 3 | 6 | 0.0469 |
+| results-v3 | A4 | conflicts_shown | cut-100 | 5 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 0 |  |
+| results-v3 | A4 | conflicts_shown | lost-replies-100 | 5 | 0.6 | 0.6 | 3.0 | 3.0 | 0 | 5 | 0 |  |
+| results-v3 | A4 | conflicts_shown | pooled | 10 | 0.3 | 0.3 | 3.0 | 3.0 | 0 | 10 | 0 |  |
+| results-v3 | A4 | server_err_max_s | cut-100 | 5 | 0.038 | 0.047 | 0.043 | 0.052 | 0 | 0 | 5 |  |
+| results-v3 | A4 | server_err_max_s | lost-replies-100 | 5 | 0.041 | 0.036 | 0.052 | 0.042 | 3 | 1 | 1 |  |
+| results-v3 | A4 | server_err_max_s | pooled | 10 | 0.04 | 0.042 | 0.052 | 0.052 | 3 | 1 | 6 | 0.3008 |
+| results-v3 | A4 | catch_up_s | cut-100 | 5 | 7.61 | 7.65 | 10.31 | 10.27 | 3 | 0 | 2 |  |
+| results-v3 | A4 | catch_up_s | lost-replies-100 | 5 | 8.682 | 9.07 | 13.52 | 14.29 | 1 | 0 | 4 |  |
+| results-v3 | A4 | catch_up_s | pooled | 10 | 8.146 | 8.36 | 13.52 | 14.29 | 4 | 0 | 6 | 0.1934 |
+| results-v3 | A4 | holds | cut-100 | 5 | 0.0 | 1.0 | 0.0 | 1.0 | 0 | 0 | 5 |  |
+| results-v3 | A4 | holds | lost-replies-100 | 5 | 0.0 | 1.0 | 0.0 | 1.0 | 0 | 0 | 5 |  |
+| results-v3 | A4 | holds | pooled | 10 | 0.0 | 1.0 | 0.0 | 1.0 | 0 | 0 | 10 | 0.002 |
+| results-v3 | A4 | dw_ticks_due_unheld_outage | cut-100 | 5 | 79.0 | 60.0 | 80.0 | 60.0 | 5 | 0 | 0 |  |
+| results-v3 | A4 | dw_ticks_due_unheld_outage | lost-replies-100 | 5 | 78.4 | 60.0 | 81.0 | 60.0 | 5 | 0 | 0 |  |
+| results-v3 | A4 | dw_ticks_due_unheld_outage | pooled | 10 | 78.7 | 60.0 | 81.0 | 60.0 | 10 | 0 | 0 | 0.002 |
