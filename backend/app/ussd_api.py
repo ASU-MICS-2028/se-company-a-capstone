@@ -31,7 +31,7 @@ from urllib.parse import parse_qsl
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import PlainTextResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.engine import Connection
 
 from app import gateway, predictor, queue
@@ -157,6 +157,8 @@ MAX_AGE = 300  # seconds: the gateway's rule for how old a signed request may be
 class SharedStep(BaseModel):
     """One screen of a session, as the shared gateway posts it (https://kit.mesorablocks.online/#docs). `path` is
     everything typed since the caller picked Twen, so it is our `text` split on `*`."""
+    model_config = ConfigDict(hide_input_in_errors=True)  # a bad body is logged, and its phone must not be
+
     session_id: str
     phone: str = ""
     path: list[str] = Field(default_factory=list)
