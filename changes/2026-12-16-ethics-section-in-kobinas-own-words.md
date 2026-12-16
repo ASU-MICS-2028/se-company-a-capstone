@@ -4,7 +4,7 @@ date: 2026-12-16
 owner: Kobina Opei Jr.
 contributors: none
 issue: "#14"
-pr: "#<PR number, once open>"
+pr: "#161"
 ai_used: yes
 ---
 
