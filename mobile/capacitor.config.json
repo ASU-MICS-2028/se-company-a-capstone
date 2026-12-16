@@ -1,0 +1,7 @@
+{
+  "appId": "gh.nyansapo.twen",
+  "appName": "Twɛn",
+  "webDir": "www",
+  "server": { "url": "https://34.155.161.246.sslip.io/", "cleartext": false },
+  "ios": { "contentInset": "always" }
+}
