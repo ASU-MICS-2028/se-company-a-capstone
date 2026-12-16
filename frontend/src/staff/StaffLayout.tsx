@@ -3,6 +3,14 @@ import { api as defaultApi, type TwenApi } from '../api/client'
 import { clearSignIn, currentStaff, ROLE_LABEL } from './session'
 import './staff.css'
 import { BackButton } from '../lib/BackButton'
+import queueIcon from './assets/queue.svg'
+// The board's own faces, from Liza's Figma: Poppins for text, JetBrains Mono for codes, times and phones.
+// Bundled, not loaded from Google, so the board still looks right offline.
+import '@fontsource/poppins/400.css'
+import '@fontsource/poppins/500.css'
+import '@fontsource/poppins/600.css'
+import '@fontsource/jetbrains-mono/400.css'
+import '@fontsource/jetbrains-mono/700.css'
 
 /**
  * Sign out ends the session on the server if it can, then forgets it here. Offline, it only forgets it here: the
@@ -32,9 +40,7 @@ export function StaffLayout({ children, api = defaultApi }: { children: ReactNod
         <ul>
           <li>
             <a href="/staff" aria-current="page">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                <path d="M4 6h16M4 12h16M4 18h10" />
-              </svg>
+              <img src={queueIcon} width="18" height="18" alt="" />
               Live queue
             </a>
           </li>
