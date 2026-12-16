@@ -35,7 +35,7 @@ What we did:
 - The **web join page** says, before the patient sends: "We keep your number only to text you about this visit, and delete it after 30 days." (`frontend/src/patient/JoinPage.tsx`).
 - The **research** had consent: the interview guide starts with a consent script, notes use codes (P01, S01) and not names, and audio was kept only with consent and deleted after notes. The survey had a required consent box and collected no emails ([survey](../ux/research/survey.md), [interview guide](../ux/research/interview-guide.md)).
 
-- The **"come now" text**, the only text a patient gets, now ends with "We keep your number only for this visit and delete it after 30 days." (`body()` in `backend/app/worker.py`, added in PR #142 for Eric's review). Until 16 Dec it had no notice, so USSD and desk patients were never told why we keep their number, although SEC12 (a Must) requires it ([decision](../../decisions/2026-12-03-purpose-notice-on-the-web-page-and-in-the-first-text.md)). It fits one 160-character SMS for a clinic name up to 30 characters, and a test checks that.
+- The **"come now" text**, the only text a patient gets, now ends with "We keep your number only for this visit and delete it after 30 days." (`body()` in `backend/app/worker.py`, added in PR #142, merged on 16 Dec). Until 16 Dec it had no notice, so USSD and desk patients were never told why we keep their number, although SEC12 (a Must) requires it ([decision](../../decisions/2026-12-03-purpose-notice-on-the-web-page-and-in-the-first-text.md)). It fits one 160-character SMS for a clinic name up to 30 characters, and a test checks that.
 
 Still weak:
 
@@ -66,7 +66,7 @@ What we did:
 Still weak:
 
 - **English only.** No participant asked for Twi, so Twi is a future feature ([decision](../../decisions/2026-12-03-english-only-twi-is-a-future-feature.md)). Patients who cannot read English, or cannot read at all, still depend on someone helping them with the text or on the desk.
-- **No screen-reader check yet.** The accessibility box in [plan 10](../../plans/10-frontend-screens-built-against-a-mock-of-the-api-contract.md) is not ticked, and the automated axe check in the test plan was planned but not added.
+- **No screen-reader check by a person yet.** An automated axe check and a keyboard-only check of the board and the patient page found no violations on 16 Dec ([results](../quality/accessibility/2026-12-16-axe-and-keyboard-check.md)), but nobody has listened to the pages with NVDA or VoiceOver.
 
 ### 1.5 Harm and misuse (ACM 1.2)
 
@@ -117,7 +117,7 @@ Risk R10 in the [risk register](../quality/risk-register.md) says Act 843 compli
 | D5 | Are hashed numbers anonymous? | No longer relevant: we remove numbers instead of hashing them. |
 | D6 | The SMS gateway may process numbers outside Ghana. What does the Act need? | **Open.** Not answered by our sources. A question for the DPC. |
 
-Suggested risk status: still open on D3 and D6, with the mitigation done (minimum data, 30-day removal). Changing the risk register is for the risk owner to do in its own PR.
+R10 is closed in the [risk register](../quality/risk-register.md) as of 16 Dec: the mitigation is done (minimum data, 30-day removal, notice), and D3 and D6 become conditions for any real pilot.
 
 ## 4. AI Use Declaration: the facts it rests on
 
