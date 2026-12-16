@@ -4,7 +4,7 @@ date: 2026-12-17
 owner: Joseph
 contributors: Henry (the model)
 issue: "#9"
-pr: "#<PR number, once open>"
+pr: "#155"
 ai_used: yes
 ---
 
