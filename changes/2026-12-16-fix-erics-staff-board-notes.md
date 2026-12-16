@@ -4,7 +4,7 @@ date: 2026-12-16
 owner: Kobina Opei Jr.
 contributors: Eric Sunu (found the three issues, 10 Dec)
 issue: "#10"
-pr: "#<PR number, once open>"
+pr: "#146"
 ai_used: yes
 ---
 
