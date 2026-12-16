@@ -62,5 +62,8 @@ The mock follows contract **v0.2** (PR #55). Until #55 is merged, `main` still h
 
 Liza's hi-fi design, Direction A "Frosted clinic" (10 Dec), on page "04 Develop · hi-fi prototype" of the team's Figma file.
 Colours and corners in `src/styles/tokens.css` are its "Nyansapo brand" variables: maroon #8A1C2B and white lead, gold #E0A21B second.
-Fonts: Jost for headings, the wordmark and the big ticket number and times, Poppins for the interface, JetBrains Mono
-for ticket numbers in the table, times and phone numbers. All three are bundled (`src/fonts.ts`).
+Finished on 16 Dec with the Unvibe house rules (see `decisions/2026-12-16-finish-direction-a-with-the-unvibe-house-rules.md`):
+flat colours, no gradients, frosted glass or glow shadows, gold only on the one thing that matters on a screen.
+Fonts: Jost for headings, the wordmark and the big ticket number and times; Atkinson Hyperlegible Next for the interface
+and its Mono for ticket numbers in the table, times and phone numbers (made for low-vision readers, so 0/O and 1/l/I differ).
+All are bundled (`src/fonts.ts`), so nothing loads from Google.

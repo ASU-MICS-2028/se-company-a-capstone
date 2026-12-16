@@ -1,4 +1,5 @@
-/* Staff board styles. Values come from tokens.css; hi-fi Direction A "Frosted clinic" (Figma page 04, Staff · desktop board). */
+/* Staff board styles. Values come from tokens.css; Liza's Direction A (Figma page 04, Staff · desktop board),
+   finished with the Unvibe house rules: flat colour, no glass, no glow, gold only on "Call next patient" and the desk row. */
 
 .staff {
   display: flex;
@@ -13,9 +14,9 @@
   z-index: 10;
   padding: 10px 14px;
   border-radius: var(--radius-control);
-  background: var(--color-surface);
+  background: var(--color-paper);
   color: var(--color-ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 .skip-link:focus {
   top: 8px;
@@ -28,7 +29,7 @@
   flex-direction: column;
   gap: 22px;
   padding: 22px 14px;
-  background: var(--grad-nav);
+  background: var(--color-maroon-dark);
   color: var(--color-paper);
 }
 .staff-nav__logo {
@@ -55,9 +56,13 @@
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
+  transition: background-color var(--ease);
+}
+.staff-nav a:hover {
+  background: rgba(255, 255, 255, 0.08);
 }
 .staff-nav a[aria-current='page'] {
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.3);
   background: rgba(255, 255, 255, 0.14);
 }
 .staff-nav a:focus-visible {
@@ -78,7 +83,7 @@
 }
 .staff-nav__me span {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.8); /* 10.9:1 on the sidebar */
 }
 
 .staff-main {
@@ -104,64 +109,61 @@
   margin: 0;
   font-size: 36px;
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 1.1;
 }
 .staff-header__meta {
   margin: 0 0 2px;
   font-size: 14px;
   color: var(--color-muted);
 }
-/* "Prescriber in today": read-only until Today's service (FR26) is built. */
+/* "Prescriber in today": read-only until Today's service (FR26) is built. Plain text in a quiet box, not a button. */
 .service-pill {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   margin: 0;
-  min-height: 48px;
-  padding: 0 20px;
-  border: 1.5px solid var(--glass-edge);
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: var(--glass-blur);
-  box-shadow: var(--shadow-panel);
-  font-size: 14px;
-  font-weight: 500;
-}
-.service-pill::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--color-gold);
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .card {
   padding: 20px;
-  border: 1.5px solid var(--glass-edge);
-  border-radius: 24px;
-  background: var(--glass);
-  backdrop-filter: var(--glass-blur);
-  box-shadow: var(--shadow-panel);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
+  white-space: nowrap; /* a button label never breaks over two lines */
   cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease);
 }
-.btn--primary {
-  border-color: rgba(255, 255, 255, 0.25);
-  background: var(--grad-maroon);
-  box-shadow: 0 6px 14px rgba(138, 28, 43, 0.25);
+.btn--primary,
+.btn--ok {
+  background: var(--color-maroon);
   color: var(--color-paper);
+}
+.btn--primary:hover,
+.btn--ok:hover {
+  background: var(--color-maroon-deep);
+}
+.btn--primary:active,
+.btn--ok:active {
+  background: var(--color-maroon-dark);
 }
 
 .notice {
@@ -202,16 +204,19 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 14px;
-  border: 1px solid rgba(107, 92, 95, 0.45);
+  border: 1.5px solid var(--color-line);
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--color-paper);
   color: var(--color-ink);
   font: inherit;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
   cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease);
+}
+.chip:hover {
+  border-color: var(--color-field);
 }
 .chip .mono {
   font-size: 12px;
@@ -220,7 +225,6 @@
 .chip[aria-pressed='true'] {
   background: var(--color-maroon);
   border-color: var(--color-maroon);
-  box-shadow: 0 6px 14px rgba(138, 28, 43, 0.25);
   color: var(--color-paper);
 }
 /* Gold count on maroon: 4.1:1, too low for 12px text, so the selected chip's count stays white. */
@@ -231,15 +235,16 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
 }
 .queue__channel select {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 12px;
-  border: 1.5px solid var(--color-muted);
+  border: 1.5px solid var(--color-field);
   border-radius: var(--radius-control);
-  background: var(--glass-strong);
+  background: var(--color-paper);
+  cursor: pointer;
   color: var(--color-ink);
   font: inherit;
 }
@@ -257,6 +262,11 @@
 .queue__table th .mono {
   white-space: nowrap;
 }
+/* Atkinson Mono is wider than the text face, so codes, phones and times in the table are a step smaller. */
+.queue__table td.mono {
+  font-size: 13px;
+}
+
 .queue__table th,
 .queue__table td {
   padding: 12px 10px;
@@ -264,17 +274,17 @@
   text-align: left;
   vertical-align: middle;
   font-weight: 400;
-  font-size: 13px;
+  font-size: 14px;
 }
 .queue__table thead th {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--color-muted);
 }
 .block {
   display: block;
 }
-/* The patient at the desk: a gold row with a gold edge. */
+/* The patient at the desk: a pale gold row with a gold edge, and the "At desk" tag, so it isn't colour alone. */
 .row--desk > * {
   background: var(--color-gold-row);
   border-top: 1.5px solid var(--color-gold);
@@ -289,22 +299,21 @@
   border-radius: 0 14px 14px 0;
 }
 .ticket {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 600;
 }
 .muted {
   color: var(--color-muted);
 }
 small.muted,
 .note {
-  font-size: 11.5px;
+  font-size: 12px;
 }
 .note {
   display: block;
   margin-top: 3px;
   color: var(--color-muted);
   font-size: 13px;
-  font-weight: 500;
 }
 .note--urgent {
   color: var(--color-maroon);
@@ -317,7 +326,6 @@ small.muted,
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   font-size: 13px;
-  font-weight: 500;
   white-space: nowrap;
 }
 .tag--channel {
@@ -358,7 +366,7 @@ small.muted,
 }
 .queue__updated {
   margin: 0;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-muted);
 }
 
@@ -385,16 +393,15 @@ small.muted,
   flex-direction: column;
   gap: 16px;
 }
-/* The maroon call card: the big gold count and the main action. Gold on maroon is 4.1:1, fine for 52px text. */
+/* The maroon call card: the big gold count and the main action. Gold on maroon is 4.1:1, fine for 52px text (3:1). */
 .call {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
   align-items: center;
   justify-content: space-between;
-  border-color: rgba(255, 255, 255, 0.25);
-  background: linear-gradient(120deg, #8a1c2b 0%, #5c0f1c 100%);
-  box-shadow: 0 16px 32px rgba(138, 28, 43, 0.32);
+  border-color: var(--color-maroon);
+  background: var(--color-maroon);
   color: var(--color-paper);
 }
 .call p {
@@ -404,7 +411,6 @@ small.muted,
   max-width: 9.5em;
   margin: 0;
   font-size: 16px;
-  font-weight: 500;
   line-height: 1.35;
 }
 .call__count {
@@ -413,18 +419,27 @@ small.muted,
   font-weight: 600;
   line-height: 1;
   color: var(--color-gold);
+  font-variant-numeric: tabular-nums;
 }
-/* "Call next patient": gold with dark maroon words (6.1:1). White on gold would be 2.3:1. */
+/* "Call next patient": the one gold button, with dark maroon words (6.1:1). White on gold would be 2.3:1.
+   Its edge against the maroon card is 4.1:1, above the 3:1 for controls. */
 .call .btn--primary {
-  border-color: rgba(255, 255, 255, 0.5);
   background: var(--color-gold);
-  box-shadow: var(--shadow-gold);
   color: var(--color-maroon-deep);
 }
+.call .btn--primary:hover {
+  background: #eab23a; /* lighter gold: maroon-deep on it 7.0:1 */
+}
+.call .btn--primary:active {
+  background: #c98f12; /* darker gold: maroon-deep on it 4.8:1 */
+}
 .call .btn--ghost {
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
-  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid var(--color-paper);
+  background: transparent;
   color: var(--color-paper);
+}
+.call .btn--ghost:hover {
+  background: var(--color-maroon-deep);
 }
 .call :focus-visible {
   outline-color: var(--color-paper);
@@ -435,25 +450,25 @@ small.muted,
   font-size: 16px;
 }
 .btn--small {
-  min-height: 40px;
-  padding: 0 14px;
+  min-height: 44px;
+  padding: 0 12px;
   font-size: 14px;
-}
-.btn--ok {
-  border-color: rgba(255, 255, 255, 0.25);
-  background: var(--grad-maroon);
-  box-shadow: 0 6px 14px rgba(138, 28, 43, 0.25);
-  color: var(--color-paper);
 }
 /* "Yes, mark ... missed": ink, so it reads as a serious step (Figma note, FR13). */
 .btn--urgent {
   background: var(--color-ink);
   color: var(--color-paper);
 }
+.btn--urgent:hover {
+  background: var(--color-maroon-dark);
+}
 .btn--ghost {
   border: 1.5px solid var(--color-maroon);
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--color-paper);
   color: var(--color-maroon);
+}
+.btn--ghost:hover {
+  background: var(--color-maroon-wash);
 }
 .btn:disabled,
 .btn[aria-disabled='true'] {
@@ -465,17 +480,15 @@ small.muted,
   flex-wrap: wrap;
   gap: 6px;
 }
-/* The result of the last action, as a frosted pill (hi-fi). */
+/* The result of the last action, in a plain white box. */
 .feedback {
   align-self: flex-start;
   margin: 0;
-  padding: 10px 18px;
-  border: 1.5px solid var(--glass-edge);
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: var(--glass-blur);
-  box-shadow: var(--shadow-panel);
-  font-weight: 500;
+  padding: 10px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+  font-weight: 600;
 }
 .feedback.notice--urgent {
   border-color: var(--color-maroon);
@@ -503,11 +516,11 @@ small.muted,
   display: flex;
   flex-direction: column;
   gap: 10px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .log p {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .backdrop {
@@ -522,10 +535,10 @@ small.muted,
 .dialog {
   width: min(460px, 100%);
   padding: 26px;
-  border: 1px solid var(--color-paper);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-sheet);
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 24px 60px rgba(34, 24, 26, 0.25);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-dialog);
 }
 .dialog h2 {
   margin: 0 0 6px;
@@ -544,16 +557,16 @@ small.muted,
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
 }
 .form input,
 .form select {
   min-height: 48px;
   padding: 0 14px;
-  border: 1.5px solid var(--color-muted);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.82);
+  border: 1.5px solid var(--color-field);
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
   font-size: 16px;
   color: var(--color-ink);
   font: inherit;
@@ -578,13 +591,12 @@ small.muted,
 /* Offline board (decision PR #77): the connection bar, unsent actions in the log, refused actions. */
 .sync-bar {
   margin: 0;
-  padding: 12px 18px;
-  border: 1.5px solid var(--glass-edge);
-  border-radius: 16px;
-  background: var(--glass-strong);
-  box-shadow: var(--shadow-panel);
+  padding: 12px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
   color: var(--color-ink);
-  font-weight: 500;
+  font-weight: 600;
 }
 /* Offline: dark ink with white words (16:1), so it can't be missed. */
 .sync-bar--offline {
@@ -641,15 +653,19 @@ small.muted,
   align-items: center;
   gap: 8px;
 }
+.form label.check {
+  min-height: 44px;
+}
 .form label.check input {
   min-height: 0;
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--color-maroon);
 }
 
 /* "This laptop": the front-desk switch, in the side column under "Logged today". */
 .device {
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--color-paper);
 }
 .board__side .device {
   margin-top: 0;
@@ -673,7 +689,7 @@ small.muted,
 }
 .device p {
   margin: 4px 0 0;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 /* Sign in (#91; Figma "Sign in" and "wrong password"): the maroon brand panel, then the frosted card. */
@@ -687,7 +703,7 @@ small.muted,
   display: flex;
   align-items: center;
   padding: 40px clamp(24px, 4vw, 48px);
-  background: var(--grad-nav);
+  background: var(--color-maroon-dark); /* flat, like the sidebar (#143) */
   color: var(--color-paper);
   font-family: var(--font-display);
   font-weight: 600;
@@ -702,8 +718,9 @@ small.muted,
 .sign-in__card {
   width: min(400px, 100%);
   padding: 28px;
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
-  background: var(--glass-strong);
+  background: var(--color-paper);
 }
 .sign-in__card h1 {
   margin: 0;

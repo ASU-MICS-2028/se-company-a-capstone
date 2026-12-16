@@ -1,5 +1,6 @@
-/* Patient pages: phone first, big text, 44px+ tap targets. Values from tokens.css; hi-fi Direction A "Frosted clinic"
-   (Figma page 04, Patient · web pages). Follows P03, P05, P06 and P11 to P13. */
+/* Patient pages: phone first, big text, 44px+ tap targets. Values from tokens.css; Liza's Direction A
+   (Figma page 04, Patient · web pages), finished with the Unvibe house rules: flat colour, no glass, no glow.
+   Follows P03, P05, P06 and P11 to P13. */
 
 .patient {
   position: relative;
@@ -7,22 +8,7 @@
   margin: 0 auto;
   min-height: 100vh;
   padding: 0 20px 32px;
-  font-size: 15px;
-}
-/* The halftone dots in the top corner, as in the frames. Decoration only. */
-.patient::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 240px;
-  height: 200px;
-  background-image: radial-gradient(circle, rgba(138, 28, 43, 0.28) 2px, transparent 2.5px);
-  background-size: 18px 18px;
-  -webkit-mask-image: linear-gradient(225deg, #000 10%, transparent 75%);
-  mask-image: linear-gradient(225deg, #000 10%, transparent 75%);
-  pointer-events: none;
-  z-index: -1;
+  font-size: 16px;
 }
 .patient__top {
   display: flex;
@@ -40,10 +26,9 @@
 .lang {
   display: flex;
   padding: 4px;
-  border: 1px solid var(--glass-edge);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(16px);
+  background: var(--color-paper);
 }
 .lang button {
   min-width: 44px;
@@ -57,6 +42,10 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color var(--ease);
+}
+.lang button:hover {
+  background: var(--color-maroon-wash);
 }
 .lang button[aria-pressed='true'] {
   background: var(--color-maroon);
@@ -86,17 +75,15 @@
   font-size: 13px;
 }
 
-/* Join form: one frosted panel */
+/* Join form: one white panel on the page */
 .pform {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  padding: 22px 20px;
-  border: 1.5px solid var(--glass-edge);
+  gap: 24px;
+  padding: 24px 20px;
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-sheet);
-  background: rgba(255, 255, 255, 0.62);
-  backdrop-filter: var(--glass-blur);
-  box-shadow: 0 16px 40px rgba(138, 28, 43, 0.12);
+  background: var(--color-paper);
 }
 .field {
   display: flex;
@@ -110,23 +97,25 @@
 .field > label,
 .field legend {
   padding: 0;
-  font-weight: 500;
-  font-size: 14px;
+  font-weight: 600;
+  font-size: 15px;
 }
 .field input[type='tel'] {
   min-height: 56px;
   padding: 0 16px;
-  border: 1.5px solid var(--color-muted);
-  border-radius: 14px;
-  background: var(--glass-strong);
+  border: 1.5px solid var(--color-field);
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
   color: var(--color-ink);
-  font-size: 16px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
 }
 .field input[aria-invalid='true'] {
   border-color: var(--color-maroon);
 }
 .field small {
-  font-size: 13px;
+  font-size: 14px;
 }
 .choices {
   display: flex;
@@ -151,11 +140,15 @@
   gap: 14px;
   min-height: 56px;
   padding: 0 18px;
-  border: 1px solid rgba(107, 92, 95, 0.7);
-  border-radius: 16px;
-  background: var(--glass);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
   font-size: 16px;
   cursor: pointer;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+.choice span:hover {
+  border-color: var(--color-field);
 }
 /* The radio circle, drawn so it matches the frames on every phone. */
 .choice span::before {
@@ -169,13 +162,14 @@
   box-sizing: border-box;
 }
 .choice input:checked + span {
-  border: 2px solid var(--color-maroon);
+  border-color: var(--color-maroon);
   background: var(--color-maroon-wash);
-  font-weight: 500;
+  font-weight: 600;
 }
 .choice input:checked + span::before {
   border-color: var(--color-maroon);
-  background: radial-gradient(circle, var(--color-maroon) 0 5px, var(--color-paper) 5.5px);
+  background: var(--color-maroon);
+  box-shadow: inset 0 0 0 4px var(--color-paper); /* the dot: a white ring inside a maroon disc, no gradient */
 }
 .choice input:focus-visible + span {
   outline: 3px solid var(--color-focus);
@@ -197,28 +191,34 @@
 }
 .error {
   color: var(--color-maroon);
-  font-weight: 500;
+  font-weight: 600;
 }
 .error--box {
   margin: 0;
   padding: 12px 14px;
-  border: 1px solid var(--color-maroon);
-  border-radius: 16px;
-  background: rgba(138, 28, 43, 0.07);
+  border: 1.5px solid var(--color-maroon);
+  border-radius: var(--radius-control);
+  background: var(--color-maroon-wash);
   color: var(--color-ink);
 }
 .pbtn {
   min-height: 56px;
   padding: 0 22px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 0;
   border-radius: var(--radius-pill);
-  background: var(--grad-maroon);
-  box-shadow: 0 12px 22px rgba(138, 28, 43, 0.32);
+  background: var(--color-maroon);
   color: var(--color-paper);
   font: inherit;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color var(--ease);
+}
+.pbtn:hover {
+  background: var(--color-maroon-deep);
+}
+.pbtn:active {
+  background: var(--color-maroon-dark);
 }
 .pbtn[aria-disabled='true'] {
   opacity: 0.6;
@@ -233,28 +233,22 @@
 }
 .ticket-head__label {
   font-size: 17px;
-  color: rgba(34, 24, 26, 0.8);
+  color: var(--color-muted);
 }
 .patient h1.ticket-code {
   font-size: 72px;
   font-weight: 500;
   line-height: 1;
-  letter-spacing: -1px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 .ticket-head__place {
   display: flex;
   align-items: center;
   gap: 8px;
   margin: 6px 0 0;
-  font-size: 16px;
-  font-weight: 500;
-}
-.ticket-head__place::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--color-gold);
+  font-size: 17px;
+  font-weight: 600;
 }
 
 /* The maroon summary: expected range, travel time, phone. White on maroon: 9.2:1; the labels at 80% white: 6.4:1. */
@@ -263,11 +257,9 @@
   flex-direction: column;
   gap: 12px;
   margin: 0;
-  padding: 20px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 22px;
-  background: linear-gradient(135deg, #8a1c2b 0%, #5c0f1c 100%);
-  box-shadow: var(--shadow-maroon);
+  padding: 20px;
+  border-radius: var(--radius-card);
+  background: var(--color-maroon);
   color: var(--color-paper);
 }
 .summary div {
@@ -277,26 +269,25 @@
   gap: 12px;
 }
 .summary dt {
-  font-size: 14px;
+  font-size: 15px;
   color: rgba(255, 255, 255, 0.8);
 }
 .summary dd {
   margin: 0;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
   text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .card-p {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 22px 22px;
-  border: 1.5px solid var(--glass-edge);
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: var(--glass-blur);
-  box-shadow: var(--shadow-panel);
+  padding: 22px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
 }
 .card-p p {
   margin: 0;
@@ -307,15 +298,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-weight: 500;
-}
-.chip-gold {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  background: var(--color-gold);
-  color: var(--color-ink);
-  font-size: 12px;
   font-weight: 600;
 }
 .card-p__big {
@@ -323,27 +305,27 @@
   font-weight: 500;
   font-size: clamp(52px, 16vw, 64px);
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 .card-p__big--md {
   font-size: 34px;
   line-height: 1.1;
 }
+/* "When to leave": the one gold card. Ink on pale gold: 15.2:1. */
 .card-p--gold {
-  background: var(--grad-gold-card);
-  box-shadow: 0 16px 36px rgba(224, 162, 27, 0.3);
+  border: 2px solid var(--color-gold);
+  background: var(--color-gold-pale);
 }
-/* "Leave now": white on deep maroon (9.2:1 or better). */
+/* "Leave now": white on maroon, 9.2:1. */
 .card-p--leave-now {
-  border-color: rgba(224, 162, 27, 0.6);
-  background: var(--grad-leave-now);
-  box-shadow: var(--shadow-maroon);
+  border-color: var(--color-maroon);
+  background: var(--color-maroon);
   color: var(--color-paper);
 }
-/* "It's your turn": the strongest card, gold words on deep maroon (6.1:1 at the lightest point). */
+/* "It's your turn": the strongest card, gold words on ink (7.7:1), white text 17.3:1. */
 .card-p--turn {
-  border-color: rgba(224, 162, 27, 0.5);
-  background: var(--grad-turn);
-  box-shadow: var(--shadow-maroon);
+  border-color: var(--color-ink);
+  background: var(--color-ink);
   color: var(--color-paper);
 }
 .card-p--turn .card-p__big {
@@ -352,7 +334,7 @@
 /* Missed: a maroon border and maroon words, not colour alone. */
 .card-p--missed {
   border: 2px solid var(--color-maroon);
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--color-paper);
 }
 .card-p--missed .card-p__big {
   color: var(--color-maroon);
@@ -381,7 +363,7 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-muted);
   text-align: center;
 }
@@ -394,7 +376,7 @@
   width: calc(100% - 20px);
   height: 3px;
   border-radius: 2px;
-  background: rgba(138, 28, 43, 0.15);
+  background: var(--color-line);
 }
 .progress__step::before {
   content: '';
@@ -402,17 +384,19 @@
   height: 12px;
   margin: 3px 0;
   border-radius: 50%;
-  background: rgba(138, 28, 43, 0.18);
+  border: 2px solid var(--color-field); /* steps not reached yet: an empty ring, 6.3:1, so they don't rely on colour alone */
+  background: var(--color-paper);
 }
 .progress__step--done,
 .progress__step--now {
   color: var(--color-ink);
 }
 .progress__step--done::before {
+  border-color: var(--color-maroon);
   background: var(--color-maroon);
 }
 .progress__step--done + .progress__step::after {
-  background: rgba(138, 28, 43, 0.8);
+  background: var(--color-maroon);
 }
 .progress__step--now {
   font-weight: 600;
@@ -421,14 +405,12 @@
   width: 18px;
   height: 18px;
   margin: 0;
-  border: 3px solid var(--color-paper);
+  border: 3px solid var(--color-ink); /* gold alone on white is 2.3:1, so the ring is ink */
   background: var(--color-gold);
-  box-shadow: 0 0 10px rgba(224, 162, 27, 0.6);
-  box-sizing: border-box;
 }
 
 .ticket-foot {
   margin: 0;
-  font-size: 14px;
-  color: rgba(34, 24, 26, 0.85);
+  font-size: 15px;
+  color: var(--color-muted);
 }
