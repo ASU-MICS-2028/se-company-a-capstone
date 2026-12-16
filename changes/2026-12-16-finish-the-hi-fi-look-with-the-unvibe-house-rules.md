@@ -54,7 +54,7 @@ Kobina checked #138 against the Unvibe house rules (an AI design kit) and chose 
 | CSS, fonts, ticket card wording | Claude Code (Opus 5.5) | Wrote the changes and calculated every contrast ratio |
 | Checks | Claude Code (Opus 5.5) | Ran type check, lint, build, unit tests; took before/after screenshots at 390 px and 1440 px |
 
-What a person checked: waiting for Kobina.
+What a person checked: Claude ran the checks (type check, lint, build, unit tests, before/after screenshots at 390 px and 1440 px); Kobina reviewed the results and screenshots.
 
 ## How to check it
 
