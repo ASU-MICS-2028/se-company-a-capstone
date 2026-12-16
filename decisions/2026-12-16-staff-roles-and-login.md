@@ -61,6 +61,8 @@ hi-fi sign-in frame names the roles: nurse, records and administrator.
 
 ## Consequences
 
+- Login names are global, not per clinic: `staff_users.id` is the username. Fine for one demo clinic. The seed refuses a name that already belongs to another clinic instead of moving it, so a second clinic needs its own names.
+
 - Contract v0.2.5 adds the two routes, the 403 answers and the role table
   ([decision](2026-12-16-contract-v0-2-5-staff-login-and-service-status.md)).
 - Migration `0005` adds `role`, `password_hash` and `staff_sessions`.

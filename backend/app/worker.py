@@ -50,15 +50,15 @@ def body(code: str, clinic_name: str, status: tuple[bool, str | None] | None = N
     """The text, in plain GSM characters (no "ɛ"), one SMS (160) for a clinic name up to 30 characters. English only
     (decision of 3 Dec). It is the only text a patient gets, so it carries the purpose notice that SEC12 requires
     (decisions/2026-12-03-purpose-notice-on-the-web-page-and-in-the-first-text.md): USSD and desk patients never see
-    the web page's notice. When staff have set the prescriber away today (#54), it says so in what room is left (the
-    same words as the USSD menu), so the purpose notice is never cut."""
-    text_ = (f"Twen: come now. Ticket {code} at {ussd_api.plain(clinic_name)}. Show this text at the desk. "
-             "We keep your number only for this visit and delete it after 30 days.")
+    the web page's notice. When staff have set the prescriber away today (#54), it says "Doctor away today." and the
+    notice is shortened to make room. Staff's note is left out of the text (it is on the USSD menu), so neither the
+    notice nor the away line is ever cut."""
+    name = ussd_api.plain(clinic_name)
     if status and not status[0]:
-        away = ussd_api.service_text(*status, room=SMS_LENGTH - len(text_) - 1)
-        if away:
-            text_ += " " + away
-    return text_
+        return (f"Twen: come now. Ticket {code} at {name}. Doctor away today. Show this at the desk. "
+                "Number kept for this visit only, deleted in 30 days.")
+    return (f"Twen: come now. Ticket {code} at {name}. Show this text at the desk. "
+            "We keep your number only for this visit and delete it after 30 days.")
 
 
 def queue_due(conn: Connection, clinic_id: str) -> int:

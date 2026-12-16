@@ -139,6 +139,16 @@ def test_the_seed_reads_passwords_from_the_environment_or_makes_them_up(board, m
     assert sign_in(board, "admin", made_up["admin"]).status_code == 401
 
 
+def test_the_seed_refuses_accounts_that_belong_to_another_clinic(board):
+    with engine.begin() as conn:
+        seed_accounts(conn, board.clinic, "Demo District Hospital OPD", "B")
+    with pytest.raises(SystemExit, match="another clinic"), engine.begin() as conn:
+        seed_accounts(conn, "clinic-b", "Second Clinic", "C")
+    with engine.begin() as conn:  # nothing moved, and the first clinic's accounts are untouched
+        owners = conn.execute(text("select distinct clinic_id from staff_users where id in ('nurse', 'records', 'admin')"))
+        assert owners.scalars().all() == [board.clinic]
+
+
 def test_password_hashes_are_salted_and_checked():
     one, two = auth.hash_password("same"), auth.hash_password("same")
     assert one != two

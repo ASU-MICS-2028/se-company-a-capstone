@@ -43,7 +43,11 @@ def add_staff(conn: Connection, clinic_id: str, staff_id: str, clinic_name: str 
 
 def add_account(conn: Connection, clinic_id: str, username: str, role: str, password: str,
                 display_name: str | None = None) -> None:
-    """Make a login account, or reset its password and role if it is there already."""
+    """Make a login account, or reset its password and role if it is there already. Login names are global (one
+    `staff_users.id`), so a name that already belongs to another clinic is refused, never moved or reset."""
+    owner = conn.execute(text("select clinic_id from staff_users where id = :u"), {"u": username}).scalar()
+    if owner is not None and owner != clinic_id:
+        raise SystemExit(f"Account {username!r} already belongs to another clinic; nothing was changed.")
     conn.execute(text("""
         insert into staff_users (id, clinic_id, display_name, role, password_hash)
         values (:u, :c, :d, :r, :h)

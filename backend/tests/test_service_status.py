@@ -78,9 +78,9 @@ def test_the_come_now_text_says_when_the_prescriber_is_away(board, sent):  # noq
     join(board, "+233244000111", "30_60")
     worker.tick()
     [(_, body)] = sent
-    # The purpose notice comes first and is never cut, so only the status line fits, not the note.
-    assert body == ("Twen: come now. Ticket B-001 at demo-opd. Show this text at the desk. We keep your number only "
-                    "for this visit and delete it after 30 days. Doctor away today.")
+    # The away line and the (shorter) purpose notice both always fit; staff's note stays on the USSD menu.
+    assert body == ("Twen: come now. Ticket B-001 at demo-opd. Doctor away today. Show this at the desk. "
+                    "Number kept for this visit only, deleted in 30 days.")
     assert len(body) <= 160
 
 
@@ -90,6 +90,11 @@ def test_the_come_now_text_is_plain_when_the_prescriber_is_in(board, sent):  # n
     worker.tick()
     [(_, body)] = sent
     assert "Doctor" not in body
+
+
+def test_the_away_line_survives_the_longest_clinic_name():
+    body = worker.body("B-999", "x" * 30, (False, "Nurses are in."))
+    assert "Doctor away today." in body and "30 days" in body and len(body) <= 160
 
 
 def test_every_come_now_text_fits_one_sms():
