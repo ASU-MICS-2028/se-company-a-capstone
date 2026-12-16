@@ -6,7 +6,7 @@
 // goes the same way: save it, show it, send it. Offline, sending just waits.
 import type { TwenApi } from '../api/client'
 import { ApiError, type TicketStatus } from '../api/types'
-import { applyCommand, sendCommand, withoutPhone, type Command } from './commands'
+import { applyCommand, asAnswered, sendCommand, withoutPhone, type Command } from './commands'
 import type { BoardStore, Refusal, Saved, Snapshot } from './store'
 import { ablated } from './ablations'
 
@@ -32,8 +32,11 @@ export interface BoardView {
   signedOut: boolean
 }
 
-/** What happened to one tap. */
-export type Outcome = { kind: 'sent' } | { kind: 'saved' } | { kind: 'refused'; reason: string }
+/**
+ * What happened to one tap. For a call the cloud chose, `called` is whom it called (null: nobody had checked in),
+ * which may not be the board's pick if another laptop called that patient first.
+ */
+export type Outcome = { kind: 'sent'; called?: { ticketId: string; code: string } | null } | { kind: 'saved' } | { kind: 'refused'; reason: string }
 
 /** The API is out of reach, or answered "try later": keep the action and send it later. */
 const isTemporary = (e: unknown) => !(e instanceof ApiError) || e.status >= 500 || e.status === 429
@@ -76,6 +79,8 @@ export class BoardSync {
   /** Refreshes can overlap; only the newest answer counts. */
   private refreshesStarted = 0
   private newestApplied = 0
+  /** Whom the cloud called, by the tap's key, for calls it chose (`serverPicks`). Read once by `perform`. */
+  private answered = new Map<string, { ticketId: string; code: string } | null>()
 
   private readonly api: TwenApi
   private readonly store: BoardStore
@@ -173,9 +178,15 @@ export class BoardSync {
     // A send that was already finishing may have missed this one. Then send it now.
     if (this.view.online && this.view.outbox.some((x) => x.key === c.key)) await this.flush()
 
-    if (this.view.outbox.some((x) => x.key === c.key)) return { kind: 'saved' }
+    // A call the cloud was to choose that couldn't be sent is now a plain call of the board's pick (see sendAll).
+    if (this.view.outbox.some((x) => x.key === c.key || x.key === fallbackKey(c))) return { kind: 'saved' }
     const refused = this.view.refusals.find((r) => r.command.key === c.key)
-    if (!refused) return { kind: 'sent' }
+    if (!refused) {
+      if (!this.answered.has(c.key)) return { kind: 'sent' }
+      const called = this.answered.get(c.key)!
+      this.answered.delete(c.key)
+      return { kind: 'sent', called }
+    }
     if (immediate) {
       await this.commit({ refusals: this.view.refusals.filter((r) => r.command.key !== c.key) })
     }
@@ -190,14 +201,16 @@ export class BoardSync {
   private async performOnlineOnly(c: Command): Promise<Outcome> {
     await this.commit({ outbox: [...this.view.outbox, c] })
     let error: unknown = null
+    let done: Command | null = c
     try {
-      await sendCommand(this.api, c)
+      done = this.remember(c, await sendCommand(this.api, c))
     } catch (e) {
       error = e
     }
     const reason = error === null ? null : isTemporary(error) ? NOT_SENT : reasonOf(error)
     if (error === null) this.sentCount++
-    const snapshot = this.view.snapshot && error === null ? { ...this.view.snapshot, tickets: applyCommand(this.view.snapshot.tickets, c) } : this.view.snapshot
+    const snapshot =
+      this.view.snapshot && error === null && done ? { ...this.view.snapshot, tickets: applyCommand(this.view.snapshot.tickets, done) } : this.view.snapshot
     await this.commit({
       outbox: this.view.outbox.filter((x) => x.key !== c.key),
       snapshot,
@@ -220,14 +233,15 @@ export class BoardSync {
     while (this.view.outbox.length > 0) {
       const c = this.view.outbox[0]
       let error: unknown = null
+      let done: Command | null = c
       try {
-        await sendCommand(this.api, c)
+        done = this.remember(c, await sendCommand(this.api, c))
       } catch (e) {
         error = e
         // A dropped answer: try once more with the same key, so it can't happen twice.
         if (isTemporary(e)) {
           try {
-            await sendCommand(this.api, c)
+            done = this.remember(c, await sendCommand(this.api, c))
             error = null
           } catch (e2) {
             error = e2
@@ -235,6 +249,13 @@ export class BoardSync {
         }
       }
       if (error && isTemporary(error)) {
+        // A call the cloud was to choose, but the connection dropped. From now on the board is offline, and
+        // its taps replay as "call this ticket" (decision #77). So this one becomes a call of the board's own
+        // pick, the patient staff saw called, with a fresh key (the API refuses one key on two different requests).
+        if (c.kind === 'call' && c.serverPicks) {
+          const plain: Command = { ...c, serverPicks: false, key: fallbackKey(c) }
+          await this.commit({ outbox: [plain, ...this.view.outbox.slice(1)] })
+        }
         this.goOffline()
         return // keep it, and everything after it, for the next try
       }
@@ -248,7 +269,10 @@ export class BoardSync {
       // Sent (or refused): it leaves the outbox. A sent action is now part of the saved queue too.
       this.sentCount++
       sent++
-      const snapshot = this.view.snapshot && { ...this.view.snapshot, tickets: error ? this.view.snapshot.tickets : applyCommand(this.view.snapshot.tickets, c) }
+      const snapshot = this.view.snapshot && {
+        ...this.view.snapshot,
+        tickets: error || !done ? this.view.snapshot.tickets : applyCommand(this.view.snapshot.tickets, done),
+      }
       await this.commit({
         outbox: this.view.outbox.filter((x) => x.key !== c.key),
         snapshot,
@@ -306,8 +330,18 @@ export class BoardSync {
     }
   }
 
+  /** Note whom the cloud called for a call it chose, and return the command as it really happened. */
+  private remember(c: Command, answer: unknown): Command | null {
+    const done = asAnswered(c, answer)
+    if (c.kind === 'call' && c.serverPicks) this.answered.set(c.key, done && { ticketId: done.ticketId, code: done.code })
+    return done
+  }
+
   /** Staff have dealt with a refused action. */
   async dismiss(key: string) {
     await this.commit({ refusals: this.view.refusals.filter((r) => r.command.key !== key) })
   }
 }
+
+/** The key of the plain call that replaces a cloud-chosen call that couldn't be sent. Made from the first key, so `perform` can find it. */
+const fallbackKey = (c: Command) => `${c.key}-own-pick`

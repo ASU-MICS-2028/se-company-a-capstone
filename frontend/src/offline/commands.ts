@@ -19,7 +19,15 @@ interface Base {
 }
 
 export type Command =
-  | (Base & { kind: 'arrived' | 'call' | 'seen' | 'no_show' | 'recall' })
+  | (Base & { kind: 'arrived' | 'seen' | 'no_show' | 'recall' })
+  /**
+   * Call a patient. `ticketId` is the board's own pick: who it shows as called at once.
+   * `serverPicks` is set when staff tap while the board is online with nothing waiting to send. Then the
+   * cloud chooses (`call-next`), so two laptops tapping at the same moment call two different patients
+   * (Eric's note on #10, 10 Dec). Offline, it is left out, and the replay calls the board's pick
+   * (`/tickets/{id}/call`, decision #77), so the same patient is called in the system as in the room.
+   */
+  | (Base & { kind: 'call'; serverPicks?: boolean })
   | (Base & { kind: 'override'; input: OverrideInput; fromPosition: number | null })
   /**
    * A desk ticket. `ticketId` is made on the device and sent as `input.id`. Offline, `input.code` is the
@@ -30,7 +38,10 @@ export type Command =
 
 export type CommandKind = Command['kind']
 
-/** Send one command to the API. "Call" names the ticket the board chose (contract addition: POST /tickets/{id}/call). */
+/**
+ * Send one command to the API. Online, "call" lets the cloud choose (`call-next`); a replay names the ticket
+ * the board chose (contract addition: POST /tickets/{id}/call).
+ */
 export function sendCommand(api: TwenApi, c: Command): Promise<unknown> {
   // Experiment ablations only (./ablations.ts): A1 sends no Idempotency-Key, A3 no occurredAt.
   const key = ablated('IDEMPOTENCY') ? undefined : c.key
@@ -39,6 +50,7 @@ export function sendCommand(api: TwenApi, c: Command): Promise<unknown> {
     case 'arrived':
       return api.markArrived(c.ticketId, key, at)
     case 'call':
+      if (c.serverPicks) return api.callNext(CLINIC_ID, key)
       // A2 replays "call next" (the cloud picks) instead of calling the ticket staff chose.
       return ablated('CALL_THIS_TICKET') ? api.callNext(CLINIC_ID, key) : api.callTicket(c.ticketId, key, at)
     case 'seen':
@@ -62,6 +74,18 @@ const lineOf = (tickets: Ticket[]) =>
   tickets
     .filter((t) => IN_LINE.includes(t.status))
     .sort((a, b) => (a.position ?? Infinity) - (b.position ?? Infinity) || a.issuedAt.localeCompare(b.issuedAt))
+
+/**
+ * A call the cloud chose (`serverPicks`) may have named someone other than the board's pick: another laptop
+ * called that patient first. This is the same command, pointed at whom the cloud really called, or null when
+ * the cloud called nobody (204). Any other command, or answer, is returned as it was.
+ */
+export function asAnswered(c: Command, answer: unknown): Command | null {
+  if (c.kind !== 'call' || !c.serverPicks) return c
+  if (answer === null) return null
+  const t = answer as Ticket | undefined
+  return t && typeof t.id === 'string' ? { ...c, ticketId: t.id, code: t.code } : c
+}
 
 /** A command with the full phone number taken out, for keeping after it has been sent or refused. */
 export function withoutPhone(c: Command): Command {

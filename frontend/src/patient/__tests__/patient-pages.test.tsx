@@ -204,6 +204,9 @@ describe('ticket page', () => {
       </MemoryRouter>,
     )
     await screen.findByRole('heading', { name: 'We can’t find this ticket' })
+    // No text carries a link, so the page points to the USSD menu (Liza's proposal 2a).
+    expect(screen.getByRole('alert')).toHaveTextContent('dial *920*260# and choose 2')
+    expect(screen.getByRole('alert')).not.toHaveTextContent('link')
     await new Promise((r) => setTimeout(r, 120))
     expect(calls).toBe(1)
   })
@@ -215,6 +218,25 @@ describe('ticket page', () => {
     const card = await screen.findByText('Leave home around')
     expect(card.closest('[aria-live="polite"]')).not.toBeNull()
     expect(screen.queryByRole('status')).toBeNull()
+  })
+
+  it('says tomorrow under the leave-home time when the expected range starts tomorrow (Eric, 10 Dec)', async () => {
+    const api = createMockApi({ delayMs: 0, now })
+    const t = await api.joinFromWeb('demo-opd', { phone: '+233244000111', travelBand: 'under_15', language: 'en' })
+    const at = (iso: string) => ({ ...t, predictedWait: { ...t.predictedWait!, expectedFrom: iso, expectedTo: iso } })
+    const tomorrow: TwenApi = { ...api, getWebTicket: async () => at('2026-12-01T07:30:00Z') }
+    const first = renderApp(tomorrow, `/ticket/${t.id}?band=under_15`)
+    expect(await screen.findByText('Leave home around')).toBeInTheDocument()
+    expect(screen.getByText('07:15')).toBeInTheDocument()
+    expect(screen.getByText('Tomorrow')).toBeInTheDocument()
+    expect(screen.getByText('07:30 to 07:30 tomorrow')).toBeInTheDocument()
+    first.unmount()
+
+    const today: TwenApi = { ...api, getWebTicket: async () => at('2026-11-30T11:30:00Z') }
+    renderApp(today, `/ticket/${t.id}?band=under_15`)
+    expect(await screen.findByText('11:15')).toBeInTheDocument()
+    expect(screen.queryByText('Tomorrow')).not.toBeInTheDocument()
+    expect(screen.getByText('11:30 to 11:30')).toBeInTheDocument()
   })
 
   it('follows the ticket through the visit', async () => {
