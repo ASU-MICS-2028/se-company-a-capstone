@@ -4,7 +4,7 @@ date: 2026-12-16
 owner: Joseph
 contributors: Liza (proposal)
 issue: "#6"
-pr: "#<PR number, once open>"
+pr: "#150"
 ai_used: yes
 ---
 
