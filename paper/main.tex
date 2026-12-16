@@ -6,8 +6,7 @@
 
 \usepackage{xcolor}
 \newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
-% Round 3 numbers are not in the repo yet: blue text, followed by a red marker.
-\newcommand{\rthree}[1]{\textcolor{blue}{#1}\,\todo{confirm round 3}}
+% Numbers that the analysis rerun (measured cells, full probe) will change are marked \todo.
 
 \settopmatter{printacmref=false}
 \emergencystretch=1.5em
@@ -40,8 +39,8 @@
 \begin{abstract}
 Patients at Ghanaian outpatient departments (OPDs) wait for hours, and the digital systems meant to help often stop when the internet or power fails. At Korle-Bu Teaching Hospital, 56.4\% of sampled outpatients reported waiting 120 minutes or more. % src: lit report; Elemoah 2025
 This paper asks whether an offline-first staff board keeps a clinic queue correct through network outages. Twɛn, a virtual queue for OPDs, is the proof of concept. Its board keeps a local copy of the day's queue, puts every staff action in an outbox with an idempotency key and the time it happened, and replays the outbox when the link returns. The server refuses replays that clash with what happened in the cloud, and the board lists each refusal for staff. We drove the real board, backend and database through 140 outage runs with four kinds of network fault. % src: experiment/analysis/RESULTS.md, H1 notes (140 runs)
-Across 15,505 staff taps, none was lost or applied twice (95\% upper bound $1.93\times10^{-4}$ per tap), and all 76 expected conflicts were shown to staff. % src: RESULTS.md H1, H2; out/bounds.csv
-Removing the ``call this ticket'' rule or the device timestamp made the largest step-time error bigger in every paired run, by up to 13.2~s. Removing the idempotency key or the text hold showed no failure, and we explain why the test could not see one. Catch-up after reconnecting took at most 33.1~s. % src: RESULTS.md ablations table and RQ3 table
+Across 15,505 staff taps in the first two rounds, none was lost or applied twice (95\% upper bound $1.93\times10^{-4}$ per tap), and all 76 expected conflicts were shown to staff. A third round added 6,612 taps with the same result, and nine special scenarios passed after one fix to the test script. \todo{totals and bound after the analysis rerun} % src: RESULTS.md H1, H2; out/bounds.csv; experiment/results-v3/README.md "Core grid runs 6 to 10"
+Removing the ``call this ticket'' rule made the board call a second patient, removing the device timestamp moved stored step times by up to 13.2~s, and removing the text hold left texts due during every outage. Removing the idempotency key caused duplicate calls only when ``call this ticket'' was also removed. An online-only board lost 1,127 of 1,152 taps in the longest cut. % src: RESULTS.md ablations; experiment/results-v3/README.md X2, A1, A4, online-only
 A smaller section compares wait-time predictors on simulated clinic days and on one real non-health queue, a bank call centre. A gradient-boosting model cut mean absolute error by 25\% over a simple queue-length rule on the call-centre data. % src: intelligence/RESULTS.md, real-data notes
 \end{abstract}
 
@@ -114,7 +113,8 @@ This paper addresses gaps 1 and 2 on one system, in a lab.
 
 \subsection{Overview}
 Twɛn is a modular monolith: one FastAPI application and one PostgreSQL database, with modules for the queue, notifications, prediction and the phone gateway. Inside it, the queue rules sit in a hexagonal core with ports only where parts are swapped: the SMS provider and the wait-time predictor~\cite{twen2026repo}. % src: decisions/2026-11-24-architecture-modular-monolith-with-hexagonal-core.md
-Texts go through a transactional outbox: the worker marks a ticket as notified and adds the ``send SMS'' row in one transaction, then sends in a later step, so delivery is at least once. % src: same decision
+Texts go out through a shared SMS gateway run for the class, by way of a transactional outbox: % src (gateway): decisions/2026-12-15-send-texts-through-the-shared-class-gateway.md
+ the worker marks a ticket as notified and adds the ``send SMS'' row in one transaction, then sends in a later step, so delivery is at least once. % src: same decision
 Endpoints are synchronous, and each request is one transaction. Every write locks the clinic's row first, then the ticket, so two writes cannot deadlock and two nurses tapping ``call next'' at once call two different patients. % src: decisions/2026-11-24-backend-stack-sync-fastapi-and-postgres.md; decisions/2026-12-01-every-write-locks-the-clinic-first.md
 The staff board is a React and TypeScript PWA that polls the server's event log. % src: README.md badges; architecture decision ("Client-server, polling the event log")
 
@@ -180,10 +180,10 @@ The experiment plan, with RQ1 to RQ3 and hypotheses H1 to H5, was written before
 
 \subsection{Set-up}
 Playwright drives the real board build in Chromium and taps it as a nurse would: check in, call, done, missed and recall. Toxiproxy sits between the board and the API and breaks the link. A cloud-side script adds USSD joins every 2 to 6~s during each outage and, in a third of runs, cancels three tickets by USSD. % src: offline-board-experiment.md "Set-up"; experiment/results/README.md "Environment" (seed % 3 == 0)
-The backend runs on FastAPI with PostgreSQL 17.12, and the database is reset before every pass. No SMS worker ran, and no text was sent. % src: results/README.md "Environment"
+The backend runs on FastAPI with PostgreSQL 17.12, and the database is reset before every pass. No text was sent in any round. Where a run needed the worker's hold decisions, a ``dry worker'' ran the worker's own queue step and hold check every 2~s and counted the texts due, without the send step. % src: results/README.md "Environment"; results-v3/README.md "No SMS was sent"
 Each run has two passes with the same seed: an outage pass and a reference pass with no fault. Each run starts from 150 waiting tickets. % src: results/README.md ("Each run is two passes"; deviation 10)
 
-\textbf{Faults and sizes.} Four faults: a clean cut; lost replies, where the server acts and the reply is dropped; flapping, 20~s on and 20~s off; and ``measured'', which replays delays from our own MTN probe. Outage sizes were 5, 25, 100 and 300 staff actions. % src: offline-board-experiment.md "Factors"
+\textbf{Faults and sizes.} Four faults: a clean cut; lost replies, where the server acts and the reply is dropped; flapping, 20~s on and 20~s off; and ``measured'', which replays delays from our own MTN probe. Round 3 added ``lost replies, many'', which drops the reply on about half of all requests for the whole outage, with 20\% of taps as offline walk-ins. % src: results-v3/README.md "A1: replies lost after the server saved" Outage sizes were 5, 25, 100 and 300 staff actions. % src: offline-board-experiment.md "Factors"
 Taps came every 250~ms plus the time each tap takes, so a 300-action outage lasted 103 to 137~s, not a morning. % src: CAVEATS.md "How the runs were made"
 
 \textbf{Measures.} An oracle written from the API contract, by a team member who did not build the board, compares the harness's log of taps with the database after each run. A \emph{lost} tap has no event and no listed conflict. A \emph{duplicated} tap produced two events. A \emph{silent difference} is a ticket whose final state differs from what the nurse's taps should give and that the board did not list as a conflict. We also record conflicts shown against conflicts expected, the gap between the stored step time and the tap time, catch-up time (link back to outbox empty) and text holds. % src: offline-board-experiment.md "Measures"; results/README.md summary.csv columns (silent_diff_intent)
@@ -191,19 +191,21 @@ With zero failures in $n$ trials we report the exact one-sided 95\% upper bound,
 
 \subsection{Runs}
 Round 1 (11 and 12 December) ran 16 cells (four sizes by four faults) at 5 runs each, plus A1 to A4 on the 25-action cut and lost-replies cells at 5 runs each. Round 2 (13 December) reran the 12 non-measured cells on code with two fixes from round 1: a 10~s request limit, and a script that plans every tap from the seeded queue so the outage and reference passes tap the same tickets. % src: experiment/results/README.md "What ran"; experiment/results-v2/README.md
-\rthree{Round 3 ran special scenarios S1 to S8 and a further scenario, X2, on the full design, 10 runs each, and an online-only board at 5 runs per cell.} \todo{describe X2 and the online-only build}
+Round 3 (15 December) ran the parts of the plan the first two rounds left out, on the full design unless stated: special scenarios S1 to S8 at 10 runs each; real-time outages of 5, 30 and 120 minutes (S9); core runs 6 to 10, so each of the 12 non-measured cells has 10 runs; an online-only board on the same 12 cells at 5 runs each; and three ablation runs designed so the removed rule could fail (Section~\ref{sec:rq2}). % src: results-v3/README.md intro and "Files"
+It also added scenario X2, which the plan did not have. The front desk checks in three patients and goes offline. An online consulting room taps ``call next'' and calls the first patient, and the offline desk taps ``call next'' and sees the same patient on its screen. Then the desk reconnects. % src: results-v3/README.md "X2"
+The online-only board is a separate build with no offline mode. Each tap is sent once, and if it fails for lack of connection the board says ``Not saved: no connection. Do it again when the connection is back.'' and keeps nothing. % src: results-v3/README.md "Online-only board"
 
-\textbf{Deviations from the plan.} The plan asked for 25 runs per cell; we ran 5. Ablations ran on the 25-action cells only. The ``measured'' cells in round 1 replayed short night-time MTN samples with no failed slot, so they were delay only, never a cut. There is no Telecel trace yet. The experiment code is tagged on experiment branches, not on \texttt{main}. % src: results/README.md "Deviations from the plan" 1, 2, 4, 8; CAVEATS.md "The measured cells and H4"
+\textbf{Deviations from the plan.} The plan asked for 25 runs per cell; we ran 5. Ablations ran on the 25-action cells only. The ``measured'' cells in round 1 replayed short night-time MTN samples with no failed slot, so they were delay only, never a cut. There is no Telecel trace yet. The experiment code is tagged on experiment branches, not on \texttt{main}. In round 3, S3 and S4 moved the board's clock in the browser while the server's clock and day stayed real, so S4 tests the board's handling of yesterday's actions, not a server crossing midnight. S9 kept the core-grid tap counts and spread them out, one tap every 60 or 72~s. The plan expected to count the online-only board from the scripts; round 3 built it instead, and it does not simulate a nurse redoing a tap after the outage. \todo{measured cells: rerun on the full working-day MTN probe (pending)} % src: results/README.md "Deviations from the plan" 1, 2, 4, 8; CAVEATS.md; results-v3/README.md "Differences from the plan" 3, 6, 7
 
 % =====================================================================
 \section{Results}
 
 \subsection{RQ1: exactly once, and every conflict shown}
-Table~\ref{tab:rq1} gives the counts. Across both rounds, the full design made 15,505 taps: none was lost and none was applied twice. The one-sided 95\% upper bound is $1.93\times10^{-4}$ per tap. Of 8,384 tickets touched, none had a silent difference against the nurse's taps (bound $3.57\times10^{-4}$). The board showed every one of the 76 conflicts the oracle expected (bound 0.039). Taps in one run share a database, a seed and a fault, so the per-tap bound is optimistic. Counted per run, 0 of 140 runs failed, with an upper bound of 0.021 per run. % src: RESULTS.md H1-H5 table and RQ1 bounds table, "all rounds" rows; RQ1 note on per-run bound
-H1 is supported, and so is H2 on this measure.
+Table~\ref{tab:rq1} gives the counts for rounds 1 and 2. Across both rounds, the full design made 15,505 taps: none was lost and none was applied twice. The one-sided 95\% upper bound is $1.93\times10^{-4}$ per tap. Of 8,384 tickets touched, none had a silent difference against the nurse's taps (bound $3.57\times10^{-4}$). The board showed every one of the 76 conflicts the oracle expected (bound 0.039). Taps in one run share a database, a seed and a fault, so the per-tap bound is optimistic. Counted per run, 0 of 140 runs failed, with an upper bound of 0.021 per run. % src: RESULTS.md H1-H5 table and RQ1 bounds table, "all rounds" rows; RQ1 note on per-run bound
+Round 3's core runs 6 to 10 added 6,612 taps over 60 passes, again with none lost, none duplicated and no silent difference, and all 41 expected conflicts shown. H1 is supported, and so is H2 on this measure. \todo{update Table~\ref{tab:rq1} and the bounds with all three rounds after the analysis rerun} % src: results-v3/README.md "Core grid runs 6 to 10" (2,202 + 2,207 + 2,203 taps; conflicts 23 + 17 + 1)
 
 \begin{table}
-\caption{RQ1, full design, both rounds. Bound: exact one-sided 95\% upper bound on the failure rate.}
+\caption{RQ1, full design, rounds 1 and 2. Bound: exact one-sided 95\% upper bound on the failure rate.}
 \label{tab:rq1}
 \small
 \begin{tabular}{lrrl}
@@ -222,14 +224,40 @@ Failing runs & 0 & 140 runs & 0.021 \\
 
 The plan's own silent-difference measure compared each outage pass with its reference pass. In round 1 it counted 1,733 differences, but most came from the script, which chose whom to tap by place on screen, so the two passes tapped different people. After the script was fixed, round 2 counted 24. All 24 are in the 5 runs where the cloud script cancelled patients during the outage: the offline board called the cancelled patients, those taps came back as conflicts and were shown, and from then on the two passes had different people at the desk. So none of the 24 is a difference the board hid from staff. % src: CAVEATS.md "What the measures can and cannot show"; results-v2/README.md "The 24 remaining"
 
-\rthree{In round 3, the special scenarios S1 to S8 and X2 passed 109 of 110 tests. The one failure was a bug in the test script, not the board: the ticket it picked was too new for the case where the board's clock runs 5 minutes slow. That case is being rerun.} % src: round 3, given by Joseph on 15 Dec, not yet in the repo
+Table~\ref{tab:scen} lists the special scenarios. Every run passed all its checks except one S3c run. There the script picked an ``old'' ticket issued only 4 minutes 50 seconds before the tap, so a board 5 minutes slow stamped the check-in before the ticket existed, and the server refused it as designed. The script was fixed to pick older tickets, and all three S3 variants then passed 30 of 30 runs. % src: results-v3/README.md "S3: the failed run and the fix"
+In S7, cloud tickets stopped at \texttt{B-900} and the desk issued \texttt{B-901} onwards with no clash, but the cloud's 901st ticket failed with a server error, so the USSD caller saw the generic apology instead of a ``full for today'' message. % src: results-v3/README.md S7 and "Differences from the plan" 4
+The real-time outages (S9) of 5 minutes (3 runs), 30 minutes (3 runs) and 116.6 minutes (1 run) lost nothing, duplicated nothing and had no silent difference, the same as the matching core cells. % src: results-v3/README.md "S9"
+
+\begin{table}
+\caption{Special scenarios, round 3, full design, 10 runs each. For S3 the second figure is the rerun after the script fix.}
+\label{tab:scen}
+\small
+\begin{tabular}{p{0.06\columnwidth}p{0.66\columnwidth}r}
+\toprule
+ & What the checks require & Passed \\
+\midrule
+S1 & Patient cancels by USSD while the offline board checks them in: conflict listed once, patient stays cancelled & 10 \\
+S2 & Offline desk and online room act on one patient: the room's action stands, the desk lists its own as a conflict & 10 \\
+S3a & Board clock 30~s fast: accepted & 10; 10 \\
+S3b & 2 min fast: refused and listed, with the reason & 10; 10 \\
+S3c & 5 min slow: accepted unless before the ticket was issued & 9; 10 \\
+S4 & Outage across midnight: listed once as ``from yesterday'', not sent & 10 \\
+S5 & Page reloaded offline: outbox and copy survive, every tap arrives once & 10 \\
+S6 & Two tabs: only one sends, each tap accepted once & 10 \\
+S7 & Desk codes from \texttt{B-901}, cloud stops at 900, no clash & 10 \\
+S8 & Laptop closed with taps queued: texts held, then released & 10 \\
+X2 & Desk replays a call the room already made: no second patient called & 10 \\
+\bottomrule
+\end{tabular}
+% src: results-v3/README.md "Special scenarios against the plan" and X2. S3 second figure = the rerun.
+\end{table}
 
 \subsection{Against an online-only board}
-\rthree{With no offline mode, the online-only board lost 1,127 of 1,152 taps in the 300-action cut cell, and 732 tickets ended in the wrong state. In the 300-action flapping cell it lost 729 of 1,248 taps. With lost replies it lost none, but 1,119 taps that the server had saved were shown to the nurse as ``not saved''. The online-only board also showed apparent duplicates under flapping (10 at size 100 and 37 at size 300). These are taps the server saved after their reply was cut, not real duplicates.} % src: round 3, given by Joseph on 15 Dec, not yet in the repo
-The offline board lost none in the same cells.
+With no offline mode, the board lost 1,127 of 1,152 taps in the 300-action cut cell, and 732 tickets ended in a state that did not match the nurse's taps. In the 300-action flapping cell it lost 729 of 1,248 taps. Under lost replies it lost none, because the server saved every tap, but it told the nurse ``not saved'' for 1,119 of them. It also showed apparent duplicates under flapping (10 events at size 100 and 37 at size 300). These were taps the board listed as not saved whose request had reached the server before the connection dropped. Counted against every tap the script made, there were no extra events. The offline board lost none in the same cells. % src: results-v3/README.md "Online-only board" (cut-300, flapping-300, lost-replies-300, duplicated_by_intent note)
 
 \subsection{RQ2: which rules matter}
-Two of the four ablations showed a failure, so H3 is not supported as stated. % src: RESULTS.md H3
+\label{sec:rq2}
+In rounds 1 and 2 only A2 and A3 showed a failure. Round 3 added runs where the other rules could fail. With them, removing A2, A3 or A4 each causes a failure on its own, and removing A1 causes one only together with A2. So H3 holds for three rules, and for the fourth only in combination. % src: RESULTS.md H3; results-v3/README.md "Add-on from the analysis", X2
 Without ``call this ticket'' (A2) or \texttt{occurredAt} (A3), the stored step time was further from the tap time in all 10 paired runs in each round (exact Wilcoxon $p=0.002$ each). Figure~\ref{fig:taperr} shows the spread. With the full design, half the taps were stored within 0.02~s of the tap and 99\% within 0.047~s. Under A3 the median error was 8.2~s and the largest 13.2~s. Under A2, which replays ``call next'' without a timestamp, the 90th percentile was 8.6~s. % src: RESULTS.md ablations table (results-v2 A2, A3 server_err_max_s); tap-time error table, results-v2 rows
 These seconds come from compressed time. In a real outage a tap waits in the outbox for as long as the outage lasts, and without \texttt{occurredAt} its stored time would move by that much, which would distort the mean consultation time the predictor uses. % src: offline-board-experiment.md A3 rationale. Inference from the mechanism, not a measured number.
 
@@ -240,15 +268,18 @@ These seconds come from compressed time. In a real outage a tap waits in the out
 % src: experiment/analysis/out/fig2-tap-time-error.png
 \end{figure}
 
-A1 (no idempotency key) showed no duplicate, but the test could not have shown one. In every lost-replies pass, exactly one action reached the server before the outage ended: after the first dropped reply the board treated the link as down and queued the rest. That one action was always a check-in, call, done or missed, and the server already answers a repeat of these with no new event. Only recall and desk walk-ins are not repeat-safe, and neither was the dropped one. So ``A1 showed no duplicates'' does not show that the key is unneeded. % src: CAVEATS.md "A1 had almost nothing to break"
-\todo{fair A1 test: lost replies on many actions, including recalls and walk-ins (pending)}
-A4 (no text hold) ran on the 25-action cells, where holds never happen even with the full design, so it tells us nothing about the hold. % src: CAVEATS.md A4
+In rounds 1 and 2, A1 (no idempotency key) could not have shown a duplicate. In every lost-replies pass, exactly one action reached the server before the outage ended: after the first dropped reply the board treated the link as down and queued the rest. That one action was always a check-in, call, done or missed, and the server already answers a repeat of these with no new event. % src: CAVEATS.md "A1 had almost nothing to break"
+Round 3 therefore dropped the reply on about half of all requests, so many actions reached the server, lost their reply and were sent again, with 20\% of taps as offline walk-ins. A1 alone still produced no extra event in 5 runs each of the 25- and 100-action cells, because every other board command is safe to repeat: a move to the state a ticket is already in is answered as a repeat, and a walk-in carries the board's own ticket id. With A1 and A2 together, calls replay as ``call next'' with no key, and the server recorded 26 and 84 extra calls (19 and 70 tickets with a silent difference) in the 25- and 100-action cells. % src: results-v3/README.md "A1: replies lost after the server saved, many requests"
+
+X2 shows A2's failure directly. With the full design, the desk's replay is ``call this ticket'' for a patient the room already called, which the server answers as a repeat, and all 10 runs passed. Under A2 the replay is ``call next'', and the server also called the second patient in all 5 runs. % src: results-v3/README.md "X2"
+
+A4 (no text hold) needed an outage longer than the two-minute quiet rule. Round 3 spread the taps of the 100-action cells 1.5~s apart, so the outage lasted about 2.6 minutes, with the dry worker running. The full design held texts in all 10 runs, for 221 and 220~s in total over each set of 5. Without the hold, texts were never held, and in every 2-second check during the outage (395 and 392 checks) the worker had texts due that it would have sent, up to 43 at once. Nothing was lost or duplicated in any of these 20 runs. % src: results-v3/README.md "A4: text holds on 100-action cells" (holds 5/5; 221 and 220 s; ticks 395, 392; max due 41 and 43)
 
 \subsection{RQ3: catch-up time and text holds}
 Figure~\ref{fig:catchup} shows catch-up time. Every full-design run caught up within 60~s. The slowest was 33.1~s (round 2, 300 actions, lost replies), where requests that got no answer waited out the 10~s limit. In round 2, median catch-up after a 300-action cut was 24.1~s. % src: RESULTS.md RQ3 table (results-v2 lost-replies-300 max 33.11; cut-300 median 24.12); results-v2/README.md
 Under flapping, catch-up after 100 or 300 actions was about 0~s, because the board sent during each ``on'' window. The 5-action cells took about 11.5~s, longer than the 25-action cells (about 5~s); this looks like the time the board takes to notice the link is back. % src: CAVEATS.md catch_up_s notes
 H4 was not tested: the round-1 measured cells had no cut, and round 2 had no measured cells. % src: RESULTS.md H4; CAVEATS.md
-\todo{H4: rerun the measured cells on working-day MTN traces with real cuts (pending)}
+\todo{H4: results of the measured cells on working-day MTN traces (pending)}
 
 \begin{figure}
 \includegraphics[width=\columnwidth]{figures/fig1-catch-up.png}
@@ -258,11 +289,11 @@ H4 was not tested: the round-1 measured cells had no cut, and round 2 had no mea
 \end{figure}
 
 The server logged 30 text holds (18 because the board went quiet, 12 because it reported taps still to send). The 24 that closed before the export all ended by the time the outbox emptied, and the longest lasted 1.2~s. The other 6 started within about 0.2~s of the outbox emptying and were cut off by the export. % src: RESULTS.md H5 and "Text holds" table; CAVEATS.md
-With no SMS worker running, we could not count texts sent during a hold, so H5 is only partly tested. The ``quiet'' holds were recorded when the board's next request arrived, not two minutes into the outage, because nothing checked for a quiet board while no worker ran. % src: RESULTS.md H5; CAVEATS.md holds notes
+In rounds 1 and 2 no worker ran, so the ``quiet'' holds were recorded when the board's next request arrived, not two minutes into the outage. S8 tested the hold with the dry worker: the front-desk laptop was closed with taps still queued. In all 10 runs texts were held once, 120.01 to 120.36~s after the last good poll, and released on the first poll that reported an empty outbox. While texts were held, the worker never had a text due and unheld. No text was sent, so the first half of H5 is tested only through the dry worker's count. % src: RESULTS.md H5; CAVEATS.md; results-v3/README.md S8 and "S8 timings"
 
 \subsection{The network a clinic gets}
 A probe on an MTN phone hotspot sent one HTTPS request every 10~s to the deployed API from 11 to 15 December: 13,711 checks over 38.1 hours. 98.1\% succeeded, with a median round trip of 187~ms and a 99th percentile of 1,019~ms. There were 5 failure bursts of 30~s or more; the longest lasted 1,891~s (31 minutes), on a Monday afternoon. % src: RESULTS.md "Network profile" (success_rate 0.98133, rtt p50 187.3, p99 1019.03, 5 bursts, longest 1891 s on 14 Dec 15:28-16:00)
-Only 1.7 working-day hours were covered, and that one 31-minute burst drives the working-day figures. Most failures were failed name lookups, which look the same whether MTN or the laptop's Wi-Fi link to the hotspot dropped. % src: CAVEATS.md "The network probe"; RESULTS.md errors (gaierror 249 of 256)
+\todo{update the probe numbers from the full working-day file} Only 1.7 working-day hours were covered, and that one 31-minute burst drives the working-day figures. Most failures were failed name lookups, which look the same whether MTN or the laptop's Wi-Fi link to the hotspot dropped. % src: CAVEATS.md "The network probe"; RESULTS.md errors (gaierror 249 of 256)
 
 \subsection{Wait-time prediction (simulated clinic days and one real call centre)}
 This part is evaluated on \emph{simulated} clinic days and on one real non-health queue. No Ghanaian clinic publishes queue data, so we did not test on clinic data. % src: decisions/2026-12-01-paper-research-question.md; model-card.md Limits
@@ -305,10 +336,10 @@ centre & M/M/c & 0.70 & 0.764 & 0.627 \\
 % =====================================================================
 \section{Discussion and limitations}
 
-The offline board did what it was built to do in every run we made: nothing lost, nothing applied twice, and every refused tap in front of the nurse. The online-only comparison shows the cost of having no offline mode. \rthree{Without offline mode, a 300-action cut lost almost every tap, and lost replies told the nurse that more than a thousand saved taps had failed.} A nurse told that saved taps failed has no way to know which ones to redo.
+The offline board did what it was built to do in every run we made: nothing lost, nothing applied twice, and every refused tap in front of the nurse. The online-only comparison shows the cost of having no offline mode. Without offline mode, a 300-action cut lost almost every tap, and lost replies told the nurse that more than a thousand saved taps had failed. % src: results-v3/README.md "Online-only board"
+ A nurse told that saved taps failed has no way to know which ones to redo.
 
-The ablations are the weaker part. Only two of four rules showed a failure, and both failures were about time, not about which patient was called. A2 did not call the wrong patient as the plan expected, because with fixed tickets and few cancels the server's ``next'' was usually the patient the nurse had called. A1 and A4 ran where their failure could not happen. We report these as gaps in the test, not as evidence that the rules are unneeded. % src: CAVEATS.md A2, A1, A4
-The idempotency key still has a clear job in our own design: a desk walk-in or a recall sent twice would act twice without it. % src: CAVEATS.md ("Only recall and desk walk-ins are not repeat-safe")
+The ablations needed a second attempt. In rounds 1 and 2 only the two timing rules showed a failure, because the test conditions never let the other two fail. Round 3 built those conditions: a desk replaying a call another room had made (X2), an outage longer than two minutes (A4), and replies lost on half of all requests (A1). Each removed rule then failed, except the idempotency key on its own. In our design the key is a second line of defence: the state moves are safe to repeat and walk-ins carry their own id, so only a replayed ``call next'' can act twice, and ``call this ticket'' already removes that. % src: CAVEATS.md; results-v3/README.md "Add-on from the analysis"
 
 The wait-time results point the same way as the literature: queue features matter more than the model family. The gain over simple rules on real data was modest, and the large gain on simulated days says more about the generator than about the model. % src: lit report "The AI section's literature"; intelligence/RESULTS.md
 Three findings from the model card limit how it can be used. The simulated early-morning effect runs the wrong way: our first-hour patients wait less, while Korle-Bu's early arrivals wait longer. 8.5\% of simulated patients were called before their range started, so a ``come now'' text timed from the low end would reach them late. And the model was never validated at a Ghanaian clinic. % src: model-card.md "Limits"
@@ -333,10 +364,10 @@ The web join accepts Ghanaian mobile numbers only and is rate-limited per client
 Twɛn does no triage: it predicts time, not health. Priority stays a staff decision with a reason from a fixed list, and priority reasons never reach the model. % src: proposal section 9; findings.md F12; model-card.md "Ethics and privacy"
 
 \subsection{Threats to validity}
-This was a lab, not a clinic. Faults came from a proxy and the nurse was a script, on one laptop with one Chromium, with the API and database on the same machine. Taps came every 250~ms, and the rules that use the real clock (the two-minute hold, the one-minute clock leeway, midnight) were not tested in real time in rounds 1 and 2. Five runs per cell is far fewer than planned. The per-tap bounds treat taps as independent, which they are not, so the per-run bound is the safer figure. % src: CAVEATS.md
+This was a lab, not a clinic. Faults came from a proxy and the nurse was a script, on one laptop with one Chromium, with the API and database on the same machine. Taps came every 250~ms in the core grid. The rules that use the real clock were tested in round 3, but the clock-skew and midnight scenarios moved only the board's clock, and the real-time outages spread a core-grid number of taps thinly, one a minute or so. The online-only board does not simulate a nurse redoing lost taps, so it shows what is lost, not the cost of redoing it. The core cells have 10 runs, far fewer than the planned 25. % src: CAVEATS.md; results-v3/README.md "Differences from the plan" 3, 6, 7 The per-tap bounds treat taps as independent, which they are not, so the per-run bound is the safer figure. Oracle check 4 overstates the time error of recalled tickets, so we report the per-tap error instead. Oracle checks 1 and 2 match taps by key, so they cannot score the A1 runs or walk-ins, and we counted extra events against the script's taps instead. % src: CAVEATS.md; results-v3/README.md "Oracle check 4", A1 note
 
 The test checks that every refused tap appears in the board's list. It does not show that staff understand the list and act on it. % src: lit report "Threats to validity" last bullet
-The server trusts the device's idempotency keys, and its timestamps within one minute of leeway. % src: lit report threats; backend rules decision
+The server trusts the device's idempotency keys, and its timestamps within one minute of leeway. S7 found a bug: the cloud's 901st ticket in a day fails with a server error instead of a ``full for today'' message. % src: results-v3/README.md "Differences from the plan" 4 % src: lit report threats; backend rules decision
 The probe covered MTN only, mostly at night and at a weekend, and cannot separate a network drop from a drop in the laptop's link to the hotspot. % src: CAVEATS.md "The network probe"
 
 We built what we tested. To limit the effect of this, the oracle was written from the contract by someone who did not build the board, the hypotheses were fixed before the main runs, and the harness and raw counts are in the repository. % src: offline-board-experiment.md "Threats to validity"
@@ -345,8 +376,8 @@ For the wait-time part, the Ghanaian wait figures we calibrated to are self-repo
 
 % =====================================================================
 \section{Conclusion and future work}
-In a lab with four kinds of network fault, an offline-first staff board applied each of 15,505 staff taps exactly once and showed staff all 76 conflicts with the cloud, and it caught up within 33.1~s of the link returning. The device timestamp and ``call this ticket'' rules were needed to keep step times right. The test could not judge the idempotency key or the text hold. % src: RESULTS.md (H1, H2, RQ3 max 33.11 s)
-Next, we will rerun the idempotency-key ablation with lost replies on many actions, including recalls and walk-ins, and run the measured cells on working-day MTN and Telecel traces with real cuts. A pilot at a clinic would test what the lab cannot: whether staff understand the conflict list, and how long real holds last. Twɛn's own event log could then give a time-and-motion record of a Ghanaian OPD queue, which we did not find in the literature, and the data a wait-time model would need. % src: lit report gap 6 ("Twɛn's own event timestamps could fill this in future work"); CAVEATS.md
+In a lab with four kinds of network fault, an offline-first staff board applied each of 15,505 staff taps exactly once and showed staff all 76 conflicts with the cloud, and it caught up within 33.1~s of the link returning. Removing ``call this ticket'' called a second patient, removing the device timestamp moved step times, and removing the text hold left texts due during outages. The idempotency key mattered only once ``call this ticket'' was also gone. \todo{totals after the analysis rerun} % src: RESULTS.md (H1, H2, RQ3 max 33.11 s)
+Next, we will run the measured cells on working-day MTN and Telecel traces with real cuts, fix the server error at the 901st cloud ticket, and run the clock scenarios with the server's clock moved too. A pilot at a clinic would test what the lab cannot: whether staff understand the conflict list, and how long real holds last. Twɛn's own event log could then give a time-and-motion record of a Ghanaian OPD queue, which we did not find in the literature, and the data a wait-time model would need. % src: lit report gap 6 ("Twɛn's own event timestamps could fill this in future work"); CAVEATS.md
 \todo{name the target 2027 ACM conference}
 
 \begin{acks}
