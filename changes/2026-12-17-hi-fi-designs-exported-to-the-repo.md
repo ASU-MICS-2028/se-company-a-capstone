@@ -4,7 +4,7 @@ date: 2026-12-17
 owner: Joseph Etse
 contributors: Liza Aikins (the designs)
 issue: "#6"
-pr: "#<PR number, once open>"
+pr: "#158"
 ai_used: yes
 ---
 
