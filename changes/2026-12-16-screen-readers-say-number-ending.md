@@ -4,7 +4,7 @@ date: 2026-12-16
 owner: Kobina Opei Jr.
 contributors: Liza Aikins (proposals 1 and 2a in docs/ux/accessibility-proposals.md, PR #147)
 issue: "#10"
-pr: "#<PR number, once open>"
+pr: "#154"
 ai_used: yes
 ---
 
