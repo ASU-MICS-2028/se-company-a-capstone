@@ -4,7 +4,7 @@ date: 2026-12-16
 owner: Joseph
 contributors: Liza (found the problem)
 issue: "#6"
-pr: "#<PR number, once open>"
+pr: "#149"
 ai_used: yes
 ---
 
