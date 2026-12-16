@@ -4,7 +4,7 @@ date: 2026-12-16
 owner: Joseph Etse
 contributors: Liza Aikins (design)
 issue: "#6"
-pr: "#  - Event subscriptions are in preview and may not be enabled for your account."
+pr: "#138"
 ai_used: yes
 ---
 
