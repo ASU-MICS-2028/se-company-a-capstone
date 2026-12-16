@@ -8,7 +8,7 @@ Issue [#9](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/9). Own
 - Input: the port's `QueueSnapshot` (place in line, patients ahead who are here, doctors on duty, rolling mean consultation time, patients seen and tickets taken in the last hour, the clock).
 - Output: a `WaitRange` in whole minutes, `method: "gbm"`. The range is meant to hold 80% of real waits (10th to 90th percentile, conformalised).
 - Code: [`intelligence/learned.py`](../../intelligence/learned.py) (`LearnedPredictor`). Files: `intelligence/models/wait_gbm.joblib` and `wait_gbm.json`.
-- Not wired into the backend. The backend's default (`naive`) and its fallback are unchanged ([decision](../../decisions/2026-12-15-serve-a-conformal-gbm-10th-to-90th-percentile-range.md)).
+- Served by the backend by default since 17 Dec (`PREDICTOR=gbm`, PR #155), with the naive rule as the fallback if the model fails ([decision](../../decisions/2026-12-17-serve-the-learned-wait-model-by-default.md)). The range itself was chosen in the [15 Dec decision](../../decisions/2026-12-15-serve-a-conformal-gbm-10th-to-90th-percentile-range.md).
 
 ## Model
 
@@ -34,7 +34,7 @@ Simulated test days (50 days, 23,602 patients):
 
 | Method | MAE (min) | Within 15 min | Waited >15 min longer than told | Share inside 80% range | 80% range width (min) |
 |---|---|---|---|---|---|
-| naive (backend default) | 34.19 | 0.378 | 0.333 | n/a | n/a |
+| naive (backend fallback) | 34.19 | 0.378 | 0.333 | n/a | n/a |
 | M/M/c | 34.13 | 0.377 | 0.338 | 0.375 | 34.90 |
 | **this model** | 11.76 | 0.777 | 0.137 | 0.797 | 33.82 |
 
