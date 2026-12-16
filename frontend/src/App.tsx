@@ -9,13 +9,21 @@ import './App.css'
 export function Start() {
   return (
     <main className="start">
-      <h1 className="wordmark">Twɛn</h1>
-      <p>
-        <Link to="/staff">Open the staff board</Link>
-      </p>
-      <p>
-        <Link to="/join">Open the patient page</Link>
-      </p>
+      <header className="start__brand">
+        <h1 className="wordmark">Twɛn</h1>
+        <p className="start__tagline">Wait at home, not on the clinic bench.</p>
+      </header>
+      <nav className="start__choices" aria-label="Who are you?">
+        <Link className="start__choice start__choice--primary" to="/join">
+          <span className="start__who">I am a patient</span>
+          <span className="start__what">Join today's queue</span>
+        </Link>
+        <Link className="start__choice" to="/staff">
+          <span className="start__who">I work at the clinic</span>
+          <span className="start__what">Open the staff board</span>
+        </Link>
+      </nav>
+      <p className="start__foot">No smartphone? The front desk can give you a ticket.</p>
     </main>
   )
 }
