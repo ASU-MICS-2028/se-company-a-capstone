@@ -70,6 +70,15 @@ describe('join page', () => {
     expect(screen.getByText(/^\d+(st|nd|rd|th) in line today$/)).toBeInTheDocument()
   })
 
+  it('gives the masked number words for a screen reader and hides the stars from it', async () => {
+    const user = userEvent.setup()
+    renderApp(createMockApi({ delayMs: 0, now }))
+    await fillAndSend(user)
+    await screen.findByRole('heading', { name: /B-\d{3}/ })
+    expect(screen.getByText('number ending 11')).toHaveClass('visually-hidden')
+    expect(screen.getByText('+233 24*****11')).toHaveAttribute('aria-hidden', 'true')
+  })
+
   it('is English only: no Twi switch, and texts are asked for in English', async () => {
     const user = userEvent.setup()
     const api = createMockApi({ delayMs: 0, now })
@@ -91,7 +100,7 @@ describe('join page', () => {
     await api.joinFromWeb('demo-opd', { phone: '+233244000111', travelBand: '15_30', language: 'en' })
     renderApp(api)
     await fillAndSend(user)
-    expect(await screen.findByRole('alert')).toHaveTextContent('This number is already in the queue. Dial the USSD code and choose Check my ticket.')
+    expect(await screen.findByRole('alert')).toHaveTextContent('This number is already in the queue. To see your ticket, dial *920*260# and choose 2, “Check my ticket”.')
   })
 
   it('retries with the same key after a lost answer, so the patient gets one ticket', async () => {
@@ -283,6 +292,10 @@ describe('ticket page', () => {
   it('shows a plain message for an unknown or non-web ticket', async () => {
     renderApp(createMockApi({ delayMs: 0, now }), '/ticket/nope')
     expect(await screen.findByRole('heading', { name: 'We can’t find this ticket' })).toBeInTheDocument()
+    // No text has a link in it, so the page must not tell patients to look for one (Liza's proposal 2a).
+    const alert = screen.getByRole('alert')
+    expect(alert).not.toHaveTextContent(/link/i)
+    expect(alert).toHaveTextContent('dial *920*260# on the phone you joined with and choose 2, “Check my ticket”')
   })
 
   it('without a wait estimate yet, still tells the patient they are in the queue', async () => {

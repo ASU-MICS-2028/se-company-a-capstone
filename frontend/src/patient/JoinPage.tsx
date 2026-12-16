@@ -6,6 +6,7 @@ import type { Lang } from './language'
 import { PatientLayout } from './PatientLayout'
 import { toE164 } from './phone'
 import { BANDS, type Band } from './travel'
+import { USSD_CODE } from './ussd'
 
 /** Join today's queue from a phone browser (contract: joinFromWeb). No login, no symptoms asked. */
 export function JoinPage({ api = defaultApi }: { api?: TwenApi }) {
@@ -140,7 +141,7 @@ export function JoinPage({ api = defaultApi }: { api?: TwenApi }) {
 
 function problemText(err: unknown): string {
   if (err instanceof ApiError) {
-    if (err.status === 409) return err.problem.detail ?? 'This number is already in the queue.'
+    if (err.status === 409) return `This number is already in the queue. To see your ticket, dial ${USSD_CODE} and choose 2, “Check my ticket”.`
     if (err.status === 429) return 'Too many tries from this phone. Wait a minute, then try again.'
     return err.problem.detail ?? err.problem.title
   }

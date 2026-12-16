@@ -34,3 +34,6 @@ export const formatRange = (fromIso: string, toIso: string) => `${formatTime(fro
 
 /** The masked form the contract uses for a phone number: "+233 24*****11". The full number is never shown or stored on the board. */
 export const maskPhone = (e164: string) => `${e164.slice(0, 4)} ${e164.slice(4, 6)}*****${e164.slice(-2)}`
+
+/** What a screen reader should say for a masked number: "number ending 11", not "star star star star star 1 1". */
+export const spokenPhone = (masked: string) => `number ending ${masked.replace(/\D/g, '').slice(-2)}`

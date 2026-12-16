@@ -61,6 +61,9 @@ describe('new walk-in', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Issue ticket' }))
     expect(feedback()).toHaveTextContent('B-901 issued. Give the patient this number. Saved on this laptop.')
     expect(within(row('B-901')).getByText('+233 24*****77')).toBeInTheDocument()
+    // A screen reader hears the row as "number ending 77", not five stars.
+    expect(row('B-901')).toHaveAccessibleName(/number ending 77/)
+    expect(row('B-901')).not.toHaveAccessibleName(/\*/)
 
     net.up = true
     window.dispatchEvent(new Event('online'))

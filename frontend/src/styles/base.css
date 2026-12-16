@@ -23,6 +23,16 @@ body {
   outline-offset: 2px;
 }
 
+/* Text for screen readers only (moved here from staff.css so the patient pages can use it too). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 ::selection {
   background: var(--color-gold);
   color: var(--color-ink);

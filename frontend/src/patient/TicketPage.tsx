@@ -3,7 +3,9 @@ import { useParams } from 'react-router'
 import { api as defaultApi, type TwenApi } from '../api/client'
 import { ApiError, type PublicTicket } from '../api/types'
 import { dayWord, formatRange, formatTime, ordinal } from '../lib/format'
+import { MaskedPhone } from '../lib/MaskedPhone'
 import { PatientLayout } from './PatientLayout'
+import { USSD_CODE } from './ussd'
 import { BANDS, leaveAdvice, type Band } from './travel'
 
 const CLOSED = ['seen', 'no_show', 'cancelled']
@@ -52,7 +54,7 @@ export function TicketPage({ api = defaultApi, refreshMs = 30_000, now = Date.no
       {state.kind === 'missing' && (
         <div className="card-p card-p--plain" role="alert">
           <h1>We can’t find this ticket</h1>
-          <p>Check the link in your text message, or dial the USSD code and choose “Check my ticket”.</p>
+          <p>To see your ticket, dial {USSD_CODE} on the phone you joined with and choose 2, “Check my ticket”.</p>
         </div>
       )}
       {state.kind === 'error' && (
@@ -102,7 +104,7 @@ function TicketView({ ticket: t, now }: { ticket: PublicTicket; now: number }) {
           </div>
           <div>
             <dt>Texts go to</dt>
-            <dd>{t.phoneMasked}</dd>
+            <dd>{t.phoneMasked && <MaskedPhone masked={t.phoneMasked} />}</dd>
           </div>
         </dl>
       )}
@@ -114,7 +116,7 @@ function TicketView({ ticket: t, now }: { ticket: PublicTicket; now: number }) {
       <p className="ticket-foot">
         {closed ? (
           <>
-            Texts go to <span className="mono">{t.phoneMasked}</span>.
+            Texts go to {t.phoneMasked && <MaskedPhone className="mono" masked={t.phoneMasked} />}.
           </>
         ) : (
           'Show this ticket number at the front desk when you arrive.'

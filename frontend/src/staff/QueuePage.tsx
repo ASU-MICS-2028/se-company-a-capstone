@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { api as defaultApi, CLINIC_ID, newIdempotencyKey, type TwenApi } from '../api/client'
 import { ApiError, type Channel, type DeskTicketInput, type OverrideInput, type ServiceStatusInput, type Ticket } from '../api/types'
 import { formatDay, formatRange, formatTime } from '../lib/format'
+import { MaskedPhone } from '../lib/MaskedPhone'
 import { describeCommand, nextOfflineCode, nextToCall, type Command } from '../offline/commands'
 import type { Outcome } from '../offline/sync'
 import type { BoardStore } from '../offline/store'
@@ -471,7 +472,7 @@ function QueueCells({ ticket: t, now }: { ticket: Ticket; now: number }) {
         <span className="mono ticket">{t.code}</span>
         <small className="mono muted block">joined {formatTime(t.issuedAt)}</small>
       </th>
-      <td className="mono">{t.phoneMasked ?? <span className="muted">No phone</span>}</td>
+      <td className="mono">{t.phoneMasked ? <MaskedPhone masked={t.phoneMasked} /> : <span className="muted">No phone</span>}</td>
       <td>
         <span className="tag tag--channel">{CHANNEL_LABEL[t.channel]}</span>
       </td>
