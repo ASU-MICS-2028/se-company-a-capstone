@@ -13,7 +13,7 @@ import { buildOracleLog, oracleCsv } from '../../lib/oracleLog'
 import { rng, RUNS_PER_CELL, seedFor, selectedCells, type Cell } from '../../lib/grid'
 import { planTaps, tapPlan } from '../../lib/script'
 import { env, healthyLink, missingPieces } from '../../lib/stack'
-import { parseTrace } from '../../lib/trace'
+import { failureStarts, parseTrace } from '../../lib/trace'
 
 const runs = Number(process.env.TWEN_RUNS ?? RUNS_PER_CELL)
 const gapMs = Number(process.env.TWEN_GAP_MS ?? 1_000)
@@ -53,7 +53,13 @@ async function oneRun(cell: Cell, run: number, withFault: boolean, browser: impo
 
   const trace = process.env.TWEN_TRACE ? parseTrace(await readFile(process.env.TWEN_TRACE, 'utf8')) : undefined
   const seed = seedFor(cell.id, run)
-  const fault = withFault ? makeFault(cell.fault, tp, { trace, speed: Number(process.env.TWEN_TRACE_SPEED ?? 1), startAt: seed }) : null
+  // measured-burst cells start the replay at a failure run (picked by seed), so the outage is a real one.
+  const starts = trace && cell.id.startsWith('measured-burst') ? failureStarts(trace) : []
+  const startAt = starts.length ? starts[seed % starts.length] : seed
+  const fault = withFault ? makeFault(cell.fault, tp, { trace, speed: Number(process.env.TWEN_TRACE_SPEED ?? 1), startAt }) : null
+  // A measured trace keeps playing while the board catches up (H4: "on measured MTN conditions"), and catch-up
+  // counts from the later of the last tap and the link coming back. Other faults heal when the taps end.
+  const throughCatchUp = withFault && cell.fault === 'measured'
   // The rest of the world keeps moving during the outage: USSD and web joins, cancels (cloud-side script, #92).
   const cloud = process.env.TWEN_CLOUD_CMD
     ? spawn(process.env.TWEN_CLOUD_CMD, { shell: true, stdio: 'inherit', env: { ...process.env, TWEN_SEED: String(seedFor(cell.id, run)) } })
@@ -65,11 +71,15 @@ async function oneRun(cell: Cell, run: number, withFault: boolean, browser: impo
   const outageStart = new Date().toISOString()
   await fault?.start()
   const outage = await tapPlan(board, plan.slice(WARMUP_TAPS), { gapMs: withFault ? outageGapMs : gapMs })
-  await fault?.stop()
-  const outageEnd = new Date().toISOString()
+  const tapsEnd = Date.now()
+  if (!throughCatchUp) await fault?.stop()
+  const outageEnd = new Date(tapsEnd).toISOString()
   cloud?.kill('SIGTERM')
 
-  const catchUpMs = await board.waitForEmptyOutbox(5 * 60_000)
+  const waitedMs = await board.waitForEmptyOutbox(throughCatchUp ? 60 * 60_000 : 5 * 60_000)
+  const linkUpAt = fault?.linkUpAt?.() ?? null
+  if (throughCatchUp) await fault?.stop()
+  const catchUpMs = throughCatchUp ? tapsEnd + waitedMs - Math.max(tapsEnd, linkUpAt ?? 0) : waitedMs
   dryWorker?.kill('SIGTERM')
   await board.collect()
   // The oracle's input comes from what the harness meant; the board only adds keys and ticket UUIDs.
@@ -91,6 +101,7 @@ async function oneRun(cell: Cell, run: number, withFault: boolean, browser: impo
     logged: board.log.taps.length,
     mismatches: mismatches.length,
     catchUpMs,
+    ...(throughCatchUp ? { traceStartRow: startAt % trace!.length, linkUpAt: linkUpAt && new Date(linkUpAt).toISOString(), waitedAfterTapsMs: waitedMs } : {}),
     conflictsShown: await board.page.getByRole('region', { name: 'Couldn’t apply after the outage' }).getByRole('listitem').count(),
   }
   await writeFile(join(dir, 'intended.json'), JSON.stringify(board.intended, null, 2))

@@ -45,3 +45,8 @@ export function describeTrace(slots: TraceSlot[]) {
   const median = ok.length === 0 ? null : ok.length % 2 ? ok[(ok.length - 1) / 2] : (ok[ok.length / 2 - 1] + ok[ok.length / 2]) / 2
   return { slots: slots.length, failedShare: slots.length === 0 ? 0 : 1 - ok.length / slots.length, medianRttMs: median }
 }
+
+/** Where each run of failed slots starts: the "measured-burst" cells start their replay at one of these. */
+export function failureStarts(slots: TraceSlot[]): number[] {
+  return slots.flatMap((s, i) => (!s.ok && (i === 0 || slots[i - 1].ok) ? [i] : []))
+}

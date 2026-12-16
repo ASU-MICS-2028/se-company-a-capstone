@@ -10,6 +10,8 @@ export interface Fault {
   readonly kind: FaultKind
   start(): Promise<void>
   stop(): Promise<void>
+  /** Measured fault only: when the link last came back after a failed slot (ms since epoch), or null. */
+  linkUpAt?(): number | null
 }
 
 const sleep = (ms: number, signal: AbortSignal) =>
@@ -89,7 +91,8 @@ export function flapping(tp: Toxiproxy, { upMs = 20_000, downMs = 20_000 } = {},
  */
 export function measured(tp: Toxiproxy, slots: TraceSlot[], { speed = 1, startAt = 0 } = {}, proxy = API_PROXY): Fault {
   if (slots.length === 0) throw new Error('measured fault needs at least one trace slot')
-  return looping('measured', tp, async (signal) => {
+  let upAt: number | null = null
+  const fault = looping('measured', tp, async (signal) => {
     let down = false
     let latencyOn = false
     // Start each run somewhere else in the day (from its seed), so 25 short outages sample the whole
@@ -101,7 +104,10 @@ export function measured(tp: Toxiproxy, slots: TraceSlot[], { speed = 1, startAt
         if (!down) await tp.disable(proxy)
         down = true
       } else {
-        if (down) await tp.enable(proxy)
+        if (down) {
+          await tp.enable(proxy)
+          upAt = Date.now()
+        }
         down = false
         const half = Math.round(slot.rttMs / 2)
         if (!latencyOn) {
@@ -116,6 +122,7 @@ export function measured(tp: Toxiproxy, slots: TraceSlot[], { speed = 1, startAt
       await sleep(slot.durationMs / speed, signal)
     }
   })
+  return Object.assign(fault, { linkUpAt: () => upAt })
 }
 
 export function makeFault(kind: FaultKind, tp: Toxiproxy, opts: { trace?: TraceSlot[]; speed?: number; startAt?: number } = {}): Fault {
