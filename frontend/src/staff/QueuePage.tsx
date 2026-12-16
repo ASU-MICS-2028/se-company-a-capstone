@@ -211,10 +211,16 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
   return (
     <StaffLayout>
       <header className="staff-header">
-        <p className="staff-header__meta">
-          {formatDay(today)}, {state.kind === 'ready' ? state.clinic.name : 'Loading clinic'}
-        </p>
-        <h1>Today’s queue</h1>
+        <div>
+          <p className="staff-header__meta">
+            {formatDay(today)}, {state.kind === 'ready' ? state.clinic.name : 'Loading clinic'}
+          </p>
+          <h1>Today’s queue</h1>
+        </div>
+        {/* Read-only from the clinic's service status. Changing it (Today's service, FR26, a Should) is not built yet. */}
+        {state.kind === 'ready' && state.clinic.status && (
+          <p className="service-pill">{state.clinic.status.prescriberIn ? 'Prescriber in today' : 'Prescriber away today'}</p>
+        )}
       </header>
 
       <OfflineBar view={view} />
@@ -347,6 +353,7 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
             </section>
           </div>
 
+          <div className="board__side">
           <aside className="card log" aria-labelledby="log-title">
             <h2 id="log-title">Logged today</h2>
             {view.outbox.length > 0 && (
@@ -374,6 +381,8 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
               </ol>
             )}
           </aside>
+          <FrontDeskSwitch onChange={setFrontDesk} />
+          </div>
         </div>
       )}
 
@@ -387,7 +396,8 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
         />
       )}
       {moving && <MoveUpDialog ticket={moving} lineLength={lineLength} busy={busy !== null} onSubmit={(i) => void submitMove(i)} onClose={closeMove} />}
-      <FrontDeskSwitch onChange={setFrontDesk} />
+      {/* Once the board is up, the switch sits in the side column under "Logged today" (hi-fi). */}
+      {state.kind !== 'ready' && <FrontDeskSwitch onChange={setFrontDesk} />}
     </StaffLayout>
   )
 }

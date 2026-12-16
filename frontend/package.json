@@ -13,9 +13,9 @@
     "gen:api": "openapi-typescript ../docs/architecture/openapi.yaml -o src/api/schema.d.ts"
   },
   "dependencies": {
-    "@fontsource/instrument-serif": "^5.2.6",
     "@fontsource/jetbrains-mono": "^5.2.6",
-    "@fontsource/plus-jakarta-sans": "^5.2.6",
+    "@fontsource/jost": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router": "^7.6.3"

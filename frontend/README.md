@@ -60,6 +60,7 @@ The mock follows contract **v0.2** (PR #55). Until #55 is merged, `main` still h
 
 ## Design source
 
-The approved hi-fi prototypes (staff screens, patient screens P01 to P16, shared parts, colours and type).
-Fonts: Instrument Serif for the Twɛn wordmark only, Plus Jakarta Sans for the interface, JetBrains Mono
-for ticket numbers, times and phone numbers.
+Liza's hi-fi design, Direction A "Frosted clinic" (10 Dec), on page "04 Develop · hi-fi prototype" of the team's Figma file.
+Colours and corners in `src/styles/tokens.css` are its "Nyansapo brand" variables: maroon #8A1C2B and white lead, gold #E0A21B second.
+Fonts: Jost for headings, the wordmark and the big ticket number and times, Poppins for the interface, JetBrains Mono
+for ticket numbers in the table, times and phone numbers. All three are bundled (`src/fonts.ts`).

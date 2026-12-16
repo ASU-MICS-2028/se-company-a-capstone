@@ -6,8 +6,9 @@
 
 .wordmark {
   margin: 0 0 8px;
-  font-family: var(--font-logo);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-maroon);
   font-size: 48px;
   line-height: 1;
 }

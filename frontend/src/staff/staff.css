@@ -1,4 +1,4 @@
-/* Staff board styles. Values come from tokens.css; layout follows the S02 "Live queue" prototype. */
+/* Staff board styles. Values come from tokens.css; hi-fi Direction A "Frosted clinic" (Figma page 04, Staff · desktop board). */
 
 .staff {
   display: flex;
@@ -28,13 +28,14 @@
   flex-direction: column;
   gap: 22px;
   padding: 22px 14px;
-  background: var(--color-primary);
-  color: #f4f2ff;
+  background: var(--grad-nav);
+  color: var(--color-paper);
 }
 .staff-nav__logo {
   padding: 0 8px;
-  font-family: var(--font-logo);
-  font-size: 34px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 30px;
   line-height: 1;
 }
 .staff-nav ul {
@@ -46,18 +47,21 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: var(--radius-control);
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 14px;
   color: inherit;
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none;
 }
 .staff-nav a[aria-current='page'] {
+  border-color: rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.14);
 }
 .staff-nav a:focus-visible {
-  outline-color: #ffffff;
+  outline-color: var(--color-paper);
 }
 .staff-nav__me {
   margin-top: auto;
@@ -65,13 +69,16 @@
   flex-direction: column;
   gap: 2px;
   padding: 14px 12px;
-  border-radius: var(--radius-card);
-  background: rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 15px;
+}
+.staff-nav__me b {
+  font-weight: 600;
 }
 .staff-nav__me span {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: rgba(244, 242, 255, 0.8);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .staff-main {
@@ -86,23 +93,55 @@
   outline: none;
 }
 
+.staff-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
 .staff-header h1 {
   margin: 0;
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.15;
 }
 .staff-header__meta {
-  margin: 0 0 4px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--color-ink-muted);
+  margin: 0 0 2px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+/* "Prescriber in today": read-only until Today's service (FR26) is built. */
+.service-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1.5px solid var(--glass-edge);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-panel);
+  font-size: 14px;
+  font-weight: 500;
+}
+.service-pill::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-gold);
 }
 
 .card {
-  background: var(--color-surface);
-  border-radius: var(--radius-card);
-  padding: 18px;
+  padding: 20px;
+  border: 1.5px solid var(--glass-edge);
+  border-radius: 24px;
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-panel);
 }
 
 .btn {
@@ -112,14 +151,17 @@
   min-height: 40px;
   padding: 0 16px;
   border: 1px solid transparent;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   font: inherit;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
 }
 .btn--primary {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  border-color: rgba(255, 255, 255, 0.25);
+  background: var(--grad-maroon);
+  box-shadow: 0 6px 14px rgba(138, 28, 43, 0.25);
+  color: var(--color-paper);
 }
 
 .notice {
@@ -134,7 +176,7 @@
   margin: 0;
 }
 .notice--urgent {
-  color: var(--color-urgent-ink);
+  color: var(--color-maroon);
   font-weight: 600;
 }
 
@@ -161,34 +203,43 @@
   align-items: center;
   gap: 6px;
   min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
+  padding: 0 14px;
+  border: 1px solid rgba(107, 92, 95, 0.45);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.75);
   color: var(--color-ink);
   font: inherit;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
 }
+.chip .mono {
+  font-size: 12px;
+  color: var(--color-muted);
+}
 .chip[aria-pressed='true'] {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-maroon);
+  border-color: var(--color-maroon);
+  box-shadow: 0 6px 14px rgba(138, 28, 43, 0.25);
+  color: var(--color-paper);
+}
+/* Gold count on maroon: 4.1:1, too low for 12px text, so the selected chip's count stays white. */
+.chip[aria-pressed='true'] .mono {
+  color: var(--color-paper);
 }
 .queue__channel {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
 }
 .queue__channel select {
-  min-height: 36px;
-  padding: 0 10px;
-  border: 1px solid var(--color-border);
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1.5px solid var(--color-muted);
   border-radius: var(--radius-control);
-  background: var(--color-bg);
+  background: var(--glass-strong);
   color: var(--color-ink);
   font: inherit;
 }
@@ -199,7 +250,8 @@
 .queue__table {
   width: 100%;
   min-width: 760px;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 .queue__table td.mono,
 .queue__table th .mono {
@@ -207,28 +259,41 @@
 }
 .queue__table th,
 .queue__table td {
-  padding: 9px 10px;
+  padding: 12px 10px;
   border-bottom: 1px solid var(--color-line);
   text-align: left;
   vertical-align: middle;
   font-weight: 400;
+  font-size: 13px;
 }
 .queue__table thead th {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--color-ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-muted);
 }
 .block {
   display: block;
 }
-.row--desk {
-  background: var(--color-accent-wash);
+/* The patient at the desk: a gold row with a gold edge. */
+.row--desk > * {
+  background: var(--color-gold-row);
+  border-top: 1.5px solid var(--color-gold);
+  border-bottom: 1.5px solid var(--color-gold);
+}
+.row--desk > :first-child {
+  border-left: 1.5px solid var(--color-gold);
+  border-radius: 14px 0 0 14px;
+}
+.row--desk > :last-child {
+  border-right: 1.5px solid var(--color-gold);
+  border-radius: 0 14px 14px 0;
 }
 .ticket {
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
 }
 .muted {
-  color: var(--color-ink-muted);
+  color: var(--color-muted);
 }
 small.muted,
 .note {
@@ -237,53 +302,64 @@ small.muted,
 .note {
   display: block;
   margin-top: 3px;
-  color: var(--color-ink-muted);
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: 500;
 }
 .note--urgent {
-  color: var(--color-urgent-ink);
-  font-weight: 700;
+  color: var(--color-maroon);
+  font-weight: 600;
 }
 
 .tag {
   display: inline-block;
-  padding: 3px 8px;
+  padding: 3px 10px;
   border: 1px solid transparent;
-  border-radius: var(--radius-tag);
-  font-size: 12px;
-  font-weight: 700;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 500;
   white-space: nowrap;
 }
-.tag--channel,
-.tag--booked {
+.tag--channel {
+  border-radius: var(--radius-tag);
   background: var(--color-tag);
-  color: var(--color-ink-soft);
+  color: var(--color-ink);
+}
+.tag--booked {
+  border-color: var(--color-muted);
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 .tag--arrived {
-  background: var(--color-ok-wash);
-  color: var(--color-ok-ink);
+  border-color: var(--color-gold);
+  background: var(--color-gold-wash);
+  color: var(--color-ink);
 }
 .tag--desk {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-maroon);
+  color: var(--color-paper);
+  font-weight: 600;
 }
 .tag--done {
-  border-color: var(--color-ok);
-  color: var(--color-ok-ink);
+  border-color: var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-muted);
 }
 .tag--missed {
-  background: var(--color-urgent-wash);
-  color: var(--color-urgent-ink);
+  border: 1.5px solid var(--color-maroon);
+  background: var(--color-paper);
+  color: var(--color-maroon);
 }
 
 .queue__empty {
   margin: 0;
   padding: 24px 0;
-  color: var(--color-ink-muted);
+  color: var(--color-muted);
 }
 .queue__updated {
   margin: 0;
   font-size: 12px;
-  color: var(--color-ink-muted);
+  color: var(--color-muted);
 }
 
 .visually-hidden {
@@ -309,43 +385,75 @@ small.muted,
   flex-direction: column;
   gap: 16px;
 }
+/* The maroon call card: the big gold count and the main action. Gold on maroon is 4.1:1, fine for 52px text. */
 .call {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
   align-items: center;
   justify-content: space-between;
+  border-color: rgba(255, 255, 255, 0.25);
+  background: linear-gradient(120deg, #8a1c2b 0%, #5c0f1c 100%);
+  box-shadow: 0 16px 32px rgba(138, 28, 43, 0.32);
+  color: var(--color-paper);
 }
 .call p {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 9.5em;
   margin: 0;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
 }
 .call__count {
-  font-size: 20px;
-  margin-right: 4px;
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-gold);
+}
+/* "Call next patient": gold with dark maroon words (6.1:1). White on gold would be 2.3:1. */
+.call .btn--primary {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: var(--color-gold);
+  box-shadow: var(--shadow-gold);
+  color: var(--color-maroon-deep);
+}
+.call .btn--ghost {
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-paper);
+}
+.call :focus-visible {
+  outline-color: var(--color-paper);
 }
 .btn--big {
-  min-height: 48px;
-  padding: 0 22px;
-  font-size: 15px;
+  min-height: 56px;
+  padding: 0 26px;
+  font-size: 16px;
 }
 .btn--small {
-  min-height: 34px;
-  padding: 0 12px;
-  font-size: 12.5px;
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
 }
 .btn--ok {
-  background: var(--color-ok);
-  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+  background: var(--grad-maroon);
+  box-shadow: 0 6px 14px rgba(138, 28, 43, 0.25);
+  color: var(--color-paper);
 }
+/* "Yes, mark ... missed": ink, so it reads as a serious step (Figma note, FR13). */
 .btn--urgent {
-  background: var(--color-urgent-ink);
-  color: #ffffff;
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 .btn--ghost {
-  background: var(--color-surface);
-  border-color: var(--color-border);
-  color: var(--color-ink);
+  border: 1.5px solid var(--color-maroon);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--color-maroon);
 }
 .btn:disabled,
 .btn[aria-disabled='true'] {
@@ -357,24 +465,36 @@ small.muted,
   flex-wrap: wrap;
   gap: 6px;
 }
+/* The result of the last action, as a frosted pill (hi-fi). */
 .feedback {
+  align-self: flex-start;
   margin: 0;
-  min-height: 1.45em;
-  font-weight: 600;
+  padding: 10px 18px;
+  border: 1.5px solid var(--glass-edge);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-panel);
+  font-weight: 500;
+}
+.feedback.notice--urgent {
+  border-color: var(--color-maroon);
 }
 .feedback:empty {
   display: none;
 }
 
-.log {
+.board__side {
   flex: 1 1 280px;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 .log h2 {
-  margin: 0 0 10px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--color-ink-muted);
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 600;
 }
 .log ol {
   list-style: none;
@@ -397,17 +517,20 @@ small.muted,
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(17, 18, 17, 0.4);
+  background: rgba(34, 24, 26, 0.42);
 }
 .dialog {
-  width: min(440px, 100%);
-  background: var(--color-surface);
-  border-radius: var(--radius-card);
-  padding: 22px;
+  width: min(460px, 100%);
+  padding: 26px;
+  border: 1px solid var(--color-paper);
+  border-radius: var(--radius-sheet);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 60px rgba(34, 24, 26, 0.25);
 }
 .dialog h2 {
   margin: 0 0 6px;
-  font-size: 20px;
+  font-size: 28px;
+  font-weight: 600;
 }
 .dialog > p {
   margin: 0 0 14px;
@@ -421,16 +544,17 @@ small.muted,
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
 }
 .form input,
 .form select {
-  min-height: 42px;
-  padding: 0 12px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-bg);
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--color-muted);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 16px;
   color: var(--color-ink);
   font: inherit;
   font-weight: 400;
@@ -454,15 +578,19 @@ small.muted,
 /* Offline board (decision PR #77): the connection bar, unsent actions in the log, refused actions. */
 .sync-bar {
   margin: 0;
-  padding: 10px 14px;
-  border-radius: var(--radius-control);
-  background: var(--color-ok-wash);
-  color: var(--color-ok-ink);
-  font-weight: 600;
+  padding: 12px 18px;
+  border: 1.5px solid var(--glass-edge);
+  border-radius: 16px;
+  background: var(--glass-strong);
+  box-shadow: var(--shadow-panel);
+  color: var(--color-ink);
+  font-weight: 500;
 }
+/* Offline: dark ink with white words (16:1), so it can't be missed. */
 .sync-bar--offline {
-  background: var(--color-urgent-wash);
-  color: var(--color-urgent-ink);
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 .sync-bar--empty {
   display: none;
@@ -471,12 +599,18 @@ small.muted,
   margin-bottom: 10px !important;
 }
 .tag--pending {
-  background: var(--color-urgent-wash);
-  color: var(--color-urgent-ink);
+  border-color: var(--color-maroon);
+  background: var(--color-paper);
+  color: var(--color-maroon);
+  font-size: 12px;
+}
+.refusals {
+  border: 2px solid var(--color-maroon);
 }
 .refusals h2 {
   margin: 0 0 4px;
-  font-size: 15px;
+  font-size: 20px;
+  font-weight: 600;
 }
 .refusals p {
   margin: 0 0 10px;
@@ -513,13 +647,17 @@ small.muted,
   height: 18px;
 }
 
-/* "This laptop": the front-desk switch, at the foot of the board. */
+/* "This laptop": the front-desk switch, in the side column under "Logged today". */
 .device {
-  margin-top: 16px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.board__side .device {
+  margin-top: 0;
 }
 .device h2 {
   margin: 0 0 8px;
-  font-size: 15px;
+  font-size: 18px;
+  font-weight: 600;
 }
 .device .check {
   display: flex;
@@ -529,9 +667,11 @@ small.muted,
   min-height: 44px;
 }
 .device .check input {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--color-maroon);
 }
 .device p {
   margin: 4px 0 0;
+  font-size: 12px;
 }

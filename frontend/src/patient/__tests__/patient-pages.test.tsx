@@ -67,7 +67,7 @@ describe('join page', () => {
     expect(screen.getByText('Leave home around')).toBeInTheDocument()
     expect(screen.getByText(/Based on under 15 min travel/)).toBeInTheDocument()
     expect(screen.getByText('+233 24*****11')).toBeInTheDocument()
-    expect(screen.getByText(/^\d+(st|nd|rd|th) in line$/)).toBeInTheDocument()
+    expect(screen.getByText(/^\d+(st|nd|rd|th) in line today$/)).toBeInTheDocument()
   })
 
   it('is English only: no Twi switch, and texts are asked for in English', async () => {
@@ -234,7 +234,7 @@ describe('ticket page', () => {
     renderApp(api, `/ticket/${t.id}`)
     expect(await screen.findByText('Go to the desk now')).toBeInTheDocument()
     // Once called, the contract sends no position, so no place in line is shown.
-    expect(screen.queryByText(/in line$/)).toBeNull()
+    expect(screen.queryByText(/in line today$/)).toBeNull()
   })
 
   it('shows the exact place the API sends, worded as on USSD', async () => {
@@ -242,7 +242,7 @@ describe('ticket page', () => {
     const t = await api.joinFromWeb('demo-opd', { phone: '+233244000111', travelBand: 'under_15', language: 'en' })
     const { position } = await api.getWebTicket(t.id)
     renderApp(api, `/ticket/${t.id}`)
-    expect(await screen.findByText(`${ordinal(position!)} in line`)).toBeInTheDocument()
+    expect(await screen.findByText(`${ordinal(position!)} in line today`)).toBeInTheDocument()
   })
 
   it('says leave soon, not leave now, when the trip is longer than the wait but no text has gone out', async () => {

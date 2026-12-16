@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 import { api as defaultApi, type TwenApi } from '../api/client'
 import { ApiError, type PublicTicket } from '../api/types'
-import { formatTime, ordinal } from '../lib/format'
+import { formatRange, formatTime, ordinal } from '../lib/format'
 import { PatientLayout } from './PatientLayout'
 import { BANDS, leaveAdvice, type Band } from './travel'
 
@@ -79,23 +79,78 @@ export function TicketPage({ api = defaultApi, refreshMs = 30_000, now = Date.no
 function TicketView({ ticket: t, now }: { ticket: PublicTicket; now: number }) {
   // The ticket carries the travel band (contract), so a text-message link works on any phone.
   const band: Band = t.travelBand
-  const bandLabel = BANDS.find((b) => b.value === band)?.label.toLowerCase()
+  const bandLabel = BANDS.find((b) => b.value === band)?.label
+  const closed = CLOSED.includes(t.status)
+  const active = ['waiting', 'notified', 'arrived'].includes(t.status)
   return (
     <>
       <div className="ticket-head">
-        <span className="muted small-label">Your ticket</span>
-        <h1 className="ticket-code mono">{t.code}</h1>
+        <span className="ticket-head__label">Your ticket</span>
+        <h1 className="ticket-code">{t.code}</h1>
         {/* Place in line, worded as on USSD (FR04). The contract sends null once the ticket is called or closed. */}
-        {t.position != null && <p className="small-label">{ordinal(t.position)} in line</p>}
+        {t.position != null && <p className="ticket-head__place">{ordinal(t.position)} in line today</p>}
       </div>
+      {active && (
+        <dl className="summary">
+          <div>
+            <dt>Expected at the desk</dt>
+            <dd>{t.predictedWait ? formatRange(t.predictedWait.expectedFrom, t.predictedWait.expectedTo) : 'Not known yet'}</dd>
+          </div>
+          <div>
+            <dt>Your travel time</dt>
+            <dd>{bandLabel}</dd>
+          </div>
+          <div>
+            <dt>Texts go to</dt>
+            <dd>{t.phoneMasked}</dd>
+          </div>
+        </dl>
+      )}
       {/* Read out when the card changes (e.g. "Leave now"), not on every 30-second refresh. */}
       <div aria-live="polite">
-        <Status ticket={t} band={band} bandLabel={bandLabel} now={now} />
+        <Status ticket={t} band={band} bandLabel={bandLabel?.toLowerCase()} now={now} />
       </div>
-      <p className="muted small">
-        Texts go to <span className="mono">{t.phoneMasked}</span>. Show this ticket number at the front desk when you arrive.
+      {t.status !== 'no_show' && t.status !== 'cancelled' && <Progress step={stepOf(t, band, now)} />}
+      <p className="ticket-foot">
+        {closed ? (
+          <>
+            Texts go to <span className="mono">{t.phoneMasked}</span>.
+          </>
+        ) : (
+          'Show this ticket number at the front desk when you arrive.'
+        )}
       </p>
     </>
+  )
+}
+
+const STEPS = ['Booked', 'Leave home', 'Checked in', 'At the desk']
+
+/** Which step the patient is on: 0 booked (no leave time yet), 1 leave home, 2 checked in, 3 at the desk, 4 seen (all done). */
+function stepOf(t: PublicTicket, band: Band | null, now: number): number {
+  switch (t.status) {
+    case 'waiting':
+      return leaveAdvice(t, band, now).kind === 'unknown' ? 0 : 1
+    case 'notified':
+      return 1
+    case 'arrived':
+      return 2
+    case 'called':
+      return 3
+    default:
+      return 4
+  }
+}
+
+function Progress({ step }: { step: number }) {
+  return (
+    <ol className="progress" aria-label="Your visit">
+      {STEPS.map((label, i) => (
+        <li key={label} className={i < step ? 'progress__step progress__step--done' : i === step ? 'progress__step progress__step--now' : 'progress__step'} aria-current={i === step ? 'step' : undefined}>
+          {label}
+        </li>
+      ))}
+    </ol>
   )
 }
 
@@ -105,8 +160,10 @@ function Status({ ticket: t, band, bandLabel, now }: { ticket: PublicTicket; ban
       const advice = leaveAdvice(t, band, now)
       if (advice.kind === 'leaveAt')
         return (
-          <section className="card-p card-p--wash" aria-label="When to leave">
-            <p className="card-p__kicker">Leave home around</p>
+          <section className="card-p card-p--gold" aria-label="When to leave">
+            <p className="card-p__kicker">
+              <span className="chip-gold">Plan ahead</span> <span>Leave home around</span>
+            </p>
             <p className="card-p__big">{formatTime(advice.at)}</p>
             <p>Based on {bandLabel} travel. We’ll text you if this changes, and again when it’s time to leave.</p>
           </section>
@@ -114,14 +171,14 @@ function Status({ ticket: t, band, bandLabel, now }: { ticket: PublicTicket; ban
       // "Leave now" shows only once the come-now text has gone out (status `notified`), so the page and the phone never disagree.
       if (advice.kind === 'leaveNow')
         return (
-          <section className="card-p card-p--wash" aria-label="When to leave">
+          <section className="card-p card-p--gold" aria-label="When to leave">
             <p className="card-p__kicker">Get ready</p>
             <p className="card-p__big card-p__big--md">Leave soon</p>
             <p>Your turn is close. We’ll text you the moment it’s time to leave.</p>
           </section>
         )
       return (
-        <section className="card-p card-p--wash" aria-label="When to leave">
+        <section className="card-p card-p--gold" aria-label="When to leave">
           <p className="card-p__kicker">You’re in the queue</p>
           <p>We’ll text you when it’s time to leave.</p>
         </section>
@@ -131,14 +188,14 @@ function Status({ ticket: t, band, bandLabel, now }: { ticket: PublicTicket; ban
       return <LeaveNow holdUntil={t.holdUntil} />
     case 'arrived':
       return (
-        <section className="card-p card-p--ok" aria-label="Status">
+        <section className="card-p card-p--plain" aria-label="Status">
           <p className="card-p__big card-p__big--md">You’re checked in</p>
           <p>Please wait nearby. Staff will call your ticket number.</p>
         </section>
       )
     case 'called':
       return (
-        <section className="card-p card-p--deep" aria-label="Status">
+        <section className="card-p card-p--turn" aria-label="Status">
           <p className="card-p__kicker">It’s your turn</p>
           <p className="card-p__big card-p__big--md">Go to the desk now</p>
         </section>
@@ -152,7 +209,7 @@ function Status({ ticket: t, band, bandLabel, now }: { ticket: PublicTicket; ban
       )
     case 'no_show':
       return (
-        <section className="card-p card-p--urgent" aria-label="Status">
+        <section className="card-p card-p--missed" aria-label="Status">
           <p className="card-p__big card-p__big--md">You missed your turn</p>
           <p>If you still need to be seen today, ask at the front desk.</p>
         </section>
@@ -169,7 +226,7 @@ function Status({ ticket: t, band, bandLabel, now }: { ticket: PublicTicket; ban
 
 function LeaveNow({ holdUntil }: { holdUntil?: string | null }) {
   return (
-    <section className="card-p card-p--ember" aria-label="When to leave">
+    <section className="card-p card-p--leave-now" aria-label="When to leave">
       <p className="card-p__kicker">It’s time</p>
       <p className="card-p__big">Leave now</p>
       <p>
