@@ -10,8 +10,8 @@ patient web page's join and status endpoints from #59, with a predicted wait on 
 offline staff board's rules from contract v0.2.1 (#76): `occurredAt` on staff writes, "call this ticket", walk-ins made
 offline (`B-901` to `B-999`), conflicts that carry the ticket, and holding "come now" texts while the front desk's
 board is quiet or still sending. The SMS worker (#52) asks `queue.texts_on_hold()` before each send. It also serves
-the USSD menu (#53): join, check and cancel from a button phone (see "USSD" below). The SMS outbox (#52) and service
-status (#54) come next, so `smsStatus`, `holdUntil` and `Clinic.status` are null for now. What each move is allowed to do, cell by cell, is in
+the USSD menu (#53): join, check and cancel from a button phone (see "USSD" below). Staff sign in with a role
+account (#91) and set today's service, prescriber in or away (#54); see "Staff login and roles" below. What each move is allowed to do, cell by cell, is in
 [`plans/50-tickets-queue-and-the-state-machine.md`](../plans/50-tickets-queue-and-the-state-machine.md).
 
 ## What each file does
@@ -19,7 +19,8 @@ status (#54) come next, so `smsStatus`, `holdUntil` and `Clinic.status` are null
 | File | What it does |
 |---|---|
 | `app/main.py` | The app: `/health`, and the error handlers that answer in `application/problem+json`. |
-| `app/staff_api.py` | The staff routes: the token check, `Idempotency-Key`, and turning answers into responses. Each route matches an operation in the contract. |
+| `app/staff_api.py` | The staff routes: the token check, what each role may do (`MAY`), `Idempotency-Key`, and turning answers into responses. Each route matches an operation in the contract. |
+| `app/auth.py` | Staff sign in and out (#91): `POST /auth/login` checks the password's scrypt hash and hands out a 24-hour token; `POST /auth/logout` ends it. |
 | `app/web_api.py` | The patient web page's routes: join with no login, and the ticket's status link. Rate-limited. |
 | `app/ussd_api.py` | The USSD menu and every screen's text, behind two routes: Africa's Talking's form (`/gateway/{secret}/ussd`) and the class's shared code in its signed JSON (`/ussd/shared`, #120). |
 | `app/gateway.py` | What the two gateway callbacks share: the path secret check, and the access-log filter that hides it. |
@@ -28,11 +29,11 @@ status (#54) come next, so `smsStatus`, `holdUntil` and `Clinic.status` are null
 | `app/sms.py` | Sends one SMS through the class's shared gateway. The app ID and secret come from the environment, never the repo. |
 | `app/limits.py` | The in-memory rate limits for the web routes. |
 | `app/queue.py` | The queue rules and every query, as plain SQL from the data model. |
-| `app/seed.py` | Makes a clinic and a staff user, and prints the staff token once. |
+| `app/seed.py` | Makes a clinic and its login accounts, one per role (`accounts`), or one staff user with a token, as before login. |
 | `app/db.py` | The one database engine, built from `DATABASE_URL`. The API and Alembic both use it. |
-| `migrations/` | Alembic. `0001` is an empty baseline; `0002` adds the queue tables, copied from `docs/architecture/data-model.md`; `0003` the offline board's (cloud counter capped at 900, `board_presence`, two event types); `0004` the SMS outbox. |
+| `migrations/` | Alembic. `0001` is an empty baseline; `0002` adds the queue tables, copied from `docs/architecture/data-model.md`; `0003` the offline board's (cloud counter capped at 900, `board_presence`, two event types); `0004` the SMS outbox; `0005` staff roles, passwords and sessions (#91) and `service_status` (#54). |
 | `alembic.ini` | Alembic settings. It has no database URL: that comes from `DATABASE_URL`. |
-| `tests/` | pytest: `/health`, the contract-drift check, the migrations, the queue (`test_queue.py`, one test per cell of the state table) the web routes (`test_web.py`) the predicted waits (`test_predictor.py`), the offline board's rules (`test_offline.py`, one test per rule and a whole outage replayed twice) the USSD menu (`test_ussd.py`, including every screen at its longest), the shared USSD code's signature and simulator rule (`test_shared_ussd.py`), and the SMS worker and sender (`test_worker.py`, `test_sms.py`, with the gateway faked). |
+| `tests/` | pytest: `/health`, the contract-drift check, the migrations, the queue (`test_queue.py`, one test per cell of the state table) the web routes (`test_web.py`) the predicted waits (`test_predictor.py`), the offline board's rules (`test_offline.py`, one test per rule and a whole outage replayed twice) the USSD menu (`test_ussd.py`, including every screen at its longest), the shared USSD code's signature and simulator rule (`test_shared_ussd.py`), the SMS worker and sender (`test_worker.py`, `test_sms.py`, with the gateway faked), staff login and roles (`test_auth.py`), and today's service in the board, the USSD menu and the texts (`test_service_status.py`). |
 | `compose.yaml` | A local PostgreSQL 16 with the same user, password and database as CI. |
 | `requirements.txt` | Pinned dependencies. CI installs this file plus ruff and pytest, nothing else. |
 | `pytest.ini`, `ruff.toml` | Make plain `pytest -q` (in `backend/`) and `ruff check backend` (from the repo root) work as in CI. |
@@ -52,14 +53,21 @@ uvicorn app.main:app --reload
 
 Open http://localhost:8000/health. You should see `{"status":"ok","database":"ok"}`.
 
-To use the staff endpoints you need a token. Login is out of scope, so make a clinic and a staff user:
+To use the staff endpoints you need to sign in. Make the clinic and one login account per role:
+
+```bash
+python -m app.seed accounts demo-opd "Demo District Hospital OPD" B
+```
+
+It prints a made-up password for each account once (see "Staff login and roles" below), then the board's sign-in
+page takes the account and password. The old way still works, for scripts and the experiment harness: one staff user
+with a token, printed once (the database keeps only its SHA-256), which acts as `admin`:
 
 ```bash
 python -m app.seed demo-opd "Demo District Hospital OPD" B staff-demo
 ```
 
-It prints a token once (the database keeps only its SHA-256). Send it as `Authorization: Bearer <token>`.
-Never commit a token or paste it into an issue.
+Send a token as `Authorization: Bearer <token>`. Never commit a token or a password, or paste one into an issue.
 
 `compose.yaml` sets `log_error_verbosity=terse`, so PostgreSQL's own log leaves out the line that lists a refused row
 (and its phone number). It still prints each error's first line, which quotes a value refused for its type, such as a
@@ -88,6 +96,39 @@ From the repo root, the way CI runs it:
 ```bash
 ruff check backend
 ```
+
+## Staff login and roles
+
+`POST /auth/login` with `{"username": "nurse", "password": "..."}` answers with a bearer token for that account's
+role, good for 24 hours or until `POST /auth/logout` ([decision](../decisions/2026-12-16-staff-roles-and-login.md),
+contract v0.2.5). A wrong password and an unknown account get the same 401. Sign-in is limited to
+`TWEN_LOGINS_PER_ADDRESS_PER_MINUTE` tries (default 10) per client address, then 429. Passwords are stored only as
+scrypt hashes (Python's own `hashlib`, so no new package); tokens only as SHA-256.
+
+| Action | nurse | records | admin |
+|---|---|---|---|
+| Read the board: the queue, the events, a ticket | yes | yes | yes |
+| New walk-in, check in, cancel | yes | yes | yes |
+| Call next or call this ticket, mark done, mark missed, recall, move up | yes | no | yes |
+| Today's service (`PUT /clinics/{clinicId}/status`) | yes | no | yes |
+| Settings (`PATCH /clinics/{clinicId}`: staff on duty, hold window) | no | no | yes |
+
+Anything a role may not do answers 403. Another clinic's tickets answer 404, as before. A staff user made the old way
+(a seeded token) is `admin`, so the experiment harness, `scripts/demo.sh` and CI keep working unchanged.
+
+**Seed the accounts.** `python -m app.seed accounts <clinic> <name> <prefix>` makes (or resets) the accounts `nurse`,
+`records` and `admin`. Each password comes from `TWEN_PASSWORD_NURSE`, `TWEN_PASSWORD_RECORDS` or
+`TWEN_PASSWORD_ADMIN` if set; any that is unset is made up and printed once. Running it again sets new passwords
+and signs those accounts out everywhere. To switch an account off: `update staff_users set active = false where id = 'records'`.
+
+## Today's service
+
+`PUT /clinics/{clinicId}/status` with `{"prescriberIn": false, "note": "Nurses are in."}` (nurse or admin) keeps one
+row per clinic in `service_status` and logs a `status_changed` event with who set it. It counts for today only: from
+midnight in Accra, `Clinic.status` is null again until someone sets it. Once set, the USSD menu's first screen
+says "Doctor in today." or "Doctor away today." with as much of the note as fits the 160 characters, and while the
+prescriber is away the "come now" text ends with the same words, as much as fits one 160-character text. Both
+drop characters outside the GSM alphabet (Twi letters become plain ones, as in the clinic name).
 
 ## Predicted waits
 

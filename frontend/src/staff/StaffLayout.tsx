@@ -1,10 +1,25 @@
 import type { ReactNode } from 'react'
+import { api as defaultApi, type TwenApi } from '../api/client'
+import { clearSignIn, currentStaff, ROLE_LABEL } from './session'
 import './staff.css'
 
-// The demo's signed-in staff member. The branch comes with the account, so there is no clinic picker.
-const STAFF = { name: 'Ama B.', role: 'Front desk' }
+/**
+ * Sign out ends the session on the server if it can, then forgets it here. Offline, it only forgets it here: the
+ * server's session then runs out by itself. Taps still waiting to send stay on the laptop for the next sign-in.
+ */
+async function signOut(api: TwenApi) {
+  try {
+    await api.logout()
+  } catch {
+    // offline or already signed out: nothing more to do on the server
+  }
+  clearSignIn()
+  window.location.assign('/staff/sign-in')
+}
 
-export function StaffLayout({ children }: { children: ReactNode }) {
+export function StaffLayout({ children, api = defaultApi }: { children: ReactNode; api?: TwenApi }) {
+  // The branch comes with the account, so there is no clinic picker.
+  const staff = currentStaff()
   return (
     <div className="staff">
       <a className="skip-link" href="#main">
@@ -23,8 +38,12 @@ export function StaffLayout({ children }: { children: ReactNode }) {
           </li>
         </ul>
         <div className="staff-nav__me">
-          <b>{STAFF.name}</b>
-          <span>{STAFF.role}</span>
+          {/* A token from a link or the build (before login) has no account to name. */}
+          <b>{staff ? ROLE_LABEL[staff.role] : 'Staff'}</b>
+          <span>{staff ? `Account: ${staff.id}` : 'Signed in with a link'}</span>
+          <button type="button" onClick={() => void signOut(api)}>
+            Sign out
+          </button>
         </div>
       </nav>
       <main id="main" className="staff-main" tabIndex={-1}>

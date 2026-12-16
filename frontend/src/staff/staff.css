@@ -675,3 +675,95 @@ small.muted,
   margin: 4px 0 0;
   font-size: 12px;
 }
+
+/* Sign in (#91; Figma "Sign in" and "wrong password"): the maroon brand panel, then the frosted card. */
+.sign-in {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 100vh;
+}
+.sign-in__brand {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  padding: 40px clamp(24px, 4vw, 48px);
+  background: var(--grad-nav);
+  color: var(--color-paper);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 56px;
+}
+.sign-in__main {
+  flex: 2 1 420px;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+.sign-in__card {
+  width: min(400px, 100%);
+  padding: 28px;
+  border-radius: var(--radius-card);
+  background: var(--glass-strong);
+}
+.sign-in__card h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 500;
+}
+.sign-in__card input[aria-invalid='true'] {
+  border-color: var(--color-maroon);
+}
+.sign-in__error {
+  color: var(--color-maroon);
+  font-size: 13px;
+  font-weight: 500;
+}
+.sign-in__card .btn--primary {
+  width: 100%;
+}
+
+/* Sign out, in the nav under who is signed in. */
+.staff-nav__me button {
+  margin-top: 8px;
+  align-self: flex-start;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.staff-nav__me button:focus-visible {
+  outline: 2px solid var(--color-paper);
+  outline-offset: 2px;
+}
+
+/* Today's service (#54): the pill with its Change button, and the dialog's preview of what patients read. */
+.service {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.service-pill--away::before {
+  background: var(--color-maroon);
+}
+.service-preview {
+  padding: 12px 14px;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 14px;
+  background: var(--color-gold-row);
+  font-size: 13px;
+}
+.service-preview .mono {
+  display: block;
+  margin-top: 4px;
+  font-weight: 600;
+}
+.dialog__foot {
+  margin: 12px 0 0;
+  font-size: 12px;
+}

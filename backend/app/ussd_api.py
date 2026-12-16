@@ -118,8 +118,11 @@ def respond(request: Request, session: str, phone: str | None, text: str) -> str
         name = queue.clinic(conn, clinic)["name"]  # also a 404 (so the apology) if the clinic id is wrong
         queue.close_if_stale(conn, clinic)  # so a ticket left open from yesterday isn't shown as today's
         held = None if screen == "menu" or phone is None else queue.active_ticket(conn, clinic, phone)
+        status = queue.service_line(conn, clinic) if screen == "menu" else None
     if screen == "menu":
-        return f"CON {'Please reply 1 or 2.' + chr(10) if wrong else ''}Twen: {plain(name)}\n{MENU}"
+        top = f"CON {'Please reply 1 or 2.' + chr(10) if wrong else ''}Twen: {plain(name)}\n"
+        line = service_text(*status, room=MAX_LENGTH - len(top) - len(MENU) - 1) if status else ""
+        return f"{top}{line + chr(10) if line else ''}{MENU}"
     if screen == "band":
         if held:  # one active ticket per phone (FR06): show it rather than ask
             return "END " + about(held, "You already have ticket")
@@ -340,6 +343,18 @@ def plain(name: str, limit: int = 40) -> str:
     plain letters, digits and a little punctuation is dropped, and it is cut to `limit` characters."""
     name = re.sub(r"[^A-Za-z0-9 .,'&()/-]", "", name.translate(str.maketrans("ɛɔƐƆ", "eoEO")))
     return " ".join(name.split())[:limit].strip()
+
+
+def service_text(prescriber_in: bool, note: str | None, room: int) -> str:
+    """Today's service (#54) in at most `room` characters: "Doctor away today." and as much of the staff's note as
+    fits, cut between words. The note is made GSM-safe like the clinic name, but keeps its punctuation."""
+    line = "Doctor in today." if prescriber_in else "Doctor away today."
+    words = "".join(c for c in (note or "").translate(str.maketrans("ɛɔƐƆ", "eoEO")) if c in GSM_SAFE).split()
+    for word in words:
+        if len(line) + 1 + len(word) > room:
+            break
+        line += " " + word
+    return line if len(line) <= room else ""
 
 
 def checked(screen: str) -> str:

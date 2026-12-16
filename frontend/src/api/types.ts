@@ -22,6 +22,12 @@ export type DeskTicketCreate = DeskTicketInput & { id?: string; code?: string }
 export type WebTicketInput = S['WebTicketInput']
 export type PublicTicket = S['PublicTicket']
 export type Problem = S['Problem']
+export type ServiceStatus = S['ServiceStatus']
+export type ServiceStatusInput = S['ServiceStatusInput']
+export type StaffRole = S['StaffRole']
+export type LoginResult = S['LoginResult']
+/** The signed-in staff user, as login returns it (contract v0.2.5). */
+export type StaffProfile = LoginResult['staff']
 
 export interface QueueResponse {
   clinicId: string

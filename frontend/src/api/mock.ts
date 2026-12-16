@@ -17,6 +17,9 @@ const PATH: TicketStatus[] = ['waiting', 'notified', 'arrived', 'called', 'seen'
 /** The demo's signed-in staff user, as the backend would read it from the token. */
 export const MOCK_STAFF_ID = 'staff-ama'
 
+/** The mock's sign-in accounts, one per role (#91). Mock only: it takes the account's own name as the password. */
+const MOCK_ACCOUNTS = { nurse: 'Nurse', records: 'Records', admin: 'Administrator' } as const
+
 export interface MockOptions {
   /** Pretend network delay in ms, so loading states can be seen. Tests use 0. */
   delayMs?: number
@@ -35,6 +38,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
   // The array order of in-line tickets IS the calling order. Moving a ticket up moves it in the array.
   const tickets: Ticket[] = structuredClone(options.tickets ?? seedTickets(now()))
   const events: QueueEvent[] = []
+  let status = CLINIC.status ?? null
   // Refusals (4xx) are kept under their key too, as the backend does (#70): repeating a refused request gets the same refusal.
   const answered = new Map<string, { request: string; result?: unknown; error?: ApiError }>()
   // Full phone numbers live only here, never on a ticket, as the contract says (`phoneMasked` only).
@@ -76,7 +80,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
    * An event's `at` is always when the API wrote it (contract v0.2.1). When staff tapped (`occurredAt`)
    * sets the ticket's step times instead, such as `arrivedAt`.
    */
-  const log = (type: QueueEvent['type'], ticketId: string, data?: Record<string, unknown>) => {
+  const log = (type: QueueEvent['type'], ticketId: string | null, data?: Record<string, unknown>) => {
     events.push({ seq: events.length + 1, type, ticketId, at: stamp(), actor: 'staff', actorId: MOCK_STAFF_ID, data })
   }
 
@@ -162,7 +166,7 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
       const missing = checkClinic(clinicId)
       if (missing) return missing
       const waitingCount = tickets.filter((t) => IN_LINE.includes(t.status)).length
-      const clinic: Clinic = { ...CLINIC, waitingCount }
+      const clinic: Clinic = { ...CLINIC, status, waitingCount }
       return reply(clinic)
     },
 
@@ -356,6 +360,31 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
         log('joined', t.id)
         return t
       })
+    },
+
+    setServiceStatus(clinicId, input, key) {
+      const missing = checkClinic(clinicId)
+      if (missing) return missing
+      return once(key, `status:${JSON.stringify(input)}`, () => {
+        if ((input.note?.length ?? 0) > 160) throw problem(422, 'Invalid', 'The note can be at most 160 characters.')
+        status = { prescriberIn: input.prescriberIn, note: input.note?.trim() || null, updatedAt: stamp() }
+        log('status_changed', null, { prescriberIn: status.prescriberIn, note: status.note })
+        return status
+      })
+    },
+
+    async login(username, password) {
+      const id = username.trim().toLowerCase() as keyof typeof MOCK_ACCOUNTS
+      if (!(id in MOCK_ACCOUNTS) || password !== id) return fail(problem(401, 'Wrong account or password', 'Check the account and password.'))
+      return reply({
+        token: `mock-${id}`,
+        expiresAt: new Date(now() + 24 * 3600_000).toISOString(),
+        staff: { id, displayName: MOCK_ACCOUNTS[id], role: id, clinicId: CLINIC.id },
+      })
+    },
+
+    async logout() {
+      await wait()
     },
 
     joinFromWeb(clinicId, input, key) {
