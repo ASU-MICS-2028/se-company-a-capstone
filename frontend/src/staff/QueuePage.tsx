@@ -3,6 +3,7 @@ import { api as defaultApi, CLINIC_ID, newIdempotencyKey, type TwenApi } from '.
 import type { Channel, DeskTicketInput, OverrideInput, Ticket } from '../api/types'
 import { formatDay, formatRange, formatTime } from '../lib/format'
 import { describeCommand, nextOfflineCode, nextToCall, type Command } from '../offline/commands'
+import type { Outcome } from '../offline/sync'
 import type { BoardStore } from '../offline/store'
 import { describeEvent, rowActions } from './actions'
 import { FrontDeskSwitch } from './FrontDeskSwitch'
@@ -92,7 +93,7 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
    * Runs one staff action through the outbox (decision PR #77): it is saved on this laptop with its
    * own idempotency key, shown at once, and sent. Offline, it waits and is sent when the connection is back.
    */
-  async function run(action: Action, done: () => string | Promise<string>) {
+  async function run(action: Action, done: (outcome: Outcome) => string | Promise<string>) {
     // Buttons stay focusable while busy (aria-disabled), so a second tap is ignored here instead.
     if (inFlight.current) return false
     inFlight.current = true
@@ -110,7 +111,7 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
         setFeedback({ text: `Walk-in saved on this laptop. Its number comes ${later}.`, urgent: true })
         return true
       }
-      const text = await done()
+      const text = await done(outcome)
       setFeedback(outcome.kind === 'saved' ? { text: `${text} Saved on this laptop. It will be sent ${later}.`, urgent: false } : { text, urgent: false })
       return true
     } finally {
@@ -124,14 +125,22 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
   }
 
   const callNext = () => {
-    // The board chooses who is next from its own copy, so the same person is called online or offline.
+    // The board shows its own pick at once. Online with nothing waiting, the cloud makes the real choice, so two
+    // laptops tapping together call two patients, not one twice (Eric, 10 Dec). Offline, the board's pick is
+    // the call, and is replayed as it is (decision #77).
     const t = nextToCall(sync.current.tickets)
     if (!t) {
       setFeedback({ text: 'Nobody has checked in yet.', urgent: false })
       feedbackRef.current?.focus()
       return
     }
-    return run({ kind: 'call', ticketId: t.id, code: t.code }, () => `${t.code} called to the desk.`)
+    const live = sync.current
+    const serverPicks = live.online && live.outbox.length === 0 && !(typeof navigator !== 'undefined' && navigator.onLine === false)
+    return run({ kind: 'call', ticketId: t.id, code: t.code, serverPicks }, (outcome) => {
+      if (outcome.kind !== 'sent' || outcome.called === undefined) return `${t.code} called to the desk.`
+      if (outcome.called === null) return 'Nobody else has checked in. Another laptop called the last patient.'
+      return `${outcome.called.code} called to the desk.`
+    })
   }
   const checkIn = (t: Ticket) => run({ kind: 'arrived', ticketId: t.id, code: t.code }, () => `${t.code} checked in.`)
   const markDone = (t: Ticket) => run({ kind: 'seen', ticketId: t.id, code: t.code }, () => `${t.code} marked done.`)
