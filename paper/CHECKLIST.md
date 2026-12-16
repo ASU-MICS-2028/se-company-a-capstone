@@ -8,16 +8,36 @@ Each line in `main.tex` that states a fact has a `% src:` comment naming the sam
 
 ## Still to do before submission (the `\todo` markers in the PDF)
 
-- [ ] Round 3 (blue text, "confirm round 3"): S1 to S8 and X2, 10 runs each, 109 of 110 passed; the failure was a test-script bug (ticket too new for the 5-minute-slow clock case), being rerun. Online-only board, 5 runs per cell: cut-300 lost 1,127 of 1,152 taps, 732 tickets wrong; flapping-300 lost 729 of 1,248; lost-replies-300 lost 0, but 1,119 saved taps shown as "not saved"; flapping "duplicates" (10 at size 100, 37 at size 300) are taps saved after the reply was cut. Source: Joseph, 15 Dec. **Not in the repo yet.** Once `experiment/results-v3/` is merged, check each number against it and remove the markers.
-- [ ] Describe X2 and the online-only build (Evaluation, "Runs").
-- [ ] Fair A1 test: lost replies on many actions, including recalls and walk-ins (Results, RQ2). Pending.
-- [ ] H4: measured cells on working-day MTN traces with real cuts (Results, RQ3). Pending.
+- [ ] Totals and bounds over all three rounds (abstract, Table 1, conclusion): marked `\todo`. They change when the analysis is rerun on `results-v3/` and the measured cells.
+- [ ] H4: results of the measured cells on working-day MTN traces (Results, RQ3; Evaluation, deviations). Pending.
+- [ ] Network probe numbers: marked `\todo`; update from the full working-day probe file.
 - [ ] ACM Digital Library query for gaps 1 to 3 ("intermittent connectivity clinic", "local-first invariants"; PaPoC, COMPASS, ICTD, CHI).
 - [ ] UX evaluation lines (heuristic evaluation, walkthrough, SUS) if #30 has results.
 - [ ] Henry: confirm the notice to the Technion SEE team was sent.
 - [ ] Name the target 2027 ACM conference (plans/13 "Done when").
 - [ ] Each author confirms in the AI-use declaration that they checked and reworded their sections.
 - [ ] Agree the author order (now alphabetical by surname) and the title.
+
+## Round 3 (added 16 Dec, from `experiment/results-v3/README.md`)
+
+- [ ] Round 3 ran on 15 Dec: S1 to S8 at 10 runs each, X2 (new), S9, core runs 6 to 10, online-only board (12 cells × 5), add-on ablations. Source: results-v3 intro and "Files".
+- [ ] Dry worker: runs the worker's queue step and hold check every 2 s, never sends; `sent` is 0 in all 50 files. Source: "No SMS was sent".
+- [ ] lost-replies-many: reply dropped on about half of requests (toxicity 0.5), 20% walk-ins. Source: "A1".
+- [ ] X2 set-up and result: full design 10 of 10; under A2 the second patient was also called in 5 of 5. Source: "X2".
+- [ ] Online-only build and its message text ("Not saved: no connection. Do it again when the connection is back."). Source: "Online-only board".
+- [ ] Core runs 6 to 10: 6,612 taps (2,202 + 2,207 + 2,203) over 60 passes; 0 lost, duplicated, silent_diff_intent; conflicts 41 expected and shown (23 + 17 + 1). One tap-time check failure (cut-300 run 8, 1.44 s) is not mentioned in the paper. Source: "Core grid runs 6 to 10", "Tests".
+- [ ] Table 2 (scenarios): all 10/10 except S3c 9/10; S3 rerun 30/30. Row wording shortened from the README's checks. Source: "Special scenarios against the plan".
+- [ ] S3c failure: old ticket issued 4 min 50 s before the tap; fix picks older tickets. Source: "S3: the failed run and the fix".
+- [ ] S7: cloud stops at B-900, desk B-901 onwards, no clash; the cloud's 901st ticket fails with a server error, USSD shows the generic apology. Source: S7 note; "Differences" 4.
+- [ ] S8: held once, 120.01 to 120.36 s after the last good poll, released on the first pending=0 poll; no text due and unheld while held. Source: S8 row and "S8 timings".
+- [ ] S9: 5 min (3 runs), 30 min (3), 116.6 min (1 run); 0 lost, duplicated, silent. Source: "S9".
+- [ ] Online-only: cut-300 1,127 of 1,152 lost, 732 silent_diff_intent ("tickets in a state that did not match the nurse's taps"); flapping-300 729 of 1,248; lost-replies-300 0 lost, 1,119 "not saved"; flapping "duplicates" 10 (size 100) and 37 (16 + 21, size 300) were requests that reached the server before the drop; 0 extra events against intended.json. Source: "Online-only board".
+- [ ] A1: alone 0 extra events (25 and 100 cells, 5 runs each); A1 + A2: 26 and 84 extra calls, silent_diff_intent 19 and 70. Source: "A1".
+- [ ] A4: 1.5 s tap gaps, about 2.6 min outage; full design 5 holds per cell, 221 and 220 s held in total; A4 0 holds; A4 ticks with texts due and not held 395 and 392 (all ticks); most due at once 41 and 43. Source: "A4".
+- [ ] H3 verdict: A2, A3, A4 fail on their own; A1 only with A2. Our reading of rounds 1 to 3 (RESULTS.md H3 still says "2 of 4" until the analysis rerun).
+- [ ] Discussion: "the key is a second line of defence ... only a replayed call next can act twice". **Our reading** of the A1 note ("no other board command can do harm twice"). Decide whether to keep it.
+- [ ] Deviations and threats: S3/S4 move the board's clock only; S9 tap spacing 60 or 72 s; online-only build does not simulate redoing; oracle check 4 overstates recalled tickets; oracle checks 1 and 2 cannot score A1 or walk-ins. Source: "Differences from the plan" 3, 6, 7; "Oracle check 4"; A1 note.
+- [ ] SMS now goes through the shared class gateway (the paper never named Nalo). Source: `decisions/2026-12-15-send-texts-through-the-shared-class-gateway.md`.
 
 ## Abstract and introduction
 
@@ -104,8 +124,7 @@ Only sources the lit report marks V or V-abs are cited, plus the eight in the ex
 - [ ] silent_diff_vs_ref: 1,733 in round 1 (script artefact), 24 in round 2, all in the 5 runs with patient cancels. Source: CAVEATS.md; results-v2/README.md.
 - [ ] A2/A3: 10 of 10 pairs, p = 0.002 each round. Full design p50 0.02 s, p99 0.047 s (round 2). A3 median 8.2 s (8.223), max 13.2 s. A2 p90 8.6 s (8.635). Source: RESULTS.md ablation and tap-time tables, results-v2 rows.
 - [ ] "In a real outage the stored time would move by the outage length": **our inference from the mechanism**, not measured. Decide whether to keep it.
-- [ ] A1: exactly one action reached the server in each lost-replies pass; always arrived, call, seen or no_show; recall and walk-ins not repeat-safe. Source: CAVEATS.md.
-- [ ] A4 ran where holds never happen. Source: CAVEATS.md.
+- [ ] Rounds 1 and 2, A1: exactly one action reached the server in each lost-replies pass. Source: CAVEATS.md. (The paper no longer repeats CAVEATS' "recall and walk-ins are not repeat-safe"; round 3's README says no other command can do harm twice.)
 - [ ] Catch-up: all within 60 s; max 33.1 s; round 2 cut-300 median 24.1 s (24.12); flapping 100/300 about 0 s; 5-action cells about 11.5 s against about 5 s. Source: RESULTS.md RQ3; CAVEATS.md.
 - [ ] Holds: 30 (18 quiet, 12 pending); 24 closed, all by the time the outbox emptied, longest 1.2 s (1.209); 6 open at export, started within about 0.2 s. Source: RESULTS.md H5, holds table; CAVEATS.md.
 - [ ] Probe: 13,711 checks, 38.1 h, 98.1% success (0.98133), median 187 ms (187.3), p99 1,019 ms (1019.03), 5 bursts of 30 s or more, longest 1,891 s on Mon 14 Dec afternoon; 1.7 working-day hours; 249 of 256 failures were name lookups. Source: RESULTS.md "Network profile"; CAVEATS.md. **The probe snapshot was taken 15 Dec 00:29; rerun the analysis with the full working day if it has been updated.**
