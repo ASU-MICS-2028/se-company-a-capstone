@@ -2,7 +2,7 @@
 title: Draft ethics, impact and AI-use notes, with the AI-use log compiled from changes/
 date: 2026-12-16
 owner: Kobina Opei Jr.
-contributors: none
+contributors: Eric Sunu (review)
 issue: "#14"
 pr: "#142"
 ai_used: yes
@@ -31,6 +31,7 @@ Kobina asked on 16 Dec to fix the two gaps the draft found: USSD and desk patien
 | Person | Part |
 |---|---|
 | Kobina Opei Jr. | Owns #14; asked for the draft on 16 Dec; checks and rewords it |
+| Eric Sunu | Reviewed the PR as backend owner, including the new "come now" text |
 
 ## AI use
 
@@ -41,6 +42,7 @@ Kobina asked on 16 Dec to fix the two gaps the draft found: USSD and desk patien
 | Purpose notice in the text and its tests | Claude Code | Wrote the sentence to fit 160 characters, added the tests, and ran the whole backend suite on PostgreSQL 16 (256 passed) |
 | Re-run of unconfirmed checks | Claude Code | Ran `data-model-check.sh` (0 failed) and the backend suite, and wrote down that these are AI re-runs, not checks by a person |
 | Decision, plan log line, this file | Claude Code | Wrote them |
+| Review fix | Claude Code | In Eric's review, found that row D3 of the regulator sheet still said the notice was not in the text, and corrected it; re-ran the backend suite (256 passed) and the repo checks |
 
 ## How to check it
 

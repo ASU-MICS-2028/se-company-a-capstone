@@ -112,7 +112,7 @@ Risk R10 in the [risk register](../quality/risk-register.md) says Act 843 compli
 |---|---|---|
 | D1 | Is a queue ticket special personal data? | We treat it as such, because it shows a person is seeking care, and Act 843 counts health data as special personal data. |
 | D2 | Must the hospital register with the DPC before a pilot? | Yes, as the data controller (proposal §9, [budget](../quality/budget.md)). What a vendor like us needs was not found. |
-| D3 | What must the notice say, and is dialling enough consent for the text? | Notice: what the number is for and when it is removed. It is on the web page only, not in the text yet (see 1.2). Whether dialling is consent: **open**, a question for the DPC. |
+| D3 | What must the notice say, and is dialling enough consent for the text? | Notice: what the number is for and when it is removed. It is on the web join page, and in the "come now" text since PR #142, so USSD and desk patients get it after joining, not before (see 1.2). Whether dialling is consent: **open**, a question for the DPC. |
 | D4 | Is 30-day retention defensible? Can patients ask for earlier deletion? | 30 days: yes, by the retention rule's purpose test ([decision](../../decisions/2026-12-03-keep-phone-numbers-30-days-then-remove-them.md)). Earlier deletion on request: **not built**; staff can cancel a ticket, but that does not remove the number. |
 | D5 | Are hashed numbers anonymous? | No longer relevant: we remove numbers instead of hashing them. |
 | D6 | The SMS gateway may process numbers outside Ghana. What does the Act need? | **Open.** Not answered by our sources. A question for the DPC. |
