@@ -4,7 +4,7 @@ date: 2026-12-17
 owner: Joseph
 contributors: Henry (sent the email)
 issue: "#29"
-pr: "#<PR number, once open>"
+pr: "#157"
 ai_used: yes
 ---
 
