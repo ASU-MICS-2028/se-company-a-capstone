@@ -13,6 +13,7 @@ import { ServiceDialog } from './ServiceDialog'
 import { can, type StaffAction } from './session'
 import { boardOrder, CHANNEL_LABEL, STATUS_FILTERS, STATUS_LABEL, ticketNote } from './status'
 import { StaffLayout } from './StaffLayout'
+import { MaskedPhone } from '../lib/MaskedPhone'
 import { useBoard } from './useBoard'
 import { WalkInDialog } from './WalkInDialog'
 
@@ -462,7 +463,7 @@ function QueueCells({ ticket: t, now }: { ticket: Ticket; now: number }) {
         <span className="mono ticket">{t.code}</span>
         <small className="mono muted block">joined {formatTime(t.issuedAt)}</small>
       </th>
-      <td className="mono">{t.phoneMasked ?? <span className="muted">No phone</span>}</td>
+      <td className="mono">{t.phoneMasked ? <MaskedPhone masked={t.phoneMasked} /> : <span className="muted">No phone</span>}</td>
       <td>
         <span className="tag tag--channel">{CHANNEL_LABEL[t.channel]}</span>
       </td>

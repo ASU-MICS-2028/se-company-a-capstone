@@ -3,6 +3,7 @@ import { useParams } from 'react-router'
 import { api as defaultApi, type TwenApi } from '../api/client'
 import { ApiError, type PublicTicket } from '../api/types'
 import { formatRange, formatTime, ordinal } from '../lib/format'
+import { MaskedPhone } from '../lib/MaskedPhone'
 import { PatientLayout } from './PatientLayout'
 import { BANDS, leaveAdvice, type Band } from './travel'
 
@@ -102,7 +103,9 @@ function TicketView({ ticket: t, now }: { ticket: PublicTicket; now: number }) {
           </div>
           <div>
             <dt>Texts go to</dt>
-            <dd>{t.phoneMasked}</dd>
+            <dd>
+              <MaskedPhone masked={t.phoneMasked} />
+            </dd>
           </div>
         </dl>
       )}
@@ -114,7 +117,7 @@ function TicketView({ ticket: t, now }: { ticket: PublicTicket; now: number }) {
       <p className="ticket-foot">
         {closed ? (
           <>
-            Texts go to <span className="mono">{t.phoneMasked}</span>.
+            Texts go to <span className="mono"><MaskedPhone masked={t.phoneMasked} /></span>.
           </>
         ) : (
           'Show this ticket number at the front desk when you arrive.'
