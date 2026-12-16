@@ -19,7 +19,7 @@ Keep the Scrum evidence current. Rubric: Planning and Tracking (5%), Team Collab
 ## Done when
 
 - [ ] A sprint backlog snapshot per sprint
-- [ ] Burndown chart per sprint
+- [x] Burndown chart per sprint (`docs/scrum/burndown/sprint-1.svg` to `sprint-5.svg`)
 - [ ] Retrospective summary per sprint (one file each in `docs/scrum/`)
 - [ ] Board export or screenshots at the end
 

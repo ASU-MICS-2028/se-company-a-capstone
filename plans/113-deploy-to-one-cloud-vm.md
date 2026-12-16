@@ -20,7 +20,7 @@ The final demo runs on a public HTTPS address, not localhost, as the lecturer as
 - [x] It runs locally first, end to end: join on the web, USSD through the helper, the board calls next. (On 10 Dec, through Caddy: the web join by curl to `/api`; USSD by curl with the helper's form fields, because `scripts/ussd.sh` points at `localhost:8000`; and "Call next patient" clicked on the real board in a browser, served over `http://localhost:8080` after opening it with a `#token=` link.)
 - [x] No secret in the repo or in the built JavaScript. The staff token reaches the board without being baked into the bundle.
 - [x] A short runbook: create the VM, open ports 22, 80 and 443, copy the env file, start, seed a staff user, back up. (Written in `deploy/README.md`; not yet followed on Azure.)
-- [ ] The system runs on the VM at a public HTTPS address. (Needs Eric's Azure for Students sign-up.)
+- [x] The system runs on the VM at a public HTTPS address. (16 Dec: on Google Cloud, not Azure: VM `twen-demo` in project `agroconnect-highlanders`, https://34.155.161.246.sslip.io, Let's Encrypt certificate, staff accounts seeded, nightly backup in cron.)
 - [ ] Optional: a USSD session from the Africa's Talking sandbox simulator reaches the VM. This is the last box of #53, moved here because the VM gives the public address the sandbox needs. Needs an Africa's Talking account.
 
 ## Inputs and outputs
