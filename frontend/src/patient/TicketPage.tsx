@@ -52,7 +52,7 @@ export function TicketPage({ api = defaultApi, refreshMs = 30_000, now = Date.no
       {state.kind === 'missing' && (
         <div className="card-p card-p--plain" role="alert">
           <h1>We can’t find this ticket</h1>
-          <p>Check the link in your text message, or dial the USSD code and choose “Check my ticket”.</p>
+          <p>To find it again, dial *920*260# and choose 2, “Check my ticket”.</p>
         </div>
       )}
       {state.kind === 'error' && (
