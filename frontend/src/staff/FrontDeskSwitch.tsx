@@ -23,6 +23,12 @@ export function FrontDeskSwitch({ onChange }: { onChange?: (on: boolean) => void
         Turn this on once, on the front desk’s laptop only. While that laptop has changes waiting to send, the clinic holds back “come now”
         texts, so patients aren’t called in before the desk is ready.
       </p>
+      {on && (
+        <p>
+          <strong>Keep this laptop plugged in and awake.</strong> If it sleeps or the lid is closed for two minutes, the clinic holds every “come
+          now” text until it wakes.
+        </p>
+      )}
     </section>
   )
 }

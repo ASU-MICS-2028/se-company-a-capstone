@@ -28,3 +28,11 @@ it('stays off, without breaking the board, where the browser blocks storage', ()
   expect(screen.getByRole('checkbox', { name: 'This is the front desk' })).not.toBeChecked()
   get.mockRestore()
 })
+
+it('once on, tells staff to keep the laptop plugged in and awake (Eric, 10 Dec)', async () => {
+  const user = userEvent.setup()
+  render(<FrontDeskSwitch />)
+  expect(screen.queryByText('Keep this laptop plugged in and awake.')).not.toBeInTheDocument()
+  await user.click(screen.getByRole('checkbox', { name: 'This is the front desk' }))
+  expect(screen.getByText('Keep this laptop plugged in and awake.')).toBeInTheDocument()
+})

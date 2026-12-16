@@ -13,6 +13,22 @@ export const formatTime = (iso: string | Date) => timeFmt.format(typeof iso === 
 /** "Mon 30 Nov" */
 export const formatDay = (d: Date) => dayFmt.format(d).replace(',', '')
 
+const dateKeyFmt = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: TIME_ZONE })
+/** The calendar day in the clinic's time zone, as a whole number of days, so two days can be subtracted. */
+const dayNumber = (d: Date) => Date.parse(`${dateKeyFmt.format(d)}T00:00:00Z`) / 86_400_000
+
+/**
+ * Which day a time falls on, said the way a patient would: null for today, "tomorrow", or "on Tue 1 Dec" for a
+ * later day. Days are counted in the clinic's time zone, not the phone's (Eric's note on #10, 10 Dec: the
+ * leave-home time must say "tomorrow" when the expected range starts tomorrow).
+ */
+export function dayWord(at: Date, now: number): string | null {
+  const days = dayNumber(at) - dayNumber(new Date(now))
+  if (days <= 0) return null
+  if (days === 1) return 'tomorrow'
+  return `on ${formatDay(at)}`
+}
+
 /** "10:30 to 10:45". A range, never one time, as the contract asks. No dashes (style rule). */
 export const formatRange = (fromIso: string, toIso: string) => `${formatTime(fromIso)} to ${formatTime(toIso)}`
 

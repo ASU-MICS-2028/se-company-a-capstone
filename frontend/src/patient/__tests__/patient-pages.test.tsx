@@ -217,6 +217,25 @@ describe('ticket page', () => {
     expect(screen.queryByRole('status')).toBeNull()
   })
 
+  it('says tomorrow under the leave-home time when the expected range starts tomorrow (Eric, 10 Dec)', async () => {
+    const api = createMockApi({ delayMs: 0, now })
+    const t = await api.joinFromWeb('demo-opd', { phone: '+233244000111', travelBand: 'under_15', language: 'en' })
+    const at = (iso: string) => ({ ...t, predictedWait: { ...t.predictedWait!, expectedFrom: iso, expectedTo: iso } })
+    const tomorrow: TwenApi = { ...api, getWebTicket: async () => at('2026-12-01T07:30:00Z') }
+    const first = renderApp(tomorrow, `/ticket/${t.id}?band=under_15`)
+    expect(await screen.findByText('Leave home around')).toBeInTheDocument()
+    expect(screen.getByText('07:15')).toBeInTheDocument()
+    expect(screen.getByText('Tomorrow')).toBeInTheDocument()
+    expect(screen.getByText('07:30 to 07:30 tomorrow')).toBeInTheDocument()
+    first.unmount()
+
+    const today: TwenApi = { ...api, getWebTicket: async () => at('2026-11-30T11:30:00Z') }
+    renderApp(today, `/ticket/${t.id}?band=under_15`)
+    expect(await screen.findByText('11:15')).toBeInTheDocument()
+    expect(screen.queryByText('Tomorrow')).not.toBeInTheDocument()
+    expect(screen.getByText('11:30 to 11:30')).toBeInTheDocument()
+  })
+
   it('follows the ticket through the visit', async () => {
     const api = createMockApi({ delayMs: 0, now })
     const t = await api.joinFromWeb('demo-opd', { phone: '+233244000111', travelBand: 'under_15', language: 'en' })

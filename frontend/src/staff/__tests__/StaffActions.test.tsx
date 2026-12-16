@@ -113,10 +113,10 @@ describe('staff actions', () => {
     const keys: (string | undefined)[] = []
     const dropsFirst: TwenApi = {
       ...good,
-      // The board names who it calls (POST /tickets/{id}/call), so the same person is called on a resend.
-      callTicket: async (id, key, at) => {
+      // Online, the cloud chooses (call-next). The resend keeps the key, so it answers the first call again.
+      callNext: async (clinicId, key) => {
         keys.push(key)
-        const result = await good.callTicket(id, key, at)
+        const result = await good.callNext(clinicId, key)
         if (keys.length === 1) throw new TypeError('Failed to fetch') // done on the server, answer lost
         return result
       },
@@ -131,7 +131,7 @@ describe('staff actions', () => {
   it('ignores a second tap while the first is still running', async () => {
     const good = createMockApi({ delayMs: 50, now })
     let calls = 0
-    const counting: TwenApi = { ...good, callTicket: (...a) => (calls++, good.callTicket(...a)) }
+    const counting: TwenApi = { ...good, callNext: (...a) => (calls++, good.callNext(...a)) }
     const { user } = await setup(counting)
     const button = screen.getByRole('button', { name: 'Call next patient' })
     await user.dblClick(button)
@@ -228,5 +228,25 @@ describe('log refresh', () => {
     expect(afters.at(-1)).toBeGreaterThan(0)
     expect(log()).toHaveTextContent('B-011 checked in.')
     expect(log()).toHaveTextContent('B-004 marked done.')
+  })
+
+  it('names whom the cloud called when another laptop took the board’s pick first (Eric, 10 Dec)', async () => {
+    const server = createMockApi({ delayMs: 0, now })
+    const { user } = await setup(server)
+    // Another laptop calls B-006 after this board last refreshed. This board still shows B-006 as next.
+    await server.callNext('demo-opd', 'other-laptop')
+    await user.click(screen.getByRole('button', { name: 'Call next patient' }))
+    const called = feedback().textContent!.match(/^(B-\d+) called to the desk\.$/)
+    expect(called).not.toBeNull()
+    expect(called![1]).not.toBe('B-006')
+    expect(within(row(called![1])).getByText('At desk')).toBeInTheDocument()
+  })
+
+  it('says so when another laptop called the last patient who had checked in', async () => {
+    const server = createMockApi({ delayMs: 0, now })
+    const { user } = await setup(server)
+    while (await server.callNext('demo-opd')); // another laptop calls everyone who is here
+    await user.click(screen.getByRole('button', { name: 'Call next patient' }))
+    expect(feedback()).toHaveTextContent('Nobody else has checked in. Another laptop called the last patient.')
   })
 })

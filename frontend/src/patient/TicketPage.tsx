@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 import { api as defaultApi, type TwenApi } from '../api/client'
 import { ApiError, type PublicTicket } from '../api/types'
-import { formatRange, formatTime, ordinal } from '../lib/format'
+import { dayWord, formatRange, formatTime, ordinal } from '../lib/format'
 import { PatientLayout } from './PatientLayout'
 import { BANDS, leaveAdvice, type Band } from './travel'
 
@@ -94,7 +94,7 @@ function TicketView({ ticket: t, now }: { ticket: PublicTicket; now: number }) {
         <dl className="summary">
           <div>
             <dt>Expected at the desk</dt>
-            <dd>{t.predictedWait ? formatRange(t.predictedWait.expectedFrom, t.predictedWait.expectedTo) : 'Not known yet'}</dd>
+            <dd>{t.predictedWait ? withDay(formatRange(t.predictedWait.expectedFrom, t.predictedWait.expectedTo), t.predictedWait.expectedFrom, now) : 'Not known yet'}</dd>
           </div>
           <div>
             <dt>Your travel time</dt>
@@ -163,6 +163,7 @@ function Status({ ticket: t, band, bandLabel, now }: { ticket: PublicTicket; ban
           <section className="card-p card-p--gold" aria-label="When to leave">
             <p className="card-p__kicker">Leave home around</p>
             <p className="card-p__big">{formatTime(advice.at)}</p>
+            <LeaveDay at={advice.at} now={now} />
             <p>Based on {bandLabel} travel. We’ll text you if this changes, and again when it’s time to leave.</p>
           </section>
         )
@@ -238,4 +239,20 @@ function LeaveNow({ holdUntil }: { holdUntil?: string | null }) {
       </p>
     </section>
   )
+}
+
+/** Says which day to leave when it isn't today, so "07:10" after an evening booking can't be read as this morning (Eric, 10 Dec). */
+function LeaveDay({ at, now }: { at: Date; now: number }) {
+  const day = dayWord(at, now)
+  return day ? (
+    <p>
+      <strong>{day[0].toUpperCase() + day.slice(1)}</strong>
+    </p>
+  ) : null
+}
+
+/** "00:10 to 00:25 tomorrow": the range says its day too, when it starts on a later day than today. */
+const withDay = (text: string, fromIso: string, now: number) => {
+  const day = dayWord(new Date(fromIso), now)
+  return day ? `${text} ${day}` : text
 }
