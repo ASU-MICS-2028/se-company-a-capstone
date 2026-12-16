@@ -41,3 +41,4 @@ Ethical, Social and Impact Considerations (10%), and the AI Use Declaration the 
 
 - 2026-11-14: Plan created with the repository setup.
 - 2026-12-16: Draft in `docs/ethics/README.md` and the AI-use log compiled by `scripts/ai_declaration.py` (Claude Code, for Kobina to check). Boxes ticked after Kobina's check.
+- 2026-12-16: R10 closed in the risk register; stale facts in the draft updated (#142 merged, accessibility check run). Boxes still wait for Kobina's reword.

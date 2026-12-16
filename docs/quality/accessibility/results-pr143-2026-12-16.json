@@ -1,0 +1,219 @@
+{
+  "base": "http://localhost:5198",
+  "when": "2026-12-16T21:55:40.050Z",
+  "axeVersion": "4.14.1",
+  "results": [
+    {
+      "state": "staff-board",
+      "url": "http://localhost:5198/staff",
+      "passes": 47,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "staff-walkin-dialog",
+      "url": "http://localhost:5198/staff",
+      "passes": 49,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "staff-moveup-dialog",
+      "url": "http://localhost:5198/staff",
+      "passes": 48,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 10
+        }
+      ]
+    },
+    {
+      "state": "staff-missed-confirm",
+      "url": "http://localhost:5198/staff",
+      "passes": 47,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 10
+        }
+      ]
+    },
+    {
+      "state": "patient-join-errors",
+      "url": "http://localhost:5198/join",
+      "passes": 30,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "patient-join",
+      "url": "http://localhost:5198/join",
+      "passes": 30,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "patient-ticket",
+      "url": "http://localhost:5198/ticket/fa00e901-be83-464c-943c-7db4643e879a",
+      "passes": 26,
+      "violations": [],
+      "incomplete": []
+    }
+  ],
+  "keyboard": {
+    "staffTabs": [
+      {
+        "tag": "a",
+        "type": "",
+        "label": "Skip to the queue",
+        "focusVisible": true
+      },
+      {
+        "tag": "a",
+        "type": "",
+        "label": "Live queue",
+        "focusVisible": true
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "label": "Call next patient",
+        "focusVisible": true
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "label": "New walk-in",
+        "focusVisible": true
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "label": "All\n14",
+        "focusVisible": true
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "label": "Booked\n6",
+        "focusVisible": true
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "label": "Arrived\n3",
+        "focusVisible": true
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "label": "At desk\n2",
+        "focusVisible": true
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "label": "Done\n2",
+        "focusVisible": true
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "label": "Missed\n1",
+        "focusVisible": true
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "label": "All\nUSSD\nWeb\nWalk-in",
+        "focusVisible": true
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "label": "Mark done B-004",
+        "focusVisible": true
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "label": "Recall B-004",
+        "focusVisible": true
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "label": "Mark missed B-004",
+        "focusVisible": true
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "label": "Mark done B-005",
+        "focusVisible": true
+      },
+      {
+        "tag": "button",
+        "type": "button",
+        "label": "Recall B-005",
+        "focusVisible": true
+      }
+    ],
+    "callNextByKeyboard": {
+      "reached": true,
+      "atDeskBefore": "At desk\n2",
+      "atDeskAfter": "At desk\n3"
+    },
+    "walkinClosedByEsc": true,
+    "joinErrorFocus": {
+      "tag": "input",
+      "type": "tel",
+      "label": "_r_0_",
+      "focusVisible": true
+    },
+    "joinTabs": [
+      {
+        "tag": "input",
+        "type": "tel",
+        "label": "_r_0_",
+        "focusVisible": true
+      },
+      {
+        "tag": "input",
+        "type": "radio",
+        "label": "under_15",
+        "focusVisible": true
+      },
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "label": "on",
+        "focusVisible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "label": "Get my ticket",
+        "focusVisible": true
+      }
+    ],
+    "keyboardJoinWorked": true
+  },
+  "zoom200": {
+    "staff": {
+      "pageScrollsSideways": false,
+      "scrollWidth": 640
+    },
+    "join": {
+      "pageScrollsSideways": false,
+      "scrollWidth": 640
+    },
+    "ticket": {
+      "pageScrollsSideways": false,
+      "scrollWidth": 640
+    }
+  }
+}

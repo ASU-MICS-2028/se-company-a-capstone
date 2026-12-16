@@ -15,15 +15,17 @@
 | R7 | **Africa's Talking sandbox problems** (sign-up, USSD simulator, rate limits) | 2 | 2 | 4 | Eric | Open the sandbox account this sprint. The SMS and USSD gateway sit behind one interface (port), with a fake version for tests and the demo. | The sandbox isn't working by 30 Nov | Open |
 | R8 | **The survey gets too few responses** (target: 20 patients, at least 5 read aloud) | 2 | 2 | 4 | Liza | Each member collects 3–4. Read-aloud with family. Post a reminder on 25 Nov. Report the actual number as a threat to validity. | Fewer than 10 responses by the evening of 25 Nov | Open |
 | R9 | **Personal data leaks into the public repo** (names, phone numbers, photos, raw survey answers) | 2 | 3 | **6** | Joseph | Only anonymised notes and aggregate results are committed. Raw data stays in private Drive. Reviewers check PRs for this. Already applied to the interview notes and photos. | Any PR that adds raw research data | Open |
-| R10 | **Act 843 compliance is unclear** (whether a queue ticket counts as special personal data, and registration) | 2 | 2 | 4 | Kobina | Answer the DPC question sheet from the Act. Store only the minimum data (phone, ticket, timestamps). Purge after 30 days. | DPC sheet not done by 4 Dec | Open |
 | R11 | **The ACM paper is left to the last week** | 2 | 3 | **6** | Micheal | Outline and related work in Sprint 2. Each workstream writes its own section when it delivers. The lecturer warned about this. | No outline merged by 29 Nov | Open |
 | R12 | **The demo fails live** at Milestone 2 or ASERC (network, sandbox, laptop) | 2 | 3 | **6** | Micheal | A recorded backup video. The demo runs on localhost with the fake SMS adapter. A rehearsal on 17 Dec. | Rehearsal date | Open |
 | R13 | **A team member is unavailable** (illness, other courses, exams) | 2 | 2 | 4 | Joseph | Every workstream has a named backup. The plans and the repo hold enough context for a handover. | Anyone misses two stand-ups in a row | Open |
 
 ## Closed
 
-*None yet.*
+| # | Risk | Owner | Closed | Why it is closed |
+|---|---|---|---|---|
+| R10 | **Act 843 compliance is unclear** (whether a queue ticket counts as special personal data, and registration) | Kobina | 16 Dec 2026 | The DPC question sheet is answered in [the ethics notes, section 3](../ethics/README.md#3-regulator-question-sheet-risk-r10). The mitigation is built: only the phone number is kept, it is removed 30 days after the visit, and the purpose notice is on the web page and in the "come now" text. Two questions stay open and become conditions for any real pilot, not risks to the capstone, since the demo uses no real patient data: **D3**, whether dialling the USSD code and choosing "join" counts as consent to one text, and **D6**, what the Act requires when the SMS gateway processes numbers outside Ghana. Both are for the hospital and the Data Protection Commission before a pilot. |
 
 ## Change log
 
 - 2026-11-23: v1. 13 risks from the Sprint 1 retro, the proposal grade, the scope cut and the research visit.
+- 2026-12-16: R10 closed (Kobina). The question sheet is answered; D3 and D6 are carried as conditions for a pilot.
