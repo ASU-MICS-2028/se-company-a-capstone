@@ -17,6 +17,12 @@ import { parseTrace } from '../../lib/trace'
 
 const runs = Number(process.env.TWEN_RUNS ?? RUNS_PER_CELL)
 const gapMs = Number(process.env.TWEN_GAP_MS ?? 1_000)
+// S9, real-time outages: a longer gap between taps during the outage of the fault run only. The warm-up and
+// the reference run keep TWEN_GAP_MS, so the reference stays quick (its final queue does not depend on time).
+const outageGapMs = Number(process.env.TWEN_OUTAGE_GAP_MS ?? gapMs)
+// Share of planned taps that are desk walk-ins (0 in the plan's grid). Walk-ins are what a repeated request
+// can duplicate, so the lost-replies-many cells use them to test A1 (#13, round 3).
+const walkInShare = Number(process.env.TWEN_WALKIN_SHARE ?? 0)
 const outDir = process.env.TWEN_OUT ?? 'runs'
 const WARMUP_TAPS = 5
 
@@ -42,7 +48,7 @@ async function oneRun(cell: Cell, run: number, withFault: boolean, browser: impo
   await board.setFrontDesk(true)
 
   // The whole run's taps are fixed now, from the seeded queue, before the cloud or a fault can change it.
-  const plan = planTaps(WARMUP_TAPS + cell.outageActions, rng(seedFor(cell.id, run)), await board.codesWith('Check in'))
+  const plan = planTaps(WARMUP_TAPS + cell.outageActions, rng(seedFor(cell.id, run)), await board.codesWith('Check in'), { walkInShare })
   const warmUp = await tapPlan(board, plan.slice(0, WARMUP_TAPS), { gapMs })
 
   const trace = process.env.TWEN_TRACE ? parseTrace(await readFile(process.env.TWEN_TRACE, 'utf8')) : undefined
@@ -53,14 +59,18 @@ async function oneRun(cell: Cell, run: number, withFault: boolean, browser: impo
     ? spawn(process.env.TWEN_CLOUD_CMD, { shell: true, stdio: 'inherit', env: { ...process.env, TWEN_SEED: String(seedFor(cell.id, run)) } })
     : null
 
+  // TWEN_DRY_WORKER=1: the SMS worker's queue and hold steps run beside the pass, never its send step (no SMS),
+  // so the run shows which "come now" texts would have gone out during the outage (A4, #13 round 3).
+  const dryWorker = process.env.TWEN_DRY_WORKER === '1' ? spawn(`${process.env.TWEN_HELPER_CMD} dry-worker ${join(dir, 'dry-worker.csv')}`, { shell: true, stdio: 'inherit' }) : null
   const outageStart = new Date().toISOString()
   await fault?.start()
-  const outage = await tapPlan(board, plan.slice(WARMUP_TAPS), { gapMs })
+  const outage = await tapPlan(board, plan.slice(WARMUP_TAPS), { gapMs: withFault ? outageGapMs : gapMs })
   await fault?.stop()
   const outageEnd = new Date().toISOString()
   cloud?.kill('SIGTERM')
 
   const catchUpMs = await board.waitForEmptyOutbox(5 * 60_000)
+  dryWorker?.kill('SIGTERM')
   await board.collect()
   // The oracle's input comes from what the harness meant; the board only adds keys and ticket UUIDs.
   const { rows, mismatches } = buildOracleLog(board.intended, board.log.taps)
@@ -95,7 +105,8 @@ async function oneRun(cell: Cell, run: number, withFault: boolean, browser: impo
 
 for (const cell of selectedCells()) {
   test.describe(cell.id, () => {
-    for (let run = 1; run <= runs; run++) {
+    // TWEN_RUN_FROM adds runs to a cell later (e.g. 6 to 10) without redoing the first ones: seeds follow the run number.
+    for (let run = Number(process.env.TWEN_RUN_FROM ?? 1); run <= runs; run++) {
       test(`run ${run}`, async ({ browser }) => {
         test.skip(missing.length > 0, `Not ready: ${missing.join('; ')}`)
         await oneRun(cell, run, true, browser)

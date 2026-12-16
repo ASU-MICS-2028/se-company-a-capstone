@@ -1,0 +1,182 @@
+[
+  {
+    "seq": 45,
+    "problem": "tap 45: board's occurredAt is -3243 ms from the harness's time"
+  },
+  {
+    "seq": 48,
+    "problem": "tap 48: meant arrived, board saved call"
+  },
+  {
+    "seq": 48,
+    "problem": "tap 48: meant arrived on B-094, board saved it on B-001"
+  },
+  {
+    "seq": 49,
+    "problem": "tap 49: meant arrived on B-039, board saved it on B-094"
+  },
+  {
+    "seq": 50,
+    "problem": "tap 50: meant call, board saved arrived"
+  },
+  {
+    "seq": 50,
+    "problem": "tap 50: meant call on B-001, board saved it on B-039"
+  },
+  {
+    "seq": 52,
+    "problem": "tap 52: meant arrived, board saved call"
+  },
+  {
+    "seq": 52,
+    "problem": "tap 52: meant arrived on B-060, board saved it on B-001"
+  },
+  {
+    "seq": 53,
+    "problem": "tap 53: meant arrived on B-135, board saved it on B-060"
+  },
+  {
+    "seq": 54,
+    "problem": "tap 54: meant arrived on B-050, board saved it on B-135"
+  },
+  {
+    "seq": 55,
+    "problem": "tap 55: meant arrived on B-061, board saved it on B-050"
+  },
+  {
+    "seq": 56,
+    "problem": "tap 56: meant call, board saved arrived"
+  },
+  {
+    "seq": 56,
+    "problem": "tap 56: meant call on B-001, board saved it on B-061"
+  },
+  {
+    "seq": 57,
+    "problem": "tap 57: meant call on B-036, board saved it on B-001"
+  },
+  {
+    "seq": 58,
+    "problem": "tap 58: meant arrived, board saved call"
+  },
+  {
+    "seq": 58,
+    "problem": "tap 58: meant arrived on B-011, board saved it on B-036"
+  },
+  {
+    "seq": 59,
+    "problem": "tap 59: meant arrived on B-033, board saved it on B-011"
+  },
+  {
+    "seq": 60,
+    "problem": "tap 60: meant arrived on B-059, board saved it on B-033"
+  },
+  {
+    "seq": 61,
+    "problem": "tap 61: meant arrived on B-049, board saved it on B-059"
+  },
+  {
+    "seq": 62,
+    "problem": "tap 62: meant arrived on B-104, board saved it on B-049"
+  },
+  {
+    "seq": 63,
+    "problem": "tap 63: meant arrived on B-005, board saved it on B-104"
+  },
+  {
+    "seq": 64,
+    "problem": "tap 64: meant arrived on B-118, board saved it on B-005"
+  },
+  {
+    "seq": 65,
+    "problem": "tap 65: meant arrived on B-088, board saved it on B-118"
+  },
+  {
+    "seq": 66,
+    "problem": "tap 66: meant call, board saved arrived"
+  },
+  {
+    "seq": 66,
+    "problem": "tap 66: meant call on B-005, board saved it on B-088"
+  },
+  {
+    "seq": 67,
+    "problem": "tap 67: meant arrived, board saved call"
+  },
+  {
+    "seq": 67,
+    "problem": "tap 67: meant arrived on B-046, board saved it on B-005"
+  },
+  {
+    "seq": 68,
+    "problem": "tap 68: meant seen, board saved arrived"
+  },
+  {
+    "seq": 68,
+    "problem": "tap 68: meant seen on B-005, board saved it on B-046"
+  },
+  {
+    "seq": 69,
+    "problem": "tap 69: meant arrived, board saved seen"
+  },
+  {
+    "seq": 69,
+    "problem": "tap 69: meant arrived on B-103, board saved it on B-005"
+  },
+  {
+    "seq": 70,
+    "problem": "tap 70: meant arrived on B-070, board saved it on B-103"
+  },
+  {
+    "seq": 71,
+    "problem": "tap 71: meant arrived on B-064, board saved it on B-070"
+  },
+  {
+    "seq": 72,
+    "problem": "tap 72: meant arrived on B-122, board saved it on B-064"
+  },
+  {
+    "seq": 73,
+    "problem": "tap 73: meant arrived on B-112, board saved it on B-122"
+  },
+  {
+    "seq": 74,
+    "problem": "tap 74: meant arrived on B-133, board saved it on B-112"
+  },
+  {
+    "seq": 75,
+    "problem": "tap 75: meant arrived on B-027, board saved it on B-133"
+  },
+  {
+    "seq": 76,
+    "problem": "tap 76: meant call, board saved arrived"
+  },
+  {
+    "seq": 76,
+    "problem": "tap 76: meant call on B-011, board saved it on B-027"
+  },
+  {
+    "seq": 77,
+    "problem": "tap 77: meant arrived, board saved call"
+  },
+  {
+    "seq": 77,
+    "problem": "tap 77: meant arrived on B-034, board saved it on B-011"
+  },
+  {
+    "seq": 78,
+    "problem": "tap 78: meant arrived on B-115, board saved it on B-034"
+  },
+  {
+    "seq": 79,
+    "problem": "tap 79: meant seen, board saved arrived"
+  },
+  {
+    "seq": 79,
+    "problem": "tap 79: meant seen on B-011, board saved it on B-115"
+  },
+  {
+    "seq": -1,
+    "problem": "the board saved a command nobody tapped: seen B-011 (key 257b4db1-9ac8-471f-b365-e25ee0fe1270)"
+  }
+]

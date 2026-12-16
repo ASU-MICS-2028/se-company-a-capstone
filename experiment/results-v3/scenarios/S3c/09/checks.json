@@ -1,0 +1,31 @@
+{
+  "run": "S3c/09",
+  "scenario": "S3c",
+  "title": "board clock 5 min slow: a check-in of a ticket issued 25 min ago and one issued just now",
+  "checks": [
+    {
+      "check": "old ticket: final state",
+      "expected": "arrived",
+      "observed": "waiting",
+      "pass": false
+    },
+    {
+      "check": "just-issued ticket: final state",
+      "expected": "waiting",
+      "observed": "waiting",
+      "pass": true
+    },
+    {
+      "check": "refusals listed",
+      "expected": "1",
+      "observed": "2",
+      "pass": false
+    },
+    {
+      "check": "each refusal says why",
+      "expected": "true",
+      "observed": "true",
+      "pass": true
+    }
+  ]
+}

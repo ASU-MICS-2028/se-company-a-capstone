@@ -1,0 +1,37 @@
+{
+  "run": "S7/02",
+  "scenario": "S7",
+  "title": "offline walk-ins B-901 onwards while the cloud is close to its 900 ceiling",
+  "checks": [
+    {
+      "check": "the cloud stops at 900",
+      "expected": "true",
+      "observed": "true",
+      "pass": true
+    },
+    {
+      "check": "cloud tickets issued (of 7 joins)",
+      "expected": "5",
+      "observed": "5",
+      "pass": true
+    },
+    {
+      "check": "the 3 offline walk-ins kept B-901 to B-903",
+      "expected": "B-901,B-902,B-903",
+      "observed": "B-901,B-902,B-903",
+      "pass": true
+    },
+    {
+      "check": "no code clash: each code on one ticket",
+      "expected": "158",
+      "observed": "158",
+      "pass": true
+    },
+    {
+      "check": "nothing listed",
+      "expected": "0",
+      "observed": "0",
+      "pass": true
+    }
+  ]
+}

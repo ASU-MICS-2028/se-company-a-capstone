@@ -1,0 +1,16 @@
+{
+  "run": "cut-25/02",
+  "cell": "cut-25",
+  "fault": "cut",
+  "seed": 932345210,
+  "outageStart": "2026-12-15T02:00:34.923Z",
+  "outageEnd": "2026-12-15T02:00:42.242Z",
+  "actionsInOutage": 22,
+  "planned": 30,
+  "skipped": 3,
+  "intended": 27,
+  "logged": 27,
+  "mismatches": 0,
+  "catchUpMs": 2,
+  "conflictsShown": 22
+}

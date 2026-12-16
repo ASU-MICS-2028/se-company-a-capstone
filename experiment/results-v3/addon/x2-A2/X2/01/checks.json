@@ -1,0 +1,31 @@
+{
+  "run": "X2/01",
+  "scenario": "X2",
+  "title": "A2 test: a consulting room calls the next patient while the front desk is offline and does the same",
+  "checks": [
+    {
+      "check": "both boards called the same patient on screen",
+      "expected": "true",
+      "observed": "true",
+      "pass": true
+    },
+    {
+      "check": "the called patient is still the one at the desk",
+      "expected": "called",
+      "observed": "called",
+      "pass": true
+    },
+    {
+      "check": "no other patient was called by the desk’s replay",
+      "expected": "arrived,arrived",
+      "observed": "called,arrived",
+      "pass": false
+    },
+    {
+      "check": "nothing listed",
+      "expected": "0",
+      "observed": "0",
+      "pass": true
+    }
+  ]
+}

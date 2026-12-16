@@ -1,0 +1,5 @@
+key,action,ticket_id,occurred_at
+8743c4d1-bb50-49a0-b1c5-f9561f6e4a0d,arrived,a26bab67-3fdf-46ba-aee8-c0f577e9c7ef,2026-12-15T01:01:31.780Z
+d71ce7ee-b93b-47b7-ad04-7c00ee5d25e4,call,a26bab67-3fdf-46ba-aee8-c0f577e9c7ef,2026-12-15T01:01:31.850Z
+c7c96543-9bda-43ca-82f1-fc8d6bac5bca,seen,a26bab67-3fdf-46ba-aee8-c0f577e9c7ef,2026-12-15T01:01:31.973Z
+e7a30e2a-11a2-4eca-9427-26304780ce92,no_show,a26bab67-3fdf-46ba-aee8-c0f577e9c7ef,2026-12-15T01:01:32.058Z

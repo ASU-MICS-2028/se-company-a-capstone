@@ -1,0 +1,46 @@
+{
+  "heldAfterS": 120.323,
+  "resumedAfterFirstZeroPollS": -0.004,
+  "polls": [
+    {
+      "at": "2026-12-15T01:29:34.456Z",
+      "pending": null,
+      "ok": true
+    },
+    {
+      "at": "2026-12-15T01:29:34.603Z",
+      "pending": "0",
+      "ok": true
+    },
+    {
+      "at": "2026-12-15T01:29:34.719Z",
+      "pending": "0",
+      "ok": true
+    },
+    {
+      "at": "2026-12-15T01:29:34.823Z",
+      "pending": "0",
+      "ok": true
+    },
+    {
+      "at": "2026-12-15T01:29:34.894Z",
+      "pending": "0",
+      "ok": true
+    },
+    {
+      "at": "2026-12-15T01:29:49.469Z",
+      "pending": "0",
+      "ok": true
+    },
+    {
+      "at": "2026-12-15T01:32:21.462Z",
+      "pending": "0",
+      "ok": true
+    },
+    {
+      "at": "2026-12-15T01:32:36.381Z",
+      "pending": "0",
+      "ok": true
+    }
+  ]
+}

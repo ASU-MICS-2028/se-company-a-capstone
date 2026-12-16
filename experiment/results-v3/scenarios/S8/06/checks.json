@@ -1,0 +1,49 @@
+{
+  "run": "S8/06",
+  "scenario": "S8",
+  "title": "front-desk laptop closed with actions still queued",
+  "checks": [
+    {
+      "check": "texts held once, for going quiet",
+      "expected": "quiet",
+      "observed": "quiet",
+      "pass": true
+    },
+    {
+      "check": "held about 2 min after the board went quiet (118–135 s)",
+      "expected": "true",
+      "observed": "true",
+      "pass": true
+    },
+    {
+      "check": "released by the first poll with pending=0 (within 3 s)",
+      "expected": "true",
+      "observed": "true",
+      "pass": true
+    },
+    {
+      "check": "all queued taps sent after reopening",
+      "expected": "0",
+      "observed": "0",
+      "pass": true
+    },
+    {
+      "check": "no text due while held (dry worker)",
+      "expected": "0",
+      "observed": "0",
+      "pass": true
+    },
+    {
+      "check": "no text sent (SMS off)",
+      "expected": "0",
+      "observed": "0",
+      "pass": true
+    },
+    {
+      "check": "texts were queued to test the hold",
+      "expected": "true",
+      "observed": "true",
+      "pass": true
+    }
+  ]
+}

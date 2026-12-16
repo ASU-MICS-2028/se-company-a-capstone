@@ -1,0 +1,22 @@
+[
+  {
+    "seq": 1,
+    "problem": "tap 1: meant arrived, board saved call"
+  },
+  {
+    "seq": 2,
+    "problem": "tap 2 (arrived B-021) never reached the outbox"
+  },
+  {
+    "seq": 3,
+    "problem": "tap 3 (arrived B-044) never reached the outbox"
+  },
+  {
+    "seq": 4,
+    "problem": "tap 4 (call B-020) never reached the outbox"
+  },
+  {
+    "seq": 1,
+    "problem": "tap 1 (call B-020) never reached the outbox"
+  }
+]

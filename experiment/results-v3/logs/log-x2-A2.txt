@@ -1,0 +1,121 @@
+
+Running 5 tests using 1 worker
+
+  ✘  1 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › X2: A2 test: a consulting room calls the next patient while the front desk is offline and does the same › run 1 (1.9s)
+  ✘  2 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › X2: A2 test: a consulting room calls the next patient while the front desk is offline and does the same › run 2 (1.8s)
+  ✘  3 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › X2: A2 test: a consulting room calls the next patient while the front desk is offline and does the same › run 3 (1.8s)
+  ✘  4 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › X2: A2 test: a consulting room calls the next patient while the front desk is offline and does the same › run 4 (1.9s)
+  ✘  5 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › X2: A2 test: a consulting room calls the next patient while the front desk is offline and does the same › run 5 (1.8s)
+
+
+  1) [experiment] › tests/experiment/scenarios.pw.ts:413:7 › X2: A2 test: a consulting room calls the next patient while the front desk is offline and does the same › run 1 
+
+    Error: X2/01: no other patient was called by the desk’s replay (expected arrived,arrived, got called,arrived)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      110 |     if (env.exportCommand) execSync(env.exportCommand.replaceAll('{run}', this.id), { stdio: 'inherit' })
+      111 |     for (const ctx of this.contexts) await ctx.close().catch(() => undefined)
+    > 112 |     for (const c of this.checks) expect.soft(c.pass, `${this.id}: ${c.check} (expected ${c.expected}, got ${c.observed})`).toBe(true)
+          |                                                                                                                            ^
+      113 |   }
+      114 | }
+      115 |
+        at Run.finish (frontend/e2e/tests/experiment/scenarios.pw.ts:112:124)
+        at frontend/e2e/tests/experiment/scenarios.pw.ts:420:11
+
+    Error Context: test-results/scenarios.pw.ts-X2-A2-test-82a69-ine-and-does-the-same-run-1-experiment/error-context.md
+
+  2) [experiment] › tests/experiment/scenarios.pw.ts:413:7 › X2: A2 test: a consulting room calls the next patient while the front desk is offline and does the same › run 2 
+
+    Error: X2/02: no other patient was called by the desk’s replay (expected arrived,arrived, got called,arrived)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      110 |     if (env.exportCommand) execSync(env.exportCommand.replaceAll('{run}', this.id), { stdio: 'inherit' })
+      111 |     for (const ctx of this.contexts) await ctx.close().catch(() => undefined)
+    > 112 |     for (const c of this.checks) expect.soft(c.pass, `${this.id}: ${c.check} (expected ${c.expected}, got ${c.observed})`).toBe(true)
+          |                                                                                                                            ^
+      113 |   }
+      114 | }
+      115 |
+        at Run.finish (frontend/e2e/tests/experiment/scenarios.pw.ts:112:124)
+        at frontend/e2e/tests/experiment/scenarios.pw.ts:420:11
+
+    Error Context: test-results/scenarios.pw.ts-X2-A2-test-7227c-ine-and-does-the-same-run-2-experiment/error-context.md
+
+  3) [experiment] › tests/experiment/scenarios.pw.ts:413:7 › X2: A2 test: a consulting room calls the next patient while the front desk is offline and does the same › run 3 
+
+    Error: X2/03: no other patient was called by the desk’s replay (expected arrived,arrived, got called,arrived)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      110 |     if (env.exportCommand) execSync(env.exportCommand.replaceAll('{run}', this.id), { stdio: 'inherit' })
+      111 |     for (const ctx of this.contexts) await ctx.close().catch(() => undefined)
+    > 112 |     for (const c of this.checks) expect.soft(c.pass, `${this.id}: ${c.check} (expected ${c.expected}, got ${c.observed})`).toBe(true)
+          |                                                                                                                            ^
+      113 |   }
+      114 | }
+      115 |
+        at Run.finish (frontend/e2e/tests/experiment/scenarios.pw.ts:112:124)
+        at frontend/e2e/tests/experiment/scenarios.pw.ts:420:11
+
+    Error Context: test-results/scenarios.pw.ts-X2-A2-test-23171-ine-and-does-the-same-run-3-experiment/error-context.md
+
+  4) [experiment] › tests/experiment/scenarios.pw.ts:413:7 › X2: A2 test: a consulting room calls the next patient while the front desk is offline and does the same › run 4 
+
+    Error: X2/04: no other patient was called by the desk’s replay (expected arrived,arrived, got called,arrived)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      110 |     if (env.exportCommand) execSync(env.exportCommand.replaceAll('{run}', this.id), { stdio: 'inherit' })
+      111 |     for (const ctx of this.contexts) await ctx.close().catch(() => undefined)
+    > 112 |     for (const c of this.checks) expect.soft(c.pass, `${this.id}: ${c.check} (expected ${c.expected}, got ${c.observed})`).toBe(true)
+          |                                                                                                                            ^
+      113 |   }
+      114 | }
+      115 |
+        at Run.finish (frontend/e2e/tests/experiment/scenarios.pw.ts:112:124)
+        at frontend/e2e/tests/experiment/scenarios.pw.ts:420:11
+
+    Error Context: test-results/scenarios.pw.ts-X2-A2-test-45f44-ine-and-does-the-same-run-4-experiment/error-context.md
+
+  5) [experiment] › tests/experiment/scenarios.pw.ts:413:7 › X2: A2 test: a consulting room calls the next patient while the front desk is offline and does the same › run 5 
+
+    Error: X2/05: no other patient was called by the desk’s replay (expected arrived,arrived, got called,arrived)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      110 |     if (env.exportCommand) execSync(env.exportCommand.replaceAll('{run}', this.id), { stdio: 'inherit' })
+      111 |     for (const ctx of this.contexts) await ctx.close().catch(() => undefined)
+    > 112 |     for (const c of this.checks) expect.soft(c.pass, `${this.id}: ${c.check} (expected ${c.expected}, got ${c.observed})`).toBe(true)
+          |                                                                                                                            ^
+      113 |   }
+      114 | }
+      115 |
+        at Run.finish (frontend/e2e/tests/experiment/scenarios.pw.ts:112:124)
+        at frontend/e2e/tests/experiment/scenarios.pw.ts:420:11
+
+    Error Context: test-results/scenarios.pw.ts-X2-A2-test-1a0a0-ine-and-does-the-same-run-5-experiment/error-context.md
+
+  5 failed
+    [experiment] › tests/experiment/scenarios.pw.ts:413:7 › X2: A2 test: a consulting room calls the next patient while the front desk is offline and does the same › run 1 
+    [experiment] › tests/experiment/scenarios.pw.ts:413:7 › X2: A2 test: a consulting room calls the next patient while the front desk is offline and does the same › run 2 
+    [experiment] › tests/experiment/scenarios.pw.ts:413:7 › X2: A2 test: a consulting room calls the next patient while the front desk is offline and does the same › run 3 
+    [experiment] › tests/experiment/scenarios.pw.ts:413:7 › X2: A2 test: a consulting room calls the next patient while the front desk is offline and does the same › run 4 
+    [experiment] › tests/experiment/scenarios.pw.ts:413:7 › X2: A2 test: a consulting room calls the next patient while the front desk is offline and does the same › run 5 

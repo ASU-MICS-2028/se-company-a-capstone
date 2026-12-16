@@ -7,7 +7,7 @@ import { ApiError } from '../../api/types'
 import type { Command } from '../commands'
 import { failWhenOffline } from '../failWhenOffline'
 import { indexedDbStore, memoryStore } from '../store'
-import { BoardSync, FROM_YESTERDAY } from '../sync'
+import { BoardSync, FROM_YESTERDAY, NOT_SENT } from '../sync'
 
 const NOW = Date.parse('2026-11-30T10:00:00Z')
 let clock = NOW
@@ -337,6 +337,26 @@ describe('the copy on the laptop', () => {
       const api: TwenApi = { ...s.api, listEvents: (id, after, pending) => (asked.push(pending), s.api.listEvents(id, after, pending)) }
       await new BoardSync(api, memoryStore(), 'demo-opd', now, () => true).refresh()
       expect(asked).toEqual([undefined])
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
+
+  it('online-only comparison board (experiment builds only): one try, a failed tap is listed, never kept', async () => {
+    vi.stubEnv('VITE_ABLATE_ONLINE_ONLY', '1')
+    try {
+      const s = setup()
+      const t = await ready(s)
+      expect(await s.sync.perform(act('arrived', t('B-011').id, 'B-011'))).toEqual({ kind: 'sent' })
+      s.net.up = false
+      expect(await s.sync.perform(act('arrived', t('B-012').id, 'B-012'))).toEqual({ kind: 'refused', reason: NOT_SENT })
+      expect(s.sync.current.outbox).toHaveLength(0)
+      expect(s.sync.current.refusals.map((r) => r.command.code)).toEqual(['B-012'])
+      expect(t('B-012').status).toBe('waiting')
+      s.net.up = true
+      await s.sync.refresh()
+      expect(await serverStatus(s.server, 'B-011')).toBe('arrived')
+      expect(await serverStatus(s.server, 'B-012')).toBe('waiting') // never sent: staff must redo it
     } finally {
       vi.unstubAllEnvs()
     }

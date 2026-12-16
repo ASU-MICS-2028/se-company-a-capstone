@@ -1,0 +1,614 @@
+[
+  {
+    "seq": 1,
+    "action": "arrived",
+    "code": "B-040",
+    "at": "2026-12-15T03:36:49.988Z"
+  },
+  {
+    "seq": 2,
+    "action": "arrived",
+    "code": "B-033",
+    "at": "2026-12-15T03:36:50.363Z"
+  },
+  {
+    "seq": 3,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:36:50.725Z"
+  },
+  {
+    "seq": 4,
+    "action": "arrived",
+    "code": "B-016",
+    "at": "2026-12-15T03:36:51.125Z"
+  },
+  {
+    "seq": 5,
+    "action": "call",
+    "code": "B-016",
+    "at": "2026-12-15T03:36:51.500Z"
+  },
+  {
+    "seq": 6,
+    "action": "call",
+    "code": "B-033",
+    "at": "2026-12-15T03:36:51.838Z"
+  },
+  {
+    "seq": 7,
+    "action": "seen",
+    "code": "B-016",
+    "at": "2026-12-15T03:36:52.167Z"
+  },
+  {
+    "seq": 8,
+    "action": "arrived",
+    "code": "B-055",
+    "at": "2026-12-15T03:36:52.497Z"
+  },
+  {
+    "seq": 9,
+    "action": "arrived",
+    "code": "B-092",
+    "at": "2026-12-15T03:36:52.851Z"
+  },
+  {
+    "seq": 10,
+    "action": "seen",
+    "code": "B-033",
+    "at": "2026-12-15T03:36:53.195Z"
+  },
+  {
+    "seq": 11,
+    "action": "arrived",
+    "code": "B-038",
+    "at": "2026-12-15T03:36:53.538Z"
+  },
+  {
+    "seq": 12,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:36:53.891Z"
+  },
+  {
+    "seq": 13,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:36:54.311Z"
+  },
+  {
+    "seq": 14,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:36:54.725Z"
+  },
+  {
+    "seq": 15,
+    "action": "arrived",
+    "code": "B-089",
+    "at": "2026-12-15T03:36:55.117Z"
+  },
+  {
+    "seq": 16,
+    "action": "arrived",
+    "code": "B-124",
+    "at": "2026-12-15T03:36:55.447Z"
+  },
+  {
+    "seq": 17,
+    "action": "arrived",
+    "code": "B-083",
+    "at": "2026-12-15T03:36:55.790Z"
+  },
+  {
+    "seq": 18,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:36:56.142Z"
+  },
+  {
+    "seq": 19,
+    "action": "arrived",
+    "code": "B-034",
+    "at": "2026-12-15T03:36:56.545Z"
+  },
+  {
+    "seq": 20,
+    "action": "arrived",
+    "code": "B-018",
+    "at": "2026-12-15T03:36:56.896Z"
+  },
+  {
+    "seq": 21,
+    "action": "call",
+    "code": "B-018",
+    "at": "2026-12-15T03:36:57.248Z"
+  },
+  {
+    "seq": 22,
+    "action": "seen",
+    "code": "B-018",
+    "at": "2026-12-15T03:36:57.602Z"
+  },
+  {
+    "seq": 23,
+    "action": "call",
+    "code": "B-034",
+    "at": "2026-12-15T03:36:57.935Z"
+  },
+  {
+    "seq": 24,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:36:58.295Z"
+  },
+  {
+    "seq": 25,
+    "action": "arrived",
+    "code": "B-148",
+    "at": "2026-12-15T03:36:58.692Z"
+  },
+  {
+    "seq": 26,
+    "action": "seen",
+    "code": "B-034",
+    "at": "2026-12-15T03:36:59.042Z"
+  },
+  {
+    "seq": 27,
+    "action": "arrived",
+    "code": "B-007",
+    "at": "2026-12-15T03:36:59.383Z"
+  },
+  {
+    "seq": 28,
+    "action": "arrived",
+    "code": "B-003",
+    "at": "2026-12-15T03:36:59.731Z"
+  },
+  {
+    "seq": 29,
+    "action": "arrived",
+    "code": "B-098",
+    "at": "2026-12-15T03:37:00.073Z"
+  },
+  {
+    "seq": 30,
+    "action": "arrived",
+    "code": "B-028",
+    "at": "2026-12-15T03:37:00.408Z"
+  },
+  {
+    "seq": 31,
+    "action": "arrived",
+    "code": "B-074",
+    "at": "2026-12-15T03:37:00.765Z"
+  },
+  {
+    "seq": 32,
+    "action": "call",
+    "code": "B-003",
+    "at": "2026-12-15T03:37:01.119Z"
+  },
+  {
+    "seq": 33,
+    "action": "arrived",
+    "code": "B-058",
+    "at": "2026-12-15T03:37:01.469Z"
+  },
+  {
+    "seq": 34,
+    "action": "recall",
+    "code": "B-003",
+    "at": "2026-12-15T03:37:01.810Z"
+  },
+  {
+    "seq": 35,
+    "action": "arrived",
+    "code": "B-017",
+    "at": "2026-12-15T03:37:02.159Z"
+  },
+  {
+    "seq": 36,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:37:02.527Z"
+  },
+  {
+    "seq": 37,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:37:02.945Z"
+  },
+  {
+    "seq": 38,
+    "action": "arrived",
+    "code": "B-145",
+    "at": "2026-12-15T03:37:03.363Z"
+  },
+  {
+    "seq": 39,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:37:03.725Z"
+  },
+  {
+    "seq": 40,
+    "action": "arrived",
+    "code": "B-053",
+    "at": "2026-12-15T03:37:04.118Z"
+  },
+  {
+    "seq": 41,
+    "action": "call",
+    "code": "B-007",
+    "at": "2026-12-15T03:37:04.448Z"
+  },
+  {
+    "seq": 42,
+    "action": "arrived",
+    "code": "B-087",
+    "at": "2026-12-15T03:37:04.789Z"
+  },
+  {
+    "seq": 43,
+    "action": "seen",
+    "code": "B-007",
+    "at": "2026-12-15T03:37:05.117Z"
+  },
+  {
+    "seq": 44,
+    "action": "arrived",
+    "code": "B-146",
+    "at": "2026-12-15T03:37:05.468Z"
+  },
+  {
+    "seq": 45,
+    "action": "arrived",
+    "code": "B-048",
+    "at": "2026-12-15T03:37:05.809Z"
+  },
+  {
+    "seq": 46,
+    "action": "arrived",
+    "code": "B-010",
+    "at": "2026-12-15T03:37:06.138Z"
+  },
+  {
+    "seq": 47,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:37:06.547Z"
+  },
+  {
+    "seq": 48,
+    "action": "arrived",
+    "code": "B-118",
+    "at": "2026-12-15T03:37:06.970Z"
+  },
+  {
+    "seq": 49,
+    "action": "call",
+    "code": "B-010",
+    "at": "2026-12-15T03:37:07.322Z"
+  },
+  {
+    "seq": 50,
+    "action": "call",
+    "code": "B-017",
+    "at": "2026-12-15T03:37:07.670Z"
+  },
+  {
+    "seq": 51,
+    "action": "seen",
+    "code": "B-010",
+    "at": "2026-12-15T03:37:08.001Z"
+  },
+  {
+    "seq": 52,
+    "action": "call",
+    "code": "B-028",
+    "at": "2026-12-15T03:37:08.389Z"
+  },
+  {
+    "seq": 53,
+    "action": "arrived",
+    "code": "B-133",
+    "at": "2026-12-15T03:37:08.728Z"
+  },
+  {
+    "seq": 54,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:37:09.141Z"
+  },
+  {
+    "seq": 55,
+    "action": "seen",
+    "code": "B-017",
+    "at": "2026-12-15T03:37:09.550Z"
+  },
+  {
+    "seq": 56,
+    "action": "arrived",
+    "code": "B-057",
+    "at": "2026-12-15T03:37:09.898Z"
+  },
+  {
+    "seq": 57,
+    "action": "arrived",
+    "code": "B-021",
+    "at": "2026-12-15T03:37:10.237Z"
+  },
+  {
+    "seq": 58,
+    "action": "arrived",
+    "code": "B-079",
+    "at": "2026-12-15T03:37:10.629Z"
+  },
+  {
+    "seq": 59,
+    "action": "call",
+    "code": "B-021",
+    "at": "2026-12-15T03:37:10.980Z"
+  },
+  {
+    "seq": 60,
+    "action": "arrived",
+    "code": "B-116",
+    "at": "2026-12-15T03:37:11.335Z"
+  },
+  {
+    "seq": 61,
+    "action": "arrived",
+    "code": "B-044",
+    "at": "2026-12-15T03:37:11.698Z"
+  },
+  {
+    "seq": 62,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:37:12.058Z"
+  },
+  {
+    "seq": 63,
+    "action": "call",
+    "code": "B-038",
+    "at": "2026-12-15T03:37:12.470Z"
+  },
+  {
+    "seq": 64,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:37:12.850Z"
+  },
+  {
+    "seq": 65,
+    "action": "no_show",
+    "code": "B-021",
+    "at": "2026-12-15T03:37:13.294Z"
+  },
+  {
+    "seq": 66,
+    "action": "call",
+    "code": "B-040",
+    "at": "2026-12-15T03:37:13.630Z"
+  },
+  {
+    "seq": 67,
+    "action": "no_show",
+    "code": "B-040",
+    "at": "2026-12-15T03:37:14.010Z"
+  },
+  {
+    "seq": 68,
+    "action": "arrived",
+    "code": "B-011",
+    "at": "2026-12-15T03:37:14.402Z"
+  },
+  {
+    "seq": 69,
+    "action": "arrived",
+    "code": "B-064",
+    "at": "2026-12-15T03:37:14.749Z"
+  },
+  {
+    "seq": 70,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:37:15.106Z"
+  },
+  {
+    "seq": 71,
+    "action": "arrived",
+    "code": "B-071",
+    "at": "2026-12-15T03:37:15.516Z"
+  },
+  {
+    "seq": 72,
+    "action": "arrived",
+    "code": "B-108",
+    "at": "2026-12-15T03:37:15.866Z"
+  },
+  {
+    "seq": 73,
+    "action": "arrived",
+    "code": "B-049",
+    "at": "2026-12-15T03:37:16.209Z"
+  },
+  {
+    "seq": 74,
+    "action": "call",
+    "code": "B-011",
+    "at": "2026-12-15T03:37:16.620Z"
+  },
+  {
+    "seq": 75,
+    "action": "call",
+    "code": "B-044",
+    "at": "2026-12-15T03:37:16.978Z"
+  },
+  {
+    "seq": 76,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:37:17.343Z"
+  },
+  {
+    "seq": 77,
+    "action": "seen",
+    "code": "B-011",
+    "at": "2026-12-15T03:37:17.750Z"
+  },
+  {
+    "seq": 78,
+    "action": "arrived",
+    "code": "B-009",
+    "at": "2026-12-15T03:37:18.090Z"
+  },
+  {
+    "seq": 79,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:37:18.424Z"
+  },
+  {
+    "seq": 80,
+    "action": "arrived",
+    "code": "B-126",
+    "at": "2026-12-15T03:37:18.830Z"
+  },
+  {
+    "seq": 81,
+    "action": "arrived",
+    "code": "B-001",
+    "at": "2026-12-15T03:37:19.184Z"
+  },
+  {
+    "seq": 82,
+    "action": "arrived",
+    "code": "B-095",
+    "at": "2026-12-15T03:37:19.531Z"
+  },
+  {
+    "seq": 83,
+    "action": "arrived",
+    "code": "B-103",
+    "at": "2026-12-15T03:37:19.878Z"
+  },
+  {
+    "seq": 84,
+    "action": "arrived",
+    "code": "B-105",
+    "at": "2026-12-15T03:37:20.223Z"
+  },
+  {
+    "seq": 85,
+    "action": "arrived",
+    "code": "B-075",
+    "at": "2026-12-15T03:37:20.557Z"
+  },
+  {
+    "seq": 86,
+    "action": "call",
+    "code": "B-001",
+    "at": "2026-12-15T03:37:20.892Z"
+  },
+  {
+    "seq": 87,
+    "action": "arrived",
+    "code": "B-136",
+    "at": "2026-12-15T03:37:21.251Z"
+  },
+  {
+    "seq": 88,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:37:21.610Z"
+  },
+  {
+    "seq": 89,
+    "action": "seen",
+    "code": "B-001",
+    "at": "2026-12-15T03:37:22.010Z"
+  },
+  {
+    "seq": 90,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:37:22.360Z"
+  },
+  {
+    "seq": 91,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:37:22.793Z"
+  },
+  {
+    "seq": 92,
+    "action": "arrived",
+    "code": "B-128",
+    "at": "2026-12-15T03:37:23.201Z"
+  },
+  {
+    "seq": 93,
+    "action": "arrived",
+    "code": "B-113",
+    "at": "2026-12-15T03:37:23.538Z"
+  },
+  {
+    "seq": 94,
+    "action": "arrived",
+    "code": "B-123",
+    "at": "2026-12-15T03:37:23.871Z"
+  },
+  {
+    "seq": 95,
+    "action": "call",
+    "code": "B-009",
+    "at": "2026-12-15T03:37:24.203Z"
+  },
+  {
+    "seq": 96,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:37:24.557Z"
+  },
+  {
+    "seq": 97,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:37:24.978Z"
+  },
+  {
+    "seq": 98,
+    "action": "walk_in",
+    "code": null,
+    "at": "2026-12-15T03:37:25.408Z"
+  },
+  {
+    "seq": 99,
+    "action": "arrived",
+    "code": "B-027",
+    "at": "2026-12-15T03:37:25.818Z"
+  },
+  {
+    "seq": 100,
+    "action": "seen",
+    "code": "B-044",
+    "at": "2026-12-15T03:37:26.175Z"
+  },
+  {
+    "seq": 101,
+    "action": "arrived",
+    "code": "B-111",
+    "at": "2026-12-15T03:37:26.510Z"
+  },
+  {
+    "seq": 102,
+    "action": "arrived",
+    "code": "B-032",
+    "at": "2026-12-15T03:37:26.855Z"
+  }
+]

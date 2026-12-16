@@ -23,6 +23,8 @@ export const ABLATIONS = {
   A2: { env: 'VITE_ABLATE_CALL_THIS_TICKET', removes: '"Call this ticket" (replays "call next" instead)' },
   A3: { env: 'VITE_ABLATE_OCCURRED_AT', removes: 'occurredAt (the server stamps its own time)' },
   A4: { env: 'VITE_ABLATE_TEXT_HOLD', removes: 'The text hold (the board never reports pending changes)' },
+  // Not one rule but all of them: the plan's online-only comparison board (no outbox, one try per tap).
+  O: { env: 'VITE_ABLATE_ONLINE_ONLY', removes: 'The offline mode: an online-only board' },
 } as const
 export type AblationId = keyof typeof ABLATIONS
 
@@ -58,11 +60,15 @@ export function seedFor(cellId: string, run: number): number {
   return h >>> 0
 }
 
+/** Cells outside the plan's grid, added after round 2's analysis (#13): lost replies on many requests. */
+export const EXTRA_CELLS: Cell[] = [25, 100].map((n) => ({ id: `lost-replies-many-${n}`, outageActions: n, fault: 'lost-replies-many' }))
+
 /** Pick the run's cells from env, e.g. TWEN_CELLS=cut-5,lost-replies-25. Empty means all 16. */
 export function selectedCells(env = process.env.TWEN_CELLS): Cell[] {
   if (!env) return CORE_GRID
   const wanted = env.split(',').map((s) => s.trim())
-  const unknown = wanted.filter((w) => !CORE_GRID.some((c) => c.id === w))
-  if (unknown.length) throw new Error(`unknown cell(s): ${unknown.join(', ')}. Known: ${CORE_GRID.map((c) => c.id).join(', ')}`)
-  return CORE_GRID.filter((c) => wanted.includes(c.id))
+  const known = [...CORE_GRID, ...EXTRA_CELLS]
+  const unknown = wanted.filter((w) => !known.some((c) => c.id === w))
+  if (unknown.length) throw new Error(`unknown cell(s): ${unknown.join(', ')}. Known: ${known.map((c) => c.id).join(', ')}`)
+  return known.filter((c) => wanted.includes(c.id))
 }

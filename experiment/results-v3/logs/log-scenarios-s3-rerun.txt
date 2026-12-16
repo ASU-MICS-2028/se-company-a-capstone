@@ -1,0 +1,580 @@
+
+Running 30 tests using 1 worker
+
+[WebServer] 10:00:40 AM [vite] http proxy error: /tickets/eb36a9aa-8b63-419e-8d89-43eefdb6019a/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:40 AM [vite] http proxy error: /tickets/eb36a9aa-8b63-419e-8d89-43eefdb6019a/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:40 AM [vite] http proxy error: /tickets/eb36a9aa-8b63-419e-8d89-43eefdb6019a/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:40 AM [vite] http proxy error: /tickets/eb36a9aa-8b63-419e-8d89-43eefdb6019a/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:40 AM [vite] http proxy error: /tickets/eb36a9aa-8b63-419e-8d89-43eefdb6019a/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:40 AM [vite] http proxy error: /tickets/eb36a9aa-8b63-419e-8d89-43eefdb6019a/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   1 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3a: board clock 30 s fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 1 (16.3s)
+[WebServer] 10:00:56 AM [vite] http proxy error: /tickets/733939d4-8eac-4571-99e4-27e47ded01d1/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:56 AM [vite] http proxy error: /tickets/733939d4-8eac-4571-99e4-27e47ded01d1/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:56 AM [vite] http proxy error: /tickets/733939d4-8eac-4571-99e4-27e47ded01d1/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:56 AM [vite] http proxy error: /tickets/733939d4-8eac-4571-99e4-27e47ded01d1/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:56 AM [vite] http proxy error: /tickets/733939d4-8eac-4571-99e4-27e47ded01d1/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:00:56 AM [vite] http proxy error: /tickets/733939d4-8eac-4571-99e4-27e47ded01d1/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   2 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3a: board clock 30 s fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 2 (16.2s)
+[WebServer] 10:01:12 AM [vite] http proxy error: /tickets/a2c2ac60-58bb-48e1-bf67-ba3b55d030a7/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:12 AM [vite] http proxy error: /tickets/a2c2ac60-58bb-48e1-bf67-ba3b55d030a7/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:12 AM [vite] http proxy error: /tickets/a2c2ac60-58bb-48e1-bf67-ba3b55d030a7/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:12 AM [vite] http proxy error: /tickets/a2c2ac60-58bb-48e1-bf67-ba3b55d030a7/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:12 AM [vite] http proxy error: /tickets/a2c2ac60-58bb-48e1-bf67-ba3b55d030a7/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:12 AM [vite] http proxy error: /tickets/a2c2ac60-58bb-48e1-bf67-ba3b55d030a7/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   3 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3a: board clock 30 s fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 3 (15.9s)
+[WebServer] 10:01:28 AM [vite] http proxy error: /tickets/19acfc64-f123-4d01-9464-7389f4f97b6b/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:28 AM [vite] http proxy error: /tickets/19acfc64-f123-4d01-9464-7389f4f97b6b/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:28 AM [vite] http proxy error: /tickets/19acfc64-f123-4d01-9464-7389f4f97b6b/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:28 AM [vite] http proxy error: /tickets/19acfc64-f123-4d01-9464-7389f4f97b6b/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:28 AM [vite] http proxy error: /tickets/19acfc64-f123-4d01-9464-7389f4f97b6b/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:28 AM [vite] http proxy error: /tickets/19acfc64-f123-4d01-9464-7389f4f97b6b/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   4 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3a: board clock 30 s fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 4 (16.2s)
+[WebServer] 10:01:45 AM [vite] http proxy error: /tickets/04c3aef8-82b3-4fef-bc32-02741f8d10e9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:45 AM [vite] http proxy error: /tickets/04c3aef8-82b3-4fef-bc32-02741f8d10e9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:45 AM [vite] http proxy error: /tickets/04c3aef8-82b3-4fef-bc32-02741f8d10e9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:45 AM [vite] http proxy error: /tickets/04c3aef8-82b3-4fef-bc32-02741f8d10e9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:45 AM [vite] http proxy error: /tickets/04c3aef8-82b3-4fef-bc32-02741f8d10e9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:01:45 AM [vite] http proxy error: /tickets/04c3aef8-82b3-4fef-bc32-02741f8d10e9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   5 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3a: board clock 30 s fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 5 (16.6s)
+[WebServer] 10:02:01 AM [vite] http proxy error: /tickets/4a247b6a-c233-478d-a896-f8d706641a73/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:01 AM [vite] http proxy error: /tickets/4a247b6a-c233-478d-a896-f8d706641a73/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:01 AM [vite] http proxy error: /tickets/4a247b6a-c233-478d-a896-f8d706641a73/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:01 AM [vite] http proxy error: /tickets/4a247b6a-c233-478d-a896-f8d706641a73/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:01 AM [vite] http proxy error: /tickets/4a247b6a-c233-478d-a896-f8d706641a73/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:01 AM [vite] http proxy error: /tickets/4a247b6a-c233-478d-a896-f8d706641a73/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   6 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3a: board clock 30 s fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 6 (16.0s)
+[WebServer] 10:02:17 AM [vite] http proxy error: /tickets/119d1efa-0061-4890-9c9b-95e36430aaa0/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:17 AM [vite] http proxy error: /tickets/119d1efa-0061-4890-9c9b-95e36430aaa0/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:17 AM [vite] http proxy error: /tickets/119d1efa-0061-4890-9c9b-95e36430aaa0/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:17 AM [vite] http proxy error: /tickets/119d1efa-0061-4890-9c9b-95e36430aaa0/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:17 AM [vite] http proxy error: /tickets/119d1efa-0061-4890-9c9b-95e36430aaa0/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:17 AM [vite] http proxy error: /tickets/119d1efa-0061-4890-9c9b-95e36430aaa0/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   7 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3a: board clock 30 s fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 7 (15.9s)
+[WebServer] 10:02:33 AM [vite] http proxy error: /tickets/8dd617fa-430e-4eed-82df-cb1681747a29/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:33 AM [vite] http proxy error: /tickets/8dd617fa-430e-4eed-82df-cb1681747a29/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:33 AM [vite] http proxy error: /tickets/8dd617fa-430e-4eed-82df-cb1681747a29/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:33 AM [vite] http proxy error: /tickets/8dd617fa-430e-4eed-82df-cb1681747a29/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:33 AM [vite] http proxy error: /tickets/8dd617fa-430e-4eed-82df-cb1681747a29/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:33 AM [vite] http proxy error: /tickets/8dd617fa-430e-4eed-82df-cb1681747a29/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   8 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3a: board clock 30 s fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 8 (16.2s)
+[WebServer] 10:02:49 AM [vite] http proxy error: /tickets/e8f8efca-d6e7-449f-aa81-6d716766bd0e/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:49 AM [vite] http proxy error: /tickets/e8f8efca-d6e7-449f-aa81-6d716766bd0e/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:49 AM [vite] http proxy error: /tickets/e8f8efca-d6e7-449f-aa81-6d716766bd0e/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:49 AM [vite] http proxy error: /tickets/e8f8efca-d6e7-449f-aa81-6d716766bd0e/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:49 AM [vite] http proxy error: /tickets/e8f8efca-d6e7-449f-aa81-6d716766bd0e/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:02:49 AM [vite] http proxy error: /tickets/e8f8efca-d6e7-449f-aa81-6d716766bd0e/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   9 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3a: board clock 30 s fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 9 (16.8s)
+[WebServer] 10:03:06 AM [vite] http proxy error: /tickets/8626aace-96f2-4aff-81a4-2b49d9ffaf8f/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:06 AM [vite] http proxy error: /tickets/8626aace-96f2-4aff-81a4-2b49d9ffaf8f/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:06 AM [vite] http proxy error: /tickets/8626aace-96f2-4aff-81a4-2b49d9ffaf8f/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:06 AM [vite] http proxy error: /tickets/8626aace-96f2-4aff-81a4-2b49d9ffaf8f/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:06 AM [vite] http proxy error: /tickets/8626aace-96f2-4aff-81a4-2b49d9ffaf8f/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:06 AM [vite] http proxy error: /tickets/8626aace-96f2-4aff-81a4-2b49d9ffaf8f/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  10 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3a: board clock 30 s fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 10 (16.3s)
+[WebServer] 10:03:22 AM [vite] http proxy error: /tickets/363ae234-0897-40db-9718-3b7b7695d5f8/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:22 AM [vite] http proxy error: /tickets/363ae234-0897-40db-9718-3b7b7695d5f8/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:22 AM [vite] http proxy error: /tickets/363ae234-0897-40db-9718-3b7b7695d5f8/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:22 AM [vite] http proxy error: /tickets/363ae234-0897-40db-9718-3b7b7695d5f8/arrived
+[WebServer] Error: socket hang up
+[WebServer]     at Socket.socketOnEnd (node:_http_client:821:25)
+[WebServer]     at Socket.emit (node:events:526:24)
+[WebServer]     at endReadableNT (node:internal/streams/readable:2147:12)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WebServer] 10:03:22 AM [vite] http proxy error: /tickets/363ae234-0897-40db-9718-3b7b7695d5f8/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:23 AM [vite] http proxy error: /tickets/363ae234-0897-40db-9718-3b7b7695d5f8/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  11 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3b: board clock 2 min fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 1 (16.1s)
+[WebServer] 10:03:38 AM [vite] http proxy error: /tickets/96673494-2058-44d8-a437-748c6e9e1de8/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:38 AM [vite] http proxy error: /tickets/96673494-2058-44d8-a437-748c6e9e1de8/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:38 AM [vite] http proxy error: /tickets/96673494-2058-44d8-a437-748c6e9e1de8/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:38 AM [vite] http proxy error: /tickets/96673494-2058-44d8-a437-748c6e9e1de8/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:38 AM [vite] http proxy error: /tickets/96673494-2058-44d8-a437-748c6e9e1de8/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:38 AM [vite] http proxy error: /tickets/96673494-2058-44d8-a437-748c6e9e1de8/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  12 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3b: board clock 2 min fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 2 (16.1s)
+[WebServer] 10:03:54 AM [vite] http proxy error: /tickets/11ec3c62-9e72-46ff-bda4-fd5a41ea1984/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:54 AM [vite] http proxy error: /tickets/11ec3c62-9e72-46ff-bda4-fd5a41ea1984/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:54 AM [vite] http proxy error: /tickets/11ec3c62-9e72-46ff-bda4-fd5a41ea1984/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:54 AM [vite] http proxy error: /tickets/11ec3c62-9e72-46ff-bda4-fd5a41ea1984/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:54 AM [vite] http proxy error: /tickets/11ec3c62-9e72-46ff-bda4-fd5a41ea1984/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:03:54 AM [vite] http proxy error: /tickets/11ec3c62-9e72-46ff-bda4-fd5a41ea1984/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  13 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3b: board clock 2 min fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 3 (16.2s)
+[WebServer] 10:04:11 AM [vite] http proxy error: /tickets/2aa80bec-31de-4459-9477-b1cbd5677ba9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:11 AM [vite] http proxy error: /tickets/2aa80bec-31de-4459-9477-b1cbd5677ba9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:11 AM [vite] http proxy error: /tickets/2aa80bec-31de-4459-9477-b1cbd5677ba9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:11 AM [vite] http proxy error: /tickets/2aa80bec-31de-4459-9477-b1cbd5677ba9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:11 AM [vite] http proxy error: /tickets/2aa80bec-31de-4459-9477-b1cbd5677ba9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:11 AM [vite] http proxy error: /tickets/2aa80bec-31de-4459-9477-b1cbd5677ba9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  14 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3b: board clock 2 min fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 4 (15.9s)
+[WebServer] 10:04:26 AM [vite] http proxy error: /tickets/c6ebdf4b-0674-4524-a0d8-612e6122d2a5/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:26 AM [vite] http proxy error: /tickets/c6ebdf4b-0674-4524-a0d8-612e6122d2a5/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:26 AM [vite] http proxy error: /tickets/c6ebdf4b-0674-4524-a0d8-612e6122d2a5/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:27 AM [vite] http proxy error: /tickets/c6ebdf4b-0674-4524-a0d8-612e6122d2a5/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:27 AM [vite] http proxy error: /tickets/c6ebdf4b-0674-4524-a0d8-612e6122d2a5/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:27 AM [vite] http proxy error: /tickets/c6ebdf4b-0674-4524-a0d8-612e6122d2a5/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  15 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3b: board clock 2 min fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 5 (16.1s)
+[WebServer] 10:04:43 AM [vite] http proxy error: /tickets/aaa3e56e-d971-487e-b614-681859266307/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:43 AM [vite] http proxy error: /tickets/aaa3e56e-d971-487e-b614-681859266307/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:43 AM [vite] http proxy error: /tickets/aaa3e56e-d971-487e-b614-681859266307/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:43 AM [vite] http proxy error: /tickets/aaa3e56e-d971-487e-b614-681859266307/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:43 AM [vite] http proxy error: /tickets/aaa3e56e-d971-487e-b614-681859266307/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:43 AM [vite] http proxy error: /tickets/aaa3e56e-d971-487e-b614-681859266307/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  16 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3b: board clock 2 min fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 6 (15.9s)
+[WebServer] 10:04:59 AM [vite] http proxy error: /tickets/446a3e8d-a203-4765-9cf0-5e6b2fc2f7b9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:59 AM [vite] http proxy error: /tickets/446a3e8d-a203-4765-9cf0-5e6b2fc2f7b9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:59 AM [vite] http proxy error: /tickets/446a3e8d-a203-4765-9cf0-5e6b2fc2f7b9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:59 AM [vite] http proxy error: /tickets/446a3e8d-a203-4765-9cf0-5e6b2fc2f7b9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:59 AM [vite] http proxy error: /tickets/446a3e8d-a203-4765-9cf0-5e6b2fc2f7b9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:04:59 AM [vite] http proxy error: /tickets/446a3e8d-a203-4765-9cf0-5e6b2fc2f7b9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  17 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3b: board clock 2 min fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 7 (16.1s)
+[WebServer] 10:05:15 AM [vite] http proxy error: /tickets/5d9a0e78-6556-4b30-96aa-81dbff965f0f/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:15 AM [vite] http proxy error: /tickets/5d9a0e78-6556-4b30-96aa-81dbff965f0f/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:15 AM [vite] http proxy error: /tickets/5d9a0e78-6556-4b30-96aa-81dbff965f0f/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:15 AM [vite] http proxy error: /tickets/5d9a0e78-6556-4b30-96aa-81dbff965f0f/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:15 AM [vite] http proxy error: /tickets/5d9a0e78-6556-4b30-96aa-81dbff965f0f/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:15 AM [vite] http proxy error: /tickets/5d9a0e78-6556-4b30-96aa-81dbff965f0f/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  18 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3b: board clock 2 min fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 8 (16.2s)
+[WebServer] 10:05:31 AM [vite] http proxy error: /tickets/b3f4671c-fb09-4c3d-a142-67f8f0c87623/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:31 AM [vite] http proxy error: /tickets/b3f4671c-fb09-4c3d-a142-67f8f0c87623/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:31 AM [vite] http proxy error: /tickets/b3f4671c-fb09-4c3d-a142-67f8f0c87623/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:31 AM [vite] http proxy error: /tickets/b3f4671c-fb09-4c3d-a142-67f8f0c87623/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:31 AM [vite] http proxy error: /tickets/b3f4671c-fb09-4c3d-a142-67f8f0c87623/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:31 AM [vite] http proxy error: /tickets/b3f4671c-fb09-4c3d-a142-67f8f0c87623/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  19 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3b: board clock 2 min fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 9 (16.1s)
+[WebServer] 10:05:47 AM [vite] http proxy error: /tickets/65e5537b-d7e5-4758-bc73-7dc7d25e853d/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:47 AM [vite] http proxy error: /tickets/65e5537b-d7e5-4758-bc73-7dc7d25e853d/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:47 AM [vite] http proxy error: /tickets/65e5537b-d7e5-4758-bc73-7dc7d25e853d/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:47 AM [vite] http proxy error: /tickets/65e5537b-d7e5-4758-bc73-7dc7d25e853d/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:47 AM [vite] http proxy error: /tickets/65e5537b-d7e5-4758-bc73-7dc7d25e853d/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:05:47 AM [vite] http proxy error: /tickets/65e5537b-d7e5-4758-bc73-7dc7d25e853d/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  20 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3b: board clock 2 min fast: a check-in of a ticket issued 15 min ago or more and one issued just now › run 10 (16.2s)
+[WebServer] 10:06:03 AM [vite] http proxy error: /tickets/14569845-4534-4cf2-8db5-f72877ba37e8/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:03 AM [vite] http proxy error: /tickets/14569845-4534-4cf2-8db5-f72877ba37e8/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:03 AM [vite] http proxy error: /tickets/14569845-4534-4cf2-8db5-f72877ba37e8/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:03 AM [vite] http proxy error: /tickets/14569845-4534-4cf2-8db5-f72877ba37e8/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:03 AM [vite] http proxy error: /tickets/14569845-4534-4cf2-8db5-f72877ba37e8/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:03 AM [vite] http proxy error: /tickets/14569845-4534-4cf2-8db5-f72877ba37e8/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  21 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3c: board clock 5 min slow: a check-in of a ticket issued 15 min ago or more and one issued just now › run 1 (16.3s)
+[WebServer] 10:06:20 AM [vite] http proxy error: /tickets/bd59c508-29a1-48f7-8771-e1bfe694d0ee/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:20 AM [vite] http proxy error: /tickets/bd59c508-29a1-48f7-8771-e1bfe694d0ee/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:20 AM [vite] http proxy error: /tickets/bd59c508-29a1-48f7-8771-e1bfe694d0ee/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:20 AM [vite] http proxy error: /tickets/bd59c508-29a1-48f7-8771-e1bfe694d0ee/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:20 AM [vite] http proxy error: /tickets/bd59c508-29a1-48f7-8771-e1bfe694d0ee/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:20 AM [vite] http proxy error: /tickets/bd59c508-29a1-48f7-8771-e1bfe694d0ee/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  22 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3c: board clock 5 min slow: a check-in of a ticket issued 15 min ago or more and one issued just now › run 2 (16.1s)
+[WebServer] 10:06:36 AM [vite] http proxy error: /tickets/b6fbb6a5-9523-4bc5-b8be-73bd0a7ecc0a/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:36 AM [vite] http proxy error: /tickets/b6fbb6a5-9523-4bc5-b8be-73bd0a7ecc0a/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:36 AM [vite] http proxy error: /tickets/b6fbb6a5-9523-4bc5-b8be-73bd0a7ecc0a/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:36 AM [vite] http proxy error: /tickets/b6fbb6a5-9523-4bc5-b8be-73bd0a7ecc0a/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:36 AM [vite] http proxy error: /tickets/b6fbb6a5-9523-4bc5-b8be-73bd0a7ecc0a/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:36 AM [vite] http proxy error: /tickets/b6fbb6a5-9523-4bc5-b8be-73bd0a7ecc0a/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  23 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3c: board clock 5 min slow: a check-in of a ticket issued 15 min ago or more and one issued just now › run 3 (16.2s)
+[WebServer] 10:06:52 AM [vite] http proxy error: /tickets/d05bd258-2a6b-48b3-b9d4-c1610374ff17/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:52 AM [vite] http proxy error: /tickets/d05bd258-2a6b-48b3-b9d4-c1610374ff17/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:52 AM [vite] http proxy error: /tickets/d05bd258-2a6b-48b3-b9d4-c1610374ff17/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:52 AM [vite] http proxy error: /tickets/d05bd258-2a6b-48b3-b9d4-c1610374ff17/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:52 AM [vite] http proxy error: /tickets/d05bd258-2a6b-48b3-b9d4-c1610374ff17/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:06:52 AM [vite] http proxy error: /tickets/d05bd258-2a6b-48b3-b9d4-c1610374ff17/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  24 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3c: board clock 5 min slow: a check-in of a ticket issued 15 min ago or more and one issued just now › run 4 (16.0s)
+[WebServer] 10:07:08 AM [vite] http proxy error: /tickets/0f652308-23ec-4875-9b02-b33529c680c1/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:08 AM [vite] http proxy error: /tickets/0f652308-23ec-4875-9b02-b33529c680c1/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:08 AM [vite] http proxy error: /tickets/0f652308-23ec-4875-9b02-b33529c680c1/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:08 AM [vite] http proxy error: /tickets/0f652308-23ec-4875-9b02-b33529c680c1/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:08 AM [vite] http proxy error: /tickets/0f652308-23ec-4875-9b02-b33529c680c1/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:08 AM [vite] http proxy error: /tickets/0f652308-23ec-4875-9b02-b33529c680c1/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  25 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3c: board clock 5 min slow: a check-in of a ticket issued 15 min ago or more and one issued just now › run 5 (16.0s)
+[WebServer] 10:07:24 AM [vite] http proxy error: /tickets/e542937c-4e26-4f16-b91c-6cc2b0734179/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:24 AM [vite] http proxy error: /tickets/e542937c-4e26-4f16-b91c-6cc2b0734179/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:24 AM [vite] http proxy error: /tickets/e542937c-4e26-4f16-b91c-6cc2b0734179/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:24 AM [vite] http proxy error: /tickets/e542937c-4e26-4f16-b91c-6cc2b0734179/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:24 AM [vite] http proxy error: /tickets/e542937c-4e26-4f16-b91c-6cc2b0734179/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:24 AM [vite] http proxy error: /tickets/e542937c-4e26-4f16-b91c-6cc2b0734179/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  26 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3c: board clock 5 min slow: a check-in of a ticket issued 15 min ago or more and one issued just now › run 6 (16.0s)
+[WebServer] 10:07:40 AM [vite] http proxy error: /tickets/e520a017-a2ed-4092-8f17-3c5421f7e4d9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:40 AM [vite] http proxy error: /tickets/e520a017-a2ed-4092-8f17-3c5421f7e4d9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:40 AM [vite] http proxy error: /tickets/e520a017-a2ed-4092-8f17-3c5421f7e4d9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:40 AM [vite] http proxy error: /tickets/e520a017-a2ed-4092-8f17-3c5421f7e4d9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:40 AM [vite] http proxy error: /tickets/e520a017-a2ed-4092-8f17-3c5421f7e4d9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:40 AM [vite] http proxy error: /tickets/e520a017-a2ed-4092-8f17-3c5421f7e4d9/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  27 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3c: board clock 5 min slow: a check-in of a ticket issued 15 min ago or more and one issued just now › run 7 (16.1s)
+[WebServer] 10:07:56 AM [vite] http proxy error: /tickets/595b8d7e-7fe6-43cc-ab63-15bcc5037799/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:56 AM [vite] http proxy error: /tickets/595b8d7e-7fe6-43cc-ab63-15bcc5037799/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:56 AM [vite] http proxy error: /tickets/595b8d7e-7fe6-43cc-ab63-15bcc5037799/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:56 AM [vite] http proxy error: /tickets/595b8d7e-7fe6-43cc-ab63-15bcc5037799/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:56 AM [vite] http proxy error: /tickets/595b8d7e-7fe6-43cc-ab63-15bcc5037799/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:07:56 AM [vite] http proxy error: /tickets/595b8d7e-7fe6-43cc-ab63-15bcc5037799/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  28 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3c: board clock 5 min slow: a check-in of a ticket issued 15 min ago or more and one issued just now › run 8 (16.1s)
+[WebServer] 10:08:12 AM [vite] http proxy error: /tickets/f4a3abb0-91c5-4e45-abbb-8422f476e6ef/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:12 AM [vite] http proxy error: /tickets/f4a3abb0-91c5-4e45-abbb-8422f476e6ef/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:12 AM [vite] http proxy error: /tickets/f4a3abb0-91c5-4e45-abbb-8422f476e6ef/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:12 AM [vite] http proxy error: /tickets/f4a3abb0-91c5-4e45-abbb-8422f476e6ef/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:12 AM [vite] http proxy error: /tickets/f4a3abb0-91c5-4e45-abbb-8422f476e6ef/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:12 AM [vite] http proxy error: /tickets/f4a3abb0-91c5-4e45-abbb-8422f476e6ef/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  29 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3c: board clock 5 min slow: a check-in of a ticket issued 15 min ago or more and one issued just now › run 9 (16.2s)
+[WebServer] 10:08:28 AM [vite] http proxy error: /tickets/c3d38403-a9e9-4b29-b1e1-f65a1b994b8d/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:28 AM [vite] http proxy error: /tickets/c3d38403-a9e9-4b29-b1e1-f65a1b994b8d/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:28 AM [vite] http proxy error: /tickets/c3d38403-a9e9-4b29-b1e1-f65a1b994b8d/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:28 AM [vite] http proxy error: /tickets/c3d38403-a9e9-4b29-b1e1-f65a1b994b8d/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:28 AM [vite] http proxy error: /tickets/c3d38403-a9e9-4b29-b1e1-f65a1b994b8d/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 10:08:28 AM [vite] http proxy error: /tickets/c3d38403-a9e9-4b29-b1e1-f65a1b994b8d/arrived
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓  30 [experiment] › tests/experiment/scenarios.pw.ts:413:7 › S3c: board clock 5 min slow: a check-in of a ticket issued 15 min ago or more and one issued just now › run 10 (16.0s)
+
+  Slow test file: [experiment] › tests/experiment/scenarios.pw.ts (8.1m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  30 passed (8.1m)

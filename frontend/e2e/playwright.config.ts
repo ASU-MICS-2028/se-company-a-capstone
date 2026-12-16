@@ -37,7 +37,7 @@ export default defineConfig({
   projects: [
     { name: 'unit', testDir: './tests/unit' },
     { name: 'smoke', testDir: './tests/smoke', use: { ...devices['Desktop Chrome'] } },
-    { name: 'experiment', testDir: './tests/experiment', timeout: 15 * 60_000, use: { ...devices['Desktop Chrome'] } },
+    { name: 'experiment', testDir: './tests/experiment', timeout: Number(process.env.TWEN_TEST_TIMEOUT_MIN ?? 15) * 60_000, use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: unitOnly
     ? undefined

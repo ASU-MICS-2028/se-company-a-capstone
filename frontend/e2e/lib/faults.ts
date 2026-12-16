@@ -4,7 +4,7 @@
 import { API_PROXY, Toxiproxy } from './toxiproxy'
 import type { TraceSlot } from './trace'
 
-export type FaultKind = 'cut' | 'lost-replies' | 'flapping' | 'measured'
+export type FaultKind = 'cut' | 'lost-replies' | 'lost-replies-many' | 'flapping' | 'measured'
 
 export interface Fault {
   readonly kind: FaultKind
@@ -59,11 +59,11 @@ export function cut(tp: Toxiproxy, proxy = API_PROXY): Fault {
  * the first byte of the reply comes back (`reset_peer` on the downstream stream, timeout 0). This is
  * the failure idempotency keys exist for: the board must resend, and the API must not act twice.
  */
-export function lostReplies(tp: Toxiproxy, proxy = API_PROXY): Fault {
+export function lostReplies(tp: Toxiproxy, proxy = API_PROXY, toxicity = 1): Fault {
   return {
-    kind: 'lost-replies',
+    kind: toxicity === 1 ? 'lost-replies' : 'lost-replies-many',
     start: async () =>
-      void (await tp.addToxic(proxy, { name: 'lost-replies', type: 'reset_peer', stream: 'downstream', toxicity: 1, attributes: { timeout: 0 } })),
+      void (await tp.addToxic(proxy, { name: 'lost-replies', type: 'reset_peer', stream: 'downstream', toxicity, attributes: { timeout: 0 } })),
     stop: async () => void (await tp.reset()),
   }
 }
@@ -124,6 +124,11 @@ export function makeFault(kind: FaultKind, tp: Toxiproxy, opts: { trace?: TraceS
       return cut(tp)
     case 'lost-replies':
       return lostReplies(tp)
+    case 'lost-replies-many':
+      // Half of the replies dropped after the API acted (#13, analysis of round 2): with every reply dropped the
+      // board goes offline after its first send, so only one action per outage reached the API. With half, the
+      // board keeps sending through the outage and many actions, walk-ins included, lose their reply.
+      return lostReplies(tp, API_PROXY, 0.5)
     case 'flapping':
       return flapping(tp)
     case 'measured':

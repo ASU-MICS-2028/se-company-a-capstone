@@ -1,0 +1,10 @@
+[
+  {
+    "seq": 217,
+    "problem": "tap 217: board's occurredAt is -3261 ms from the harness's time"
+  },
+  {
+    "seq": -1,
+    "problem": "the board saved a command nobody tapped: call B-036 (key c973ff19-db12-4216-8c31-25075c871059)"
+  }
+]

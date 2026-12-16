@@ -1,0 +1,16 @@
+{
+  "run": "cut-5/05-ref",
+  "cell": "cut-5",
+  "fault": "none",
+  "seed": 4250312909,
+  "outageStart": "2026-12-15T01:58:41.492Z",
+  "outageEnd": "2026-12-15T01:58:43.251Z",
+  "actionsInOutage": 5,
+  "planned": 10,
+  "skipped": 0,
+  "intended": 10,
+  "logged": 10,
+  "mismatches": 0,
+  "catchUpMs": 5,
+  "conflictsShown": 0
+}

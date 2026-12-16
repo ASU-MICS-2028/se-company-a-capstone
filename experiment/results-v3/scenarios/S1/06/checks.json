@@ -1,0 +1,37 @@
+{
+  "run": "S1/06",
+  "scenario": "S1",
+  "title": "a patient cancels by USSD while the offline board marks them arrived",
+  "checks": [
+    {
+      "check": "the USSD cancel went through",
+      "expected": "true",
+      "observed": "true",
+      "pass": true
+    },
+    {
+      "check": "the conflict is listed under \"Couldn’t apply\"",
+      "expected": "1",
+      "observed": "1",
+      "pass": true
+    },
+    {
+      "check": "nothing else is listed",
+      "expected": "1",
+      "observed": "1",
+      "pass": true
+    },
+    {
+      "check": "the ticket stays cancelled",
+      "expected": "cancelled",
+      "observed": "cancelled",
+      "pass": true
+    },
+    {
+      "check": "the other check-ins went through",
+      "expected": "arrived,arrived",
+      "observed": "arrived,arrived",
+      "pass": true
+    }
+  ]
+}
