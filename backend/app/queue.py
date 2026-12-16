@@ -97,7 +97,7 @@ def tickets(conn: Connection, clinic_id: str, statuses: tuple[str, ...] = ACTIVE
         where="t.status = any(:statuses) and t.service_day = (now() at time zone 'Africa/Accra')::date")
     rows = conn.execute(text(sql), {"clinic_id": clinic_id, "statuses": list(statuses)}).all()
     stats = rates(conn, clinic_id)
-    return [ticket_json(r, stats) for r in rows]
+    return [ticket_json(r, stats, w) for r, w in zip(rows, predicted_waits(rows, stats), strict=True)]
 
 
 def ticket(conn: Connection, clinic_id: str, ticket_id) -> dict:
@@ -106,7 +106,8 @@ def ticket(conn: Connection, clinic_id: str, ticket_id) -> dict:
                        {"clinic_id": clinic_id, "ticket_id": ticket_id}).first()
     if row is None:
         raise ApiError(404, "Ticket not found")
-    return ticket_json(row, rates(conn, clinic_id))
+    stats = rates(conn, clinic_id)
+    return ticket_json(row, stats, predicted_wait(row, stats))
 
 
 MEAN_MINUTES_SQL = """
@@ -141,13 +142,19 @@ def rates(conn: Connection, clinic_id: str) -> dict:
 
 def predicted_wait(r: Row, stats: dict) -> dict | None:
     """The contract's WaitRange, or null when no staff are on duty or the ticket has no place in line."""
-    if r.position is None or stats["staff"] == 0:
-        return None
-    w = predictor.predict(predictor.QueueSnapshot(
-        r.position, r.arrived_ahead, stats["staff"], stats["mean"], stats["seen"], stats["joined"], stats["at"]))
-    return {"lowMinutes": w.low_minutes, "highMinutes": w.high_minutes,
-            "expectedFrom": iso(stats["at"] + timedelta(minutes=w.low_minutes)),
-            "expectedTo": iso(stats["at"] + timedelta(minutes=w.high_minutes)), "method": w.method}
+    return predicted_waits([r], stats)[0]
+
+
+def predicted_waits(rows: list[Row], stats: dict) -> list[dict | None]:
+    """predicted_wait for a whole list, asking the predictor once (the learned model is slow one ticket at a time)."""
+    placed = [r for r in rows if r.position is not None and stats["staff"] > 0]
+    ranges = dict(zip((r.id for r in placed), predictor.predict_many([predictor.QueueSnapshot(
+        r.position, r.arrived_ahead, stats["staff"], stats["mean"], stats["seen"], stats["joined"], stats["at"])
+        for r in placed]), strict=True))
+    return [None if (w := ranges.get(r.id)) is None else {
+        "lowMinutes": w.low_minutes, "highMinutes": w.high_minutes,
+        "expectedFrom": iso(stats["at"] + timedelta(minutes=w.low_minutes)),
+        "expectedTo": iso(stats["at"] + timedelta(minutes=w.high_minutes)), "method": w.method} for r in rows]
 
 
 def clinic(conn: Connection, clinic_id: str) -> dict:
@@ -196,7 +203,7 @@ def events(conn: Connection, clinic_id: str, after: int | None, limit: int) -> l
     ]
 
 
-def ticket_json(r: Row, stats: dict) -> dict:
+def ticket_json(r: Row, stats: dict, wait: dict | None) -> dict:
     return {
         "id": str(r.id),
         "code": f"{r.ticket_prefix}-{r.number:03d}",
@@ -207,7 +214,7 @@ def ticket_json(r: Row, stats: dict) -> dict:
         "phoneMasked": mask(r.phone),
         "travelBand": r.travel_band,
         "language": r.language,
-        "predictedWait": predicted_wait(r, stats),
+        "predictedWait": wait,
         "smsStatus": r.sms_status,
         "smsUpdatedAt": iso(r.sms_updated_at),
         "holdUntil": iso(r.hold_until),

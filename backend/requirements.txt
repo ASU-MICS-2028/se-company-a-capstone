@@ -4,6 +4,9 @@ uvicorn==0.54.0
 SQLAlchemy==2.1.9
 psycopg[binary]==3.3.9
 alembic==1.20.1
+# The learned wait model (#9). Same versions as intelligence/requirements.txt: wait_gbm.joblib needs them.
+numpy==2.3.4
+scikit-learn==1.10.0
 
 # Used only by the tests. FastAPI's TestClient needs httpx2 (plain httpx is deprecated there),
 # and the contract test reads openapi.yaml with PyYAML.

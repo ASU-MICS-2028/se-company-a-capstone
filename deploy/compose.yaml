@@ -57,7 +57,7 @@ services:
       # The class's shared USSD code (#120). Empty means the API refuses every call on that route.
       USSD_GATEWAY_SECRET: ${USSD_GATEWAY_SECRET:-}
       TWEN_USSD_CLINIC_ID: ${TWEN_USSD_CLINIC_ID:-demo-opd}
-      PREDICTOR: ${PREDICTOR:-naive}
+      PREDICTOR: ${PREDICTOR:-gbm}
     depends_on:
       migrate: { condition: service_completed_successfully }
 
@@ -67,7 +67,7 @@ services:
     command: ["python", "-m", "app.worker"]
     environment:
       DATABASE_URL: *database_url
-      PREDICTOR: ${PREDICTOR:-naive}
+      PREDICTOR: ${PREDICTOR:-gbm}
       USSD_GATEWAY_APP_ID: ${USSD_GATEWAY_APP_ID:-}
       USSD_GATEWAY_SECRET: ${USSD_GATEWAY_SECRET:-}
     depends_on:

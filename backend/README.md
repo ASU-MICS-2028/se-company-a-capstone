@@ -133,8 +133,9 @@ drop characters outside the GSM alphabet (Twi letters become plain ones, as in t
 ## Predicted waits
 
 Every ticket in line carries `predictedWait`, a range in minutes and the `method` that made it. `PREDICTOR` picks the
-adapter: `naive` (the default), `mmc`, or `gbm` (a stub until Henry's model ships, so naive answers). If the adapter
-fails, naive answers and the log says why. Before the day's first consultation ends, the mean service time is
+adapter: `gbm` (the default: Henry's learned model, `intelligence/models/wait_gbm.joblib`, a 10th to 90th
+percentile range), `mmc` or `naive`. A queue list asks the model once for all its tickets. If the adapter fails, naive
+answers, the ticket's `method` says `naive`, and the log says why. Before the day's first consultation ends, the mean service time is
 `TWEN_DEFAULT_SERVICE_MINUTES` (17.5). The rules and the checks are in
 [`plans/51-predictor-port-naive-and-mmc.md`](../plans/51-predictor-port-naive-and-mmc.md).
 

@@ -33,6 +33,12 @@ MORNING = datetime(2026, 12, 7, 8, 0, tzinfo=UTC)  # 08:00 in Accra, so no range
 
 
 @pytest.fixture(autouse=True)
+def naive_waits(monkeypatch):
+    """The screens' times below are worked out by hand with the naive rule; the learned model has its own tests."""
+    monkeypatch.setattr(predictor, "active", predictor.Naive())
+
+
+@pytest.fixture(autouse=True)
 def gateway_secret(monkeypatch):
     monkeypatch.setenv(gateway.SECRET_ENV, SECRET)
     monkeypatch.delenv("TWEN_USSD_CLINIC_ID", raising=False)

@@ -1,9 +1,11 @@
 """The predictor port and its adapters (docs/architecture/predictor-interface.md, #46; built in #51).
 
-The queue asks `predict(snapshot)` and never knows which adapter answered. `PREDICTOR` picks one: `naive` (the
-default), `mmc` or `gbm`. If the adapter fails or returns a bad range, the naive rule answers instead.
+The queue asks `predict(snapshot)` and never knows which adapter answered. `PREDICTOR` picks one: `gbm` (the
+default, Henry's learned model from #9), `mmc` or `naive`. If the adapter fails or returns a bad range, the naive rule
+answers instead, and the ticket's `method` says so.
 """
 
+import json
 import logging
 import math
 import os
@@ -11,6 +13,7 @@ import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal, Protocol
 
 log = logging.getLogger("twen.predictor")
@@ -69,15 +72,62 @@ class MMc:
         return WaitRange(math.floor(low), math.ceil(high), "mmc")
 
 
+# The model files evaluate.py writes. The image copies them to /app/models (backend/Dockerfile).
+MODEL_DIR = Path(os.environ.get("TWEN_WAIT_MODEL_DIR", Path(__file__).resolve().parents[2] / "intelligence" / "models"))
+
+
 class Learned:
-    """Stands in for Henry's model until #9 ships intelligence/models/wait_gbm.joblib (a Should)."""
+    """Henry's conformalised gradient-boosting range (#9): the 10th to 90th percentile, each end moved out by the
+    calibration minutes in wait_gbm.json. Why: decisions/2026-12-15-serve-a-conformal-gbm-10th-to-90th-percentile-range.md
+
+    The inputs are intelligence/port.py's 8 features plus the 3 that intelligence/models.py `with_derived` adds,
+    in the order wait_gbm.json lists. Loads our own file once, at start-up: joblib can run code stored in a file,
+    so never point TWEN_WAIT_MODEL_DIR at an upload or a URL.
+    """
+
+    def __init__(self, folder: Path = MODEL_DIR) -> None:
+        import joblib
+        import sklearn
+
+        meta = json.loads((folder / "wait_gbm.json").read_text())
+        if meta["scikit_learn"] != sklearn.__version__:  # a model loaded by another version can answer wrongly
+            raise RuntimeError(f"wait_gbm.joblib was saved with scikit-learn {meta['scikit_learn']}, "
+                               f"this is {sklearn.__version__}: pin the same version in requirements.txt")
+        bundle = joblib.load(folder / "wait_gbm.joblib")
+        self.low, self.high, self.offset = bundle["low"], bundle["high"], float(meta["conformal_minutes"])
 
     def predict(self, s: QueueSnapshot) -> WaitRange:
-        raise NotImplementedError("no model file yet: #9 ships wait_gbm.joblib")
+        return self.predict_many([s])[0]
+
+    def predict_many(self, snapshots: list[QueueSnapshot]) -> list[WaitRange]:
+        """A whole queue in one call: scikit-learn takes about 6 ms a call, so one call per ticket is too slow."""
+        import numpy as np
+
+        x = np.array([features(s) for s in snapshots], dtype=float)
+        lows = np.maximum(0.0, self.low.predict(x) - self.offset)
+        highs = np.maximum(lows, self.high.predict(x) + self.offset)
+        return [WaitRange(math.floor(lo), math.ceil(hi), "gbm") for lo, hi in zip(lows, highs, strict=True)]
+
+
+def features(s: QueueSnapshot) -> list[float]:
+    """The model's 11 inputs, in wait_gbm.json's order: the port's 8, then the 3 that `with_derived` adds."""
+    per_doctor = s.mean_service_minutes / s.staff_on_duty
+    return [s.position, s.arrived_ahead, s.staff_on_duty, s.mean_service_minutes, s.recent_service_rate,
+            s.arrival_rate_per_hour, s.at.hour + s.at.minute / 60 + s.at.second / 3600, s.at.weekday(),
+            s.position * per_doctor, s.arrived_ahead * per_doctor, mmc_median(s)]
+
+
+def mmc_median(s: QueueSnapshot) -> float:
+    """The M/M/c median, as intelligence/models.py `mmc_quantiles` works it out for the model's input."""
+    c, mu, lam = s.staff_on_duty, 1.0 / s.mean_service_minutes, s.arrival_rate_per_hour / 60.0
+    if s.position == 1 and lam < c * mu:
+        busy, rate = erlang_b(c, lam / mu), c * mu
+        return 0.0 if 0.5 <= 1.0 - busy else math.log(busy / 0.5) / rate
+    return erlang_quantile(s.position, c * mu, 0.5)
 
 
 ADAPTERS = {"naive": Naive, "mmc": MMc, "gbm": Learned}
-active: Predictor = ADAPTERS[os.environ.get("PREDICTOR", "naive")]()  # an unknown name stops the app at start-up
+active: Predictor = ADAPTERS[os.environ.get("PREDICTOR", "gbm")]()  # an unknown name stops the app at start-up
 fallback = Naive()
 
 
@@ -88,19 +138,29 @@ def now() -> datetime:
 
 def predict(snapshot: QueueSnapshot) -> WaitRange:
     """The active adapter's range, or the naive rule's if the adapter fails or answers nonsense."""
+    return predict_many([snapshot])[0]
+
+
+def predict_many(snapshots: list[QueueSnapshot]) -> list[WaitRange]:
+    """One range per snapshot. An adapter with `predict_many` answers the list in one call; any fault or bad range
+    and the naive rule answers the whole list instead."""
+    if not snapshots:
+        return []
     started = time.perf_counter()
     try:
-        r = active.predict(snapshot)
-        if not (isinstance(r.low_minutes, int) and isinstance(r.high_minutes, int)
-                and 0 <= r.low_minutes <= r.high_minutes and r.method in ADAPTERS):
-            raise ValueError(f"bad range {r!r}")
+        many = getattr(active, "predict_many", None)
+        ranges = many(snapshots) if many else [active.predict(s) for s in snapshots]
+        for r in ranges:
+            if not (isinstance(r.low_minutes, int) and isinstance(r.high_minutes, int)
+                    and 0 <= r.low_minutes <= r.high_minutes and r.method in ADAPTERS):
+                raise ValueError(f"bad range {r!r}")
     except Exception as exc:  # noqa: BLE001 (any adapter fault, even an unforeseen one, falls back to naive)
         log.warning("predictor %s failed, the naive rule answered: %s", type(active).__name__, exc)
-        return fallback.predict(snapshot)
+        return [fallback.predict(s) for s in snapshots]
     took = (time.perf_counter() - started) * 1000
     if took > BUDGET_MS:
         log.warning("predictor %s took %.0f ms (budget %d ms)", type(active).__name__, took, BUDGET_MS)
-    return r
+    return ranges
 
 
 # --- Queueing maths (erlang_quantile is copied from Henry's intelligence/baselines.py, PR #72, so the backend
