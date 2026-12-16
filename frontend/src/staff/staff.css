@@ -1,10 +1,22 @@
-/* Staff board styles. Values come from tokens.css; Liza's Direction A (Figma page 04, Staff · desktop board),
-   finished with the Unvibe house rules: flat colour, no glass, no glow, gold only on "Call next patient" and the desk row. */
+/* Staff board styles. Values come from tokens.css and Liza's Figma board (page 04, "Staff · Board · online", node 69:2433):
+   the gradient sidebar, the page wash, frosted cards and soft maroon shadows. This supersedes the flat finish
+   (decision 2026-12-17-match-the-staff-board-to-the-figma). Phones (up to 900px) get row cards and 56px buttons. */
+
+.staff,
+.sign-in {
+  --font-ui: 'Poppins', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --frost: rgba(255, 255, 255, 0.72);
+  --frost-edge: 1.5px solid rgba(255, 255, 255, 0.95);
+  --soft-shadow: 0 16px 36px -10px rgba(138, 28, 43, 0.1);
+  --gold-on-maroon: #f5cd6a; /* lighter gold for small text on maroon: 6.1:1 (the brand gold is 4.1:1) */
+  font-family: var(--font-ui);
+}
 
 .staff {
   display: flex;
-  flex-wrap: wrap;
   min-height: 100vh;
+  background: linear-gradient(124.57deg, rgba(138, 28, 43, 0.14) 18.75%, #fff 45%, #fff 63.75%, rgba(224, 162, 27, 0.22) 81.25%);
 }
 
 .skip-link {
@@ -22,18 +34,20 @@
   top: 8px;
 }
 
+/* Sidebar */
 .staff-nav {
-  flex: 1 1 210px;
-  max-width: 100%;
+  flex: 0 0 232px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  padding: 22px 14px;
-  background: var(--color-maroon-dark);
+  gap: 28px;
+  padding: 32px 20px 28px;
+  background: linear-gradient(114.67deg, #8a1c2b 12.5%, #5c0f1c 56.25%, #3c0c14 75%);
   color: var(--color-paper);
+  position: sticky;
+  top: 0;
+  height: 100vh;
 }
 .staff-nav__logo {
-  padding: 0 8px;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 30px;
@@ -47,9 +61,9 @@
 .staff-nav a {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   min-height: 48px;
-  padding: 0 14px;
+  padding: 12px 14px;
   border: 1px solid transparent;
   border-radius: 14px;
   color: inherit;
@@ -62,7 +76,7 @@
   background: rgba(255, 255, 255, 0.08);
 }
 .staff-nav a[aria-current='page'] {
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.14);
 }
 .staff-nav a:focus-visible {
@@ -73,7 +87,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 14px 12px;
+  padding: 14px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.1);
   font-size: 15px;
@@ -83,16 +97,39 @@
 }
 .staff-nav__me span {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.8); /* 10.9:1 on the sidebar */
+  color: rgba(255, 255, 255, 0.8);
+}
+.staff-nav__me button {
+  margin-top: 8px;
+  align-self: flex-start;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.staff-nav__me button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.staff-nav__me button:focus-visible {
+  outline: 2px solid var(--color-paper);
+  outline-offset: 2px;
 }
 
+/* Main column, with the halftone dots in the top corner */
 .staff-main {
-  flex: 999 1 560px;
+  flex: 1 1 0;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 24px clamp(16px, 2.4vw, 32px) 40px;
+  gap: 16px;
+  padding: 28px 28px 32px;
+  background: url('./assets/halftone.svg') no-repeat right top / 260px 220px;
 }
 .staff-main:focus {
   outline: none;
@@ -102,41 +139,67 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
 }
 .staff-header h1 {
   margin: 0;
   font-size: 36px;
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 42px;
 }
 .staff-header__meta {
   margin: 0 0 2px;
   font-size: 14px;
   color: var(--color-muted);
 }
-/* "Prescriber in today": read-only until Today's service (FR26) is built. Plain text in a quiet box, not a button. */
+
+/* Today's service (#54): a frosted pill with a gold dot (maroon when away), and its Change button. */
+.service {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  border: var(--frost-edge);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--soft-shadow);
+}
 .service-pill {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   margin: 0;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-control);
-  background: var(--color-paper);
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
+}
+.service-pill::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+.service-pill--away::before {
+  background: var(--color-maroon);
+}
+.service .btn {
+  min-height: 36px;
+  font-size: 14px;
 }
 
+/* Frosted card */
 .card {
   padding: 20px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-paper);
+  border: var(--frost-edge);
+  border-radius: 24px;
+  background: var(--frost);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--soft-shadow);
 }
 
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -150,20 +213,56 @@
   font-weight: 600;
   white-space: nowrap; /* a button label never breaks over two lines */
   cursor: pointer;
-  transition: background-color var(--ease), border-color var(--ease);
+  transition: filter var(--ease), background-color var(--ease);
 }
 .btn--primary,
 .btn--ok {
-  background: var(--color-maroon);
+  border-color: rgba(255, 255, 255, 0.25);
+  background: linear-gradient(142.85deg, #9a2233 18.75%, #5c0f1c 81.25%);
   color: var(--color-paper);
+  box-shadow: 0 10px 11px -6px rgba(138, 28, 43, 0.32);
 }
 .btn--primary:hover,
 .btn--ok:hover {
-  background: var(--color-maroon-deep);
+  filter: brightness(1.12);
 }
 .btn--primary:active,
 .btn--ok:active {
+  filter: brightness(0.9);
+}
+.btn--ghost {
+  border: 1.5px solid var(--color-maroon);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  color: var(--color-maroon);
+}
+.btn--ghost:hover {
+  background: var(--color-maroon-wash);
+}
+/* "Yes, mark ... missed": ink, so it reads as a serious step (Figma note, FR13). */
+.btn--urgent {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  box-shadow: 0 8px 9px -5px rgba(34, 24, 26, 0.25);
+}
+.btn--urgent:hover {
   background: var(--color-maroon-dark);
+}
+.btn--big {
+  min-height: 56px;
+  padding: 0 28px;
+  font-size: 16px;
+}
+.btn--small {
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .notice {
@@ -182,11 +281,120 @@
   font-weight: 600;
 }
 
+/* The result of the last action: a frosted toast with a tick, or an alert mark when it went wrong. */
+.feedback {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 18px 10px 12px;
+  border: var(--frost-edge);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--soft-shadow);
+  font-size: 14px;
+  font-weight: 500;
+}
+.feedback::before {
+  content: '';
+  flex: 0 0 20px;
+  height: 20px;
+  background: url('./assets/done.svg') no-repeat center / 20px 20px;
+}
+.feedback.notice--urgent {
+  border-color: var(--color-maroon);
+  font-weight: 600;
+}
+.feedback.notice--urgent::before {
+  background-image: url('./assets/alert.svg');
+  background-size: 18px 18px;
+}
+.feedback:empty {
+  display: none;
+}
+.feedback:focus {
+  outline: none;
+}
+
+/* Board: queue on the left, log and "This laptop" on the right when there is room. */
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 272px;
+  gap: 24px;
+  align-items: start;
+}
+.board__main,
+.board__side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* The maroon call card: the big gold count and the main action. Gold on maroon is 4.1:1, fine for 52px text. */
+.call {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 22px 22px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: linear-gradient(168.77deg, #8a1c2b 18.75%, #5c0f1c 81.25%);
+  color: var(--color-paper);
+  box-shadow: 0 16px 32px -8px rgba(138, 28, 43, 0.32);
+}
+.call p {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 11em;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.call__count {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-gold);
+  font-variant-numeric: tabular-nums;
+}
+.call__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+/* "Call next patient": the one gold button, ink words (7.7:1). White on gold would be 2.3:1. */
+.call .btn--primary {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: var(--color-gold);
+  color: var(--color-ink);
+  box-shadow: 0 10px 12px -4px rgba(224, 162, 27, 0.45);
+}
+.call .btn--ghost {
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  color: var(--color-paper);
+}
+.call .btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.call :focus-visible {
+  outline-color: var(--color-paper);
+}
+
 /* Queue list */
 .queue {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 6px;
+  padding: 18px 20px 16px;
 }
 .queue__toolbar {
   display: flex;
@@ -194,6 +402,7 @@
   gap: 12px;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 8px;
 }
 .queue__filters {
   display: flex;
@@ -203,15 +412,16 @@
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 44px;
+  gap: 8px;
+  min-height: 36px;
   padding: 0 14px;
-  border: 1.5px solid var(--color-line);
+  border: 1px solid rgba(107, 92, 95, 0.45);
   border-radius: var(--radius-pill);
-  background: var(--color-paper);
+  background: rgba(255, 255, 255, 0.75);
   color: var(--color-ink);
   font: inherit;
-  font-size: 15px;
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color var(--ease), border-color var(--ease);
 }
@@ -219,34 +429,48 @@
   border-color: var(--color-field);
 }
 .chip .mono {
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 700;
   color: var(--color-muted);
 }
 .chip[aria-pressed='true'] {
   background: var(--color-maroon);
   border-color: var(--color-maroon);
   color: var(--color-paper);
+  box-shadow: 0 6px 7px -3px rgba(138, 28, 43, 0.25);
 }
-/* Gold count on maroon: 4.1:1, too low for 12px text, so the selected chip's count stays white. */
 .chip[aria-pressed='true'] .mono {
-  color: var(--color-paper);
+  color: var(--gold-on-maroon);
 }
+
+/* Channel: a styled native select (keeps the phone's own picker), with the Figma chevron. */
 .queue__channel {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
 }
 .queue__channel select {
-  min-height: 44px;
-  padding: 0 12px;
+  appearance: none;
+  min-height: 40px;
+  padding: 8px 38px 8px 14px;
   border: 1.5px solid var(--color-field);
   border-radius: var(--radius-control);
-  background: var(--color-paper);
-  cursor: pointer;
+  background: rgba(255, 255, 255, 0.85) url('./assets/chevron.svg') no-repeat right 10px center / 18px 18px;
   color: var(--color-ink);
   font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+.queue__channel select:hover {
+  border-color: var(--color-maroon);
+}
+.queue__channel select:focus-visible {
+  border-color: var(--color-maroon);
+  box-shadow: 0 0 0 3px rgba(138, 28, 43, 0.18);
 }
 
 .queue__scroll {
@@ -254,83 +478,116 @@
 }
 .queue__table {
   width: 100%;
-  min-width: 760px;
+  min-width: 700px;
+  table-layout: fixed; /* the Figma widths hold; Action gets what is left */
   border-collapse: separate;
-  border-spacing: 0;
+  border-spacing: 0 2px;
 }
-.queue__table td.mono,
-.queue__table th .mono {
-  white-space: nowrap;
-}
-/* Atkinson Mono is wider than the text face, so codes, phones and times in the table are a step smaller. */
-.queue__table td.mono {
-  font-size: 13px;
-}
-
 .queue__table th,
 .queue__table td {
-  padding: 12px 10px;
-  border-bottom: 1px solid var(--color-line);
+  padding: 12px;
   text-align: left;
   vertical-align: middle;
-  font-weight: 400;
   font-size: 14px;
+  font-weight: 400;
 }
 .queue__table thead th {
-  font-size: 13px;
+  padding: 4px 12px 8px;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 12px;
   font-weight: 600;
   color: var(--color-muted);
+}
+/* Figma column widths, a few px wider where JetBrains Mono needs it; Action takes the rest. */
+.queue__table th,
+.queue__table td {
+  box-sizing: border-box;
+  padding-inline: 6px;
+}
+.queue__table tr > :first-child {
+  padding-left: 12px;
+}
+.q-place { width: 36px; }
+.q-ticket { width: 96px; }
+.q-phone { width: 126px; }
+.q-channel { width: 82px; }
+.q-expected { width: 128px; }
+.q-status { width: 124px; }
+.queue__table td.mono {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.queue__table tbody tr > :first-child {
+  border-radius: 14px 0 0 14px;
+}
+.queue__table tbody tr > :last-child {
+  border-radius: 0 14px 14px 0;
+}
+/* The patient at the desk: a pale gold row with a gold edge, and the "At desk" tag, so it isn't colour alone. */
+.row--desk > * {
+  background: rgba(224, 162, 27, 0.16);
+  border-top: 1.5px solid rgba(224, 162, 27, 0.9);
+  border-bottom: 1.5px solid rgba(224, 162, 27, 0.9);
+}
+.row--desk > :first-child {
+  border-left: 1.5px solid rgba(224, 162, 27, 0.9);
+}
+.row--desk > :last-child {
+  border-right: 1.5px solid rgba(224, 162, 27, 0.9);
+}
+.row--past .ticket,
+.row--past td.mono {
+  color: var(--color-muted);
+}
+.ticket {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 .block {
   display: block;
 }
-/* The patient at the desk: a pale gold row with a gold edge, and the "At desk" tag, so it isn't colour alone. */
-.row--desk > * {
-  background: var(--color-gold-row);
-  border-top: 1.5px solid var(--color-gold);
-  border-bottom: 1.5px solid var(--color-gold);
-}
-.row--desk > :first-child {
-  border-left: 1.5px solid var(--color-gold);
-  border-radius: 14px 0 0 14px;
-}
-.row--desk > :last-child {
-  border-right: 1.5px solid var(--color-gold);
-  border-radius: 0 14px 14px 0;
-}
-.ticket {
-  font-size: 16px;
-  font-weight: 600;
-}
 .muted {
   color: var(--color-muted);
 }
-small.muted,
-.note {
-  font-size: 12px;
+small.muted {
+  font-size: 11px;
+  white-space: nowrap;
 }
 .note {
-  display: block;
-  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
   color: var(--color-muted);
   font-size: 13px;
+  font-weight: 500;
 }
 .note--urgent {
   color: var(--color-maroon);
   font-weight: 600;
 }
+.note--urgent::before {
+  content: '';
+  flex: 0 0 14px;
+  height: 14px;
+  background: url('./assets/alert.svg') no-repeat center / 14px 14px;
+}
 
 .tag {
-  display: inline-block;
-  padding: 3px 10px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   font-size: 13px;
+  font-weight: 500;
   white-space: nowrap;
 }
 .tag--channel {
   border-radius: var(--radius-tag);
-  background: var(--color-tag);
+  background: rgba(230, 220, 221, 0.55);
   color: var(--color-ink);
 }
 .tag--booked {
@@ -340,7 +597,7 @@ small.muted,
 }
 .tag--arrived {
   border-color: var(--color-gold);
-  background: var(--color-gold-wash);
+  background: rgba(224, 162, 27, 0.28);
   color: var(--color-ink);
 }
 .tag--desk {
@@ -359,142 +616,26 @@ small.muted,
   color: var(--color-maroon);
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 .queue__empty {
   margin: 0;
   padding: 24px 0;
   color: var(--color-muted);
 }
 .queue__updated {
-  margin: 0;
-  font-size: 13px;
+  margin: 4px 0 0;
+  font-size: 12px;
   color: var(--color-muted);
 }
-
-/* Staff actions (step 4) */
-.board {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  align-items: flex-start;
-}
-.board__main {
-  flex: 999 1 640px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-/* The maroon call card: the big gold count and the main action. Gold on maroon is 4.1:1, fine for 52px text (3:1). */
-.call {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  align-items: center;
-  justify-content: space-between;
-  border-color: var(--color-maroon);
-  background: var(--color-maroon);
-  color: var(--color-paper);
-}
-.call p {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  max-width: 9.5em;
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.35;
-}
-.call__count {
-  font-family: var(--font-display);
-  font-size: 52px;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--color-gold);
-  font-variant-numeric: tabular-nums;
-}
-/* "Call next patient": the one gold button, with dark maroon words (6.1:1). White on gold would be 2.3:1.
-   Its edge against the maroon card is 4.1:1, above the 3:1 for controls. */
-.call .btn--primary {
-  background: var(--color-gold);
-  color: var(--color-maroon-deep);
-}
-.call .btn--primary:hover {
-  background: #eab23a; /* lighter gold: maroon-deep on it 7.0:1 */
-}
-.call .btn--primary:active {
-  background: #c98f12; /* darker gold: maroon-deep on it 4.8:1 */
-}
-.call .btn--ghost {
-  border: 1.5px solid var(--color-paper);
-  background: transparent;
-  color: var(--color-paper);
-}
-.call .btn--ghost:hover {
-  background: var(--color-maroon-deep);
-}
-.call :focus-visible {
-  outline-color: var(--color-paper);
-}
-.btn--big {
-  min-height: 56px;
-  padding: 0 26px;
-  font-size: 16px;
-}
-.btn--small {
-  min-height: 44px;
-  padding: 0 12px;
-  font-size: 14px;
-}
-/* "Yes, mark ... missed": ink, so it reads as a serious step (Figma note, FR13). */
-.btn--urgent {
-  background: var(--color-ink);
-  color: var(--color-paper);
-}
-.btn--urgent:hover {
-  background: var(--color-maroon-dark);
-}
-.btn--ghost {
-  border: 1.5px solid var(--color-maroon);
-  background: var(--color-paper);
-  color: var(--color-maroon);
-}
-.btn--ghost:hover {
-  background: var(--color-maroon-wash);
-}
-.btn:disabled,
-.btn[aria-disabled='true'] {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-/* The result of the last action, in a plain white box. */
-.feedback {
-  align-self: flex-start;
-  margin: 0;
-  padding: 10px 16px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-control);
-  background: var(--color-paper);
-  font-weight: 600;
-}
-.feedback.notice--urgent {
-  border-color: var(--color-maroon);
-}
-.feedback:empty {
-  display: none;
+.queue__updated .mono {
+  font-size: 12px;
 }
 
-.board__side {
-  flex: 1 1 280px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
+/* Side column */
 .log h2 {
   margin: 0 0 12px;
   font-size: 20px;
@@ -506,14 +647,64 @@ small.muted,
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  font-size: 14px;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.log li .mono {
+  font-size: 12px;
 }
 .log p {
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
+}
+.log__pending {
+  margin-bottom: 12px !important;
 }
 
+/* "This laptop": the front-desk switch, with a maroon tick box. */
+.device {
+  background: rgba(255, 255, 255, 0.6);
+}
+.device h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.check input[type='checkbox'] {
+  appearance: none;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  border: 1.5px solid var(--color-field);
+  border-radius: 8px;
+  background: var(--color-paper);
+  cursor: pointer;
+}
+.check input[type='checkbox']:checked {
+  border-color: var(--color-maroon);
+  background: var(--color-maroon) url('./assets/check.svg') no-repeat center / 16px 16px;
+}
+.check input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.device .check {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.device p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+/* Dialogs */
 .backdrop {
   position: fixed;
   inset: 0;
@@ -522,9 +713,12 @@ small.muted,
   place-items: center;
   padding: 16px;
   background: rgba(34, 24, 26, 0.42);
+  backdrop-filter: blur(2px);
 }
 .dialog {
   width: min(460px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
   padding: 26px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-sheet);
@@ -551,17 +745,22 @@ small.muted,
   font-size: 15px;
   font-weight: 600;
 }
-.form input,
+.form input:not([type='checkbox']),
 .form select {
   min-height: 48px;
   padding: 0 14px;
   border: 1.5px solid var(--color-field);
   border-radius: var(--radius-control);
   background: var(--color-paper);
-  font-size: 16px;
   color: var(--color-ink);
   font: inherit;
+  font-size: 16px;
   font-weight: 400;
+}
+.form select {
+  appearance: none;
+  padding-right: 40px;
+  background: var(--color-paper) url('./assets/chevron.svg') no-repeat right 12px center / 18px 18px;
 }
 .form small {
   font-weight: 400;
@@ -569,23 +768,42 @@ small.muted,
 .form p {
   margin: 0;
 }
+.form label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
 .dialog__buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
-
-.feedback:focus {
-  outline: none;
+.dialog__foot {
+  margin: 12px 0 0;
+  font-size: 12px;
+}
+.service-preview {
+  padding: 12px 14px;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 14px;
+  background: var(--color-gold-row);
+  font-size: 13px;
+}
+.service-preview .mono {
+  display: block;
+  margin-top: 4px;
+  font-weight: 600;
 }
 
 /* Offline board (decision PR #77): the connection bar, unsent actions in the log, refused actions. */
 .sync-bar {
   margin: 0;
   padding: 12px 16px;
-  border: 1px solid var(--color-line);
+  border: var(--frost-edge);
   border-radius: var(--radius-control);
-  background: var(--color-paper);
+  background: var(--frost);
+  box-shadow: var(--soft-shadow);
   color: var(--color-ink);
   font-weight: 600;
 }
@@ -597,9 +815,6 @@ small.muted,
 }
 .sync-bar--empty {
   display: none;
-}
-.log__pending {
-  margin-bottom: 10px !important;
 }
 .tag--pending {
   border-color: var(--color-maroon);
@@ -633,68 +848,19 @@ small.muted,
   justify-content: space-between;
 }
 
-/* New walk-in (step 3 of the offline board) */
-.call__buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.form label.check {
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-}
-.form label.check {
-  min-height: 44px;
-}
-.form label.check input {
-  min-height: 0;
-  width: 22px;
-  height: 22px;
-  accent-color: var(--color-maroon);
-}
-
-/* "This laptop": the front-desk switch, in the side column under "Logged today". */
-.device {
-  background: var(--color-paper);
-}
-.board__side .device {
-  margin-top: 0;
-}
-.device h2 {
-  margin: 0 0 8px;
-  font-size: 18px;
-  font-weight: 600;
-}
-.device .check {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font-weight: 600;
-  min-height: 44px;
-}
-.device .check input {
-  width: 22px;
-  height: 22px;
-  accent-color: var(--color-maroon);
-}
-.device p {
-  margin: 4px 0 0;
-  font-size: 13px;
-}
-
-/* Sign in (#91; Figma "Sign in" and "wrong password"): the maroon brand panel, then the frosted card. */
+/* Sign in (#91): the gradient brand panel, like the sidebar, then the frosted card on the page wash. */
 .sign-in {
   display: flex;
   flex-wrap: wrap;
   min-height: 100vh;
+  background: linear-gradient(124.57deg, rgba(138, 28, 43, 0.14) 18.75%, #fff 45%, #fff 63.75%, rgba(224, 162, 27, 0.22) 81.25%);
 }
 .sign-in__brand {
   flex: 1 1 280px;
   display: flex;
   align-items: center;
   padding: 40px clamp(24px, 4vw, 48px);
-  background: var(--color-maroon-dark); /* flat, like the sidebar (#143) */
+  background: linear-gradient(114.67deg, #8a1c2b 12.5%, #5c0f1c 56.25%, #3c0c14 75%);
   color: var(--color-paper);
   font-family: var(--font-display);
   font-weight: 600;
@@ -709,9 +875,6 @@ small.muted,
 .sign-in__card {
   width: min(400px, 100%);
   padding: 28px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-paper);
 }
 .sign-in__card h1 {
   margin: 0;
@@ -730,48 +893,190 @@ small.muted,
   width: 100%;
 }
 
-/* Sign out, in the nav under who is signed in. */
-.staff-nav__me button {
-  margin-top: 8px;
-  align-self: flex-start;
-  min-height: 36px;
-  padding: 0 14px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.staff-nav__me button:focus-visible {
-  outline: 2px solid var(--color-paper);
-  outline-offset: 2px;
+/* Laptops under 1380px: the side cards go under the queue, side by side. */
+@media (max-width: 1379px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .board__side {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    align-items: start;
+  }
 }
 
-/* Today's service (#54): the pill with its Change button, and the dialog's preview of what patients read. */
-.service {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+/* Tablets and phones: the sidebar becomes a top bar. */
+@media (max-width: 1023px) {
+  .staff {
+    flex-direction: column;
+  }
+  .staff-nav {
+    position: static;
+    height: auto;
+    flex: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 12px 16px;
+  }
+  .staff-nav__logo {
+    font-size: 26px;
+    margin-right: auto;
+  }
+  .staff-nav ul {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .staff-nav a {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+  .staff-nav__me {
+    margin: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 10px;
+    padding: 6px 6px 6px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+  }
+  .staff-nav__me span {
+    display: none; /* the account name; the role is enough on a small screen */
+  }
+  .staff-nav__me button {
+    margin: 0;
+    min-height: 44px;
+  }
+  .staff-main {
+    padding: 20px 16px 32px;
+    background-size: 180px 152px;
+  }
 }
-.service-pill--away::before {
-  background: var(--color-maroon);
-}
-.service-preview {
-  padding: 12px 14px;
-  border: 1.5px solid var(--color-gold);
-  border-radius: 14px;
-  background: var(--color-gold-row);
-  font-size: 13px;
-}
-.service-preview .mono {
-  display: block;
-  margin-top: 4px;
-  font-weight: 600;
-}
-.dialog__foot {
-  margin: 12px 0 0;
-  font-size: 12px;
+
+/* Phones: each patient is a card, buttons are 56px and fill the row (Figma: large buttons on phones). */
+@media (max-width: 900px) {
+  .staff-header h1 {
+    font-size: 30px;
+    line-height: 36px;
+  }
+  .service {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .call {
+    padding: 18px;
+  }
+  .call p {
+    max-width: none;
+  }
+  .call__buttons,
+  .call__buttons .btn {
+    width: 100%;
+  }
+  .queue {
+    padding: 14px 12px;
+  }
+  .queue__toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .queue,
+  .queue > *,
+  .queue__filters {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .queue__filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 2px 0 8px;
+    scrollbar-width: none;
+  }
+  .chip {
+    flex: none;
+    min-height: 44px;
+  }
+  .queue__channel {
+    justify-content: space-between;
+  }
+  .queue__channel select {
+    flex: 1;
+    min-height: 48px;
+    font-size: 16px; /* 16px stops iOS zooming in on tap */
+  }
+  .queue__table,
+  .queue__table tbody {
+    display: block;
+    min-width: 0;
+  }
+  .queue__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .queue__table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .queue__table tbody tr {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'place ticket status'
+      '. phone channel'
+      '. expected expected'
+      'actions actions actions';
+    gap: 6px 10px;
+    align-items: center;
+    padding: 14px;
+    border: 1px solid var(--color-line);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.85);
+  }
+  .queue__table tbody tr.row--desk {
+    border: 1.5px solid rgba(224, 162, 27, 0.9);
+    background: rgba(252, 241, 217, 0.95);
+  }
+  .queue__table tbody tr > *,
+  .row--desk > * {
+    width: auto;
+    padding: 0;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none;
+  }
+  .q-place { grid-area: place; }
+  .q-ticket { grid-area: ticket; }
+  .q-status { grid-area: status; justify-self: end; text-align: right; }
+  .q-status .note { justify-content: flex-end; }
+  .q-phone { grid-area: phone; }
+  .q-channel { grid-area: channel; justify-self: end; }
+  .q-expected { grid-area: expected; }
+  .q-expected:not(:empty)::before {
+    content: 'Expected ';
+    font-family: var(--font-ui);
+    color: var(--color-muted);
+  }
+  .q-actions { grid-area: actions; margin-top: 6px; }
+  .q-actions:not(:has(button)) { display: none; }
+  .q-actions .btn {
+    flex: 1 1 0;
+    min-height: 56px;
+    font-size: 15px;
+  }
+  .board__side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dialog {
+    padding: 22px 18px;
+  }
+  .dialog__buttons .btn {
+    flex: 1 1 auto;
+    min-height: 56px;
+  }
 }
