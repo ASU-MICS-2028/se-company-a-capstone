@@ -8,7 +8,7 @@
 | Source | What it is | What it can support |
 |---|---|---|
 | Interviews | Two, at one community health centre on 23 Nov: a nurse ([S01](interviews/2026-11-23-S01-nurse-health-centre.md)) and a patient ([P01](interviews/2026-11-23-P01-patient-health-centre.md)) | Needs and workflows that the studies don't cover. It can't show that long waits happen, because this site has no queue. |
-| Surveys A, B and C | Convenience sample, open 23–26 Nov. 7 responses: 3 patients, 3 staff, 1 administrator. Target was 20 or more patients, with at least 5 read aloud. | Staff workflow, outages and devices; patient travel and lead time. Too small and too skewed for percentages. |
+| Surveys A, B and C | Convenience sample, open from 23 Nov (most responses by 26 Nov, the last on 2 Dec). 9 responses: 3 patients, 5 staff, 1 administrator (two staff responses came in on 29 Nov and 2 Dec, after the first tally). Target was 20 or more patients, with at least 5 read aloud. | Staff workflow, outages and devices; patient travel and lead time. Too small and too skewed for percentages. |
 | Published studies | Korle-Bu [1], Techiman [2], Obuasi [3], news [4] | The problem itself: how long waits are, early arrival, and where the bottlenecks are |
 
 We stopped at two interviews. See the [decision](../../../decisions/2026-11-23-stop-interviews-use-survey-and-literature.md).
@@ -62,7 +62,7 @@ Each finding names its evidence and what it changes.
 
 The raw responses are in private Drive (`Field research/Survey results 2026-11-27 (private)`), not in this repo.
 
-**Who answered.** 7 people: 3 patients (A), 3 OPD staff (B: a doctor or physician assistant, a nurse, a public health officer) and 1 administrator (C). All 3 patients filled the form on their own smartphone, and all were under 40. **None were read aloud**, so we missed the target of 20 patients with 5 read aloud. Everything below is a signal to check, not a measurement. With n = 3, we report counts, never percentages.
+**Who answered.** 9 people: 3 patients (A), 5 OPD staff (B: two doctors or physician assistants, two nurses, a public health officer) and 1 administrator (C). All 3 patients filled the form on their own smartphone, and all were under 40. **None were read aloud**, so we missed the target of 20 patients with 5 read aloud. Everything below is a signal to check, not a measurement. With n = 3, we report counts, never percentages.
 
 ### Patients (Survey A, n = 3)
 
@@ -83,19 +83,19 @@ The raw responses are in private Drive (`Field research/Survey results 2026-11-2
 | A14. Language for messages | English (3) |
 | A6. What would make waiting easier (free text) | Details already on file, even at a new facility; a more comfortable waiting area |
 
-### Staff (Survey B, n = 3)
+### Staff (Survey B, n = 5)
 
 | Question | Answers |
 |---|---|
-| B1. Patients before noon | 50–150 (2, both public hospitals), under 50 (1, university clinic) |
-| B2. Consultation length | More than 20 min (2), 10–20 min (1) |
-| B3. Slowest stage for patients | Waiting for the doctor (3) |
-| B4. How the next patient is chosen | Order of arrival (2), order of folders (1), numbered tickets (1), nurse judges urgency (1) |
-| B5. Who can move a patient ahead | Any nurse on duty (2), only the nurse-in-charge (1) |
-| B6. Called patient not there | Called again later (2), folder goes to the back (1) |
-| B7. Internet or power cuts during clinic hours | About once a week (2), about once a month (1) |
-| B8. Devices staff can use | Desktop computer (3); one also has a laptop and a tablet |
-| B9. Would never accept (free text) | A system that breaks the clinic's queueing rules; a system with no chit showing the patient's code |
+| B1. Patients before noon | 50–150 (4, all public hospitals; one wrote 100), under 50 (1, university clinic) |
+| B2. Consultation length | More than 20 min (2), 10–20 min (2), 5–10 min (1) |
+| B3. Slowest stage for patients | Waiting for the doctor (5) |
+| B4. How the next patient is chosen | Order of arrival (4), order of folders (2), names called out (2), nurse judges urgency (2), numbered tickets (1) |
+| B5. Who can move a patient ahead | Any nurse on duty (3), only the nurse-in-charge (1), doctors (1) |
+| B6. Called patient not there | Called again later (4), folder goes to the back (1) |
+| B7. Internet or power cuts during clinic hours | About once a week (3), about once a month (1), rarely (1) |
+| B8. Devices staff can use | Desktop computer (5), laptop (3), tablet (2) |
+| B9. Would never accept (free text) | A system that breaks the clinic's queueing rules; a system with no chit showing the patient's code; one that assumes every consultation takes the same time; one that can't triage patients |
 
 ### Administrator (Survey C, n = 1)
 
@@ -104,7 +104,7 @@ Records patient flow in a paper register. Wants three daily numbers: average wai
 ### What the survey adds
 
 #### F9. Staff say the bottleneck is the doctor, not records
-- **Evidence:** B3, 3 of 3. Two public-hospital staff report consultations over 20 minutes.
+- **Evidence:** B3, 5 of 5. Two public-hospital staff report consultations over 20 minutes. A doctor would reject a system that assumes every consultation takes the same time (B9), which is the naive rule's assumption.
 - **Strength:** small, but unanimous. It differs from Techiman, where records was slowest [2], and from Obuasi's 5-minute consultations [3].
 - **Changes:** the data generator (#9) should allow longer, more variable consultation times (a 10–25 minute range, not 5). It supports the product idea: the wait can't be removed, but it can be spent somewhere else.
 
@@ -113,11 +113,11 @@ Records patient flow in a paper register. Wants three daily numbers: average wai
 - **Changes:** keep the patient-chosen travel band (a Must). The "come now" text uses the band, not a single default. This is the core of paper question 3.
 
 #### F11. Outages are weekly, so offline matters more than the scope cut assumed
-- **Evidence:** B7: weekly (2), monthly (1). The administrator names unreliable internet as the main barrier. S01 runs on paper.
+- **Evidence:** B7: weekly (3), monthly (1), rarely (1). The administrator names unreliable internet as the main barrier. S01 runs on paper.
 - **Changes:** the offline staff board is a **Should** in the proposed scope cut. This is evidence for moving it up. Raise it at the scope review; no change is made here.
 
 #### F12. Patients want fixed rules, and staff want their rules respected
-- **Evidence:** A10: 2 of 3 patients want priority decided by fixed rules, none by a nurse. B5: nurses move patients today. B9: staff would reject a system that breaks the clinic's queueing rules.
+- **Evidence:** A10: 2 of 3 patients want priority decided by fixed rules, none by a nurse. B5: nurses (and, at one hospital, doctors) move patients today. B9: staff would reject a system that breaks the clinic's queueing rules, or one that can't triage patients.
 - **Changes:** keep priority as a staff action, but make it rule-based and visible: staff pick a reason from a fixed list (pregnant, older person, emergency), and the reason is logged (`actorId` in the contract). That gives patients the "fixed rules" they asked for without taking the decision from staff. A11 shows no agreement on putting phone joiners first, so keep one shared order.
 
 #### F13. Every desk ticket needs a code on paper
@@ -125,7 +125,7 @@ Records patient flow in a paper register. Wants three daily numbers: average wai
 - **Changes:** desk tickets (a Must) must produce a code staff can write or print on a chit. It confirms the `^[A-Z]-[0-9]{3}$` short code and the hold window (`holdUntil`, `graceMinutes`) in the contract.
 
 #### F14. The staff board must run on a desktop browser
-- **Evidence:** B8: all 3 have a desktop computer; only 1 has a tablet.
+- **Evidence:** B8: all 5 have a desktop computer; 2 have a tablet.
 - **Changes:** design and test the board for a desktop browser first, and then a phone. Don't assume a tablet.
 
 #### F15. Administrators want three numbers, not a report
@@ -156,7 +156,7 @@ Records patient flow in a paper register. Wants three daily numbers: average wai
 ## Threats to validity
 
 - **Interviews:** only two, at one low-volume health centre, on one day. Neither person had a long OPD wait. We pitched the booking idea early in P01, so her "I would use it" is weak evidence.
-- **Survey:** 7 responses, a convenience sample shared through WhatsApp. All 3 patients answered online on smartphones and were under 40; none were read aloud. The sample leaves out exactly the people USSD is for, so no phone-type claim can be made from it. Staff work at different kinds of facility (public hospitals and a university clinic), so their answers describe no single site.
+- **Survey:** 9 responses, a convenience sample shared through WhatsApp. All 3 patients answered online on smartphones and were under 40; none were read aloud. The sample leaves out exactly the people USSD is for, so no phone-type claim can be made from it. Staff work at different kinds of facility (public hospitals and a university clinic), so their answers describe no single site.
 - **Literature:** the studies cover three hospitals and may not represent urban polyclinics.
 - **Transcription:** the interviews were transcribed and translated from Twi by an AI tool (Gemini) and checked by the interviewers.
 

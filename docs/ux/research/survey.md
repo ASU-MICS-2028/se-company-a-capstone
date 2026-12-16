@@ -2,7 +2,7 @@
 
 **Owner:** Liza Aikins (#29). **Used by:** the [findings](findings.md), the personas and requirements (#5, #6), the data generator (#9) and the paper's Methodology (#13).
 
-**Status:** final. Ran 23–26 Nov 2026 in Google Forms, with no email collection and a required consent box. Closed at 7 responses: see the [decision](../../../decisions/2026-12-10-close-the-survey-at-7-responses.md). Results: [findings.md](findings.md#survey-results).
+**Status:** final. Ran 23–26 Nov 2026 in Google Forms, with no email collection and a required consent box. Closed at 7 responses: see the [decision](../../../decisions/2026-12-10-close-the-survey-at-7-responses.md). Two more staff responses, dated 29 Nov and 2 Dec, were found in the export on 17 Dec, so the findings count 9. Results: [findings.md](findings.md#survey-results).
 
 > **Note on wording.** This file is the team's final draft of the surveys. It has not been checked word for word against the live Google Form. The question IDs (A0–A14, B0–B9, C0–C5) are the ones [findings.md](findings.md) cites, and every answer recorded there fits an option here, or the "Other" box. Two answers came through "Other": "time and stress" (A2) and "public health officer" (B0). Where the Form's wording differs from this file, the Form wins.
 
