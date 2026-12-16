@@ -19,7 +19,7 @@ SKIP = {"index.md", "TEMPLATE.md", "README.md"}
 # Some change files give a first name only. Map it to the full name in README.md so the totals add up.
 FULL_NAMES = {"Eric": "Eric Sunu", "Henry": "Henry Kofi Brandoh", "Joseph": "Joseph Etse",
               "Kobina": "Kobina Opei Jr.", "Liza": "Liza Aikins", "Micheal": "Micheal Boadi"}
-NOT_CHECKED = re.compile(r"not (yet )?(checked|reviewed|done)|^\s*$|^-$", re.I)
+NOT_CHECKED = re.compile(r"not (yet )?(checked|reviewed|done|confirmed)|^\s*$|^-$", re.I)
 
 
 def front_matter(text):
@@ -105,7 +105,7 @@ def render(changes):
            f"- Change files: **{len(changes)}**. With `ai_used: yes`: **{len(used)}**.",
            f"- Rows in their AI-use tables: **{len(rows)}**.",
            f"- Changes whose AI-use table has no \"what a person checked\" column: **{len(no_check_column)}**.",
-           f"- Rows whose check column says \"not yet checked\" or is empty: **{len(unchecked)}**.",
+           f"- Rows whose check column says not yet checked, reviewed, done or confirmed, or is empty: **{len(unchecked)}**.",
            f"- Changes marked `ai_used: yes` with no AI-use table: **{len(no_table)}**.", "",
            "### Tools named", "", "| Tool | Rows |", "|---|---|"]
     out += [f"| {cell(t)} | {n} |" for t, n in tools.most_common()]

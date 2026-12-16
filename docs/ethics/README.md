@@ -35,9 +35,11 @@ What we did:
 - The **web join page** says, before the patient sends: "We keep your number only to text you about this visit, and delete it after 30 days." (`frontend/src/patient/JoinPage.tsx`).
 - The **research** had consent: the interview guide starts with a consent script, notes use codes (P01, S01) and not names, and audio was kept only with consent and deleted after notes. The survey had a required consent box and collected no emails ([survey](../ux/research/survey.md), [interview guide](../ux/research/interview-guide.md)).
 
-Still weak (a gap between a decision and the code):
+- The **"come now" text**, the only text a patient gets, now ends with "We keep your number only for this visit and delete it after 30 days." (`body()` in `backend/app/worker.py`, added in PR #142 for Eric's review). Until 16 Dec it had no notice, so USSD and desk patients were never told why we keep their number, although SEC12 (a Must) requires it ([decision](../../decisions/2026-12-03-purpose-notice-on-the-web-page-and-in-the-first-text.md)). It fits one 160-character SMS for a clinic name up to 30 characters, and a test checks that.
 
-- **USSD and desk patients never see the notice.** The [purpose-notice decision](../../decisions/2026-12-03-purpose-notice-on-the-web-page-and-in-the-first-text.md) and requirement SEC12 (a Must) say the first text each patient gets must say what the number is for. On `main` today, the only text is the "come now" text, and it has no notice: `body()` in `backend/app/worker.py` sends "Twen: it is time to come. Ticket … Please come now and show this text at the desk." So a patient who joins by USSD, the channel for button phones, is never told why we keep their number. Fix: add one sentence to that text, or say in the paper that SEC12 is met on the web only.
+Still weak:
+
+- **USSD patients learn the purpose after joining, not before.** The notice arrives with the "come now" text. A patient who cancels, or is never texted, never sees it. The decision accepted this so as not to add a USSD screen.
 - **Dialling as consent.** We treat dialling the USSD code and choosing "join" as agreeing to one text. Whether that is enough under Act 843 is question D3 below, which we could not answer from the Act alone.
 
 ### 1.3 Fairness and bias (ACM 1.4)
@@ -126,7 +128,7 @@ On 16 Dec it found:
 - **89 change files (this draft's included), all marked `ai_used: yes`**, with 222 rows of AI use.
 - **Claude Code (Anthropic)** in 218 rows. Others, once each: OpenAI image generation, Gemini, a meeting transcription tool, and one row that names only "AI coding assistant" (its owner should name the tool).
 - What AI did, in general: drafted and wrote code and tests, ran experiments and analysis, drafted decisions, requirements, plans and knowledge notes from lectures, and wrote the first full draft of the paper (allowed by the lecturer on 14 Dec, as the paper's declaration says).
-- **What a person checked is not always recorded.** On 6 Dec the team [dropped the "what a person checked" column](../../decisions/2026-12-06-drop-the-person-checked-column.md). So 33 later changes (this one included) don't say what a person checked. In six rows from before that, the column still says "not yet checked" or "not yet reviewed" (five of Eric's backend files and the knowledge notes in the repository set-up).
+- **What a person checked is not always recorded.** On 6 Dec the team [dropped the "what a person checked" column](../../decisions/2026-12-06-drop-the-person-checked-column.md), so the changes since then don't say what a person checked. Before that, 31 rows say a check is not yet done, reviewed or confirmed. 30 of them are in five of Eric's backend files, where Claude Code drafted the column in Eric's voice ("I ran `pytest -q` and saw 130 passed") for him to confirm, and he has not yet. Claude Code re-ran the checks it could on 16 Dec ([results](checks-claude-reran-2026-12-16.md)), but a re-run by the AI is not a check by a person.
 
 The declaration must not say more than this. In particular, it should not say every AI output was checked by a person unless each author confirms it for their own work. The paper's draft declaration already leaves that as a `\todo` for each author.
 

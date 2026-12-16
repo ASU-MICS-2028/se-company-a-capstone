@@ -23,6 +23,7 @@ ai_used: yes
 |---|---|---|---|
 | Screen | Claude Code (Opus) | Wrote it | Kobina ran it |
 | Tests | Claude Code subagent | Wrote tests | Not yet checked |
+| Docs | Claude Code | Wrote docs | Draft by Claude Code, not yet confirmed by Eric: I read it |
 
 ## How to check it
 
@@ -62,18 +63,18 @@ class AiDeclarationTest(unittest.TestCase):
 
     def test_rows_keep_escaped_pipes_and_find_the_check_column(self):
         rows = ad.ai_rows(WITH_CHECK)
-        self.assertEqual([r["checked"] for r in rows], ["Kobina ran it", "Not yet checked"])
+        self.assertEqual([r["checked"] for r in rows], ["Kobina ran it", "Not yet checked", "Draft by Claude Code, not yet confirmed by Eric: I read it"])
         self.assertEqual(ad.ai_rows(NO_CHECK)[0]["checked"], None)
         self.assertEqual(ad.split_row(r"| a \| b | c |"), [r"a \| b", "c"])
 
     def test_totals_are_honest_about_missing_checks(self):
         text = ad.render(ad.collect(self.root))
         self.assertIn("Change files: **4**. With `ai_used: yes`: **3**.", text)  # template and index skipped
-        self.assertIn("Rows in their AI-use tables: **3**.", text)
+        self.assertIn("Rows in their AI-use tables: **4**.", text)
         self.assertIn("no \"what a person checked\" column: **1**.", text)  # the logo
-        self.assertIn("\"not yet checked\" or is empty: **1**.", text)
+        self.assertIn("or confirmed, or is empty: **2**.", text)  # a first-person check drafted by AI is not a check
         self.assertIn("with no AI-use table: **1**.", text)
-        self.assertIn("| Claude Code (Anthropic) | 2 |", text)  # two spellings grouped
+        self.assertIn("| Claude Code (Anthropic) | 3 |", text)  # two spellings grouped
         self.assertIn("| Kobina Opei Jr. | 1 |", text)  # first name mapped to full name
         self.assertIn("| Joseph Etse | 1 |", text)
         self.assertNotIn("Notes", text)  # ai_used: no is left out

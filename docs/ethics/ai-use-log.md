@@ -7,16 +7,16 @@ fix the change file and run the script again. The paper's AI Use Declaration and
 ## Totals
 
 - Change files: **89**. With `ai_used: yes`: **89**.
-- Rows in their AI-use tables: **222**.
+- Rows in their AI-use tables: **224**.
 - Changes whose AI-use table has no "what a person checked" column: **33**.
-- Rows whose check column says "not yet checked" or is empty: **6**.
+- Rows whose check column says not yet checked, reviewed, done or confirmed, or is empty: **31**.
 - Changes marked `ai_used: yes` with no AI-use table: **0**.
 
 ### Tools named
 
 | Tool | Rows |
 |---|---|
-| Claude Code (Anthropic) | 218 |
+| Claude Code (Anthropic) | 220 |
 | OpenAI image generation | 1 |
 | AI coding assistant | 1 |
 | Gemini | 1 |
@@ -125,4 +125,4 @@ fix the change file and run the script again. The paper's AI Use Declaration and
 | 2026-12-15 | [The "come now" texts go through the class's shared gateway](../../changes/2026-12-15-texts-go-through-the-shared-class-gateway.md) | Joseph Etse | #120 | Claude Code (Anthropic) | `sms.py`, `test_sms.py`, docs, decision: Rewrote the sender for the gateway's SMS API, rewrote its tests, updated the settings and docs, and wrote the decision | not recorded |
 | 2026-12-15 | [The offline tests skip near midnight instead of failing](../../changes/2026-12-15-the-offline-tests-skip-near-midnight.md) | Joseph Etse | #15 | Claude Code (Anthropic) | The `ago()` change and this file: Found the cause from the failing runs and wrote the change | not recorded |
 | 2026-12-15 | [Wait-time models compared on a realistic simulation and on real call-centre data, with a served model and a model card](../../changes/2026-12-15-wait-time-models-and-real-data-check.md) | Joseph Etse | #9 | Claude Code (Anthropic) | Generator effects and calibration: Wrote the new effects, chose the `ASSUMPTION` values and checked the 120-minute share against Korle-Bu; Models, metrics and evaluation: Wrote `models.py` and `evaluate.py`, trained every model and ran the sensitivity settings; Real-data check: Found a dataset that downloads without a login, read its terms, wrote the fetch script and loader, ran the check; Served model: Wrote `learned.py` and its tests (valid ranges, speed budget, version pin); Docs: Wrote RESULTS.md, the model card, the decisions, the learning and this file; drew the figures | not recorded |
-| 2026-12-16 | [Draft ethics, impact and AI-use notes, with the AI-use log compiled from changes/](../../changes/2026-12-16-ethics-and-ai-use-draft.md) | Kobina Opei Jr. | #14 | Claude Code (Anthropic) | Ethics and impact draft, R10 answers: Wrote the draft from the repository's decisions, research findings, model card, budget, paper and code, and checked each code claim against `main`; AI-use log script, tests and log: Wrote the script and its tests, ran them, and generated the log; Decision, plan log line, this file: Wrote them | not recorded |
+| 2026-12-16 | [Draft ethics, impact and AI-use notes, with the AI-use log compiled from changes/](../../changes/2026-12-16-ethics-and-ai-use-draft.md) | Kobina Opei Jr. | #14 | Claude Code (Anthropic) | Ethics and impact draft, R10 answers: Wrote the draft from the repository's decisions, research findings, model card, budget, paper and code, and checked each code claim against `main`; AI-use log script, tests and log: Wrote the script and its tests, ran them, and generated the log; Purpose notice in the text and its tests: Wrote the sentence to fit 160 characters, added the tests, and ran the whole backend suite on PostgreSQL 16 (256 passed); Re-run of unconfirmed checks: Ran `data-model-check.sh` (0 failed) and the backend suite, and wrote down that these are AI re-runs, not checks by a person; Decision, plan log line, this file: Wrote them | not recorded |

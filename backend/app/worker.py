@@ -44,8 +44,12 @@ BAND_TOP = {"under_15": 15, "15_30": 30, "30_60": 60, "over_60": 90}
 
 
 def body(code: str, clinic_name: str) -> str:
-    """The text, in plain GSM characters (no "ɛ"), well under 160. English only (decision of 3 Dec)."""
-    return f"Twen: it is time to come. Ticket {code} at {clinic_name}. Please come now and show this text at the desk."
+    """The text, in plain GSM characters (no "ɛ"), one SMS (160) for a clinic name up to 30 characters. English only
+    (decision of 3 Dec). It is the only text a patient gets, so it carries the purpose notice that SEC12 requires
+    (decisions/2026-12-03-purpose-notice-on-the-web-page-and-in-the-first-text.md): USSD and desk patients never see
+    the web page's notice."""
+    return (f"Twen: come now. Ticket {code} at {clinic_name}. Show this text at the desk. "
+            "We keep your number only for this visit and delete it after 30 days.")
 
 
 def queue_due(conn: Connection, clinic_id: str) -> int:
