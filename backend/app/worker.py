@@ -73,8 +73,7 @@ def queue_due(conn: Connection, clinic_id: str) -> int:
         where="t.status = 'waiting' and t.phone is not null and t.travel_band is not null")),
         {"clinic_id": clinic_id}).all()
     queued = 0
-    for r in rows:
-        wait = queue.predicted_wait(r, stats)
+    for r, wait in zip(rows, queue.predicted_waits(rows, stats), strict=True):
         if wait is None or wait["lowMinutes"] > BAND_TOP[r.travel_band]:
             continue
         moved = conn.execute(text("""

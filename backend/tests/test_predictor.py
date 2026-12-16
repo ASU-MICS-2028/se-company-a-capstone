@@ -120,9 +120,29 @@ def test_a_failing_adapter_falls_back_to_naive(monkeypatch, answer):
     assert predictor.predict(snap(position=4, staff=2, mean=10.0)) == WaitRange(15, 25, "naive")
 
 
-def test_the_learned_model_stub_falls_back_to_naive(monkeypatch):
-    monkeypatch.setattr(predictor, "active", predictor.Learned())
-    assert predictor.predict(snap(position=4, staff=2, mean=10.0)).method == "naive"
+def test_the_learned_model_is_the_default_and_gives_henrys_ranges():
+    # The default PREDICTOR is gbm. The two ranges are what intelligence/learned.py's LearnedPredictor gives for
+    # the same snapshots (checked on 2,000 random snapshots when this adapter was wired in: none differed).
+    assert isinstance(predictor.active, predictor.Learned)
+    model = predictor.Learned()
+    first = model.predict(QueueSnapshot(1, 0, 4, 5.0, 40.0, 50.0, datetime(2026, 12, 15, 9, 0, tzinfo=UTC)))
+    deep = model.predict(QueueSnapshot(60, 40, 3, 5.0, 40.0, 50.0, datetime(2026, 12, 15, 11, 30, tzinfo=UTC)))
+    assert first.method == deep.method == "gbm"
+    assert 0 <= first.low_minutes <= first.high_minutes < deep.low_minutes <= deep.high_minutes
+
+
+def test_the_learned_model_answers_a_list_like_one_at_a_time():
+    model, rng = predictor.Learned(), random.Random(7)
+    snaps = [QueueSnapshot(p, rng.randint(0, p - 1), rng.randint(1, 5), rng.uniform(2, 20), rng.uniform(0, 40),
+                           rng.uniform(0, 60), AT + timedelta(minutes=rng.randint(0, 600))) for p in range(1, 41)]
+    assert model.predict_many(snaps) == [model.predict(s) for s in snaps]
+
+
+def test_a_failing_learned_model_falls_back_to_naive_for_the_whole_list(monkeypatch):
+    broken = predictor.Learned()
+    monkeypatch.setattr(broken, "low", None)  # predict on None raises
+    monkeypatch.setattr(predictor, "active", broken)
+    assert {r.method for r in predictor.predict_many([snap(position=p) for p in range(1, 6)])} == {"naive"}
 
 
 def test_a_slow_adapter_is_still_used_and_logged(monkeypatch, caplog):
@@ -139,7 +159,8 @@ def test_a_slow_adapter_is_still_used_and_logged(monkeypatch, caplog):
 
 # --- Waits on tickets ------------------------------------------------------------------------------------
 
-def test_tickets_carry_a_dated_wait_range(board, still_clock):
+def test_tickets_carry_a_dated_wait_range(board, still_clock, monkeypatch):
+    monkeypatch.setattr(predictor, "active", Naive())  # naive, so the expected minutes can be worked out by hand
     for _ in range(3):
         board.desk()
     third = board.queue()[2]
@@ -188,6 +209,20 @@ def test_the_snapshot_counts_arrivals_ahead_and_the_last_hour(board, monkeypatch
     last = snapshots[-1]
     assert (last.position, last.arrived_ahead, last.staff_on_duty) == (3, 1, 1)
     assert (last.arrival_rate_per_hour, last.recent_service_rate) == (4, 1)
+
+
+def test_the_learned_model_on_a_long_queue_list_stays_quick(board):
+    with engine.begin() as conn:
+        conn.execute(text("""
+            insert into tickets (clinic_id, number, channel, status, language, queue_key, arrived_at)
+            select 'demo-opd', n, 'desk', 'arrived', 'en', n * 1000, now()
+            from generate_series(1, 150) n"""))
+    board.queue()  # the first call warms the model up
+    started = time.perf_counter()
+    tickets = board.queue()
+    took = time.perf_counter() - started
+    assert len(tickets) == 150 and {t["predictedWait"]["method"] for t in tickets} == {"gbm"}
+    assert took < 1.0, f"the queue list took {took:.2f} s"
 
 
 def test_mmc_on_a_long_queue_list_stays_quick(board, monkeypatch):

@@ -5,6 +5,8 @@
 !backend/alembic.ini
 !backend/app/
 !backend/migrations/
+!intelligence/models/wait_gbm.joblib
+!intelligence/models/wait_gbm.json
 !frontend/
 !deploy/Caddyfile
 **/__pycache__
