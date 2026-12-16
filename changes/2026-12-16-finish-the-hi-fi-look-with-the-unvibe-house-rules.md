@@ -4,7 +4,7 @@ date: 2026-12-16
 owner: Kobina Opei Jr.
 contributors: Liza Aikins (design this builds on)
 issue: "#6"
-pr: "#TBD"
+pr: "#143"
 ai_used: yes
 ---
 
