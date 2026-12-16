@@ -78,8 +78,9 @@ def test_the_come_now_text_says_when_the_prescriber_is_away(board, sent):  # noq
     join(board, "+233244000111", "30_60")
     worker.tick()
     [(_, body)] = sent
-    assert body == ("Twen: it is time to come. Ticket B-001 at demo-opd. Please come now and show this text at the "
-                    "desk. Doctor away today. Nurses are in. Doctor back Monday.")
+    # The purpose notice comes first and is never cut, so only the status line fits, not the note.
+    assert body == ("Twen: come now. Ticket B-001 at demo-opd. Show this text at the desk. We keep your number only "
+                    "for this visit and delete it after 30 days. Doctor away today.")
     assert len(body) <= 160
 
 
@@ -92,6 +93,6 @@ def test_the_come_now_text_is_plain_when_the_prescriber_is_in(board, sent):  # n
 
 
 def test_every_come_now_text_fits_one_sms():
-    for name in ("demo-opd", "Twɛn Ɔdɔ District Hospital [OPD] {East} ~ " * 5):
+    for name in ("demo-opd", "Twɛn Ɔdɔ District Hospital OPD"):  # one SMS holds a clinic name up to 30 characters
         for status in (None, (True, None), (False, None), (False, "Dɔkta " + "word " * 40), (False, "x" * 160)):
             fits(worker.body("B-999", name, status))

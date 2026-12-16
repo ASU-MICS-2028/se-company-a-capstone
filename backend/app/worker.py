@@ -47,13 +47,18 @@ SMS_LENGTH = 160  # one text in the GSM 7-bit alphabet
 
 
 def body(code: str, clinic_name: str, status: tuple[bool, str | None] | None = None) -> str:
-    """The text, in plain GSM characters (no "ɛ"), at most 160. English only (decision of 3 Dec). When staff have set
-    the prescriber away today (#54), it says so, with as much of their note as fits (the same words as the USSD menu)."""
-    text_ = (f"Twen: it is time to come. Ticket {code} at {ussd_api.plain(clinic_name)}. "
-             "Please come now and show this text at the desk.")
+    """The text, in plain GSM characters (no "ɛ"), one SMS (160) for a clinic name up to 30 characters. English only
+    (decision of 3 Dec). It is the only text a patient gets, so it carries the purpose notice that SEC12 requires
+    (decisions/2026-12-03-purpose-notice-on-the-web-page-and-in-the-first-text.md): USSD and desk patients never see
+    the web page's notice. When staff have set the prescriber away today (#54), it says so in what room is left (the
+    same words as the USSD menu), so the purpose notice is never cut."""
+    text_ = (f"Twen: come now. Ticket {code} at {ussd_api.plain(clinic_name)}. Show this text at the desk. "
+             "We keep your number only for this visit and delete it after 30 days.")
     if status and not status[0]:
-        text_ += " " + ussd_api.service_text(*status, room=SMS_LENGTH - len(text_) - 1)
-    return text_.rstrip()
+        away = ussd_api.service_text(*status, room=SMS_LENGTH - len(text_) - 1)
+        if away:
+            text_ += " " + away
+    return text_
 
 
 def queue_due(conn: Connection, clinic_id: str) -> int:

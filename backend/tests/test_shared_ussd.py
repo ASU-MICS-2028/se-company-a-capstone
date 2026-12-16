@@ -121,3 +121,10 @@ def test_a_body_that_isnt_a_session_gets_the_apology_not_an_error(board):
 def test_a_bad_phone_from_a_real_session_gets_the_apology(board):
     assert screen(board, ["1", "3"], phone="not-a-number")["message"] == ussd_api.SORRY[4:]
     assert tickets() == []
+
+
+def test_a_phone_sent_as_a_number_is_not_written_to_the_log(board, caplog):
+    digits = int(PHONE.strip("+"))
+    assert screen(board, phone=digits)["message"] == ussd_api.SORRY[4:]
+    assert "ValidationError" in caplog.text  # the failure itself is still logged
+    assert str(digits) not in caplog.text
