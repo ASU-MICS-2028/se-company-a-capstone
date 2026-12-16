@@ -8,10 +8,10 @@ Each line in `main.tex` that states a fact has a `% src:` comment naming the sam
 
 ## Still to do before submission (the `\todo` markers in the PDF)
 
-- [ ] Totals and bounds over all three rounds (abstract, Table 1, conclusion): marked `\todo`. They change when the analysis is rerun on `results-v3/` and the measured cells.
-- [ ] H4: results of the measured cells on working-day MTN traces (Results, RQ3; Evaluation, deviations). Pending.
-- [ ] Network probe numbers: marked `\todo`; update from the full working-day probe file.
-- [ ] ACM Digital Library query for gaps 1 to 3 ("intermittent connectivity clinic", "local-first invariants"; PaPoC, COMPASS, ICTD, CHI).
+- [x] Totals and bounds over all rounds (abstract, Table 1, conclusion): 32,550 taps, bound 9.20e-05; 18,346 tickets, 1.63e-04; 128 conflicts, 0.023; 307 runs, 0.010. Done 17 Dec from RESULTS.md (PR #152).
+- [x] H4: measured cells on the 14 to 16 Dec MTN trace (Results, RQ3; Evaluation, runs and deviations). Done 17 Dec from RESULTS.md H4 and results-measured/README.md.
+- [x] Network probe numbers from the full file `probe-mtn-2026-12-14.csv` and out/probe_by_period.csv. Done 17 Dec.
+- [ ] ACM Digital Library query for gaps 1 to 3 ("intermittent connectivity clinic", "local-first invariants"; PaPoC, COMPASS, ICTD, CHI). **Still open.** On 17 Dec Claude Code ran two quick web searches (one limited to dl.acm.org); they found no paper measuring duplicate or conflict rates after offline sync, and ODK Tables (Brunette et al. 2013, ACM DEV) as the closest. The paper now says this was a quick check, not a systematic search. PaPoC not searched.
 - [ ] UX evaluation lines (heuristic evaluation, walkthrough, SUS) if #30 has results.
 - [x] Henry: confirm the notice to the Technion SEE team was sent. (Sent; no reply yet, 17 Dec. The paper says we are waiting for a reply.)
 - [ ] Name the target 2027 ACM conference (plans/13 "Done when").
@@ -34,7 +34,7 @@ Each line in `main.tex` that states a fact has a `% src:` comment naming the sam
 - [ ] Online-only: cut-300 1,127 of 1,152 lost, 732 silent_diff_intent ("tickets in a state that did not match the nurse's taps"); flapping-300 729 of 1,248; lost-replies-300 0 lost, 1,119 "not saved"; flapping "duplicates" 10 (size 100) and 37 (16 + 21, size 300) were requests that reached the server before the drop; 0 extra events against intended.json. Source: "Online-only board".
 - [ ] A1: alone 0 extra events (25 and 100 cells, 5 runs each); A1 + A2: 26 and 84 extra calls, silent_diff_intent 19 and 70. Source: "A1".
 - [ ] A4: 1.5 s tap gaps, about 2.6 min outage; full design 5 holds per cell, 221 and 220 s held in total; A4 0 holds; A4 ticks with texts due and not held 395 and 392 (all ticks); most due at once 41 and 43. Source: "A4".
-- [ ] H3 verdict: A2, A3, A4 fail on their own; A1 only with A2. Our reading of rounds 1 to 3 (RESULTS.md H3 still says "2 of 4" until the analysis rerun).
+- [ ] H3 verdict: "not supported as stated" (RESULTS.md H3, 4 of 5 ablations show a failure): A2, A3, A4 fail on their own; A1 only with A2. The paper now uses the same wording.
 - [ ] Discussion: "the key is a second line of defence ... only a replayed call next can act twice". **Our reading** of the A1 note ("no other board command can do harm twice"). Decide whether to keep it.
 - [ ] Deviations and threats: S3/S4 move the board's clock only; S9 tap spacing 60 or 72 s; online-only build does not simulate redoing; oracle check 4 overstates recalled tickets; oracle checks 1 and 2 cannot score A1 or walk-ins. Source: "Differences from the plan" 3, 6, 7; "Oracle check 4"; A1 note.
 - [ ] SMS now goes through the shared class gateway (the paper never named Nalo). Source: `decisions/2026-12-15-send-texts-through-the-shared-class-gateway.md`.
@@ -48,9 +48,9 @@ Each line in `main.tex` that states a fact has a `% src:` comment naming the sam
 - [ ] The health centre we visited runs on paper. Source: findings.md F5, F11.
 - [ ] What Twɛn does (USSD, web, front desk; ticket, predicted wait, one "come now" text). Source: `README.md` "What we're building".
 - [ ] RQ1 to RQ3 wording. Source: `docs/quality/offline-board-experiment.md` "Research questions".
-- [ ] 140 outage runs; 15,505 taps; 0 lost, 0 duplicated; bound 1.93e-04; 76 conflicts all shown. Source: `experiment/analysis/RESULTS.md` H1, H2 and RQ1 tables.
+- [ ] 307 outage runs; 32,550 taps; 0 lost, 0 duplicated; bound 9.20e-05; 128 conflicts all shown; 0 of 18,346 silent differences; H4 26 of 26 runs within 60 s. Source: `experiment/analysis/RESULTS.md` "Size of the data", H1, H2, H4 and RQ1 tables. (Was 140 runs, 15,505 taps, 1.93e-04, 76 conflicts before the final analysis.)
 - [ ] A2/A3: largest step-time error bigger in every paired run, up to 13.2 s (13.222 round 1, 13.23 round 2). Source: RESULTS.md ablations table.
-- [ ] Catch-up at most 33.1 s. Source: RESULTS.md RQ3 table (results-v2 lost-replies-300 max 33.11).
+- [ ] Conclusion: catch-up at most 33.1 s in rounds 1 to 3 (results-v2 lost-replies-300 max 33.11); measured: 26 of 26 size-100 runs within 60 s, measured-300 9 of 10. Source: RESULTS.md RQ3 table and H4.
 - [ ] Call centre: GBM 25% lower MAE than naive. Source: `intelligence/RESULTS.md` real-data notes.
 
 ## Background and related work
@@ -96,7 +96,7 @@ Only sources the lit report marks V or V-abs are cited, plus the eight in the ex
 - [ ] Local copy, outbox, Idempotency-Key, occurredAt (one minute leeway, 422; day-closed 409), call this ticket, ticket-conflict 409, B-901 to B-999 and the 900 ceiling, text hold (two minutes quiet or pending above 0; resume on pending=0). Source: `decisions/2026-11-30-offline-staff-board-works-from-a-local-copy-and-replays-on-reconnect.md`, `decisions/2026-12-01-offline-replay-backend-rules.md`.
 - [ ] 10 s request limit since round 2. Source: `experiment/results-v2/README.md` (#126).
 - [ ] Availability: 0.966 cloud-only, 0.9989 with the offline board (demo host), 0.9795 worst case. Source: `docs/quality/availability-and-reliability.md`.
-- [ ] Predictor port inputs and output. Source: `docs/intelligence/model-card.md`. Naive rule and ±25% band: `docs/architecture/predictor-interface.md`. GBM not wired into the backend: model card.
+- [ ] Predictor port inputs and output. Source: `docs/intelligence/model-card.md`. Naive rule and ±25% band: `docs/architecture/predictor-interface.md`. GBM served by default since 17 Dec, naive as fallback: `decisions/2026-12-17-serve-the-learned-wait-model-by-default.md`, predictor-interface.md lines 68-69. (The model card line 11 still says "not wired"; PR #157 touches the model card, so it is left for that PR or a follow-up.)
 
 ## Methodology
 
@@ -120,14 +120,15 @@ Only sources the lit report marks V or V-abs are cited, plus the eight in the ex
 
 ## Results
 
-- [ ] Table 1 numbers (15,505; 8,384; 76; 140 runs; bounds 0.000193, 0.000357, 0.039, 0.021). Source: RESULTS.md RQ1 table, "all rounds" rows, and the per-run note.
+- [ ] Table 1 numbers (32,550; 18,346; 128; 307 runs; bounds 0.000092, 0.000163, 0.023, 0.010). Source: RESULTS.md RQ1 table, "all rounds" rows, and the per-run note.
+- [ ] silent_diff_vs_ref in round 3 (269) and the measured cells (216), not traced run by run; three measured-5 runs with differences had no cancels. Source: RESULTS.md H2; results-measured/README.md.
 - [ ] silent_diff_vs_ref: 1,733 in round 1 (script artefact), 24 in round 2, all in the 5 runs with patient cancels. Source: CAVEATS.md; results-v2/README.md.
 - [ ] A2/A3: 10 of 10 pairs, p = 0.002 each round. Full design p50 0.02 s, p99 0.047 s (round 2). A3 median 8.2 s (8.223), max 13.2 s. A2 p90 8.6 s (8.635). Source: RESULTS.md ablation and tap-time tables, results-v2 rows.
 - [ ] "In a real outage the stored time would move by the outage length": **our inference from the mechanism**, not measured. Decide whether to keep it.
 - [ ] Rounds 1 and 2, A1: exactly one action reached the server in each lost-replies pass. Source: CAVEATS.md. (The paper no longer repeats CAVEATS' "recall and walk-ins are not repeat-safe"; round 3's README says no other command can do harm twice.)
-- [ ] Catch-up: all within 60 s; max 33.1 s; round 2 cut-300 median 24.1 s (24.12); flapping 100/300 about 0 s; 5-action cells about 11.5 s against about 5 s. Source: RESULTS.md RQ3; CAVEATS.md.
-- [ ] Holds: 30 (18 quiet, 12 pending); 24 closed, all by the time the outbox emptied, longest 1.2 s (1.209); 6 open at export, started within about 0.2 s. Source: RESULTS.md H5, holds table; CAVEATS.md.
-- [ ] Probe: 13,711 checks, 38.1 h, 98.1% success (0.98133), median 187 ms (187.3), p99 1,019 ms (1019.03), 5 bursts of 30 s or more, longest 1,891 s on Mon 14 Dec afternoon; 1.7 working-day hours; 249 of 256 failures were name lookups. Source: RESULTS.md "Network profile"; CAVEATS.md. **The probe snapshot was taken 15 Dec 00:29; rerun the analysis with the full working day if it has been updated.**
+- [ ] Catch-up: rounds 1 to 3 all within 60 s; max 33.1 s; measured-300 9 of 10 within 60 s (run 1 91.7 s after 563.6 s; run 10 15.7 s after a 31.7-min wait, second try); H4 26 of 26, CP lower 0.87, slowest 33.2 s; burst cell 20 runs at 0.01 s or less, 5 at 20.4 to 27.1 s. Figure 1 is still rounds 1 and 2 (out/fig1 has overlapping panel titles); round 2 cut-300 median 24.1 s (24.12); flapping 100/300 about 0 s; 5-action cells about 11.5 s against about 5 s. Source: RESULTS.md RQ3; CAVEATS.md.
+- [ ] Holds: 62 (49 quiet, 13 pending); 52 closed, ended -110.65 to +0.02 s from the outbox emptying, longest 1,786.7 s (measured-300/10); 10 open at export, started -0.21 to +0.01 s. Source: RESULTS.md H5, holds table; CAVEATS.md.
+- [ ] Probe, second file (14 Dec 14:17 to 16 Dec 14:35): 15,033 checks, 97.71% answered, median 188.7 ms, 15 failure runs, longest by count 189 checks (1,891 s, Mon 14 Dec afternoon), longest by time 3,022 s (55 checks, Tue 15 Dec night). Both files: 70.1 h, 25,253 checks, about 12 working-day hours; working day 95.2% (0.95165) against 98.5% (0.98483), 5.83 against 2.57 bursts per 10 h; 340 of 344 failures in the second file were name lookups. Source: out/probe_by_file.csv, out/probe_by_period.csv; RESULTS.md bursts table; CAVEATS.md.
 - [ ] Simulated days: 475 tickets, 5 doctors, 5-min consultations (Afrane and Appah via the proposal); 56.5% against 56.4%; 150/50/50 days; 23,602 test patients. Source: model card; intelligence/RESULTS.md.
 - [ ] GBM 11.76 (11.8), naive 34.19 (34.2), M/M/c 34.13 (34.1); 80% coverage 0.797; 66% gain is an upper bound; naive with the true 5 min scored 3.50 against GBM 3.8 on the simple generator; ranking holds in every setting; phone joiners 7.6 to 16.6. Source: intelligence/RESULTS.md.
 - [ ] Call centre: Jan–Aug 214,373 calls, Sep–Oct calibration, Nov–Dec 59,879 calls; mean wait 1.11, median 0.33, 39.6% answered at once; MAE 0.65 / 0.87 / 0.70; 25% and 7%; linear quantile 0.66; M/M/c beat naive here. Source: intelligence/RESULTS.md.
@@ -147,3 +148,12 @@ Only sources the lit report marks V or V-abs are cited, plus the eight in the ex
 - [ ] "A time-and-motion record of a Ghanaian OPD queue, which we did not find in the literature". Source: lit report gap 6.
 - [ ] Acknowledgement wording (Ilan Guedj and Avi Mandelbaum, Technion SEE Center). Source: call-centre decision.
 - [ ] AI-use declaration matches what happened (see `changes/2026-12-15-acm-paper-full-draft.md`).
+
+## Final pass (17 Dec, PR for #13)
+
+Items from the to-do list at the top whose lines are left untouched here, so this PR does not clash with #157:
+
+- [x] UX evaluation lines: written from `docs/ux/evaluation/README.md` on PR #151's branch `30-expert-review` (not yet on `main`): AI expert inspection, 28 problems (0 at 4, 5 at 3, 14 at 2, 9 at 1), cognitive walkthrough, axe-core 0 violations on 17 page states; no user tests or SUS yet. Check again once #151 merges.
+- [ ] Target 2027 ACM conference: the paper proposes ACM COMPASS 2027. **Joseph to confirm.** No 2027 call was online on 17 Dec; the 2026 areas include "Systems and IoT for Sustainable Societies".
+- [ ] New citation: Brunette et al. 2013, ODK Tables, DOI 10.1145/2442882.2442898 (checked on Crossref 17 Dec). Its use (handles conflicts, reports no rates) rests on a search snippet; read the paper before submission.
+- [ ] Two sentences that a `% src:` comment had swallowed are now printed: "Outage sizes were 5, 25, 100 and 300 staff actions" (Evaluation) and the rest of the threats paragraph from "The per-tap bounds treat taps as independent". Check them in the PDF.
