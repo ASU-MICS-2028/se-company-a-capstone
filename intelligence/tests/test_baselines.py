@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from baselines import MMcPredictor, NaivePredictor, erlang_c, erlang_quantile
+from baselines import MMcPredictor, NaivePredictor, erlang_b, erlang_quantile
 from evaluate import score
 from generator import SIMPLE, ClinicConfig, ClinicDay, Visit, simulate_day
 from port import FEATURE_ORDER, QueueSnapshot, WaitRange
@@ -25,24 +25,30 @@ def test_naive_matches_the_interface_doc_example():
     assert r == WaitRange(32, 55, "naive")
 
 
-# --- Erlang C and the Erlang quantile ---
+# --- Erlang B and the Erlang quantile ---
 
-def test_erlang_c_with_one_doctor_is_the_utilisation():
-    assert erlang_c(1, 0.6) == pytest.approx(0.6)
-
-
-def test_erlang_c_worked_example():
-    # c = 2, load 1: (1/2 / 0.5) / (1 + 1 + 1) = 1/3
-    assert erlang_c(2, 1.0) == pytest.approx(1 / 3)
+def test_erlang_b_with_one_doctor_is_load_over_one_plus_load():
+    # c = 1, load 0.6: 0.6 / (1 + 0.6) = 0.375
+    assert erlang_b(1, 0.6) == pytest.approx(0.375)
 
 
-def test_erlang_c_review_example():
-    # Joseph's hand example in the #72 review: c = 2, lambda = 10/h, mu = 6/h gives 0.7576
-    assert erlang_c(2, 10 / 6) == pytest.approx(0.7576, abs=1e-4)
+def test_erlang_b_worked_example():
+    # c = 2, load 1: (1/2) / (1 + 1 + 1/2) = 0.2
+    assert erlang_b(2, 1.0) == pytest.approx(0.2)
 
 
-def test_erlang_c_with_no_load_is_zero():
-    assert erlang_c(4, 0.0) == 0.0
+def test_erlang_b_with_no_load_is_zero():
+    assert erlang_b(4, 0.0) == 0.0
+
+
+def test_first_in_line_is_never_told_longer_than_second():
+    # Eric's review: with 1 doctor, 17.5-minute consultations and 3 arrivals an hour, the old Erlang C rule
+    # told position 1 "21 to 176" and position 2 "16 to 48". Now position 1 gets 0 to 11.
+    p = MMcPredictor()
+    first = p.predict(snap(position=1, staff=1, mean=17.5, arrivals=3.0))
+    second = p.predict(snap(position=2, staff=1, mean=17.5, arrivals=3.0))
+    assert (first.low_minutes, first.high_minutes) == (0, 11)
+    assert first.high_minutes <= second.high_minutes
 
 
 def test_erlang_quantile_of_one_exponential_is_its_median():
