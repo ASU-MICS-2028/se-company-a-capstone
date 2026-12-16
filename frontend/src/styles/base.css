@@ -8,7 +8,8 @@
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  min-height: 100vh;
+  background: var(--grad-page), var(--color-paper); /* not "fixed": that paints only the first screen in full-page captures and on iOS */
   color: var(--color-ink);
   font-family: var(--font-ui);
   font-size: 14px;
@@ -23,4 +24,10 @@ body {
 
 .mono {
   font-family: var(--font-mono);
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
 }

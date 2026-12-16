@@ -1,39 +1,54 @@
 /*
- * Twɛn design tokens, copied from the approved hi-fi prototypes (27 Nov 2026).
+ * Twɛn design tokens: Direction A, "Frosted clinic" (Liza's hi-fi, 10 Dec 2026, Figma page 04).
+ * The brand colours and radii are the Figma "Nyansapo brand" and "Nyansapo tokens" variables.
  * Every colour, font and corner used by a screen comes from here, so a change is made once.
+ * Contrast (WCAG AA) is checked against white and the page's lightest tints; see the notes per colour.
  */
 :root {
-  /* Colours */
-  --color-bg: #f7f7f5;          /* fog: page background */
-  --color-surface: #ffffff;     /* cards */
-  --color-ink: #111211;         /* main text */
-  --color-ink-muted: #5c5f5b;   /* labels, secondary text (passes 4.5:1 on white and on fog) */
-  --color-ink-soft: #3d403c;    /* tag text */
-  --color-primary: #25203d;     /* deep navy: nav and the main buttons */
-  --color-on-primary: #ffffff;
-  --color-urgent: #d9480f;      /* ember: urgent, pause */
-  --color-urgent-ink: #a33a0c;
-  --color-urgent-strong: #c2410c; /* white text on #d9480f is only 4.3:1, so full cards use this (5.2:1) */
-  --color-urgent-wash: #fbe3d6;
-  --color-ok: #0f7c6e;          /* teal: arrived, done */
-  --color-ok-ink: #0b5e53;
-  --color-ok-wash: #d9efe9;
-  --color-accent: #5f4fb8;      /* lilac: small accents only */
-  --color-accent-wash: #efeefa;
-  --color-leave-wash: #d8d6f3;  /* the "Leave home around" card */
-  --color-leave-ink: #1c1540;
-  --color-tag: #ebebe8;         /* grey channel tags */
-  --color-line: rgba(17, 18, 17, 0.08);
-  --color-border: rgba(17, 18, 17, 0.16);
-  --color-focus: #5f4fb8;
+  /* Brand (Figma variables) */
+  --color-maroon: #8a1c2b;       /* main buttons, nav, selected states. White on it: 9.2:1 */
+  --color-maroon-deep: #5c0f1c;  /* gradient end for maroon cards and buttons */
+  --color-maroon-dark: #3c0c14;  /* nav gradient end */
+  --color-gold: #e0a21b;         /* second colour: highlights, the current step. Only ink-dark text on it (7.7:1), never white (2.3:1) */
+  --color-ink: #22181a;          /* main text */
+  --color-paper: #ffffff;
+  --color-surface: #f8f5f5;
+  --color-muted: #6b5c5f;        /* labels, secondary text: 6.3:1 on white, 5.8:1 on surface */
+  --color-line: #e6dcdd;
+
+  /* Frosted panels: white glass over the tinted page */
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.85);
+  --glass-edge: rgba(255, 255, 255, 0.95);
+  --glass-blur: blur(24px);
+  --shadow-panel: 0 16px 36px rgba(138, 28, 43, 0.1);
+  --shadow-maroon: 0 14px 28px rgba(138, 28, 43, 0.32);
+  --shadow-gold: 0 12px 24px rgba(224, 162, 27, 0.45);
+
+  /* Gradients */
+  --grad-page: linear-gradient(180deg, rgba(138, 28, 43, 0.14) 0%, #ffffff 34%, #ffffff 78%, rgba(224, 162, 27, 0.22) 100%);
+  --grad-maroon: linear-gradient(135deg, #9a2233 0%, #5c0f1c 100%);
+  --grad-nav: linear-gradient(180deg, #8a1c2b 0%, #5c0f1c 60%, #3c0c14 100%);
+  --grad-gold-card: linear-gradient(160deg, rgba(255, 255, 255, 0.8) 0%, rgba(224, 162, 27, 0.22) 100%);
+  --grad-turn: linear-gradient(135deg, #22181a 0%, #5c0f1c 100%);
+  --grad-leave-now: linear-gradient(135deg, #9a2233 0%, #5c0f1c 60%, #6e2814 100%);
+
+  /* Washes for tags and the highlighted row */
+  --color-maroon-wash: rgba(138, 28, 43, 0.08);
+  --color-gold-wash: rgba(224, 162, 27, 0.28);
+  --color-gold-row: rgba(224, 162, 27, 0.16);
+  --color-tag: rgba(230, 220, 221, 0.55);
+  --color-focus: #8a1c2b;
 
   /* Fonts */
-  --font-logo: 'Instrument Serif', Georgia, serif;           /* the Twɛn wordmark only */
-  --font-ui: 'Plus Jakarta Sans', system-ui, sans-serif;     /* everything else */
+  --font-display: 'Jost', system-ui, sans-serif;             /* headings, the wordmark, big times */
+  --font-ui: 'Poppins', system-ui, sans-serif;               /* everything else */
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;    /* ticket numbers, times, phones */
 
-  /* Corners */
-  --radius-control: 10px;  /* buttons and inputs */
-  --radius-card: 14px;
+  /* Corners (Figma: radius/control 12, card 20, sheet 28, pill 999) */
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-sheet: 28px;
+  --radius-pill: 999px;
   --radius-tag: 6px;
 }

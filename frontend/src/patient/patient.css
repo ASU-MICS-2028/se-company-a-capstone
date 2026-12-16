@@ -1,74 +1,102 @@
-/* Patient pages: phone first, big text, 44px+ tap targets. Values from tokens.css; follows P03, P05, P06 and P11 to P13. */
+/* Patient pages: phone first, big text, 44px+ tap targets. Values from tokens.css; hi-fi Direction A "Frosted clinic"
+   (Figma page 04, Patient · web pages). Follows P03, P05, P06 and P11 to P13. */
 
 .patient {
+  position: relative;
   max-width: 480px;
   margin: 0 auto;
   min-height: 100vh;
-  padding: 0 16px 32px;
+  padding: 0 20px 32px;
   font-size: 15px;
+}
+/* The halftone dots in the top corner, as in the frames. Decoration only. */
+.patient::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 240px;
+  height: 200px;
+  background-image: radial-gradient(circle, rgba(138, 28, 43, 0.28) 2px, transparent 2.5px);
+  background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(225deg, #000 10%, transparent 75%);
+  mask-image: linear-gradient(225deg, #000 10%, transparent 75%);
+  pointer-events: none;
+  z-index: -1;
 }
 .patient__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 0 8px;
+  padding: 20px 0 12px;
 }
 .patient__logo {
-  font-family: var(--font-logo);
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: 28px;
   line-height: 1;
+  color: var(--color-maroon);
 }
 .lang {
   display: flex;
-  padding: 3px;
-  border-radius: var(--radius-control);
-  background: var(--color-tag);
+  padding: 4px;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
 }
 .lang button {
   min-width: 44px;
   min-height: 44px;
   padding: 0 12px;
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-ink);
   font: inherit;
-  font-size: 12.5px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
 }
 .lang button[aria-pressed='true'] {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-maroon);
+  color: var(--color-paper);
 }
 .patient__main {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 .patient h1 {
   margin: 0;
-  font-size: 26px;
-  font-weight: 800;
-  line-height: 1.2;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.1;
 }
 .lead {
   margin: 0;
-  color: var(--color-ink-soft);
+  font-size: 16px;
+  color: var(--color-ink);
 }
 .muted {
-  color: var(--color-ink-muted);
+  color: var(--color-muted);
 }
 .small {
   margin: 0;
   font-size: 13px;
 }
 
-/* Join form */
+/* Join form: one frosted panel */
 .pform {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 22px;
+  padding: 22px 20px;
+  border: 1.5px solid var(--glass-edge);
+  border-radius: var(--radius-sheet);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: 0 16px 40px rgba(138, 28, 43, 0.12);
 }
 .field {
   display: flex;
@@ -82,29 +110,29 @@
 .field > label,
 .field legend {
   padding: 0;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 14px;
 }
 .field input[type='tel'] {
-  min-height: 50px;
-  padding: 0 14px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
+  min-height: 56px;
+  padding: 0 16px;
+  border: 1.5px solid var(--color-muted);
+  border-radius: 14px;
+  background: var(--glass-strong);
   color: var(--color-ink);
-  font-size: 17px;
+  font-size: 16px;
 }
 .field input[aria-invalid='true'] {
-  border-color: var(--color-urgent-ink);
+  border-color: var(--color-maroon);
 }
 .field small {
   font-size: 13px;
 }
 .choices {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
 }
 .choice {
   position: relative;
@@ -120,21 +148,34 @@
   flex: 1;
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 8px;
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  font-weight: 700;
-  font-size: 14px;
-  text-align: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 0 18px;
+  border: 1px solid rgba(107, 92, 95, 0.7);
+  border-radius: 16px;
+  background: var(--glass);
+  font-size: 16px;
   cursor: pointer;
 }
+/* The radio circle, drawn so it matches the frames on every phone. */
+.choice span::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--color-muted);
+  border-radius: 50%;
+  background: var(--color-paper);
+  box-sizing: border-box;
+}
 .choice input:checked + span {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
+  border: 2px solid var(--color-maroon);
+  background: var(--color-maroon-wash);
+  font-weight: 500;
+}
+.choice input:checked + span::before {
+  border-color: var(--color-maroon);
+  background: radial-gradient(circle, var(--color-maroon) 0 5px, var(--color-paper) 5.5px);
 }
 .choice input:focus-visible + span {
   outline: 3px solid var(--color-focus);
@@ -142,38 +183,41 @@
 }
 .consent {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: flex-start;
-  font-size: 13.5px;
-  color: var(--color-ink-soft);
+  font-size: 15px;
+  color: var(--color-ink);
 }
 .consent input {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   margin: 0;
   flex: 0 0 auto;
-  accent-color: var(--color-primary);
+  accent-color: var(--color-maroon);
 }
 .error {
-  color: var(--color-urgent-ink);
-  font-weight: 700;
+  color: var(--color-maroon);
+  font-weight: 500;
 }
 .error--box {
   margin: 0;
   padding: 12px 14px;
-  border-radius: var(--radius-control);
-  background: var(--color-urgent-wash);
+  border: 1px solid var(--color-maroon);
+  border-radius: 16px;
+  background: rgba(138, 28, 43, 0.07);
+  color: var(--color-ink);
 }
 .pbtn {
-  min-height: 54px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: var(--radius-control);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  min-height: 56px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-pill);
+  background: var(--grad-maroon);
+  box-shadow: 0 12px 22px rgba(138, 28, 43, 0.32);
+  color: var(--color-paper);
   font: inherit;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 .pbtn[aria-disabled='true'] {
@@ -185,65 +229,206 @@
 .ticket-head {
   display: flex;
   flex-direction: column;
+  gap: 2px;
 }
-.small-label {
-  font-size: 12.5px;
-  font-weight: 700;
+.ticket-head__label {
+  font-size: 17px;
+  color: rgba(34, 24, 26, 0.8);
 }
 .patient h1.ticket-code {
-  font-size: 50px;
-  font-weight: 600;
-  line-height: 1.05;
+  font-size: 72px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -1px;
 }
+.ticket-head__place {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+.ticket-head__place::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+
+/* The maroon summary: expected range, travel time, phone. White on maroon: 9.2:1; the labels at 80% white: 6.4:1. */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 20px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #8a1c2b 0%, #5c0f1c 100%);
+  box-shadow: var(--shadow-maroon);
+  color: var(--color-paper);
+}
+.summary div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.summary dt {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+.summary dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: right;
+}
+
 .card-p {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 24px 22px;
-  border-radius: var(--radius-card);
+  gap: 8px;
+  padding: 22px 22px;
+  border: 1.5px solid var(--glass-edge);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-panel);
 }
 .card-p p {
   margin: 0;
+  line-height: 1.45;
 }
 .card-p__kicker {
-  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+.chip-gold {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font-size: 12px;
+  font-weight: 600;
 }
 .card-p__big {
-  font-weight: 800;
-  letter-spacing: -1px;
-  font-size: clamp(52px, 18vw, 80px);
-  line-height: 0.95;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(52px, 16vw, 64px);
+  line-height: 1;
 }
 .card-p__big--md {
   font-size: 34px;
-  line-height: 1.05;
+  line-height: 1.1;
 }
-.card-p--wash {
-  background: var(--color-leave-wash);
-  color: var(--color-leave-ink);
+.card-p--gold {
+  background: var(--grad-gold-card);
+  box-shadow: 0 16px 36px rgba(224, 162, 27, 0.3);
 }
-.card-p--ember {
-  background: var(--color-urgent-strong);
-  color: #ffffff;
+/* "Leave now": white on deep maroon (9.2:1 or better). */
+.card-p--leave-now {
+  border-color: rgba(224, 162, 27, 0.6);
+  background: var(--grad-leave-now);
+  box-shadow: var(--shadow-maroon);
+  color: var(--color-paper);
 }
-.card-p--ok {
-  background: var(--color-ok-wash);
-  color: var(--color-ok-ink);
+/* "It's your turn": the strongest card, gold words on deep maroon (6.1:1 at the lightest point). */
+.card-p--turn {
+  border-color: rgba(224, 162, 27, 0.5);
+  background: var(--grad-turn);
+  box-shadow: var(--shadow-maroon);
+  color: var(--color-paper);
 }
-.card-p--deep {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+.card-p--turn .card-p__big {
+  color: var(--color-gold);
 }
-.card-p--urgent {
-  background: var(--color-urgent-wash);
-  color: #5a1f08;
+/* Missed: a maroon border and maroon words, not colour alone. */
+.card-p--missed {
+  border: 2px solid var(--color-maroon);
+  background: rgba(255, 255, 255, 0.85);
 }
-.card-p--plain {
-  background: var(--color-surface);
+.card-p--missed .card-p__big {
+  color: var(--color-maroon);
 }
 .card-p--plain h1 {
-  font-size: 22px;
+  font-size: 30px;
+}
+.card-p .pbtn {
+  margin-top: 8px;
 }
 .field > label.consent {
-  font-weight: 500;
+  font-weight: 400;
+}
+
+/* Progress: Booked, Leave home, Checked in, At the desk. Done steps are maroon, the current one gold and bold. */
+.progress {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.progress__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--color-muted);
+  text-align: center;
+}
+/* The line to the previous step. */
+.progress__step + .progress__step::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: calc(50% + 10px);
+  width: calc(100% - 20px);
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(138, 28, 43, 0.15);
+}
+.progress__step::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  margin: 3px 0;
+  border-radius: 50%;
+  background: rgba(138, 28, 43, 0.18);
+}
+.progress__step--done,
+.progress__step--now {
+  color: var(--color-ink);
+}
+.progress__step--done::before {
+  background: var(--color-maroon);
+}
+.progress__step--done + .progress__step::after {
+  background: rgba(138, 28, 43, 0.8);
+}
+.progress__step--now {
+  font-weight: 600;
+}
+.progress__step--now::before {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 3px solid var(--color-paper);
+  background: var(--color-gold);
+  box-shadow: 0 0 10px rgba(224, 162, 27, 0.6);
+  box-sizing: border-box;
+}
+
+.ticket-foot {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(34, 24, 26, 0.85);
 }
