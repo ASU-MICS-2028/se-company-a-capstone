@@ -97,8 +97,11 @@ def order(df: pd.DataFrame, *extra) -> pd.DataFrame:
 
 # --- Loading the runs -------------------------------------------------------------------------------------
 
-def run_dir(round_dir: Path, ablation: str, run: str) -> Path | None:
-    """The folder of one outage pass. core/ for the full design, ablation-<A>/ for an ablation, else any match."""
+def run_dir(round_dir: Path, ablation: str, run: str, batch: str = "") -> Path | None:
+    """The folder of one outage pass. From round 3 on, summary.csv names it (`batch`). Before that: core/ for the
+    full design, ablation-<A>/ for an ablation, else any match."""
+    if batch and (round_dir / batch / run / "metrics.json").exists():
+        return round_dir / batch / run
     want = "core" if ablation == "none" else f"ablation-{ablation}"
     hits = list(round_dir.glob(f"*/{run}/metrics.json"))
     exact = [h for h in hits if h.parent.parent.parent.name == want]
@@ -139,30 +142,46 @@ def per_tap(d: Path, conflict_keys: set) -> pd.DataFrame:
 
 def load_round(round_dir: Path):
     """summary.csv plus what each run's own files add. Returns (runs, taps, holds)."""
-    s = pd.read_csv(round_dir / "summary.csv", dtype={"size": str})
+    s = pd.read_csv(round_dir / "summary.csv", dtype={"size": str, "batch": str})
     s.insert(0, "round", round_dir.name)
+    if "batch" not in s.columns:  # rounds 1 and 2: one folder per design
+        s["batch"] = s.ablation.map(lambda a: "core" if a == "none" else f"ablation-{a}")
+    # Which full-design runs an ablation is paired with: the same batch set-up (round 3 ran several).
+    s["pair"] = s.batch.map(lambda b: {"addon/lrm-full": "lrm", "addon/lrm-A1": "lrm", "addon/lrm-A1A2": "lrm",
+                                      "addon/a4-full": "a4", "addon/a4-A4": "a4"}.get(
+        b, "core" if b == "core" or b.startswith("ablation-") else b))
+    # Oracle checks 1 and 2 match taps to server events by key and action, and call a walk-in tap `walk_in`
+    # where the server says `create`, so each walk-in shows as one lost and one duplicated tap (results-v3
+    # README). The full-design rows are corrected here; the oracle's own numbers stay in *_oracle.
+    s["lost_oracle"], s["duplicated_oracle"] = s.lost, s["duplicated"]
+    if "walk_ins" in s.columns:
+        w = s.walk_ins.fillna(0).astype(int).where(s.ablation == "none", 0)
+        s["lost"], s["duplicated"] = (s.lost - w).clip(lower=0), (s["duplicated"] - w).clip(lower=0)
     runs, taps_all, holds_all = [], [], []
     for row in s.to_dict("records"):
-        d = run_dir(round_dir, row["ablation"], row["run"])
+        d = run_dir(round_dir, row["ablation"], row["run"], row["batch"])
         extra = {"folder": rel(d) if d else ""}
         if d is not None:
             m = json.loads((d / "metrics.json").read_text())
             start, end = (pd.Timestamp(m.get(k)) for k in ("outageStart", "outageEnd"))
-            empty = end + pd.Timedelta(milliseconds=m.get("catchUpMs", 0))
+            # Measured runs from round 3 count catch-up from the link coming back, so use the wait after the taps.
+            empty = end + pd.Timedelta(milliseconds=m.get("waitedAfterTapsMs", m.get("catchUpMs", 0)))
             o = sections((d / "oracle.txt").read_text()) if (d / "oracle.txt").exists() else {}
             conflict_keys = {r["key"] for r in o.get("3", [])}
             t = per_tap(d, conflict_keys)
             extra |= {"actions_in_outage": m.get("actionsInOutage"), "planned": m.get("planned"),
+                      # Measured runs from round 3: did the replayed trace take the link down at all?
+                      "link_went_down": (m["linkUpAt"] is not None) if "traceStartRow" in m else np.nan,
                       "outage_s": round((end - start).total_seconds(), 2),
                       "taps_logged": len(t), "tickets_touched": t.ticket_id.nunique(),
                       "server_err_max_s": round(t.server_err_s.abs().max(), 3),
                       "board_err_max_s": round(t.board_err_s.abs().max(), 3)}
-            taps_all.append(t.assign(round=round_dir.name, ablation=row["ablation"], run=row["run"],
+            taps_all.append(t.assign(round=round_dir.name, batch=row["batch"], ablation=row["ablation"], run=row["run"],
                                      fault=row["fault"], size=row["size"]))
             for h in o.get("5", []):
                 held = pd.Timestamp(h["held_at"])
                 resumed = pd.Timestamp(h["resumed_at"]) if h["resumed_at"] else pd.NaT
-                holds_all.append({"round": round_dir.name, "ablation": row["ablation"], "run": row["run"],
+                holds_all.append({"round": round_dir.name, "batch": row["batch"], "ablation": row["ablation"], "run": row["run"],
                                   "fault": row["fault"], "size": row["size"], "reason": h["reason"],
                                   "held_at": held, "resumed_at": resumed,
                                   "hold_s": (resumed - held).total_seconds() if pd.notna(resumed) else np.nan,
@@ -179,7 +198,7 @@ def load_round(round_dir: Path):
 # --- Tables -----------------------------------------------------------------------------------------------
 
 def cell_table(runs: pd.DataFrame) -> pd.DataFrame:
-    g = runs.groupby(["round", "ablation", "fault", "size"], sort=False)
+    g = runs.groupby(["round", "batch", "ablation", "fault", "size"], sort=False)
     t = g.agg(runs=("run", "count"), taps=("intended", "sum"), skipped=("skipped", "sum"),
               taps_in_outage=("actions_in_outage", "sum"), outage_s_median=("outage_s", "median"),
               lost=("lost", "sum"), duplicated=("duplicated", "sum"), dup_by_intent=("duplicated_by_intent", "sum"),
@@ -228,6 +247,20 @@ def online_only_table(runs: pd.DataFrame) -> pd.DataFrame:
     return order(t)
 
 
+def online_only_board_table(runs: pd.DataFrame) -> pd.DataFrame:
+    """The online-only board itself (ablation O, round 3): what happened to taps in the outage. `listed_not_saved`
+    = conflicts_shown (the board's "Not saved: no connection" list). For lost replies the server saved the tap
+    although the board listed it, so `lost` is 0 there (results-v3 README)."""
+    o = runs[runs.ablation == "O"]
+    if o.empty:
+        return pd.DataFrame()
+    t = o.groupby(["round", "fault", "size"], sort=False).agg(
+        runs=("run", "count"), taps=("intended", "sum"), taps_in_outage=("actions_in_outage", "sum"),
+        lost=("lost", "sum"), listed_not_saved=("conflicts_shown", "sum"),
+        silent_diff_intent=("silent_diff_intent", "sum")).reset_index()
+    return order(t)
+
+
 def ablation_table(runs: pd.DataFrame, taps: pd.DataFrame) -> pd.DataFrame:
     """Each ablation against the full design, paired by cell and seed (same cell, same run number).
 
@@ -238,14 +271,18 @@ def ablation_table(runs: pd.DataFrame, taps: pd.DataFrame) -> pd.DataFrame:
     """
     metrics = {"duplicated_by_intent": "duplicated_by_intent", "silent_diff_intent": "silent_diff_intent",
                "silent_diff_vs_ref": "silent_diff_vs_ref", "conflicts_shown": "conflicts_shown",
-               "server_err_max_s": "server_err_max_s", "catch_up_s": "catch_up_s", "holds": "holds"}
+               "server_err_max_s": "server_err_max_s", "catch_up_s": "catch_up_s", "holds": "holds",
+               # Round 3 dry worker: 2 s ticks in the outage with a "come now" text due and not held (A4).
+               "dw_ticks_due_unheld_outage": "dw_ticks_due_unheld_outage"}
     full = runs[runs.ablation == "none"]
     rows = []
     for (rnd, abl), a in runs[runs.ablation != "none"].groupby(["round", "ablation"], sort=False):
-        pairs = a.merge(full[full["round"] == rnd], on=["round", "cell", "run"], suffixes=("_abl", "_full"))
+        pairs = a.merge(full[full["round"] == rnd], on=["round", "pair", "cell", "run"], suffixes=("_abl", "_full"))
         if pairs.empty:
             continue
         for name, col in metrics.items():
+            if f"{col}_abl" not in pairs or pairs[f"{col}_abl"].isna().all():
+                continue
             for scope, p in [*pairs.groupby("cell", sort=False), ("pooled", pairs)]:
                 x, y = p[f"{col}_abl"].astype(float), p[f"{col}_full"].astype(float)
                 diff = (x - y).to_numpy()
@@ -281,9 +318,10 @@ def tap_error_table(taps: pd.DataFrame) -> pd.DataFrame:
 
 def catch_up_table(runs: pd.DataFrame) -> pd.DataFrame:
     rows = []
-    for (rnd, fault, size), x in runs[runs.ablation == "none"].groupby(["round", "fault", "size"], sort=False):
+    for (rnd, batch, cell), x in runs[runs.ablation == "none"].groupby(["round", "batch", "cell"], sort=False):
         c = x.catch_up_s
-        rows.append({"round": rnd, "fault": fault, "size": size, "runs": len(c), "min": c.min(),
+        rows.append({"round": rnd, "batch": batch, "cell": cell, "fault": x.fault.iloc[0], "size": x["size"].iloc[0],
+                     "runs": len(c), "min": c.min(),
                      "median": c.median(), "max": c.max(), "within_60s": int((c <= 60).sum()),
                      "outage_s_median": x.outage_s.median()})
     return order(pd.DataFrame(rows))
@@ -319,7 +357,7 @@ def hypotheses(runs, bounds, abl, holds) -> pd.DataFrame:
     parts, n_ok = [], 0
     pooled = abl[abl.cells == "pooled"] if len(abl) else abl
     for a in sorted(runs.ablation.unique()):
-        if a == "none":
+        if a in ("none", "O"):  # O is the online-only board, not an ablation of one rule
             continue
         x = pooled[pooled.ablation == a]
         worse = x[(x.pairs_ablation_higher > 0) & (x.pairs_ablation_lower == 0)
@@ -330,20 +368,26 @@ def hypotheses(runs, bounds, abl, holds) -> pd.DataFrame:
         parts.append(f"{a}: " + ("; ".join(f"{r.metric} higher in {r.pairs_ablation_higher}/{r.pairs} pairs "
                                            f"({r['round']}, p={r.wilcoxon_exact_p})" for _, r in sig.iterrows())
                                  or "no failure the full design does not also show"))
-    n_abl = len([a for a in runs.ablation.unique() if a != "none"])
+    n_abl = len([a for a in runs.ablation.unique() if a not in ("none", "O")])
     rows.append({"h": "H3", "verdict": "supported" if n_ok == n_abl and n_abl else
                  f"not supported as stated ({n_ok} of {n_abl} ablations show a failure)",
                  "evidence": " | ".join(parts), "source": "out/ablations.csv"})
 
-    m = full[(full.fault == "measured") & (full["size"] == "100")]
-    if len(m):
+    allm = full[(full.fault == "measured") & (full["size"] == "100")]
+    # Only runs where the replayed trace took the link down are an outage (round 1's night samples never did).
+    m = allm[allm.link_went_down == True]  # noqa: E712 (NaN for older rounds)
+    if len(allm):
         k = int((m.catch_up_s <= 60).sum())
         lo, _ = cp_interval(k, len(m))
-        no_cut = (m.catch_up_s < 1).all()
-        rows.append({"h": "H4", "verdict": "not tested: the measured runs had no outage (delay only)" if no_cut
+        rows.append({"h": "H4", "verdict": "not tested: no measured run had an outage (delay only)" if not len(m)
                      else ("supported" if k / len(m) >= 0.95 else "not supported"),
-                     "evidence": f"measured-100: {k}/{len(m)} runs empty within 60 s (CP 95% lower {lo:.2f}); "
-                                 f"catch-up max {m.catch_up_s.max()} s; rounds: {', '.join(sorted(m['round'].unique()))}",
+                     "evidence": f"measured, size 100, link went down: {k}/{len(m)} runs empty within 60 s of the "
+                                 f"link coming back (CP 95% lower {lo:.2f}); all measured-100 runs by cell: "
+                                 + "; ".join(f"{c} ({r}): {int((x.catch_up_s <= 60).sum())}/{len(x)} within 60 s, "
+                                             f"median {x.catch_up_s.median()} s, max {x.catch_up_s.max()} s"
+                                             + (f", link went down in {int((x.link_went_down == True).sum())}"  # noqa: E712
+                                                if x.link_went_down.notna().any() else ", no failed slot (delay only)")
+                                             for (r, c), x in allm.groupby(["round", "cell"])),
                      "source": "out/catch_up.csv; summary.csv catch_up_s"})
     else:
         rows.append({"h": "H4", "verdict": "not tested yet (no measured-100 runs)", "evidence": "", "source": ""})
@@ -435,6 +479,19 @@ def probe_tables(p: pd.DataFrame, b: pd.DataFrame, out: Path) -> dict:
                     "bursts": len(bb), "bursts_30s_plus": int((bb.duration_s >= 30).sum()),
                     "failed_checks": int((x.ok == 0).sum()), "longest_burst_s": bb.duration_s.max() if len(bb) else 0})
     t["by_day"] = save(pd.DataFrame(day), out, "probe_by_day")
+    fl = []
+    for f, x in p.groupby("file", sort=True):
+        bb = b[(b.start >= x["at"].min()) & (b.start <= x["at"].max())]
+        lens = bb.failed_checks.value_counts().sort_index()
+        fl.append({"file": f, "first": x["at"].min().strftime("%Y-%m-%d %H:%M"),
+                   "last": x["at"].max().strftime("%Y-%m-%d %H:%M"), "checks": len(x),
+                   "failed": int((x.ok == 0).sum()), "answered_share": round(x.ok.mean(), 4),
+                   "rtt_median_ms": round(float(x[x.ok == 1].rtt_ms.median()), 1),
+                   "failure_runs": len(bb),
+                   "longest_run_checks": int(bb.failed_checks.max()) if len(bb) else 0,
+                   "longest_run_s": bb.duration_s.max() if len(bb) else 0,
+                   "run_lengths_checks": "; ".join(f"{k}: {v}" for k, v in lens.items())})
+    t["by_file"] = save(pd.DataFrame(fl), out, "probe_by_file")
     bo = b.assign(start=b.start.dt.strftime("%Y-%m-%d %H:%M:%S"), end=b.end.dt.strftime("%Y-%m-%d %H:%M:%S"))
     t["bursts"] = save(bo, out, "probe_bursts")
     t["gaps"] = int((p["at"].diff().dt.total_seconds() > 30).sum())
@@ -592,7 +649,8 @@ def fig_probe_timeline(p, b, out):
 
 # --- RESULTS.md -------------------------------------------------------------------------------------------
 
-def results_md(runs, cells, bounds, abl, hyp, catch, tap_err, holds, online, net, out: Path) -> str:
+def results_md(runs, cells, bounds, abl, hyp, catch, tap_err, holds, online, net, out: Path,
+               online_board: pd.DataFrame | None = None) -> str:
     full = runs[runs.ablation == "none"]
     bad_runs = int(((full.lost + full["duplicated"] + full.silent_diff_intent
                      + (full.conflicts_expected_409 - full.conflicts_shown).abs()) > 0).sum())
@@ -613,8 +671,9 @@ def results_md(runs, cells, bounds, abl, hyp, catch, tap_err, holds, online, net
          f"| Catch-up time per cell | `{o}/catch_up.csv`, `.md` |",
          f"| Tap-time error percentiles | `{o}/tap_error.csv`, `.md` |",
          f"| Text holds, one row each | `{o}/holds.csv`, `.md` |",
-         f"| Online-only comparison | `{o}/online_only.csv`, `.md` |",
-         f"| Network probe | `{o}/probe_by_period`, `probe_by_hour`, `probe_by_day`, `probe_bursts` (`.csv`, `.md`) |",
+         f"| Online-only comparison | `{o}/online_only.csv`, `.md` (counted from the scripts); "
+         f"`{o}/online_only_board.csv`, `.md` (the online-only board, round 3) |",
+         f"| Network probe | `{o}/probe_by_file`, `probe_by_period`, `probe_by_hour`, `probe_by_day`, `probe_bursts` (`.csv`, `.md`) |",
          f"| Figures | `{o}/fig*.png` and `.svg` |", "",
          "Derived columns in `runs.csv` (not in `summary.csv`): `actions_in_outage`, `outage_s` (metrics.json "
          "`outageEnd - outageStart`), `tickets_touched` (distinct `ticket_id` in taps.csv), `server_err_max_s` "
@@ -659,13 +718,19 @@ def results_md(runs, cells, bounds, abl, hyp, catch, tap_err, holds, online, net
           "- `online_only_refused` = metrics.json `actionsInOutage`: taps inside the outage window that a board "
           "with no offline mode would refuse and staff would redo by hand. For flapping it over-counts (the "
           "link is up half the window). The third round's online-only runs replace this.", ""]
+    if online_board is not None and len(online_board):
+        L += ["### Online-only board (round 3)", "", md(online_board), "",
+              "- Source: rows with ablation `O` in `summary.csv`: `intended`, `lost`, `conflicts_shown` (listed "
+              "as \"Not saved: no connection\"), `silent_diff_intent`. In the lost-replies cells the server saved "
+              "the taps the board listed as not saved (results-v3/README.md).", ""]
 
     L += ["### Per cell (all rounds, all designs)", "", f"See `{o}/cells.md` ({len(cells)} rows).", ""]
 
     L += ["## RQ2: ablations vs full design", "",
           "- Test: exact Wilcoxon signed-rank, two-sided, on per-run differences paired by cell and seed (same "
           "cell and run number, so the same seed and planned taps). Pooled over the two cells per ablation "
-          "(10 pairs). With 5 pairs per cell the smallest possible two-sided p is 0.0625, so per-cell rows give "
+          "(10 pairs; round 3 pairs each ablation with the full-design batch run the same way, `pair` in "
+          "runs.csv). With 5 pairs per cell the smallest possible two-sided p is 0.0625, so per-cell rows give "
           "the direction only. Equal pairs are dropped; with every pair equal there is nothing to test.",
           "- `server_err_max_s` is used, not `ts_max_abs_s`: the oracle cannot match A1's taps (no keys), so "
           "`ts_max_abs_s` is 0 for A1.", "",
@@ -701,6 +766,9 @@ def results_md(runs, cells, bounds, abl, hyp, catch, tap_err, holds, online, net
               f"- Errors on failed checks (`error`): {net['errors']}. `gaierror` = the name lookup failed.",
               f"- Gaps over 30 s between checks: {net['gaps']} (mostly next to failures, where a failing check "
               "waits for its timeout).", "",
+              "### Per probe file", "", md(net["by_file"]), "",
+              "- `run_lengths_checks`: failed checks in a run of failures, then how many runs had that length. "
+              "`longest_run_s` is the longest run by time (first failed check to the next good one).", "",
               md(bp), "",
               "- Burst = a run of consecutive failed checks. `duration_s` = first failed check to the next "
               "successful check.", "",
@@ -750,6 +818,7 @@ def main(argv=None):
     catch = save(catch_up_table(runs), a.out, "catch_up")
     tap_err = save(tap_error_table(taps), a.out, "tap_error")
     online = save(online_only_table(runs), a.out, "online_only")
+    online_board = save(online_only_board_table(runs), a.out, "online_only_board")
     if len(holds):
         h = holds.assign(held_at=holds.held_at.dt.strftime("%Y-%m-%d %H:%M:%S.%f"),
                          resumed_at=holds.resumed_at.dt.strftime("%Y-%m-%d %H:%M:%S.%f"))
@@ -769,7 +838,7 @@ def main(argv=None):
             fig_probe_hour(p, a.out)
             fig_probe_timeline(p, b, a.out)
     (HERE / "RESULTS.md").write_text(results_md(runs, cells, bounds, abl, hyp, catch, tap_err, holds, online,
-                                                net, a.out))
+                                                net, a.out, online_board))
     print(md(hyp))
     return runs, taps, holds
 

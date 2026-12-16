@@ -40,14 +40,24 @@ class Reconcile(unittest.TestCase):
     def test_totals_match_summary(self):
         for name, (runs, _, holds) in self.loaded.items():
             summary = pd.read_csv(A.ROOT / "experiment" / name / "summary.csv")
-            for col in ["intended", "lost", "duplicated", "conflicts_shown", "silent_diff_intent", "holds"]:
+            for col in ["intended", "conflicts_shown", "silent_diff_intent", "holds"]:
                 self.assertEqual(runs[col].sum(), summary[col].sum(), f"{name} {col}")
+            for col in ["lost", "duplicated"]:  # the oracle's own numbers; `lost`/`duplicated` drop walk-in false hits
+                self.assertEqual(runs[f"{col}_oracle"].sum(), summary[col].sum(), f"{name} {col}")
             self.assertEqual(len(holds), summary.holds.sum(), f"{name} holds rows")
 
-    def test_per_tap_error_never_exceeds_oracle_max(self):
-        """Per tap uses a subset of the oracle's section 4 pairs, so its max can't be larger (A1 has no oracle rows)."""
+    def test_walk_in_correction_only_removes_walk_ins(self):
         for name, (runs, _, _) in self.loaded.items():
-            r = runs[runs.ablation != "A1"]
+            full = runs[runs.ablation == "none"]
+            w = full.walk_ins.fillna(0) if "walk_ins" in full else 0
+            self.assertTrue(((full.lost_oracle - full.lost) <= w).all(), name)
+            self.assertTrue((runs[runs.ablation != "none"].lost == runs[runs.ablation != "none"].lost_oracle).all(), name)
+
+    def test_per_tap_error_never_exceeds_oracle_max(self):
+        """Per tap uses a subset of the oracle's section 4 pairs, so its max can't be larger. Left out: A1 and A1+A2
+        (no keys, so no oracle rows) and the online-only board O (its unsaved taps have no server time to match)."""
+        for name, (runs, _, _) in self.loaded.items():
+            r = runs[~runs.ablation.isin(["A1", "A1+A2", "O"])]
             self.assertTrue((r.server_err_max_s <= r.ts_max_abs_s + 0.01).all(), name)
 
     def test_bounds_table_counts(self):

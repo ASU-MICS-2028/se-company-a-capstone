@@ -1,0 +1,16 @@
+{
+  "run": "measured-burst-100/13-ref",
+  "cell": "measured-burst-100",
+  "fault": "none",
+  "seed": 3300623565,
+  "outageStart": "2026-12-16T15:16:55.999Z",
+  "outageEnd": "2026-12-16T15:17:31.067Z",
+  "actionsInOutage": 99,
+  "planned": 105,
+  "skipped": 1,
+  "intended": 104,
+  "logged": 104,
+  "mismatches": 0,
+  "catchUpMs": 4,
+  "conflictsShown": 0
+}

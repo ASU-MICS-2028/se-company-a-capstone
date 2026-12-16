@@ -1,0 +1,19 @@
+{
+  "run": "measured-25/09",
+  "cell": "measured-25",
+  "fault": "measured",
+  "seed": 3633762049,
+  "outageStart": "2026-12-16T16:33:17.501Z",
+  "outageEnd": "2026-12-16T16:33:41.151Z",
+  "actionsInOutage": 24,
+  "planned": 30,
+  "skipped": 1,
+  "intended": 29,
+  "logged": 29,
+  "mismatches": 0,
+  "catchUpMs": 5,
+  "traceStartRow": 322,
+  "linkUpAt": null,
+  "waitedAfterTapsMs": 5,
+  "conflictsShown": 0
+}
