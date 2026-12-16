@@ -4,7 +4,7 @@ date: 2026-12-16
 owner: Joseph Etse
 contributors: none
 issue: "#91, #54"
-pr: "#<PR number, once open>"
+pr: "#139"
 ai_used: yes
 ---
 
