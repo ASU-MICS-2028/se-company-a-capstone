@@ -13,7 +13,7 @@ Each line in `main.tex` that states a fact has a `% src:` comment naming the sam
 - [ ] Network probe numbers: marked `\todo`; update from the full working-day probe file.
 - [ ] ACM Digital Library query for gaps 1 to 3 ("intermittent connectivity clinic", "local-first invariants"; PaPoC, COMPASS, ICTD, CHI).
 - [ ] UX evaluation lines (heuristic evaluation, walkthrough, SUS) if #30 has results.
-- [ ] Henry: confirm the notice to the Technion SEE team was sent.
+- [x] Henry: confirm the notice to the Technion SEE team was sent. (Sent; no reply yet, 17 Dec. The paper says we are waiting for a reply.)
 - [ ] Name the target 2027 ACM conference (plans/13 "Done when").
 - [ ] Each author confirms in the AI-use declaration that they checked and reworded their sections.
 - [ ] Agree the author order (now alphabetical by surname) and the title.
@@ -103,7 +103,7 @@ Only sources the lit report marks V or V-abs are cited, plus the eight in the ex
 - [ ] Six people, four sprints 16 Nov to 10 Dec (16–22 Nov, 23–29 Nov, 30 Nov–6 Dec, 7–10 Dec), instructor as Product Owner. Source: `docs/scrum/` backlogs and retro; `decisions/2026-11-23-product-owner-is-the-instructor.md`.
 - [ ] Double Diamond inside Scrum. Source: `decisions/2026-11-18-double-diamond-inside-scrum.md`.
 - [ ] CI: lint, unit tests, contract lint, integration tests. Source: `.github/workflows/`.
-- [ ] Two interviews on 23 Nov; surveys closed with 7 responses (3 patients, 3 staff, 1 administrator). Source: findings.md.
+- [ ] Two interviews on 23 Nov; surveys closed with 9 responses (3 patients, 5 staff, 1 administrator). Source: findings.md.
 - [ ] F5, F11, F14 as stated. Source: findings.md.
 - [ ] Offline board moved to Must on 29 Nov. Source: offline board decision "Context".
 - [ ] "One clinic sends a few writes a second": from the clinic-lock decision ("At a few writes a second for one clinic").

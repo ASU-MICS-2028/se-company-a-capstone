@@ -56,7 +56,7 @@ These times were self-reported in an interviewer questionnaire, not measured wit
 
 A digital queue only helps if it keeps working. At Cape Coast Teaching Hospital, doctors named unstable internet (about 58\%) and erratic power (55\%) as problems with LHIMS, Ghana's hospital records system~\cite{amoateng2024lhims}. % src: lit report "Outages and the failure of digital systems"
 When LHIMS broke down in October 2025, Komfo Anokye, Ejisu and Suntreso hospitals went back to folders and exercise books, with long queues and lost records~\cite{myjoy2025lhims}. % src: lit report
-In our own survey, two of three staff respondents said power or internet cuts happen weekly and one said monthly. % src: docs/ux/research/findings.md F11 (B7: weekly (2), monthly (1))
+In our own survey, three of five staff respondents said power or internet cuts happen weekly, one said monthly and one said rarely. % src: docs/ux/research/findings.md F11 (B7: weekly (3), monthly (1), rarely (1))
 The health centre we visited runs on paper~\cite{twen2026repo}. % src: findings.md F5, F11
 
 Twɛn (Twi for ``wait'') is a virtual queue for OPDs. Patients join from any phone by USSD, the web or the front desk, get a ticket and a predicted wait, and get one ``come now'' text when their turn is near. Staff run the queue from a board in a web browser. % src: README.md "What we're building"
@@ -152,7 +152,7 @@ Hardening and the experiment ran after Sprint 4, up to 18 December. Design ran i
 Each piece of work had a GitHub issue and a plan, each decision a short record, and each merged change a change note with an AI-use table. Continuous integration ran linting, unit tests, a contract lint and integration tests of the frontend client against the backend on every pull request. % src: decisions/2026-11-14-issues-and-atomic-files.md; .github/workflows
 
 \subsection{User research}
-We interviewed a nurse and a patient at one community health centre on 23 November and ran three short surveys, which closed with seven responses (three patients, three staff, one administrator)~\cite{twen2026repo}. % src: docs/ux/research/findings.md "Where the evidence comes from"
+We interviewed a nurse and a patient at one community health centre on 23 November and ran three short surveys, which closed with nine responses (three patients, five staff, one administrator)~\cite{twen2026repo}. % src: docs/ux/research/findings.md "Where the evidence comes from"
 This sample is too small for percentages, so we used it for needs and workflows and took the size of the problem from published studies. % src: findings.md
 Three findings shaped the board. The nurse does every job and works from paper folders, so the board must take seconds to use and add no data entry (F5). Cuts are weekly, so offline mattered more than our first scope cut assumed (F11). All three staff respondents had a desktop computer and only one a tablet, so the board is built for a desktop browser first (F14). % src: findings.md F5, F11, F14
 The offline board moved from Should to Must on 29 November because of F11 and the availability model. % src: decisions/2026-11-30-offline-staff-board... "Context"
@@ -354,8 +354,7 @@ Offline walk-ins come from one device only. % src: offline board decision point 
 
 No real patient data was used. The experiment used generated phone numbers that lived only in the run's database, which was reset before every pass. Results files hold counts only, and texts went to a fake adapter. The wait-time model was trained on simulated days. % src: offline-board-experiment.md "Set-up"; results/README.md; model-card.md
 
-The Anonymous Bank data holds customer identifiers and agents' first names, so it is downloaded outside the repository and never committed. Its terms ask users to acknowledge the Technion SEE Center and notify its team. % src: decisions/2026-12-15-check-the-models-on-real-call-centre-data.md; model-card.md
-\todo{Henry: confirm the notice to the SEE team was sent}
+The Anonymous Bank data holds customer identifiers and agents' first names, so it is downloaded outside the repository and never committed. Its terms ask users to acknowledge the Technion SEE Center and notify its team. We wrote to the team about our use of the data and are waiting for a reply. % src: decisions/2026-12-15-check-the-models-on-real-call-centre-data.md; model-card.md
 
 The board's local copy holds masked numbers and is cleared each day. Phone numbers are removed 30 days after the service day, and the web page and the first text say what the number is for. Ghana's Data Protection Act, 2012 (Act 843) treats health data as special personal data, and a clinic ticket shows that someone is seeking care. % src: offline board decision point 2; decisions/2026-12-03-keep-phone-numbers-30-days-then-remove-them.md; decisions/2026-12-03-purpose-notice-on-the-web-page-and-in-the-first-text.md; docs/proposal/drafts/twen-clinic-queue.md section 9
 
