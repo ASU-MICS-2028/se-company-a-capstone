@@ -19,6 +19,7 @@ from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
+    StrictBool,
     StrictInt,
     StringConstraints,
     model_validator,
@@ -99,25 +100,58 @@ class ClinicSettingsInput(BaseModel):
         return self
 
 
-# --- Who is asking --------------------------------------------------------------------------------------
+class ServiceStatusInput(BaseModel):
+    """Today's service (#54). A blank note is no note."""
+    prescriberIn: StrictBool
+    note: Annotated[str, StringConstraints(strip_whitespace=True, max_length=160)] | None = None
+
+    @model_validator(mode="after")
+    def clean_note(self):
+        if "\x00" in (self.note or ""):  # PostgreSQL text can't hold it
+            raise ValueError("the note contains a NUL character")
+        self.note = self.note or None
+        return self
+
+
+# --- Who is asking, and what their role may do (#91) ----------------------------------------------------
+
+# What each role may do (decisions/2026-12-16-staff-roles-and-login.md). Reading the board (queue, events, a ticket)
+# needs only a valid token. Anything else answers 403. Users made before login (seeded tokens) are `admin`.
+MAY = {
+    "nurse": {"create", "arrived", "call", "seen", "no_show", "recall", "cancel", "override", "status"},
+    "records": {"create", "arrived", "cancel"},
+    "admin": {"create", "arrived", "call", "seen", "no_show", "recall", "cancel", "override", "status", "settings"},
+}
+
 
 @dataclass
 class Staff:
     id: str
     clinic_id: str
+    role: str = "admin"
 
 
 def staff_user(authorization: Annotated[str | None, Header()] = None) -> Staff:
-    """The staff user behind the bearer token. Only the token's SHA-256 is stored, so we look that up."""
+    """The staff user behind the bearer token: a session from POST /auth/login, or a seeded token from before login.
+    Only each token's SHA-256 is stored, so we look that up."""
     scheme, _, token = (authorization or "").partition(" ")
     if scheme.lower() != "bearer" or not token:
         raise ApiError(401, "Missing or invalid staff token")
     with engine.connect() as conn:
-        row = conn.execute(text("select id, clinic_id from staff_users where token_sha256 = :h and active"),
-                           {"h": hashlib.sha256(token.encode()).digest()}).first()
+        row = conn.execute(text("""
+            select u.id, u.clinic_id, u.role from staff_users u
+            where u.active and (u.token_sha256 = :h or exists (
+              select 1 from staff_sessions s where s.token_sha256 = :h and s.staff_id = u.id and s.expires_at > now()))
+        """), {"h": hashlib.sha256(token.encode()).digest()}).first()
     if row is None:
         raise ApiError(401, "Missing or invalid staff token")
-    return Staff(row.id, row.clinic_id)
+    return Staff(row.id, row.clinic_id, row.role)
+
+
+def may(staff: Staff, action: str) -> None:
+    """403 if this staff user's role may not do `action` (MAY above)."""
+    if action not in MAY[staff.role]:
+        raise ApiError(403, "Not allowed for this role", f"The {staff.role} account can't do this.")
 
 
 StaffUser = Annotated[Staff, Depends(staff_user)]
@@ -232,8 +266,18 @@ def get_clinic(clinicId: ClinicId):
 def update_clinic_settings(clinicId: ClinicId, body: ClinicSettingsInput, request: Request, staff: StaffUser,
                            key: IdempotencyKey = None):
     own_clinic(clinicId, staff)
+    may(staff, "settings")
     changes = body.model_dump(exclude_unset=True)
     return write(request, staff.id, staff.clinic_id, key, body, lambda conn: (200, queue.update_settings(conn, clinicId, staff.id, changes)))
+
+
+@router.put("/clinics/{clinicId}/status", operation_id="setServiceStatus")
+def set_service_status(clinicId: ClinicId, body: ServiceStatusInput, request: Request, staff: StaffUser,
+                       key: IdempotencyKey = None):
+    own_clinic(clinicId, staff)
+    may(staff, "status")
+    return write(request, staff.id, staff.clinic_id, key, body, lambda conn: (200, queue.set_status(
+        conn, clinicId, staff.id, body.prescriberIn, body.note)))
 
 
 # --- Tickets and the queue ------------------------------------------------------------------------------
@@ -242,6 +286,7 @@ def update_clinic_settings(clinicId: ClinicId, body: ClinicSettingsInput, reques
 def create_ticket(clinicId: ClinicId, body: DeskTicketInput, request: Request, staff: StaffUser,
                   key: IdempotencyKey = None):
     own_clinic(clinicId, staff)
+    may(staff, "create")
     return write(request, staff.id, staff.clinic_id, key, body, lambda conn: queue.create_desk_ticket(
         conn, clinicId, staff.id, body.phone, body.travelBand, body.language, body.waitOffSite, body.id, body.code,
         body.occurredAt))
@@ -264,6 +309,7 @@ def get_queue(clinicId: ClinicId, staff: StaffUser, status: str | None = None):
 @router.post("/clinics/{clinicId}/queue/call-next", operation_id="callNext")
 def call_next(clinicId: ClinicId, request: Request, staff: StaffUser, key: IdempotencyKey = None):
     own_clinic(clinicId, staff)
+    may(staff, "call")
 
     def work(conn):
         called = queue.call_next(conn, clinicId, staff.id)
@@ -295,6 +341,7 @@ def move_route(name: str):
     def route(ticket_id: TicketId, request: Request, staff: StaffUser, key: IdempotencyKey = None,
               body: MoveInput | None = None):
         body = body or MoveInput()
+        may(staff, name)
         return write(request, staff.id, staff.clinic_id, key, body, lambda conn: (200, queue.move(
             conn, staff.clinic_id, staff.id, ticket_id, name, body.occurredAt)))
     return route
@@ -309,5 +356,6 @@ for path, name, operation in [("arrived", "arrived", "markArrived"), ("seen", "s
 @router.post("/tickets/{ticketId}/override", operation_id="overridePosition")
 def override_position(ticket_id: TicketId, body: OverrideInput, request: Request, staff: StaffUser,
                       key: IdempotencyKey = None):
+    may(staff, "override")
     return write(request, staff.id, staff.clinic_id, key, body, lambda conn: (200, queue.override(
         conn, staff.clinic_id, staff.id, ticket_id, body.reason, body.toPosition, body.note, body.occurredAt)))

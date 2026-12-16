@@ -24,6 +24,49 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Staff sign in with their role's account (v0.2.5)
+         * @description One account per role (#91). Passwords are stored only as slow hashes. An unknown account and a wrong password
+         *     get the same 401, so a guess can't find account names. Rate-limited per client address (429 with
+         *     `Retry-After`), with the number in backend configuration.
+         *
+         */
+        post: operations["login"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * End this staff session (v0.2.5)
+         * @description 204 for any bearer token, even one that has run out or a seeded one, which has no session to end.
+         */
+        post: operations["logout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/clinics/{clinicId}": {
         parameters: {
             query?: never;
@@ -61,7 +104,12 @@ export interface paths {
         get?: never;
         /**
          * Set today's service status (for example, prescriber away)
-         * @description Research finding F1. One step for staff. It is shown in the USSD menu and added to SMS messages. Appends a `status_changed` event.
+         * @description Research finding F1. One step for staff (roles `nurse` and `admin`). It is shown in the USSD menu ("Doctor away
+         *     today." and as much of the note as fits the 160 characters), and while the prescriber is away it is added to
+         *     the "come now" text, as much of it as fits one text. Appends a `status_changed` event whose `actorId` is who set
+         *     it and whose `data` is `{prescriberIn, note}`. A blank note is stored as null. The status is today's only: from
+         *     midnight in Accra `Clinic.status` is null again until staff set it.
+         *
          */
         put: operations["setServiceStatus"];
         post?: never;
@@ -95,6 +143,11 @@ export interface paths {
          *     If the phone already has an active ticket, the 409 names that ticket (`ticketId` and `code`), because staff
          *     are signed in. If it is not the patient's ticket (someone typed their number on the web), staff cancel it and
          *     issue the desk ticket again.
+         *
+         *     **Offline walk-ins (v0.2.1).** A ticket the board made offline carries its own `id` and `code` (901 to 999,
+         *     with the clinic's prefix) and `occurredAt`, the time it was issued. If a ticket with that `id` already exists
+         *     at this clinic, the answer is 200 with that ticket, so a replay is harmless even without its key. If another
+         *     ticket already has the code today, the answer is 409 with type `urn:twen:problem:code-taken`.
          *
          */
         post: operations["createTicket"];
@@ -180,6 +233,31 @@ export interface paths {
         get: operations["getTicket"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tickets/{ticketId}/call": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticketId: components["parameters"]["ticketId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Call this patient (the offline board's replay of a call)
+         * @description Allowed from `arrived`, like `call-next`, but on the ticket the board chose. The board uses it to replay a
+         *     call made offline, so the system calls the same patient staff called in the room. A repeat on a ticket that is
+         *     already `called` answers 200 unchanged. Added in v0.2.1 (#76).
+         *
+         */
+        post: operations["callTicket"];
         delete?: never;
         options?: never;
         head?: never;
@@ -414,29 +492,70 @@ export interface paths {
         put?: never;
         /**
          * USSD session callback (Africa's Talking format)
-         * @description The provider posts once for each step of the session. `text` is the user's inputs so far, joined by `*`.
-         *     Reply with plain text: `CON ...` to show a menu, or `END ...` to finish.
+         * @description The provider posts once for each step of the session. `text` is the user's inputs so far, joined by `*`
+         *     (empty on the first step, and wrong inputs stay in it). Reply with plain text: `CON ...` to show a menu, or
+         *     `END ...` to finish.
          *
-         *     Menu:
-         *     1. Language: 1 English, 2 Twi
-         *     2. Show the clinic's service status (Should), then: 1 Join queue, 2 Check my ticket
-         *     3. Join: "How long does it take you to get here, including waiting for transport?" 1 Under 15 min, 2 15-30 min, 3 30-60 min, 4 Over 1 hour
-         *     4. END with ticket code, position and expected time range, and "We will SMS you when to leave."
-         *     5. Check my ticket: code, position and expected time range, then 1 Cancel my ticket
+         *     Menu (v0.2.2). Messages are English only (decisions/2026-12-03-english-only-twi-is-a-future-feature.md), so
+         *     there is no language screen.
+         *     1. The clinic's name, then (v0.2.5, once staff have set today's service) "Doctor in today." or "Doctor away
+         *        today." with as much of the note as fits, then: 1 Join the queue, 2 Check my ticket
+         *     2. Join: "How long does it take you to get here, including waiting for transport?" 1 Under 15 min, 2 15-30 min, 3 30-60 min, 4 Over 1 hour
+         *     3. END with ticket code, position, expected time range, when to leave home (the start of the range minus the top of the travel band), and "We will SMS you when to leave."
+         *     4. Check my ticket: the same, then 1 Cancel my ticket. A patient may cancel a `waiting` or `notified` ticket
+         *        (see `TicketStatus`), so an `arrived` or `called` ticket's screen ends with no cancel choice.
          *
-         *     Dialling again with the same phone returns the existing active ticket instead of issuing a second one.
-         *     A repeated or retried request for the same session step never creates a second ticket.
+         *     A wrong choice shows the same screen again with a short note. Dialling again with the same phone returns the
+         *     existing active ticket instead of issuing a second one, whichever channel issued it.
+         *     A repeated or retried request for the same session step never creates a second ticket or a second cancel:
+         *     each join and cancel is stored under a key made from `sessionId`, as with `Idempotency-Key`.
+         *
+         *     **Errors.** If anything fails on our side (the database is down, say), the answer is still 200 with `END` and
+         *     a short apology, not the 503 of the other routes: the provider shows its own network error for any other
+         *     answer, and the patient would not know to try again.
          *
          *     **Length.** Every reply, including the `CON ` or `END ` prefix, is at most 160 characters. Write menus with
-         *     plain hyphens and "Twen" (not dashes or "Twɛn"), so English text stays in the GSM 7-bit alphabet. Twi needs
-         *     ɛ and ɔ, which are outside it, and on some networks that cuts the space sharply. Check every Twi screen in
-         *     the sandbox (#53) and shorten it if needed.
+         *     plain hyphens and "Twen" (not dashes or "Twɛn"), so the text stays in the GSM 7-bit alphabet. Twi, if it is
+         *     added later, needs ɛ and ɔ, which are outside it and on some networks cut the space sharply.
          *
-         *     **Secret.** Compare the path secret in constant time. Access logs must record the route template
-         *     (`/gateway/{secret}/ussd`), never the raw path, so the secret never reaches a log.
+         *     **Secret.** Compare the path secret in constant time, and refuse every call while none is configured. Access
+         *     logs must record the route template (`/gateway/{secret}/ussd`), never the raw path, so the secret never
+         *     reaches a log.
          *
          */
         post: operations["ussdCallback"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ussd/shared": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * USSD session callback (the class's shared code, *920*260#)
+         * @description The shared gateway (https://ussd.mesorablocks.online) posts one JSON body for each screen, once the caller has
+         *     picked Twen from its menu. The menu, the screens, the once-per-session writes and the 200-with-an-apology rule
+         *     are those of `ussdCallback`: `path` joined by `*` is that route's `text`, and `{"message", "end"}` replaces
+         *     `CON` (end false) and `END` (end true). `message` has no prefix and is at most 156 characters.
+         *
+         *     **Signature.** `X-USSD-Signature` is the hex HMAC-SHA256 of `X-USSD-Timestamp` (Unix seconds), a `.`, and the
+         *     raw body, keyed with the app secret the gateway issued (`USSD_GATEWAY_SECRET`, never in the repository).
+         *     A wrong signature, a timestamp more than 300 seconds off, or no secret configured gets 401.
+         *
+         *     **Simulator.** `simulated: true` comes from the gateway's web simulator, where any phone number can be typed.
+         *     Those sessions see the menus, but joining and cancelling end at "This is the simulator, so nothing was saved",
+         *     and "check my ticket" finds no ticket, so no text can go to a typed number.
+         *
+         */
+        post: operations["sharedUssdCallback"];
         delete?: never;
         options?: never;
         head?: never;
@@ -457,7 +576,11 @@ export interface paths {
         put?: never;
         /**
          * SMS delivery report (Africa's Talking format)
-         * @description Updates the outbox message and the ticket's `smsStatus`, and appends an `sms_updated` event so the board refreshes.
+         * @description **Not built.** The SMS provider is Nalo (#110), not Africa's Talking, and Nalo's delivery reports differ from
+         *     the format below. No route serves this path, and a sent text stays `sent`. The design below is kept for when
+         *     reports are built.
+         *
+         *     Updates the outbox message and the ticket's `smsStatus`, and appends an `sms_updated` event so the board refreshes.
          *     - `Success` becomes `delivered`.
          *     - `Failed` or `Rejected` becomes `failed`. The worker retries with backoff, which sets the ticket back to `queued`.
          *     - Any other status (for example `Buffered`) becomes `sent`.
@@ -494,13 +617,17 @@ export interface components {
          *     |---|---|---|
          *     | `waiting` | `notified` (the "come now" SMS was queued), `arrived`, `cancelled` | system; staff; staff or patient |
          *     | `notified` | `arrived`, `no_show`, `cancelled` | staff; staff; staff or patient |
-         *     | `arrived` | `called` (by call-next), `cancelled` | staff |
+         *     | `arrived` | `called` (by call-next, or by `POST /tickets/{id}/call` on a chosen ticket, v0.2.1), `cancelled` | staff |
          *     | `called` | `seen`, `no_show`, `arrived` (recall: did not answer, called again later) | staff |
          *     | `seen`, `no_show`, `cancelled` | nothing: the ticket is closed | |
          *
          *     Desk tickets start as `arrived`, unless issued with `waitOffSite: true`. A ticket keeps its place in calling
          *     order while it is `waiting`, `notified` or `arrived`; only `arrived` tickets can be called. A recalled ticket goes
          *     back to `arrived`, behind every ticket that is `arrived` at that moment.
+         *
+         *     At midnight Accra time the system cancels every ticket still `waiting`, `notified`, `arrived` or `called`, with
+         *     reason `end_of_day` (decision 2026-11-30-close-open-tickets-at-midnight). This is the only way `called` becomes
+         *     `cancelled`.
          *
          * @enum {string}
          */
@@ -521,7 +648,7 @@ export interface components {
          */
         SmsStatus: "queued" | "sent" | "delivered" | "failed" | null;
         /**
-         * @description The language for messages. Twi templates are a Should, so until they exist, `tw` falls back to English.
+         * @description The language for messages. Every message is in English for now; Twi is a possible later feature (decisions/2026-12-03-english-only-twi-is-a-future-feature.md), so `tw` falls back to English.
          * @enum {string}
          */
         Language: "en" | "tw";
@@ -669,6 +796,14 @@ export interface components {
              * @default false
              */
             waitOffSite: boolean;
+            /**
+             * Format: uuid
+             * @description v0.2.1. Made by the board, which sends one with every walk-in (#77). Without `code`, the cloud numbers the ticket and keeps this id; a second request with the same id answers 200 with that ticket.
+             */
+            id?: string;
+            /** @description v0.2.1. The offline ticket's code, from the reserved block 901 to 999, with this clinic's prefix (or 422). */
+            code?: string;
+            occurredAt?: components["schemas"]["OccurredAt"];
         };
         OverrideInput: {
             /**
@@ -679,12 +814,47 @@ export interface components {
             toPosition: number;
             /** @description Required for `correction`, optional otherwise. Never record symptoms or diagnosis. */
             note?: string | null;
+            occurredAt?: components["schemas"]["OccurredAt"];
+        };
+        /**
+         * Format: date-time
+         * @description v0.2.1, optional. When staff tapped, from the device's clock. Used for the ticket's step times; `Event.at` stays
+         *     the server's time. Refused with 422 if more than one minute in the future or before the ticket was issued, and
+         *     with 409 (type `urn:twen:problem:day-closed`) if before today's service day.
+         *
+         */
+        OccurredAt: string;
+        /** @description The optional body of a ticket move (v0.2.1). Omit it, or send `{}`, when the move happens now. */
+        MoveInput: {
+            occurredAt?: components["schemas"]["OccurredAt"];
         };
         ServiceStatus: {
             prescriberIn: boolean;
             note?: string | null;
             /** Format: date-time */
             updatedAt: string;
+        };
+        /**
+         * @description v0.2.5. What a staff user may do (see `staffToken`).
+         * @enum {string}
+         */
+        StaffRole: "nurse" | "records" | "admin";
+        LoginInput: {
+            /** @description The account, for example nurse. Not case-sensitive. */
+            username: string;
+            password: string;
+        };
+        LoginResult: {
+            /** @description The bearer token. Keep it on this device only. */
+            token: string;
+            /** Format: date-time */
+            expiresAt: string;
+            staff: {
+                id: string;
+                displayName: string;
+                role: components["schemas"]["StaffRole"];
+                clinicId: string;
+            };
         };
         ServiceStatusInput: {
             prescriberIn: boolean;
@@ -709,6 +879,16 @@ export interface components {
             meanServiceMinutes: number;
             waitingCount: number;
             status?: components["schemas"]["ServiceStatus"] | null;
+            /**
+             * Format: date-time
+             * @description v0.2.1. The front desk board's last events poll that carried `pending`. Null if it hasn't polled today.
+             */
+            boardLastSeenAt?: string | null;
+            /**
+             * Format: date-time
+             * @description v0.2.1. Since when new "come now" texts are held because the board went quiet or has taps to send. Null when texts are going out.
+             */
+            textsHeldSince?: string | null;
         };
         /**
          * @description Append-only. `seq` increases per clinic. Used by the board to refresh, by the audit trail, and by the evaluation as ground truth.
@@ -728,11 +908,14 @@ export interface components {
          */
         Event: {
             seq: number;
-            /** @enum {string} */
-            type: "joined" | "notified" | "arrived" | "called" | "recalled" | "seen" | "no_show" | "cancelled" | "override" | "sms_updated" | "status_changed" | "settings_changed";
+            /**
+             * @description `texts_held` and `texts_resumed` (v0.2.1) mark the start and end of a hold on new "come now" texts. Types are added over time: a client skips a type it doesn't know.
+             * @enum {string}
+             */
+            type: "joined" | "notified" | "arrived" | "called" | "recalled" | "seen" | "no_show" | "cancelled" | "override" | "sms_updated" | "status_changed" | "settings_changed" | "texts_held" | "texts_resumed";
             /**
              * Format: uuid
-             * @description Null for status_changed and settings_changed
+             * @description Null for status_changed, settings_changed, texts_held and texts_resumed
              */
             ticketId: string | null;
             /** Format: date-time */
@@ -758,6 +941,10 @@ export interface components {
             /** Format: uuid */
             ticketId: string;
             code: components["schemas"]["Ticket"]["code"];
+        };
+        /** @description v0.2.1. A `Problem` from a refused ticket move, with the ticket as it is now. */
+        TicketConflictProblem: components["schemas"]["Problem"] & {
+            ticket: components["schemas"]["Ticket"];
         };
     };
     responses: {
@@ -788,19 +975,44 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
-        /** @description The state table does not allow this move from the ticket's current status (for example, marking a `seen` ticket as a no-show) */
+        /** @description The state table does not allow this move from the ticket's current status (for example, marking a `seen` ticket
+         *     as a no-show): type `urn:twen:problem:ticket-conflict`. Or `occurredAt` is before today's service day: type
+         *     `urn:twen:problem:day-closed`. Since v0.2.1 the problem carries the ticket as it is now in both cases, so the
+         *     offline board can show staff what changed.
+         *      */
         Conflict: {
             headers: {
                 [name: string]: unknown;
             };
             content: {
                 /** @example {
-                 *       "type": "about:blank",
+                 *       "type": "urn:twen:problem:ticket-conflict",
                  *       "title": "Invalid transition",
                  *       "status": 409,
-                 *       "detail": "Ticket B-047 is 'seen'; cannot mark no-show."
+                 *       "detail": "Ticket B-047 is 'seen'; cannot mark no-show.",
+                 *       "ticket": {
+                 *         "id": "3f1c2a9e-6a3b-4f1e-9d2a-7c1e8b0a4d55",
+                 *         "code": "B-047",
+                 *         "clinicId": "demo-opd",
+                 *         "channel": "ussd",
+                 *         "status": "seen",
+                 *         "position": null,
+                 *         "phoneMasked": "+233 24*****11",
+                 *         "travelBand": "30_60",
+                 *         "language": "tw",
+                 *         "predictedWait": null,
+                 *         "smsStatus": "delivered",
+                 *         "smsUpdatedAt": "2026-11-30T09:41:00Z",
+                 *         "holdUntil": "2026-11-30T11:00:00Z",
+                 *         "issuedAt": "2026-11-30T08:25:00Z",
+                 *         "notifiedAt": "2026-11-30T09:40:00Z",
+                 *         "arrivedAt": "2026-11-30T10:20:00Z",
+                 *         "calledAt": "2026-11-30T10:31:00Z",
+                 *         "closedAt": "2026-11-30T10:44:00Z",
+                 *         "overridden": false
+                 *       }
                  *     } */
-                "application/problem+json": components["schemas"]["Problem"];
+                "application/problem+json": components["schemas"]["TicketConflictProblem"];
             };
         };
         /** @description This phone number already has an active ticket at this clinic. The reply does not say which one. */
@@ -818,23 +1030,6 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
-        /** @description This phone number already has an active ticket at this clinic. Staff are signed in, so the reply names it. */
-        PhoneHasTicketAtDesk: {
-            headers: {
-                [name: string]: unknown;
-            };
-            content: {
-                /** @example {
-                 *       "type": "about:blank",
-                 *       "title": "Phone already has a ticket",
-                 *       "status": 409,
-                 *       "detail": "This number already holds ticket B-052.",
-                 *       "ticketId": "8b2e4f10-1c7d-4a9e-b3f2-5d6a7e8c9f01",
-                 *       "code": "B-052"
-                 *     } */
-                "application/problem+json": components["schemas"]["PhoneHasTicketProblem"];
-            };
-        };
         /** @description Too many requests from this client. Try again after `Retry-After` seconds. */
         TooManyRequests: {
             headers: {
@@ -843,6 +1038,21 @@ export interface components {
                 [name: string]: unknown;
             };
             content: {
+                "application/problem+json": components["schemas"]["Problem"];
+            };
+        };
+        /** @description v0.2.5. This staff user's role may not do this (see `staffToken`). */
+        Forbidden: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /** @example {
+                 *       "type": "about:blank",
+                 *       "title": "Not allowed for this role",
+                 *       "status": 403,
+                 *       "detail": "The records account can't do this."
+                 *     } */
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
@@ -905,6 +1115,64 @@ export interface operations {
                     "application/json": components["schemas"]["Health"];
                 };
             };
+        };
+    };
+    login: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /** @example {
+                 *       "username": "nurse",
+                 *       "password": "<the nurse account's password>"
+                 *     } */
+                "application/json": components["schemas"]["LoginInput"];
+            };
+        };
+        responses: {
+            /** @description Signed in. Send `token` as `Authorization: Bearer <token>`. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginResult"];
+                };
+            };
+            /** @description Wrong account or password */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            422: components["responses"]["Invalid"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    logout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Signed out */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
         };
     };
     getClinic: {
@@ -975,6 +1243,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             422: components["responses"]["Invalid"];
         };
@@ -1011,6 +1280,8 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             422: components["responses"]["Invalid"];
         };
     };
@@ -1032,6 +1303,15 @@ export interface operations {
             };
         };
         responses: {
+            /** @description A ticket with this `id` already exists (a replayed offline walk-in). It is returned unchanged. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ticket"];
+                };
+            };
             /** @description Ticket issued */
             201: {
                 headers: {
@@ -1042,8 +1322,20 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
-            409: components["responses"]["PhoneHasTicketAtDesk"];
+            /** @description The phone already has an active ticket (a `PhoneHasTicketProblem` that names it), the offline
+             *     `code` is already taken today (type `urn:twen:problem:code-taken`), or `occurredAt` is before today's
+             *     service day (type `urn:twen:problem:day-closed`).
+             *      */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["PhoneHasTicketProblem"] | components["schemas"]["Problem"];
+                };
+            };
             422: components["responses"]["Invalid"];
         };
     };
@@ -1111,6 +1403,7 @@ export interface operations {
                 content?: never;
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             422: components["responses"]["Invalid"];
         };
@@ -1121,6 +1414,11 @@ export interface operations {
                 /** @description Return events with `seq` greater than this. Omit it to get the latest page. */
                 after?: number;
                 limit?: number;
+                /** @description Sent only by the front desk's staff board (v0.2.1): how many taps it still has to send. A poll that carries
+                 *     `pending` records the board as seen (`Clinic.boardLastSeenAt`). Above 0, the cloud holds new "come now"
+                 *     texts until a poll reports 0 (see "Offline staff board").
+                 *      */
+                pending?: number;
             };
             header?: never;
             path: {
@@ -1170,6 +1468,32 @@ export interface operations {
             404: components["responses"]["NotFound"];
         };
     };
+    callTicket: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Any unique string, such as a UUID made by the board or the patient page. Repeating it with the same request returns the first response instead of acting twice. Reusing it for a different request returns 422. Kept for 24 hours. */
+                "Idempotency-Key"?: components["parameters"]["idempotencyKey"];
+            };
+            path: {
+                ticketId: components["parameters"]["ticketId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["MoveInput"];
+            };
+        };
+        responses: {
+            200: components["responses"]["TicketOk"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["Invalid"];
+        };
+    };
     markArrived: {
         parameters: {
             query?: never;
@@ -1182,10 +1506,15 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["MoveInput"];
+            };
+        };
         responses: {
             200: components["responses"]["TicketOk"];
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
             422: components["responses"]["Invalid"];
@@ -1203,10 +1532,15 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["MoveInput"];
+            };
+        };
         responses: {
             200: components["responses"]["TicketOk"];
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
             422: components["responses"]["Invalid"];
@@ -1224,10 +1558,15 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["MoveInput"];
+            };
+        };
         responses: {
             200: components["responses"]["TicketOk"];
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
             422: components["responses"]["Invalid"];
@@ -1245,10 +1584,15 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["MoveInput"];
+            };
+        };
         responses: {
             200: components["responses"]["TicketOk"];
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
             422: components["responses"]["Invalid"];
@@ -1279,6 +1623,7 @@ export interface operations {
         responses: {
             200: components["responses"]["TicketOk"];
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
             422: components["responses"]["Invalid"];
@@ -1296,10 +1641,15 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["MoveInput"];
+            };
+        };
         responses: {
             200: components["responses"]["TicketOk"];
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
             422: components["responses"]["Invalid"];
@@ -1401,6 +1751,53 @@ export interface operations {
             };
             /** @description Wrong gateway secret */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    sharedUssdCallback: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-USSD-Timestamp": string;
+                "X-USSD-Signature": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    session_id: string;
+                    /** @description International format without the + */
+                    phone: string;
+                    network?: string;
+                    /** @description The last item of path, or empty */
+                    input?: string;
+                    path: string[];
+                    /** @default false */
+                    simulated?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Next screen */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        message: string;
+                        end: boolean;
+                    };
+                };
+            };
+            /** @description Missing or wrong signature, or an old timestamp */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };

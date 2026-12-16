@@ -19,7 +19,7 @@ export interface HttpApiOptions {
   fetch?: typeof fetch
 }
 
-type Method = 'GET' | 'POST'
+type Method = 'GET' | 'POST' | 'PUT'
 
 /**
  * How long one request may take before the board treats it as "no connection" (#124). A weak mobile link
@@ -89,6 +89,10 @@ export function createHttpApi(options: HttpApiOptions): TwenApi {
       call('POST', `/tickets/${id(ticketId)}/override`, { key, body: at ? { ...input, occurredAt: at } : input }),
     createTicket: (clinicId, input, key, at) =>
       call('POST', `/clinics/${id(clinicId)}/tickets`, { key, body: at ? { ...input, occurredAt: at } : input }),
+
+    setServiceStatus: (clinicId, input, key) => call('PUT', `/clinics/${id(clinicId)}/status`, { key, body: input }),
+    login: (username, password) => call('POST', '/auth/login', { body: { username, password }, staff: false }),
+    logout: () => call('POST', '/auth/logout'),
 
     // Patient web page: no login, so no token is sent even if this browser has one.
     joinFromWeb: (clinicId, input, key) =>

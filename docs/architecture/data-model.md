@@ -2,7 +2,7 @@
 
 **Status:** draft for [#47](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/47), part of [#7](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/7). It follows API contract v0.2.1 ([`openapi.yaml`](openapi.yaml), v0.2 merged in #55, the offline board additions in #80). The stack is PostgreSQL 16 with SQLAlchemy 2 and Alembic, as proposed in the [backend stack decision](../../decisions/2026-11-24-backend-stack-sync-fastapi-and-postgres.md). There is no database port: the queue code talks to these tables directly.
 
-**What this gives the backend.** Nine tables, and the database rules that keep the queue honest even when two nurses tap at once or a weak network repeats a request. The SQL in each table section is the real schema: [`data-model-check.sh`](data-model-check.sh) reads it from this file, loads it into PostgreSQL 16 and proves each rule (41 checks). Migration `0002` (#50, PR #70) copies the six tables the queue needs; migration `0003` (#76, PR #95) adds `board_presence` for the offline board, stops the cloud's counter at 900 and adds two event types; migration `0004` (#52) adds `sms_outbox`; `service_status` comes with #54. **Once a table is in a migration, the migration is the source of truth**, and a change to it lands in a new migration and in this file in the same pull request.
+**What this gives the backend.** Ten tables, and the database rules that keep the queue honest even when two nurses tap at once or a weak network repeats a request. The SQL in each table section is the real schema: [`data-model-check.sh`](data-model-check.sh) reads it from this file, loads it into PostgreSQL 16 and proves each rule (41 checks). Migration `0002` (#50, PR #70) copies the six tables the queue needs; migration `0003` (#76, PR #95) adds `board_presence` for the offline board, stops the cloud's counter at 900 and adds two event types; migration `0004` (#52) adds `sms_outbox`; migration `0005` (#91, #54) adds staff roles, passwords and `staff_sessions`, and `service_status`. **Once a table is in a migration, the migration is the source of truth**, and a change to it lands in a new migration and in this file in the same pull request.
 
 ## The ERD
 
@@ -18,6 +18,7 @@ erDiagram
     clinics ||--o| board_presence : "hears from its front desk board"
     tickets ||--o{ events : "is the subject of"
     staff_users ||--o{ events : "acts in"
+    staff_users ||--o{ staff_sessions : "signs in"
     tickets ||--o| sms_outbox : "gets a come-now SMS"
     events ||--o| sms_outbox : causes
 
@@ -34,9 +35,17 @@ erDiagram
         text id PK "the actorId"
         text clinic_id FK
         text display_name
-        bytea token_sha256 UK "hash, never the token"
+        bytea token_sha256 UK "hash, never the token; null for a login account"
+        text role "nurse, records or admin"
+        text password_hash "scrypt, never the password"
         boolean active
         timestamptz created_at
+    }
+    staff_sessions {
+        bytea token_sha256 PK "hash, never the token"
+        text staff_id FK
+        timestamptz created_at
+        timestamptz expires_at
     }
     service_status {
         text clinic_id PK, FK
@@ -153,17 +162,27 @@ create table staff_users (
   id           text primary key check (id ~ '^[a-z0-9-]{2,40}$'),  -- shown as actorId, e.g. staff-comfort
   clinic_id    text not null references clinics (id),  -- ponytail: no index, a clinic has a handful of staff
   display_name text not null,
-  token_sha256 bytea not null unique check (octet_length(token_sha256) = 32),  -- hash only, never the token
+  token_sha256 bytea unique check (octet_length(token_sha256) = 32),  -- hash only, never the token
+  role          text not null default 'admin' check (role in ('nurse', 'records', 'admin')),  -- 0005, #91
+  password_hash text,  -- 0005: scrypt, salted; null for a token-only user
   active       boolean not null default true,
-  created_at   timestamptz not null default now()
+  created_at   timestamptz not null default now(),
+  check (token_sha256 is not null or password_hash is not null)
+);
+
+create table staff_sessions (  -- 0005, #91: the tokens POST /auth/login hands out
+  token_sha256 bytea primary key check (octet_length(token_sha256) = 32),  -- hash only, never the token
+  staff_id     text not null references staff_users (id),
+  created_at   timestamptz not null default now(),
+  expires_at   timestamptz not null  -- 24 hours after sign-in
 );
 ```
 
 - **Only a hash of the token is stored.** The API hashes the incoming bearer token with SHA-256 and looks it up by `token_sha256`, which is unique. If the database leaks, nobody can sign in with what is in it. The tokens are long random strings, so a plain SHA-256 is enough (a password chosen by a person would need a slow, salted hash instead). The tokens themselves never go in the repo.
-- There is no role column: the contract has one role, `staff`. Add it when a second role appears.
+- **Roles and login (#91, migration `0005`).** Each user has a role: `nurse`, `records` or `admin`. What each may do is in `backend/README.md` and the contract's `staffToken`. A login account has a `password_hash` (scrypt, salted) and no long-lived token: `POST /auth/login` puts a fresh token's SHA-256 in `staff_sessions` for 24 hours. A user made before login keeps its token and is `admin` (the column's default), so scripts that seed a token user keep working.
 - Staff are switched off with `active = false`, never deleted, so old events still point at a real row.
 
-### 3. `service_status` (a Should)
+### 3. `service_status` (a Should, built in #54)
 
 **Why it exists.** Research finding F1: patients want to know before they travel whether the prescriber is in. Staff set it in one step, and the USSD menu and the SMS show it. It is a Should, so it sits in its own table and can be dropped without touching `clinics`.
 
@@ -176,7 +195,7 @@ create table service_status (
 );
 ```
 
-- One row per clinic, overwritten on each change. No row means `Clinic.status` is null.
+- One row per clinic, overwritten on each change. No row, or a row last set before today (midnight in Accra), means `Clinic.status` is null.
 - The history of changes is already in `events` (`status_changed`), so this table keeps only the latest.
 - The 160-character limit is the contract's, so a note fits in one SMS.
 
@@ -572,7 +591,7 @@ Every field the contract returns, and where it comes from. *Derived* means compu
 | `PublicTicket` (all fields) | The same as `Ticket`. Only `channel = 'web'` tickets are served (the backend's rule) |
 | `Event.seq`, `type`, `ticketId`, `at`, `actor`, `actorId`, `data` | `events.seq`, `type`, `ticket_id`, `at`, `actor`, `actor_id`, `data` |
 | `Idempotency-Key` header | `idempotency_keys.key`, scoped by `scope` |
-| Staff bearer token | Looked up by its SHA-256 in `staff_users.token_sha256` |
+| Staff bearer token | Looked up by its SHA-256 in `staff_sessions.token_sha256` (from login, not yet expired) or `staff_users.token_sha256` (seeded before login) |
 | SMS delivery report `id`, `status`, `failureReason` | `sms_outbox.provider_message_id`, `status` (mapped as the contract says), `last_error`. **Not built:** the SMS provider is Nalo, whose reports differ from the contract's Africa's Talking format (PR #110) |
 | `DeskTicketInput.waitOffSite` | Not stored: it picks the starting status (`waiting` or `arrived`) |
 | `OverrideInput.reason`, `note`, `toPosition` | The `override` event's `data`; `toPosition` sets `tickets.queue_key` and `overridden` |

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { api as defaultApi, CLINIC_ID, newIdempotencyKey, type TwenApi } from '../api/client'
-import type { Channel, DeskTicketInput, OverrideInput, Ticket } from '../api/types'
+import { ApiError, type Channel, type DeskTicketInput, type OverrideInput, type ServiceStatusInput, type Ticket } from '../api/types'
 import { formatDay, formatRange, formatTime } from '../lib/format'
 import { describeCommand, nextOfflineCode, nextToCall, type Command } from '../offline/commands'
 import type { BoardStore } from '../offline/store'
@@ -9,6 +9,8 @@ import { FrontDeskSwitch } from './FrontDeskSwitch'
 import { isFrontDesk } from '../offline/frontDesk'
 import { MoveUpDialog } from './MoveUpDialog'
 import { OfflineBar, Refusals } from './OfflineBar'
+import { ServiceDialog } from './ServiceDialog'
+import { can, type StaffAction } from './session'
 import { boardOrder, CHANNEL_LABEL, STATUS_FILTERS, STATUS_LABEL, ticketNote } from './status'
 import { StaffLayout } from './StaffLayout'
 import { useBoard } from './useBoard'
@@ -38,6 +40,15 @@ type WithoutKeyAndTime<C> = C extends unknown ? Omit<C, 'key' | 'occurredAt'> : 
 type Action = WithoutKeyAndTime<Command>
 
 type Feedback = { text: string; urgent: boolean }
+
+/** The staff action behind each row button, for hiding what this role may not do (#91). */
+const ROW_ACTION: Record<ReturnType<typeof rowActions>[number], StaffAction> = {
+  checkIn: 'arrived',
+  moveUp: 'override',
+  done: 'seen',
+  recall: 'recall',
+  missed: 'no_show',
+}
 
 export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }: Props) {
   const { view, sync, tab } = useBoard(api, refreshMs, store, now)
@@ -69,6 +80,8 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
   // After "Keep", focus goes back to that row's "Mark missed" button instead of being lost.
   const [returnTo, setReturnTo] = useState<string | null>(null)
   const [frontDesk, setFrontDesk] = useState(isFrontDesk)
+  const [service, setService] = useState<{ busy: boolean; error: string | null } | null>(null)
+  const serviceOpener = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (confirmMissed) confirmRef.current?.focus()
@@ -192,12 +205,33 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
     if (ok) closeWalkIn()
   }
 
+  // Today's service (#54) is sent straight away, not through the outbox: it needs the connection.
+  const closeService = () => {
+    setService(null)
+    serviceOpener.current?.focus()
+  }
+  const saveService = async (input: ServiceStatusInput) => {
+    setService({ busy: true, error: null })
+    try {
+      await api.setServiceStatus(CLINIC_ID, input, newIdempotencyKey())
+    } catch (e) {
+      const error =
+        e instanceof ApiError
+          ? `That didn’t work. ${e.message}`
+          : 'No connection. Today’s service needs the internet: try again when the connection is back.'
+      return setService({ busy: false, error })
+    }
+    closeService()
+    setFeedback({ text: `Today’s service saved: prescriber ${input.prescriberIn ? 'in' : 'away'}.`, urgent: false })
+    void reload()
+  }
+
   const codeOf = (id: string) => all.find((t) => t.id === id)?.code
   const today = new Date(now())
 
   if (tab === 'elsewhere')
     return (
-      <StaffLayout>
+      <StaffLayout api={api}>
         <header className="staff-header">
           <h1>Today’s queue</h1>
         </header>
@@ -209,7 +243,7 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
     )
 
   return (
-    <StaffLayout>
+    <StaffLayout api={api}>
       <header className="staff-header">
         <div>
           <p className="staff-header__meta">
@@ -217,9 +251,18 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
           </p>
           <h1>Today’s queue</h1>
         </div>
-        {/* Read-only from the clinic's service status. Changing it (Today's service, FR26, a Should) is not built yet. */}
-        {state.kind === 'ready' && state.clinic.status && (
-          <p className="service-pill">{state.clinic.status.prescriberIn ? 'Prescriber in today' : 'Prescriber away today'}</p>
+        {/* Today's service (FR26, #54): from the clinic's status, which is null until staff set it today. */}
+        {state.kind === 'ready' && (
+          <div className="service">
+            <p className={state.clinic.status?.prescriberIn === false ? 'service-pill service-pill--away' : 'service-pill'}>
+              {!state.clinic.status ? 'Service not set today' : state.clinic.status.prescriberIn ? 'Prescriber in today' : 'Prescriber away today'}
+            </p>
+            {can('status') && (
+              <button ref={serviceOpener} type="button" className="btn btn--ghost" aria-label="Change today’s service" onClick={() => setService({ busy: false, error: null })}>
+                Change
+              </button>
+            )}
+          </div>
         )}
       </header>
 
@@ -251,12 +294,16 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
               </p>
               <div className="call__buttons">
                 {/* Call next first: it is the main action, and the first one the keyboard reaches. */}
-                <button type="button" className="btn btn--primary btn--big" onClick={() => void callNext()} aria-disabled={busy !== null}>
-                  Call next patient
-                </button>
-                <button ref={walkInOpener} type="button" className="btn btn--ghost btn--big" onClick={openWalkIn}>
-                  New walk-in
-                </button>
+                {can('call') && (
+                  <button type="button" className="btn btn--primary btn--big" onClick={() => void callNext()} aria-disabled={busy !== null}>
+                    Call next patient
+                  </button>
+                )}
+                {can('create') && (
+                  <button ref={walkInOpener} type="button" className="btn btn--ghost btn--big" onClick={openWalkIn}>
+                    New walk-in
+                  </button>
+                )}
               </div>
             </section>
 
@@ -325,7 +372,7 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
                                   </button>
                                 </>
                               ) : (
-                                rowActions(t, now()).map((a) => (
+                                rowActions(t, now()).filter((a) => can(ROW_ACTION[a])).map((a) => (
                                   <ActionButton
                                     key={a}
                                     action={a}
@@ -394,6 +441,9 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
           onSubmit={(i) => void issueWalkIn(i)}
           onClose={closeWalkIn}
         />
+      )}
+      {service && state.kind === 'ready' && (
+        <ServiceDialog status={state.clinic.status} busy={service.busy} error={service.error} onSubmit={(i) => void saveService(i)} onClose={closeService} />
       )}
       {moving && <MoveUpDialog ticket={moving} lineLength={lineLength} busy={busy !== null} onSubmit={(i) => void submitMove(i)} onClose={closeMove} />}
       {/* Once the board is up, the switch sits in the side column under "Logged today" (hi-fi). */}

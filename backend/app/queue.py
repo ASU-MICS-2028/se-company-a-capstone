@@ -158,8 +158,10 @@ def clinic(conn: Connection, clinic_id: str) -> dict:
           {MEAN_MINUTES_SQL},
           case when (b.last_seen_at at time zone 'Africa/Accra')::date = (now() at time zone 'Africa/Accra')::date
                then b.last_seen_at end as board_last_seen_at,
-          b.texts_held_since
+          b.texts_held_since, ss.prescriber_in, ss.note as status_note, ss.updated_at as status_updated_at
         from clinics c left join board_presence b on b.clinic_id = c.id
+          left join service_status ss on ss.clinic_id = c.id  -- today's only: yesterday's "away" is not today's
+            and (ss.updated_at at time zone 'Africa/Accra')::date = (now() at time zone 'Africa/Accra')::date
         where c.id = :clinic_id
     """), {"clinic_id": clinic_id, "n": MEAN_OVER_LAST}).first()
     if row is None:
@@ -173,7 +175,8 @@ def clinic(conn: Connection, clinic_id: str) -> dict:
         "graceMinutes": row.grace_minutes,
         "meanServiceMinutes": mean,
         "waitingCount": row.waiting_count,
-        "status": None,  # ponytail: service status is #54 (a Should); null until it is built
+        "status": None if row.prescriber_in is None else {
+            "prescriberIn": row.prescriber_in, "note": row.status_note, "updatedAt": iso(row.status_updated_at)},
         "boardLastSeenAt": iso(row.board_last_seen_at),
         "textsHeldSince": iso(row.texts_held_since),
     }
@@ -625,6 +628,28 @@ def update_settings(conn: Connection, clinic_id: str, staff_id: str, changes: di
     data = {field: {"from": getattr(old, columns[field]), "to": value} for field, value in changes.items()}
     append_event(conn, clinic_id, "settings_changed", None, staff_id, data)
     return clinic(conn, clinic_id)
+
+
+def set_status(conn: Connection, clinic_id: str, staff_id: str, prescriber_in: bool, note: str | None) -> dict:
+    """Today's service (#54): overwrite the clinic's one row and log who set what in a status_changed event."""
+    lock_clinic(conn, clinic_id)
+    row = conn.execute(text("""
+        insert into service_status as s (clinic_id, prescriber_in, note) values (:c, :p, :n)
+        on conflict (clinic_id) do update set prescriber_in = excluded.prescriber_in, note = excluded.note,
+          updated_at = now()
+        returning prescriber_in, note, updated_at
+    """), {"c": clinic_id, "p": prescriber_in, "n": note}).one()
+    append_event(conn, clinic_id, "status_changed", None, staff_id, {"prescriberIn": prescriber_in, "note": note})
+    return {"prescriberIn": row.prescriber_in, "note": row.note, "updatedAt": iso(row.updated_at)}
+
+
+def service_line(conn: Connection, clinic_id: str) -> tuple[bool, str | None] | None:
+    """Today's service for the USSD menu and the texts: (prescriber in, note), or None if staff haven't set it today."""
+    row = conn.execute(text("""
+        select prescriber_in, note from service_status ss
+        where clinic_id = :c and (ss.updated_at at time zone 'Africa/Accra')::date = (now() at time zone 'Africa/Accra')::date
+    """), {"c": clinic_id}).first()
+    return None if row is None else (row.prescriber_in, row.note)
 
 
 # --- Holding "come now" texts (v0.2.1) ------------------------------------------------------------------
