@@ -9,11 +9,12 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--grad-page), var(--color-paper); /* not "fixed": that paints only the first screen in full-page captures and on iOS */
+  background: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-ui);
-  font-size: 14px;
-  line-height: 1.45;
+  font-size: 15px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
 }
 
 /* A clear focus ring for keyboard users, on every interactive element. */
@@ -22,12 +23,34 @@ body {
   outline-offset: 2px;
 }
 
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+/* Codes, times and counts line up in columns. */
 .mono {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 h1,
 h2 {
   font-family: var(--font-display);
   font-weight: 500;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Hover and press only change colour, over 150 ms; nothing moves. People who turn motion off get no transition. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

@@ -1,49 +1,42 @@
 /*
- * Twɛn design tokens: Direction A, "Frosted clinic" (Liza's hi-fi, 10 Dec 2026, Figma page 04).
+ * Twɛn design tokens: Liza's Direction A (10 Dec 2026, Figma page 04), finished with the Unvibe house rules (16 Dec 2026).
+ * Quality line: "a patient on a cheap phone in bright sun, or a nurse at a busy desk, reads it in one glance and knows what to do next."
  * The brand colours and radii are the Figma "Nyansapo brand" and "Nyansapo tokens" variables.
+ * Flat colours only: no gradients, no frosted glass, no glow shadows. Maroon marks main actions; gold marks the one
+ * thing that matters on a screen ("Call next patient", the step you are on, the patient at the desk).
  * Every colour, font and corner used by a screen comes from here, so a change is made once.
- * Contrast (WCAG AA) is checked against white and the page's lightest tints; see the notes per colour.
+ * Contrast ratios (WCAG 2.2) are calculated, not eyeballed: see the note on each colour and the PR.
  */
 :root {
   /* Brand (Figma variables) */
-  --color-maroon: #8a1c2b;       /* main buttons, nav, selected states. White on it: 9.2:1 */
-  --color-maroon-deep: #5c0f1c;  /* gradient end for maroon cards and buttons */
-  --color-maroon-dark: #3c0c14;  /* nav gradient end */
-  --color-gold: #e0a21b;         /* second colour: highlights, the current step. Only ink-dark text on it (7.7:1), never white (2.3:1) */
-  --color-ink: #22181a;          /* main text */
-  --color-paper: #ffffff;
-  --color-surface: #f8f5f5;
-  --color-muted: #6b5c5f;        /* labels, secondary text: 6.3:1 on white, 5.8:1 on surface */
-  --color-line: #e6dcdd;
+  --color-maroon: #8a1c2b;       /* main buttons, selected states, the call card. White on it: 9.2:1 */
+  --color-maroon-deep: #5c0f1c;  /* hover on maroon buttons; words on gold buttons (6.1:1 on gold). White on it: 13.6:1 */
+  --color-maroon-dark: #3c0c14;  /* staff sidebar, pressed maroon buttons. White on it: 16.7:1 */
+  --color-gold: #e0a21b;         /* the one accent. Only ink-dark text on it (7.7:1), never white (2.3:1) */
+  --color-gold-pale: #fbefd3;    /* flat ground for the "when to leave" card. Ink on it: 15.2:1, muted 5.5:1 */
+  --color-gold-row: #fcf1d9;     /* the patient at the desk. Ink on it: 15.4:1, muted 5.6:1 */
+  --color-ink: #22181a;          /* main text: 17.3:1 on white, 16.0:1 on the page */
+  --color-paper: #ffffff;        /* cards and panels */
+  --color-surface: #f8f5f5;      /* the page */
+  --color-muted: #6b5c5f;        /* labels, secondary text: 6.3:1 on white, 5.8:1 on the page */
+  --color-line: #e6dcdd;         /* table rows and card edges (decoration, not the only cue) */
+  --color-field: #6b5c5f;        /* input borders: 6.3:1 on white, above the 3:1 for controls */
 
-  /* Frosted panels: white glass over the tinted page */
-  --glass: rgba(255, 255, 255, 0.72);
-  --glass-strong: rgba(255, 255, 255, 0.85);
-  --glass-edge: rgba(255, 255, 255, 0.95);
-  --glass-blur: blur(24px);
-  --shadow-panel: 0 16px 36px rgba(138, 28, 43, 0.1);
-  --shadow-maroon: 0 14px 28px rgba(138, 28, 43, 0.32);
-  --shadow-gold: 0 12px 24px rgba(224, 162, 27, 0.45);
+  /* Washes for tags and selected choices, kept flat */
+  --color-maroon-wash: #f6ebec;  /* a selected choice. Ink on it: 14.8:1 */
+  --color-gold-wash: #f8e5bb;    /* "arrived" tag. Ink on it: 13.9:1 */
+  --color-tag: #f0eaea;          /* channel tag. Ink on it: 14.6:1 */
+  --color-focus: #8a1c2b;        /* focus ring on light grounds: 9.2:1 on white */
 
-  /* Gradients */
-  --grad-page: linear-gradient(180deg, rgba(138, 28, 43, 0.14) 0%, #ffffff 34%, #ffffff 78%, rgba(224, 162, 27, 0.22) 100%);
-  --grad-maroon: linear-gradient(135deg, #9a2233 0%, #5c0f1c 100%);
-  --grad-nav: linear-gradient(180deg, #8a1c2b 0%, #5c0f1c 60%, #3c0c14 100%);
-  --grad-gold-card: linear-gradient(160deg, rgba(255, 255, 255, 0.8) 0%, rgba(224, 162, 27, 0.22) 100%);
-  --grad-turn: linear-gradient(135deg, #22181a 0%, #5c0f1c 100%);
-  --grad-leave-now: linear-gradient(135deg, #9a2233 0%, #5c0f1c 60%, #6e2814 100%);
+  /* One small shadow, only for the dialog that floats above the board */
+  --shadow-dialog: 0 12px 32px rgba(34, 24, 26, 0.18);
 
-  /* Washes for tags and the highlighted row */
-  --color-maroon-wash: rgba(138, 28, 43, 0.08);
-  --color-gold-wash: rgba(224, 162, 27, 0.28);
-  --color-gold-row: rgba(224, 162, 27, 0.16);
-  --color-tag: rgba(230, 220, 221, 0.55);
-  --color-focus: #8a1c2b;
-
-  /* Fonts */
-  --font-display: 'Jost', system-ui, sans-serif;             /* headings, the wordmark, big times */
-  --font-ui: 'Poppins', system-ui, sans-serif;               /* everything else */
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;    /* ticket numbers, times, phones */
+  /* Fonts. Jost (Liza's choice) gives the headings and big times their round, calm shape.
+     Atkinson Hyperlegible Next was made by the Braille Institute for low-vision readers: 0/O, 1/l/I and 5/S look different,
+     which matters for ticket codes and phone numbers read on a cheap phone in the sun. Its Mono sister lines up digits. */
+  --font-display: 'Jost', system-ui, sans-serif;                                   /* headings, the wordmark, big times */
+  --font-ui: 'Atkinson Hyperlegible Next', system-ui, sans-serif;                  /* everything else */
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;              /* ticket numbers, times, phones */
 
   /* Corners (Figma: radius/control 12, card 20, sheet 28, pill 999) */
   --radius-control: 12px;
@@ -51,4 +44,7 @@
   --radius-sheet: 28px;
   --radius-pill: 999px;
   --radius-tag: 6px;
+
+  /* Motion: short, colour only, and none when the person turns motion off (base.css). */
+  --ease: 150ms ease-out;
 }

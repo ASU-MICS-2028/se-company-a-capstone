@@ -161,9 +161,7 @@ function Status({ ticket: t, band, bandLabel, now }: { ticket: PublicTicket; ban
       if (advice.kind === 'leaveAt')
         return (
           <section className="card-p card-p--gold" aria-label="When to leave">
-            <p className="card-p__kicker">
-              <span className="chip-gold">Plan ahead</span> <span>Leave home around</span>
-            </p>
+            <p className="card-p__kicker">Leave home around</p>
             <p className="card-p__big">{formatTime(advice.at)}</p>
             <p>Based on {bandLabel} travel. We’ll text you if this changes, and again when it’s time to leave.</p>
           </section>
