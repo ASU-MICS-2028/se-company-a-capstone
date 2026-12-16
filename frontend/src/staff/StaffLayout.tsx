@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { api as defaultApi, type TwenApi } from '../api/client'
 import { clearSignIn, currentStaff, ROLE_LABEL } from './session'
 import './staff.css'
+import { BackButton } from '../lib/BackButton'
 
 /**
  * Sign out ends the session on the server if it can, then forgets it here. Offline, it only forgets it here: the
@@ -26,6 +27,7 @@ export function StaffLayout({ children, api = defaultApi }: { children: ReactNod
         Skip to the queue
       </a>
       <nav className="staff-nav" aria-label="Main">
+        <BackButton light />
         <span className="staff-nav__logo">Twɛn</span>
         <ul>
           <li>

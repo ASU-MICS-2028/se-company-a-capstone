@@ -6,9 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#3c0c14" />
     <title>Twɛn</title>
+    <!-- The first-paint splash: shown while the app loads, replaced as soon as React draws the page.
+         The same queue dots as src/lib/Loader.tsx; inline, because no CSS file has loaded yet. -->
+    <style>
+      .splash { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px;
+        background: linear-gradient(124.57deg, rgba(138,28,43,.14) 18.75%, #fff 45%, #fff 63.75%, rgba(224,162,27,.22) 81.25%);
+        color: #8a1c2b; font: 600 44px/1 Jost, system-ui, sans-serif; }
+      .splash i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #8a1c2b; animation: s-step .8s cubic-bezier(.6,0,.3,1) infinite; }
+      .splash span { display: flex; gap: 8px; width: 72px; overflow: hidden; }
+      .splash i:first-child { background: #e0a21b; animation-name: s-leave; }
+      .splash i:nth-child(2) { animation-name: s-next; }
+      .splash i:last-child { animation-name: s-join; }
+      @keyframes s-step { to { transform: translateX(-20px); } }
+      @keyframes s-leave { to { transform: translateX(-20px) scale(.4); opacity: 0; } }
+      @keyframes s-next { to { transform: translateX(-20px); background: #e0a21b; } }
+      @keyframes s-join { from { opacity: 0; } to { transform: translateX(-20px); opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .splash i { animation: none; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="splash" role="status" aria-label="Loading Twɛn">Twɛn<span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -4,6 +4,8 @@ import { api as defaultApi, type TwenApi } from '../api/client'
 import { ApiError } from '../api/types'
 import { saveSignIn } from './session'
 import './staff.css'
+import { BackButton } from '../lib/BackButton'
+import { Loader } from '../lib/Loader'
 
 /** Staff sign in with their role's account (#91; Figma "Sign in" and its wrong-password state). */
 export function SignInPage({ api = defaultApi }: { api?: TwenApi }) {
@@ -38,6 +40,8 @@ export function SignInPage({ api = defaultApi }: { api?: TwenApi }) {
         Twɛn
       </div>
       <main className="sign-in__main">
+        <div className="sign-in__col">
+        <BackButton />
         <form className="card sign-in__card form" onSubmit={(e) => void submit(e)} noValidate>
           <h1>Sign in</h1>
           <p className="muted">Use your role’s account: nurse, records or administrator.</p>
@@ -63,9 +67,17 @@ export function SignInPage({ api = defaultApi }: { api?: TwenApi }) {
             </p>
           )}
           <button type="submit" className="btn btn--primary btn--big" aria-disabled={busy}>
-            {busy ? 'Signing in…' : 'Sign in'}
+            {busy ? (
+              <>
+                <Loader inline />
+                Signing in…
+              </>
+            ) : (
+              'Sign in'
+            )}
           </button>
         </form>
+        </div>
       </main>
     </div>
   )
