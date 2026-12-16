@@ -204,6 +204,9 @@ describe('ticket page', () => {
       </MemoryRouter>,
     )
     await screen.findByRole('heading', { name: 'We can’t find this ticket' })
+    // No text carries a link, so the page points to the USSD menu (Liza's proposal 2a).
+    expect(screen.getByRole('alert')).toHaveTextContent('dial *920*260# and choose 2')
+    expect(screen.getByRole('alert')).not.toHaveTextContent('link')
     await new Promise((r) => setTimeout(r, 120))
     expect(calls).toBe(1)
   })
