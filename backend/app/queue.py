@@ -42,6 +42,9 @@ MIN_SERVICE_MINUTES = 1.0
 WEB_TICKETS_PER_DAY = int(os.environ.get("TWEN_WEB_TICKETS_PER_DAY", "300"))  # per clinic; desk and USSD still work
 
 
+DAY_FULL = "urn:twen:problem:day-full"  # the cloud has issued ticket 900 today (contract v0.2.6)
+
+
 class ApiError(Exception):
     """An answer the contract defines, sent as application/problem+json (RFC 9457)."""
 
@@ -407,8 +410,9 @@ def issue_ticket(conn: Connection, clinic_id: str, channel: str, status: str, ph
         if constraint == "tickets_clinic_id_service_day_number_key" and offline_number is not None:
             raise ApiError(409, "Code already taken", f"Another ticket already has code {code_of(conn, clinic_id, offline_number)} today.",
                            type="urn:twen:problem:code-taken") from None
-        # ponytail: the cloud's ticket 901 of the day also lands here and goes out as a 500 (data model open
-        # question 2). 901 to 999 are the offline board's (v0.2.1).
+        if constraint == "ticket_counters_last_number_check":  # the cloud stops at 900; 901 to 999 are the board's
+            raise ApiError(409, "Full for today", "The clinic has given out all its tickets for today. "
+                           "Please come back tomorrow.", type=DAY_FULL) from None
         if constraint != "tickets_one_active_per_phone":
             raise
         if channel != "desk":  # staff aren't signed in, so say nothing about the ticket the number holds
