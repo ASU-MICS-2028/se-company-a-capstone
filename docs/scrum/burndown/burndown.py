@@ -98,7 +98,7 @@ SPRINTS = {
     "sprint-5": dict(
         title="Sprint 5 (11–18 Dec): story points remaining",
         unit="points (47 committed, estimated on 15 Dec)",
-        start=date(2026, 12, 11), end=date(2026, 12, 18), today=date(2026, 12, 15),
+        start=date(2026, 12, 11), end=date(2026, 12, 18), today=date(2026, 12, 17),
         # Sizes match sprint-5-backlog.md. Add each merge date as it lands.
         items=[
             (1, date(2026, 12, 11)),  # 1  place in line, PR #122
@@ -106,17 +106,17 @@ SPRINTS = {
             (3, date(2026, 12, 13)),  # 3  experiment round 1, PR #125
             (1, date(2026, 12, 13)),  # 4  same tickets tapped, PR #127
             (2, date(2026, 12, 13)),  # 5  experiment round 2, PR #128
-            (2, None),                # 6  experiment round 3, no PR yet
+            (2, date(2026, 12, 16)),  # 6  experiment round 3, PR #135
             (3, date(2026, 12, 15)),  # 7  experiment analysis, PR #129
             (5, date(2026, 12, 15)),  # 8  wait-time model, PR #130
             (3, date(2026, 12, 14)),  # 9  deploy files and runbook, PR #117
-            (2, None),                # 10 live on the VM (#113)
+            (2, date(2026, 12, 16)),  # 10 live on the VM, #113 box ticked 16 Dec (PR #156)
             (3, date(2026, 12, 14)),  # 11 shared USSD code route, PR #123
-            (2, None),                # 12 a real dial on *920*260# (#120)
+            (2, date(2026, 12, 17)),  # 12 a real dial on *920*260#, B-001 at 00:07 (#120)
             (8, None),                # 13 paper (#13)
             (5, None),                # 14 ASERC talk (#16)
-            (3, None),                # 15 ethics and AI use (#14)
-            (2, None),                # 16 Scrum records (#15)
+            (3, date(2026, 12, 17)),  # 15 ethics and AI use, PR #161 (00:47), #14 closed
+            (2, date(2026, 12, 15)),  # 16 Scrum records, PR #131 (07:37)
             (1, date(2026, 12, 15)),  # 17 stale issues #2 #3 #11 #17 closed (07:20)
         ],
     ),
@@ -180,5 +180,5 @@ if __name__ == "__main__":
     assert a2 == [41, 33, 28, 28, 28, 25, 25, 25, 20], a2   # 21 of 41 points done
     assert a3 == [83, 83, 83, 83, 83, 71, 66, 9], a3  # 74 of 83 points done by 6 Dec
     assert a4 == [38, 20, 20, 15, 15], a4           # 23 of 38 points done by 10 Dec
-    assert a5 == [47, 46, 46, 39, 33, 24], a5       # 23 of 47 points done by 15 Dec
+    assert a5 == [47, 46, 46, 39, 33, 22, 18, 13], a5  # 34 of 47 points done by 17 Dec
     print("wrote", ", ".join(f"{k}.svg" for k in SPRINTS))
