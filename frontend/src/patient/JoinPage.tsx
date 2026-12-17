@@ -81,7 +81,7 @@ export function JoinPage({ api = defaultApi }: { api?: TwenApi }) {
             aria-describedby={[ids.hint, errors.phone ? ids.phoneErr : ''].join(' ').trim()}
           />
           <small id={ids.hint} className="muted">
-            We text your ticket and when to leave to this number.
+            We text this number when it’s time to leave.
           </small>
           {errors.phone && (
             <small id={ids.phoneErr} className="error">
