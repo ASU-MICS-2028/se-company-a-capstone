@@ -5,7 +5,7 @@ import { formatDay, formatRange, formatTime } from '../lib/format'
 import { describeCommand, nextOfflineCode, nextToCall, type Command } from '../offline/commands'
 import type { Outcome } from '../offline/sync'
 import type { BoardStore } from '../offline/store'
-import { describeEvent, rowActions } from './actions'
+import { calledBy, describeEvent, rowActions } from './actions'
 import { FrontDeskSwitch } from './FrontDeskSwitch'
 import { isFrontDesk } from '../offline/frontDesk'
 import { MoveUpDialog } from './MoveUpDialog'
@@ -241,6 +241,8 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
   }
 
   const codeOf = (id: string) => all.find((t) => t.id === id)?.code
+  // Two rooms can share a board: say who called each patient at a desk (simulated-users run, issue 5).
+  const caller = calledBy(state.kind === 'ready' ? state.events : [])
   const today = new Date(now())
 
   if (tab === 'elsewhere')
@@ -369,7 +371,7 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
                     <tbody>
                       {shown.map((t) => (
                         <tr key={t.id} className={t.status === 'called' ? 'row--desk' : PAST.includes(t.status) ? 'row--past' : undefined}>
-                          <QueueCells ticket={t} now={now()} />
+                          <QueueCells ticket={t} now={now()} by={t.status === 'called' ? caller.get(t.id) : undefined} />
                           <td className="q-actions">
                             <div className="actions">
                               {confirmMissed === t.id ? (
@@ -466,7 +468,7 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
   )
 }
 
-function QueueCells({ ticket: t, now }: { ticket: Ticket; now: number }) {
+function QueueCells({ ticket: t, now, by }: { ticket: Ticket; now: number; by?: string }) {
   const label = STATUS_LABEL[t.status]
   const note = ticketNote(t, now)
   return (
@@ -484,6 +486,7 @@ function QueueCells({ ticket: t, now }: { ticket: Ticket; now: number }) {
       <td className="q-status">
         <span className={`tag ${STATUS_CLASS[label]}`}>{label}</span>
         {note && <small className={note.urgent ? 'note note--urgent' : 'note'}>{note.text}</small>}
+        {by && <small className="note">Called by {by}</small>}
       </td>
     </>
   )
