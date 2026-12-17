@@ -30,7 +30,8 @@ The course rule says the paper's text must be the students' own words ([knowledg
 | Part of the change | Tool | What the AI did |
 |---|---|---|
 | Facts for each section | Claude Code (Anthropic) | Listed the facts from the repo for each section, checked Kobina's paragraphs against them and pointed out errors (for example, the text says when to leave, not when it is your turn; only the number is deleted) |
-| Assembling the file | Claude Code (Anthropic) | Put Kobina's paragraphs into the file with source links, kept the agreed D1 to D6 table, and counted merged PRs without a formal approval (72 of 109) for the AI section |
+| Assembling the file | Claude Code (Anthropic) | Put Kobina's paragraphs into the file with source links, kept the agreed D1 to D6 table, and counted merged PRs without a formal approval (77 of 114 on 17 Dec) for the AI section |
+| Figures brought in line with the paper | Claude Code (Anthropic) | On Joseph's request, replaced the offline-board figures from the #142 draft (15,505 taps, 140 outages) with the paper's (32,550 taps, 128 conflicts), and refreshed the change-file and approval counts |
 
 ## How to check it
 
