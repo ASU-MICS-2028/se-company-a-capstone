@@ -180,7 +180,7 @@ function Status({ ticket: t, band, bandLabel, now }: { ticket: PublicTicket; ban
             <p className="card-p__kicker">Leave home around</p>
             <p className="card-p__big">{formatTime(advice.at)}</p>
             <LeaveDay at={advice.at} now={now} />
-            <p>Based on {bandLabel} travel. We’ll text you if this changes, and again when it’s time to leave.</p>
+            <p>Based on {bandLabel} travel. This page updates itself, and we’ll text you when it’s time to leave.</p>
           </section>
         )
       // "Leave now" shows only once the come-now text has gone out (status `notified`), so the page and the phone never disagree.

@@ -9,7 +9,7 @@ F01 to F28 are the expert-review findings in [heuristic-review.md](heuristic-rev
 | F01 | 3 | U | USSD cancel has no "are you sure?" | Deferred | Choosing 1 on the check screen still cancels at once (`ussd_api.py`). The web cancel has a confirm step (#176). One more screen needs new tests and a 160-character check |
 | F02 | 3 | U | Ticket code and leave time are gone once the last screen closes | Deferred | No text is sent on joining. A text would cost one more SMS per patient, and "Check my ticket" shows the ticket again ([results](results.md), U3) |
 | F03 | 3 | W | Web ticket link easy to lose; not-found help pointed to things that don't exist | Partly fixed | #150: the not-found page now gives `*920*260#` and "Check my ticket". Still missing: a "bookmark this page" line on the ticket page ("Open my ticket" is planned after ASERC, [decision](../../../decisions/2026-12-17-accessibility-proposals-two-now-the-rest-after-aserc.md)) |
-| F04 | 3 | W | Pages promise texts that are never sent | Deferred | `JoinPage.tsx` still says "We text your ticket and when to leave", and `TicketPage.tsx` "We'll text you if this changes". Update texts are not built ([decision](../../../decisions/2026-12-17-no-update-texts-for-now.md)). A copy-only fix |
+| F04 | 3 | W | Pages promise texts that are never sent | Fixed | #190: the join page now says "We text this number when it’s time to leave", and the ticket page "This page updates itself, and we’ll text you when it’s time to leave". Only the "come now" text is sent ([decision](../../../decisions/2026-12-17-no-update-texts-for-now.md)) |
 | F05 | 3 | S | No way to find a ticket by its code on the board | Deferred | No search box yet. How nurses look up a ticket in a real-sized queue needs a pilot |
 | F06 | 2 | U, W | "Leave soon" next to "we'll text you when to leave" | Deferred | Wording unchanged on USSD and web. New words should be tried with patients first |
 | F07 | 2 | W | Join page doesn't say whether the doctor is in | Deferred | Needs the clinic's service status in a public endpoint, a contract change |
@@ -41,9 +41,9 @@ F01 to F28 are the expert-review findings in [heuristic-review.md](heuristic-rev
 
 ## Counts
 
-- Expert findings: 2 fixed (F08, F19), 2 partly fixed (F03, F26), 24 deferred. All five major findings (F01 to F05) are still open apart from the not-found half of F03.
+- Expert findings: 3 fixed (F04, F08, F19), 2 partly fixed (F03, F26), 23 deferred. Of the five major findings (F01 to F05), F04 is fixed and the not-found half of F03; F01, F02 and F05 are still open.
 - User tests: 1 fixed (U1), 1 kept by design (U2), 1 deferred (U3), 1 left as is (U4).
 
 ## What to fix first after the talk
 
-The copy fixes are cheap and stop the screens promising things the product doesn't do: F04, F06, F10, F16, F20 and F21. Then the USSD cancel confirm (F01) and the board's ticket search (F05).
+The copy fixes are cheap and stop the screens promising things the product doesn't do: F06, F10, F16, F20 and F21. Then the USSD cancel confirm (F01) and the board's ticket search (F05).
