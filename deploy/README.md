@@ -91,6 +91,15 @@ docker compose exec -e TWEN_PASSWORD_NURSE -e TWEN_PASSWORD_RECORDS -e TWEN_PASS
   api python -m app.seed accounts demo-opd "Demo District Hospital OPD" B
 ```
 
+**Give each member of staff their own account.** Two rooms sharing the `nurse` login can't tell whose patient is
+whose; with their own login the board shows "Called by <login name>" on each patient at a desk, and the log names them too. Use a short first name as the login (`ama`), since that is what the board shows.
+One account per person, with its role and the name the board shows:
+
+```bash
+read -rs TWEN_PASSWORD; export TWEN_PASSWORD    # or leave it unset to get a made-up one, printed once
+docker compose exec -e TWEN_PASSWORD api python -m app.seed account demo-opd ama nurse "Ama B."
+```
+
 Run it again to set new passwords; that also signs those accounts out. Staff open `https://<your domain>/staff`,
 which sends them to the sign-in page. A signed-in laptop keeps the board working offline; sign-in itself needs the
 connection, and lasts 24 hours.

@@ -45,10 +45,20 @@ const SHORT_REASON: Record<OverrideInput['reason'], string> = {
 /** The demo's staff users. The real names will come from the backend. */
 const STAFF_NAMES: Record<string, string> = { 'staff-ama': 'Ama B.' }
 
+/** A staff user's name for the board: the demo's names, otherwise their account. */
+export const staffName = (actorId: string) => STAFF_NAMES[actorId] ?? actorId
+
+/** Who called each ticket that is at a desk: the newest `called` event per ticket. */
+export function calledBy(events: QueueEvent[]): Map<string, string> {
+  const by = new Map<string, string>()
+  for (const e of events) if (e.type === 'called' && e.ticketId && e.actorId) by.set(e.ticketId, staffName(e.actorId))
+  return by
+}
+
 /** One plain sentence per staff action, for "Logged today". */
 export function describeEvent(e: QueueEvent, codeOf: (ticketId: string) => string | undefined): string | null {
   const code = (e.ticketId && codeOf(e.ticketId)) ?? 'A ticket'
-  const who = e.actorId ? (STAFF_NAMES[e.actorId] ?? e.actorId) : null
+  const who = e.actorId ? staffName(e.actorId) : null
   const by = who ? ` By ${who}${who.endsWith('.') ? '' : '.'}` : ''
   const d = (e.data ?? {}) as { reason?: OverrideInput['reason']; note?: string | null; fromPosition?: number; toPosition?: number; prescriberIn?: boolean }
   switch (e.type) {

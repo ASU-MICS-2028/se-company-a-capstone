@@ -1,12 +1,17 @@
-"""Seed a clinic and its staff. Two ways:
+"""Seed a clinic and its staff. Three ways:
 
     python -m app.seed accounts demo-opd "Demo District Hospital OPD" B
+    python -m app.seed account demo-opd ama nurse "Ama B."
     python -m app.seed demo-opd "Demo District Hospital OPD" B staff-demo
 
 `accounts` (#91) makes or resets one login account per role: `nurse`, `records` and `admin`. Each password comes
 from its environment variable (TWEN_PASSWORD_NURSE, TWEN_PASSWORD_RECORDS, TWEN_PASSWORD_ADMIN). One that is unset
 is made up and printed once. Only the password's scrypt hash is stored, so a lost password can't be shown again:
 run it again to set a new one. Never commit a password or paste it into an issue.
+
+`account` makes or resets one person's own login, with a role (`nurse`, `records` or `admin`) and the name the board
+shows. Give each member of staff their own: on a shared `nurse` login, two rooms can't tell whose patient is whose.
+The password comes from TWEN_PASSWORD, or is made up and printed once.
 
 The second form is the one from before login: one staff user with a token, printed once (the database keeps only its
 SHA-256). That user is an `admin`. The experiment harness, the demo script and CI still use it.
@@ -76,6 +81,18 @@ if __name__ == "__main__":
         print(f"Accounts {', '.join(ACCOUNTS)} are ready.")
         for role, password in made_up.items():
             print(f"{role}: {password}")
+    elif len(sys.argv) == 6 and sys.argv[1] == "account":
+        clinic_id, username, role, display_name = sys.argv[2:]
+        if role not in ACCOUNTS:
+            sys.exit(f"Role must be one of {', '.join(ACCOUNTS)}.")
+        password = os.environ.get("TWEN_PASSWORD") or secrets.token_urlsafe(9)
+        with engine.begin() as conn:
+            if conn.execute(text("select 1 from clinics where id = :c"), {"c": clinic_id}).scalar() is None:
+                sys.exit(f"No clinic {clinic_id!r}: run `accounts` first.")
+            add_account(conn, clinic_id, username, role, password, display_name)
+        print(f"Account {username} ({role}) is ready.")
+        if not os.environ.get("TWEN_PASSWORD"):
+            print(f"{username}: {password}")
     elif len(sys.argv) == 5:
         clinic_id, name, prefix, staff_id = sys.argv[1:]
         with engine.begin() as conn:

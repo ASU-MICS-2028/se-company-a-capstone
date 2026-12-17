@@ -29,7 +29,7 @@ account (#91) and set today's service, prescriber in or away (#54); see "Staff l
 | `app/sms.py` | Sends one SMS through the class's shared gateway. The app ID and secret come from the environment, never the repo. |
 | `app/limits.py` | The in-memory rate limits for the web routes. |
 | `app/queue.py` | The queue rules and every query, as plain SQL from the data model. |
-| `app/seed.py` | Makes a clinic and its login accounts, one per role (`accounts`), or one staff user with a token, as before login. |
+| `app/seed.py` | Makes a clinic and its login accounts, one per role (`accounts`), one person's own account (`account`), or one staff user with a token, as before login. |
 | `app/db.py` | The one database engine, built from `DATABASE_URL`. The API and Alembic both use it. |
 | `migrations/` | Alembic. `0001` is an empty baseline; `0002` adds the queue tables, copied from `docs/architecture/data-model.md`; `0003` the offline board's (cloud counter capped at 900, `board_presence`, two event types); `0004` the SMS outbox; `0005` staff roles, passwords and sessions (#91) and `service_status` (#54). |
 | `alembic.ini` | Alembic settings. It has no database URL: that comes from `DATABASE_URL`. |
@@ -119,7 +119,7 @@ Anything a role may not do answers 403. Another clinic's tickets answer 404, as 
 **Seed the accounts.** `python -m app.seed accounts <clinic> <name> <prefix>` makes (or resets) the accounts `nurse`,
 `records` and `admin`. Each password comes from `TWEN_PASSWORD_NURSE`, `TWEN_PASSWORD_RECORDS` or
 `TWEN_PASSWORD_ADMIN` if set; any that is unset is made up and printed once. Running it again sets new passwords
-and signs those accounts out everywhere. To switch an account off: `update staff_users set active = false where id = 'records'`.
+and signs those accounts out everywhere. Give each member of staff their own login with `python -m app.seed account <clinic> <username> <role> "<Display name>"` (password from `TWEN_PASSWORD`, or made up and printed once): on a shared `nurse` login two rooms can't tell whose patient is whose. To switch an account off: `update staff_users set active = false where id = 'records'`.
 
 ## Today's service
 

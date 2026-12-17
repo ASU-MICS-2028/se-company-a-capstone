@@ -76,6 +76,20 @@ describe('offline staff board', () => {
     expect(events.map((e) => e.type)).toEqual(['arrived', 'called'])
   })
 
+  it('says it is offline as soon as the browser loses the connection, without waiting for a refresh', async () => {
+    const { net } = await setup() // refreshMs 0: no timer, so only the offline event can show it
+    expect(bar()).toBeEmptyDOMElement()
+    net.up = false
+    await act(async () => void window.dispatchEvent(new Event('offline')))
+    expect(bar()).toHaveTextContent('Offline since 10:00.')
+  })
+
+  it('says who called each patient at a desk, so two rooms on one board can tell theirs apart', async () => {
+    const { user } = await setup()
+    await user.click(screen.getByRole('button', { name: 'Call next patient' }))
+    expect(await within(row('B-006')).findByText('Called by Ama B.')).toBeInTheDocument()
+  })
+
   it('lists an action that no longer fits after the outage, until staff mark it sorted', async () => {
     const { user, net, server } = await setup()
     net.up = false

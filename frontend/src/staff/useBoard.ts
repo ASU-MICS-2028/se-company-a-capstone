@@ -8,7 +8,9 @@ import { firstTabState, holdBoard, type TabState } from '../offline/oneTab'
 
 /**
  * The staff board's data: the local copy, kept in step with the API (decision PR #77).
- * Refreshes every `refreshMs`, and at once when the browser says the connection is back.
+ * Refreshes every `refreshMs`, and at once when the browser says the connection has gone or is back.
+ * On `offline` the refresh fails straight away, so the board says it is offline at once instead of at the
+ * next refresh (up to 15 s late in the simulated-users run).
  */
 export function useBoard(api: TwenApi = defaultApi, refreshMs = 15_000, store?: BoardStore, now: () => number = Date.now) {
   // One sync engine per page. A test passes its own store; the app uses IndexedDB.
@@ -25,10 +27,12 @@ export function useBoard(api: TwenApi = defaultApi, refreshMs = 15_000, store?: 
     void sync.refresh()
     const back = () => void sync.refresh()
     window.addEventListener('online', back)
+    window.addEventListener('offline', back)
     const id = refreshMs > 0 ? setInterval(back, refreshMs) : undefined
     return () => {
       off()
       window.removeEventListener('online', back)
+      window.removeEventListener('offline', back)
       if (id) clearInterval(id)
     }
   }, [sync, refreshMs, tab])
