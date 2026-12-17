@@ -19,8 +19,8 @@ The quality engineering evidence. Rubric: Testing and Quality (5%), Code Quality
 ## Done when
 
 - [x] Test plan covering unit, integration, system and acceptance tests, mapped to requirements
-- [ ] GitHub Actions CI running tests and lint on every PR
-- [ ] Risk assessment and mitigation register
+- [x] GitHub Actions CI running tests and lint on every PR
+- [x] Risk assessment and mitigation register
 
 ## Inputs and outputs
 
@@ -41,3 +41,4 @@ The quality engineering evidence. Rubric: Testing and Quality (5%), Code Quality
 
 - 2026-11-14: Plan created with the repository setup.
 - 2026-12-03: Test plan v1 in `docs/quality/test-plan.md`: four levels, environments, an inventory of the 160 tests on `main` (counted by running them), 10 acceptance scenarios, a requirements mapping to re-key when #5 merges, and the non-functional checks. CI (`code.yml`) and the risk register are already on `main`.
+- 2026-12-17: Ticked CI (`.github/workflows/checks.yml`, `code.yml` and `integration.yml` run tests and lint, ruff and npm lint, on every PR) and the risk register (`docs/quality/risk-register.md`).
