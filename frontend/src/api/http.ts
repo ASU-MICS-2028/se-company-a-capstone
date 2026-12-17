@@ -98,6 +98,7 @@ export function createHttpApi(options: HttpApiOptions): TwenApi {
     joinFromWeb: (clinicId, input, key) =>
       call('POST', `/clinics/${id(clinicId)}/web-tickets`, { key, body: input, staff: false }),
     getWebTicket: (ticketId) => call('GET', `/web-tickets/${id(ticketId)}`, { staff: false }),
+    cancelWebTicket: (ticketId, key) => call('POST', `/web-tickets/${id(ticketId)}/cancel`, { key, staff: false }),
   }
 }
 

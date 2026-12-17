@@ -323,3 +323,36 @@ describe('ticket page', () => {
     expect(screen.getByText('Leave home around')).toBeInTheDocument()
   })
 })
+
+describe('Cancel my ticket (v0.2.7)', () => {
+  it('asks first, keeps the place on "Keep my place", and cancels on "Yes, cancel"', async () => {
+    const user = userEvent.setup()
+    const api = createMockApi({ delayMs: 0, now })
+    const t = await api.joinFromWeb('demo-opd', { phone: '+233244000111', travelBand: 'under_15', language: 'en' })
+    renderApp(api, `/ticket/${t.id}`)
+    await user.click(await screen.findByRole('button', { name: 'Cancel my ticket' }))
+    const dialog = screen.getByRole('alertdialog', { name: `Cancel ticket ${t.code}?` })
+    expect(screen.getByRole('button', { name: 'Keep my place' })).toHaveFocus()
+    await user.click(screen.getByRole('button', { name: 'Keep my place' }))
+    expect(dialog).not.toBeInTheDocument()
+    expect((await api.getWebTicket(t.id)).status).toBe('waiting')
+    await user.click(screen.getByRole('button', { name: 'Cancel my ticket' }))
+    await user.click(screen.getByRole('button', { name: 'Yes, cancel' }))
+    expect(await screen.findByText('This ticket was cancelled')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Cancel my ticket' })).toBeNull()
+    expect((await api.getWebTicket(t.id)).status).toBe('cancelled')
+  })
+
+  it('says to ask at the desk if staff checked the patient in first', async () => {
+    const user = userEvent.setup()
+    const api = createMockApi({ delayMs: 0, now })
+    const t = await api.joinFromWeb('demo-opd', { phone: '+233244000111', travelBand: 'under_15', language: 'en' })
+    renderApp(api, `/ticket/${t.id}`)
+    await user.click(await screen.findByRole('button', { name: 'Cancel my ticket' }))
+    await api.markArrived(t.id) // the nurse taps check-in while the patient is deciding
+    await user.click(screen.getByRole('button', { name: 'Yes, cancel' }))
+    expect(await screen.findByText(/Please ask at the front desk/)).toBeInTheDocument()
+    expect(await screen.findByText('You’re checked in')).toBeInTheDocument()
+    expect((await api.getWebTicket(t.id)).status).toBe('arrived')
+  })
+})

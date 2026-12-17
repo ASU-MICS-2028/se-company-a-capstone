@@ -53,8 +53,6 @@ GSM_SAFE = frozenset(string.ascii_letters + string.digits + " \n!\"#%&'()*+,-./:
 # The contract's four travel bands, and each band's top in minutes (when to leave home, USE05; holdUntil uses the same).
 BANDS = {"1": "under_15", "2": "15_30", "3": "30_60", "4": "over_60"}
 BAND_TOP = {"under_15": 15, "15_30": 30, "30_60": 60, "over_60": 90}
-# The contract's state table: a patient may cancel a waiting or notified ticket. Arrived and called are staff's.
-PATIENT_CAN_CANCEL = ("waiting", "notified")
 
 MENU = "1. Join the queue\n2. Check my ticket"
 BAND_QUESTION = ("How long does it take you to get here, including waiting for transport?\n"
@@ -263,9 +261,9 @@ def cancel(conn: Connection, clinic: str, phone: str) -> tuple[int, dict]:
     held = queue.active_ticket(conn, clinic, phone)
     if held is None:
         return 200, {"screen": NO_TICKET}
-    if held["status"] not in PATIENT_CAN_CANCEL:  # it moved on since the last screen: show where it is now
+    if held["status"] not in queue.PATIENT_CAN_CANCEL:  # it moved on since the last screen: show where it is now
         return 200, {"screen": "END " + about(held)}
-    done = queue.move(conn, clinic, None, held["id"], "cancel", actor="patient")
+    done = queue.patient_cancel(conn, clinic, held["id"])
     return 200, {"screen": f"END Ticket {done['code']} is cancelled. Dial again and choose 1 if you need to join."}
 
 
@@ -274,7 +272,7 @@ def cancel(conn: Connection, clinic: str, phone: str) -> tuple[int, dict]:
 def check_screen(held: dict | None, wrong: bool) -> str:
     if held is None:
         return NO_TICKET
-    if held["status"] not in PATIENT_CAN_CANCEL:
+    if held["status"] not in queue.PATIENT_CAN_CANCEL:
         return "END " + about(held)
     return f"CON {'Please reply 1 to cancel.' + chr(10) if wrong else ''}{about(held)}\n1. Cancel my ticket"
 

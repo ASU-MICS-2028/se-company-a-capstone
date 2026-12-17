@@ -405,7 +405,7 @@ export interface paths {
         put?: never;
         /**
          * Remove a ticket (patient left, or issued by mistake)
-         * @description Allowed from `waiting`, `notified` or `arrived`. Patients can also cancel from the USSD menu.
+         * @description Allowed from `waiting`, `notified` or `arrived`. Patients can also cancel from the USSD menu or, since v0.2.7, the web page.
          */
         post: operations["cancelTicket"];
         delete?: never;
@@ -466,12 +466,42 @@ export interface paths {
          *     an unknown id, so an old link shows nothing, and an old code (the counter starts again each day) is never
          *     mixed up with a new one.
          *
-         *     The page polls at most every 30 seconds; the wait range changes slowly.
+         *     The page polls at most every 10 seconds (v0.2.7; it was 30), and again when the patient comes back to it,
+         *     so a check-in or a call shows soon. Reads are limited to 120 a minute per address, so up to 20 open pages
+         *     can share one address.
          *
          */
         get: operations["getWebTicket"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-tickets/{ticketId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticketId: components["parameters"]["ticketId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * A web patient cancels their own ticket (v0.2.7)
+         * @description No login. The ticket `id` in the path is the key, as for `getWebTicket`, so a page can only cancel its own
+         *     ticket; ids of USSD and desk tickets, and any earlier day's, return 404. The same rule as the USSD menu: a
+         *     patient may cancel a `waiting` or `notified` ticket. Once checked in or called, the answer is 409
+         *     `urn:twen:problem:ticket-conflict` carrying the ticket as `PublicTicket`, and the patient asks at the desk.
+         *     A repeat on a cancelled ticket returns it again. The `cancelled` event has `actor: patient` and
+         *     `actorId: null`. Counts against the address's read limit.
+         *
+         */
+        post: operations["cancelWebTicket"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1710,6 +1740,49 @@ export interface operations {
                 };
             };
             404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    cancelWebTicket: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Any unique string, such as a UUID made by the board or the patient page. Repeating it with the same request returns the first response instead of acting twice. Reusing it for a different request returns 422. Kept for 24 hours. */
+                "Idempotency-Key"?: components["parameters"]["idempotencyKey"];
+            };
+            path: {
+                ticketId: components["parameters"]["ticketId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The ticket, now cancelled */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicTicket"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+            /** @description The ticket is checked in, called or closed; only staff can change it now. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /** @example {
+                     *       "type": "urn:twen:problem:ticket-conflict",
+                     *       "title": "Invalid transition",
+                     *       "status": 409,
+                     *       "detail": "Ticket B-015 is 'arrived'; ask at the front desk."
+                     *     } */
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            422: components["responses"]["Invalid"];
             429: components["responses"]["TooManyRequests"];
         };
     };

@@ -29,6 +29,8 @@ MOVES = {
     "recall": ({"called"}, "arrived", "recalled"),
     "call": ({"arrived"}, "called", "called"),  # v0.2.1: the offline board's replay of a call, on its chosen ticket
 }
+# A patient may cancel a waiting or notified ticket. Arrived and called are staff's.
+PATIENT_CAN_CANCEL = ("waiting", "notified")
 STAMP = {"arrived": "arrived_at", "called": "called_at"}  # the step time a move sets; the closing moves set closed_at
 CLOCK_LEEWAY = timedelta(minutes=1)  # how far ahead of the server a board's occurredAt may be (decision, #76)
 QUIET_FOR = timedelta(minutes=2)  # the front desk board silent this long holds new "come now" texts
@@ -432,16 +434,35 @@ def issue_ticket(conn: Connection, clinic_id: str, channel: str, status: str, ph
     return ticket(conn, clinic_id, ticket_id)
 
 
-def web_ticket(conn: Connection, ticket_id) -> dict:
-    """The patient's view of today's web ticket. Desk and USSD tickets, and any earlier day's, are not found."""
+def web_clinic(conn: Connection, ticket_id) -> str:
+    """The clinic of today's web ticket. Desk and USSD tickets, and any earlier day's, are not found."""
     clinic_id = conn.execute(text("""
         select clinic_id from tickets
         where id = :id and channel = 'web' and service_day = (now() at time zone 'Africa/Accra')::date
     """), {"id": ticket_id}).scalar()
     if clinic_id is None:
         raise ApiError(404, "Ticket not found")
+    return clinic_id
+
+
+def web_ticket(conn: Connection, ticket_id) -> dict:
+    """The patient's view of today's web ticket."""
+    clinic_id = web_clinic(conn, ticket_id)
     close_if_stale(conn, clinic_id)  # so yesterday's leftovers don't count in the position
     return public_json(ticket(conn, clinic_id, ticket_id))
+
+
+def patient_cancel(conn: Connection, clinic_id: str, ticket_id) -> dict:
+    """A patient cancels their own ticket (USSD #53, web v0.2.7). The state table lets a patient cancel only a
+    waiting or notified ticket; arrived and called are staff's. A repeat on a cancelled ticket returns it as it is.
+    Checked under the ticket's lock, so a check-in that lands first can't be cancelled over."""
+    lock_clinic(conn, clinic_id)
+    t = lock_ticket(conn, clinic_id, ticket_id)
+    if t.status not in (*PATIENT_CAN_CANCEL, "cancelled"):
+        now = ticket(conn, clinic_id, ticket_id)
+        raise ApiError(409, "Invalid transition", f"Ticket {now['code']} is '{t.status}'; ask at the front desk.",
+                       type="urn:twen:problem:ticket-conflict", ticket=public_json(now))
+    return move(conn, clinic_id, None, ticket_id, "cancel", actor="patient")
 
 
 def active_ticket(conn: Connection, clinic_id: str, phone: str) -> dict | None:
