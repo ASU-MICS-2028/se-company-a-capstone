@@ -120,6 +120,16 @@ Texts go out through a shared SMS gateway run for the class, by way of a transac
  the worker marks a ticket as notified and adds the ``send SMS'' row in one transaction, then sends in a later step, so delivery is at least once. % src: same decision
 Endpoints are synchronous, and each request is one transaction. Every write locks the clinic's row first, then the ticket, so two writes cannot deadlock and two nurses tapping ``call next'' at once call two different patients. % src: decisions/2026-11-24-backend-stack-sync-fastapi-and-postgres.md; decisions/2026-12-01-every-write-locks-the-clinic-first.md
 The staff board is a React and TypeScript PWA that polls the server's event log. % src: README.md badges; architecture decision ("Client-server, polling the event log")
+Figure~\ref{fig:arch} shows the parts and what passes between them.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig-architecture.png}
+\caption{Twɛn's parts. The staff board keeps a local copy and an outbox of commands; on reconnect it replays them in order, and the server lists any it refused. Patients join on the web page or by USSD through the class gateway; the outbox worker sends the ``come now'' text through the same gateway.}
+\Description{Block diagram. Left: patient web page, and the staff board containing an outbox and a local copy. Centre: the backend on one VM with the FastAPI API, PostgreSQL and an outbox worker. Right: the class gateway (USSD and SMS) and the patient's phone.}
+\label{fig:arch}
+\end{figure*}
+% src: paper/figures/architecture.py; decisions/2026-11-24-architecture-modular-monolith-with-hexagonal-core.md; decisions/2026-12-15-send-texts-through-the-shared-class-gateway.md
 
 \subsection{The offline staff board}
 The design comes from the team's offline board decision and the backend rules that answer it~\cite{twen2026repo}. % src: decisions/2026-11-30-offline-staff-board-works-from-a-local-copy-and-replays-on-reconnect.md; decisions/2026-12-01-offline-replay-backend-rules.md
