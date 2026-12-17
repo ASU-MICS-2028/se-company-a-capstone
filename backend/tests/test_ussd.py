@@ -431,6 +431,7 @@ def test_the_contracts_examples_are_what_the_menu_shows(monkeypatch):
         "menu": f"CON Twen: {ussd_api.plain('Demo District Hospital OPD')}\n{ussd_api.MENU}",
         "done": "END " + ussd_api.about(ticket),
         "check": ussd_api.check_screen(ticket, wrong=False),
+        "full": ussd_api.FULL,
         "failed": SORRY,
     }
     for reply in examples.values():
@@ -446,3 +447,10 @@ def test_the_runtime_guard_cuts_a_screen_that_breaks_the_rules(caplog):
 def test_ordinals():
     assert [ussd_api.ordinal(n) for n in (1, 2, 3, 4, 11, 12, 13, 21, 22, 23, 101, 111, 112, 999)] == [
         "1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd", "23rd", "101st", "111th", "112th", "999th"]
+
+
+def test_the_clouds_901st_ussd_join_says_full_for_today(board):
+    from tests.test_queue import full_for_today
+    full_for_today(board)
+    assert screen(board, "1*1") == "END Sorry, the clinic is full for today. Please come back tomorrow."
+    assert tickets_of(PHONE) == []

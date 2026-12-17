@@ -1015,21 +1015,6 @@ export interface components {
                 "application/problem+json": components["schemas"]["TicketConflictProblem"];
             };
         };
-        /** @description This phone number already has an active ticket at this clinic. The reply does not say which one. */
-        PhoneHasTicket: {
-            headers: {
-                [name: string]: unknown;
-            };
-            content: {
-                /** @example {
-                 *       "type": "about:blank",
-                 *       "title": "Phone already has a ticket",
-                 *       "status": 409,
-                 *       "detail": "This number is already in the queue. Dial the USSD code and choose Check my ticket."
-                 *     } */
-                "application/problem+json": components["schemas"]["Problem"];
-            };
-        };
         /** @description Too many requests from this client. Try again after `Retry-After` seconds. */
         TooManyRequests: {
             headers: {
@@ -1325,8 +1310,9 @@ export interface operations {
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             /** @description The phone already has an active ticket (a `PhoneHasTicketProblem` that names it), the offline
-             *     `code` is already taken today (type `urn:twen:problem:code-taken`), or `occurredAt` is before today's
-             *     service day (type `urn:twen:problem:day-closed`).
+             *     `code` is already taken today (type `urn:twen:problem:code-taken`), `occurredAt` is before today's
+             *     service day (type `urn:twen:problem:day-closed`), or the cloud has issued ticket 900 today (type
+             *     `urn:twen:problem:day-full`, v0.2.6; only the front desk's offline walk-ins use 901 to 999).
              *      */
             409: {
                 headers: {
@@ -1688,7 +1674,17 @@ export interface operations {
                 };
             };
             404: components["responses"]["NotFound"];
-            409: components["responses"]["PhoneHasTicket"];
+            /** @description The number already has an active ticket (the reply does not say which one), or the cloud has issued
+             *     ticket 900 today (type `urn:twen:problem:day-full`, v0.2.6).
+             *      */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
             422: components["responses"]["Invalid"];
             429: components["responses"]["TooManyRequests"];
         };

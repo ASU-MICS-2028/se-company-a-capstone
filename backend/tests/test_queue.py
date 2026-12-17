@@ -503,15 +503,37 @@ def test_a_database_error_never_logs_the_phone(board, caplog):
     from app.main import app
 
     board.desk()
-    with engine.begin() as conn:
-        conn.execute(text("update ticket_counters set last_number = 900"))  # the cloud stops at 900 (v0.2.1)
-    caplog.set_level("ERROR", logger="app.main")
-    response = TestClient(app, raise_server_exceptions=False).post(
-        f"/clinics/{board.clinic}/tickets", json={"phone": "+233209998877", "language": "en"},
-        headers=board.headers())
+    with engine.begin() as conn:  # a rule the row breaks, so PostgreSQL refuses it and names the constraint
+        conn.execute(text("alter table tickets add constraint test_no_phones check (phone is null)"))
+    try:
+        caplog.set_level("ERROR", logger="app.main")
+        response = TestClient(app, raise_server_exceptions=False).post(
+            f"/clinics/{board.clinic}/tickets", json={"phone": "+233209998877", "language": "en"},
+            headers=board.headers())
+    finally:
+        with engine.begin() as conn:
+            conn.execute(text("alter table tickets drop constraint test_no_phones"))
     assert response.status_code == 500
-    assert "ticket_counters_last_number_check" in caplog.text  # the error is logged, with its traceback
+    assert "test_no_phones" in caplog.text  # the error is logged, with its traceback
     assert "+233209998877" not in caplog.text
+
+
+def full_for_today(board):
+    """Ticket 900 is the cloud's last of the day (v0.2.1); 901 to 999 belong to the board's offline walk-ins."""
+    board.desk()
+    with engine.begin() as conn:
+        conn.execute(text("update ticket_counters set last_number = 900"))
+
+
+def test_the_clouds_901st_desk_ticket_is_full_for_today(board):
+    full_for_today(board)
+    response = board.client.post(f"/clinics/{board.clinic}/tickets", json={"phone": None, "language": "en"},
+                                 headers=board.headers())
+    assert response.status_code == 409
+    assert response.json()["type"] == "urn:twen:problem:day-full"
+    assert len(board.queue()) == 1  # nothing issued, and the counter stays at 900
+    with engine.begin() as conn:
+        assert conn.execute(text("select last_number from ticket_counters")).scalar_one() == 900
 
 
 def test_a_row_the_database_refuses_never_shows_its_phone(board, caplog, monkeypatch):

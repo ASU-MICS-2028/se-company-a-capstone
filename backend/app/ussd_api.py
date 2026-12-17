@@ -61,6 +61,7 @@ BAND_QUESTION = ("How long does it take you to get here, including waiting for t
                  "1. Under 15 min\n2. 15-30 min\n3. 30-60 min\n4. Over 1 hour")
 NO_TICKET = "END You have no ticket in the queue today. Dial again and choose 1 to join."
 SORRY = "END Sorry, Twen has a problem right now. Please try again in a few minutes."
+FULL = "END Sorry, the clinic is full for today. Please come back tomorrow."
 SIMULATED = "END This is the simulator, so nothing was saved. Dial from a real phone to join or cancel."
 
 
@@ -249,7 +250,12 @@ def join(conn: Connection, clinic: str, phone: str, band: str) -> tuple[int, dic
     held = queue.active_ticket(conn, clinic, phone)
     if held:
         return 200, {"screen": "END " + about(held, "You already have ticket")}
-    ticket = queue.issue_ticket(conn, clinic, "ussd", "waiting", phone, band, "en", None)
+    try:
+        ticket = queue.issue_ticket(conn, clinic, "ussd", "waiting", phone, band, "en", None)
+    except queue.ApiError as exc:
+        if exc.body.get("type") != queue.DAY_FULL:
+            raise
+        return 200, {"screen": FULL}
     return 201, {"screen": "END " + about(ticket)}
 
 

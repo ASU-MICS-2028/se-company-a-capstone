@@ -210,3 +210,12 @@ def test_tries_that_meet_a_dead_database_are_given_back(board, monkeypatch):
         assert join(board).status_code == 503
     monkeypatch.setattr(staff_api, "engine", engine)
     assert join(board).status_code == 201
+
+
+def test_the_clouds_901st_web_ticket_says_full_for_today(board):
+    from tests.test_queue import full_for_today
+    full_for_today(board)
+    response = join(board)
+    assert response.status_code == 409 and response.headers["content-type"] == PROBLEM
+    assert response.json()["type"] == "urn:twen:problem:day-full"
+    assert response.json()["detail"] == "The clinic has given out all its tickets for today. Please come back tomorrow."
