@@ -38,6 +38,12 @@ Patients at Ghanaian outpatient departments (OPDs) wait for hours. At Korle-Bu T
 
 **Status:** final submission for Milestone 3. We present at the Ashesi Software Engineering Research Conference (ASERC) on 18 Dec 2026. The paper is in [`paper/`](paper/main.pdf). The demo runs on one cloud VM ([deploy/README.md](deploy/README.md)): <https://34.155.161.246.sslip.io>.
 
+## How it works
+
+<p align="center">
+  <img src="docs/media/twen-story.gif" width="820" alt="Animated illustration in six steps. Ama dials *920*260# to join the queue, gets ticket B-015 with a wait of about 30 to 60 minutes, waits at home while the clock ticks and the queue moves, receives a Come now text, is checked in by the nurse, and is seen by the doctor. The ticket and times are made-up examples.">
+</p>
+
 ## Why this matters
 
 <!-- GIF: problem (deck clip: problem). Alt text draft: "Counters show 56.4% of patients at Korle-Bu waiting 120 minutes or more, and a network line dropping for 31 minutes on a Monday afternoon." Check the counters against the final frame. -->
