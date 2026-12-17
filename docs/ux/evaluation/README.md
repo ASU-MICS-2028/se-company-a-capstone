@@ -8,6 +8,7 @@ Issue [#30](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/30) (o
 | [cognitive-walkthrough.md](cognitive-walkthrough.md) | Step-by-step walkthrough of the core tasks for Adwoa, Kwame and Nurse Comfort |
 | [accessibility.md](accessibility.md) | axe-core on 17 page states, contrast, target sizes, reflow and zoom |
 | [user-test-protocol.md](user-test-protocol.md) | The full plan for 3 to 5 user tests with five tasks and SUS |
+| [problem-log.md](problem-log.md) | What happened to each of the 28 findings and the 4 user-test problems: fixed, partly fixed or deferred, with the reason |
 | [results.md](results.md) | The user tests as run on 17 Dec: 3 people, 3 tasks, SUS 75, 80 and 97.5, the problems found, and one person's design review that led to PRs #162 to #166 |
 | [screens/](screens/) | 26 screenshots used as evidence, all on mock data |
 | [scripts/](scripts/) | The Playwright script that took the screenshots and ran axe, and the script that drew the USSD screens |
@@ -30,10 +31,10 @@ Against the issue's "done when":
 
 | From #30 | Status |
 |---|---|
-| Team heuristic evaluation of the Figma prototype, each problem rated | **Partly.** Done on the built screens, not the Figma file, by one AI reviewer, not by 3 or more teammates. A teammate should check the ratings |
+| Team heuristic evaluation of the Figma prototype, each problem rated | **Done by decision.** One AI reviewer on the built screens, not 3 or more teammates on Figma; accepted in its place ([decision](../../../decisions/2026-12-17-the-ai-expert-review-stands-in-for-the-team-heuristic-review.md)) |
 | Cognitive walkthrough: join by USSD, check my wait, staff calls next | **Done** (by the AI), and extended: cancel by USSD, walk-in offline, reconnect and conflict, prescriber away |
 | 3 to 5 think-aloud user tests with SUS, one on a button phone or USSD simulator | **Done** on 17 Dec: 3 people, one on USSD; see [results.md](results.md) |
-| Problems logged as issues, fixed or deferred | **Not done.** No code was changed. The findings are listed here for the owner to turn into issues |
+| Problems logged as issues, fixed or deferred | **Done.** Every finding and user-test problem has a status in [problem-log.md](problem-log.md): 3 fixed, 2 partly fixed, the rest deferred with a reason |
 | Report in `docs/ux/evaluation/` with participants and SUS results | **Done**: the expert part here, participants and SUS in [results.md](results.md) |
 
 ## Findings by severity
