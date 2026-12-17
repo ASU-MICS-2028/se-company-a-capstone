@@ -3,7 +3,8 @@
 Every POLL_SECONDS it does two things (decisions/2026-11-24-outbox-worker-is-a-separate-polling-process.md):
 
 1. **Queue.** For each clinic whose texts are not on hold (`queue.texts_on_hold`, v0.2.1), a `waiting` ticket with a
-   phone is moved to `notified` once the earliest predicted wait is within its travel time, and its message row is
+   phone is moved to `notified` once the earliest predicted wait is within its travel time, or once it is next in
+   line (a place no further back than the staff on duty), and its message row is
    inserted in the same transaction (the transactional outbox). The guarded move means each ticket is texted once.
 2. **Send.** It claims one due message at a time (`skip locked`, so two workers never take the same row), sends it
    through the class gateway (`app/sms.py`) with no transaction open, and records the result in a second transaction. A failed send is retried
@@ -74,7 +75,10 @@ def queue_due(conn: Connection, clinic_id: str) -> int:
         {"clinic_id": clinic_id}).all()
     queued = 0
     for r, wait in zip(rows, queue.predicted_waits(rows, stats), strict=True):
-        if wait is None or wait["lowMinutes"] > BAND_TOP[r.travel_band]:
+        # Next in line always gets the text: the learned model's range never starts below about 23 minutes, so on
+        # the wait alone an "under 15" patient at the front would never be told to come.
+        next_up = r.position is not None and r.position <= stats["staff"]
+        if wait is None or (wait["lowMinutes"] > BAND_TOP[r.travel_band] and not next_up):
             continue
         moved = conn.execute(text("""
             update tickets set status = 'notified', notified_at = now()
