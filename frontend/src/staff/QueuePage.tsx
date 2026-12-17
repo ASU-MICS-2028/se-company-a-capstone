@@ -18,6 +18,9 @@ import { MaskedPhone } from '../lib/MaskedPhone'
 import { useBoard } from './useBoard'
 import { WalkInDialog } from './WalkInDialog'
 
+/** Rows that are finished for today: shown in muted text. */
+const PAST: Ticket['status'][] = ['seen', 'no_show', 'cancelled']
+
 type FilterLabel = (typeof STATUS_FILTERS)[number]['label']
 
 const STATUS_CLASS: Record<string, string> = {
@@ -353,20 +356,20 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
                     </caption>
                     <thead>
                       <tr>
-                        <th scope="col">Place</th>
-                        <th scope="col">Ticket</th>
-                        <th scope="col">Phone</th>
-                        <th scope="col">Channel</th>
-                        <th scope="col">Expected</th>
-                        <th scope="col">Status</th>
-                        <th scope="col">Action</th>
+                        <th scope="col" className="q-place">Place</th>
+                        <th scope="col" className="q-ticket">Ticket</th>
+                        <th scope="col" className="q-phone">Phone</th>
+                        <th scope="col" className="q-channel">Channel</th>
+                        <th scope="col" className="q-expected">Expected</th>
+                        <th scope="col" className="q-status">Status</th>
+                        <th scope="col" className="q-actions">Action</th>
                       </tr>
                     </thead>
                     <tbody>
                       {shown.map((t) => (
-                        <tr key={t.id} className={t.status === 'called' ? 'row--desk' : undefined}>
+                        <tr key={t.id} className={t.status === 'called' ? 'row--desk' : PAST.includes(t.status) ? 'row--past' : undefined}>
                           <QueueCells ticket={t} now={now()} />
-                          <td>
+                          <td className="q-actions">
                             <div className="actions">
                               {confirmMissed === t.id ? (
                                 <>
@@ -467,17 +470,17 @@ function QueueCells({ ticket: t, now }: { ticket: Ticket; now: number }) {
   const note = ticketNote(t, now)
   return (
     <>
-      <td className="mono muted">{t.position ?? ''}</td>
-      <th scope="row">
+      <td className="mono muted q-place">{t.position ?? ''}</td>
+      <th scope="row" className="q-ticket">
         <span className="mono ticket">{t.code}</span>
         <small className="mono muted block">joined {formatTime(t.issuedAt)}</small>
       </th>
-      <td className="mono">{t.phoneMasked ? <MaskedPhone masked={t.phoneMasked} /> : <span className="muted">No phone</span>}</td>
-      <td>
+      <td className="mono q-phone">{t.phoneMasked ? <MaskedPhone masked={t.phoneMasked} /> : <span className="muted">No phone</span>}</td>
+      <td className="q-channel">
         <span className="tag tag--channel">{CHANNEL_LABEL[t.channel]}</span>
       </td>
-      <td className="mono">{t.predictedWait ? formatRange(t.predictedWait.expectedFrom, t.predictedWait.expectedTo) : ''}</td>
-      <td>
+      <td className="mono q-expected">{t.predictedWait ? formatRange(t.predictedWait.expectedFrom, t.predictedWait.expectedTo) : ''}</td>
+      <td className="q-status">
         <span className={`tag ${STATUS_CLASS[label]}`}>{label}</span>
         {note && <small className={note.urgent ? 'note note--urgent' : 'note'}>{note.text}</small>}
       </td>
