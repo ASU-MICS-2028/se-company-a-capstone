@@ -12,7 +12,7 @@ ai_used: yes
 
 ## What changed
 
-`docs/ethics/ai-use-log.md` regenerated with `python3 scripts/ai_declaration.py`: 146 change files, all with AI use, 360 rows.
+`docs/ethics/ai-use-log.md` regenerated with `python3 scripts/ai_declaration.py`: 149 change files, all with AI use, 367 rows.
 
 ## Why
 

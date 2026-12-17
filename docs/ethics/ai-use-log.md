@@ -6,9 +6,9 @@ fix the change file and run the script again. The paper's AI Use Declaration and
 
 ## Totals
 
-- Change files: **146**. With `ai_used: yes`: **146**.
-- Rows in their AI-use tables: **360**.
-- Changes whose AI-use table has no "what a person checked" column: **89**.
+- Change files: **149**. With `ai_used: yes`: **149**.
+- Rows in their AI-use tables: **367**.
+- Changes whose AI-use table has no "what a person checked" column: **92**.
 - Rows whose check column says not yet checked, reviewed, done or confirmed, or is empty: **31**.
 - Changes marked `ai_used: yes` with no AI-use table: **0**.
 
@@ -16,7 +16,7 @@ fix the change file and run the script again. The paper's AI Use Declaration and
 
 | Tool | Rows |
 |---|---|
-| Claude Code (Anthropic) | 356 |
+| Claude Code (Anthropic) | 363 |
 | OpenAI image generation | 1 |
 | AI coding assistant | 1 |
 | Gemini | 1 |
@@ -26,7 +26,7 @@ fix the change file and run the script again. The paper's AI Use Declaration and
 
 | Owner | Changes |
 |---|---|
-| Joseph Etse | 96 |
+| Joseph Etse | 99 |
 | Eric Sunu | 19 |
 | Kobina Opei Jr. | 19 |
 | Liza Aikins | 7 |
@@ -149,6 +149,7 @@ fix the change file and run the script again. The paper's AI Use Declaration and
 | 2026-12-17 | [The board says it is offline at once, and who called each patient](../../changes/2026-12-17-board-says-offline-at-once-and-who-called.md) | Joseph Etse | #30 | Claude Code (Anthropic) | Offline event, "Called by" and the two tests: Traced how the board notices a lost connection, wrote the change and the tests; `account` seed command and the README lines: Wrote them and tried the command on a test database; This note: Wrote it | not recorded |
 | 2026-12-17 | [Demo backup recordings](../../changes/2026-12-17-demo-backup-recordings.md) | Joseph Etse | #16 | Claude Code (Anthropic) | Checking the recordings: Looked through frames of each video and matched them to the demo script's steps; How to record the network cut: Wrote the step-by-step for the DevTools offline recording; This note and the plan line: Wrote them | not recorded |
 | 2026-12-17 | [The demo script uses the roles on the demo slide](../../changes/2026-12-17-demo-roles-match-the-slides.md) | Joseph Etse | #16 | Claude Code (Anthropic) | Roles table and note: Found the mismatch while checking the deck and edited the table | not recorded |
+| 2026-12-17 | [72 burst runs for H4, the analysis rerun and the paper update](../../changes/2026-12-17-experiment-burst-72-runs.md) | Joseph Etse | #13 | Claude Code (Anthropic) | Runs 26 to 74: Ran them on a local stack from `13-measured` at 67efe20 with the dry worker and no gateway keys, and moved runs 43 and 44 aside after the laptop sleep; `results-measured/` files: Copied the runs and logs in, rebuilt `summary.csv`, added the `test-status.csv` rows and updated the README tables; Analysis: Reran `analyse.py --no-figures` and updated the H4 lines in CAVEATS.md, then reran `analyse.py` with figures after the talk; Paper: Replaced the old totals, H4 and holds numbers in `main.tex` with the ones in RESULTS.md, added the 15-outage caveat, updated CHECKLIST.md and rebuilt the PDF | not recorded |
 | 2026-12-17 | [Exported the hi-fi designs from Figma to the repo](../../changes/2026-12-17-hi-fi-designs-exported-to-the-repo.md) | Joseph Etse | #6 | Claude Code (Anthropic) | Images: Exported the 39 frames as PNGs (read only, nothing in Figma was changed) and shrank them with Pillow; Phone and name check: Read every text layer in the exported frames to check for real phone numbers and names; `hi-fi-designs.md`, plan, this note: Wrote the list of screens from Liza's notes in Figma, ticked the plan box and wrote this note | not recorded |
 | 2026-12-17 | [Shared addresses are not refused, retries are free, and the learned model predicts on one thread everywhere](../../changes/2026-12-17-joins-under-load.md) | Joseph Etse | #30 | Claude Code (Anthropic) | Limits, retry handling, the one-thread setting and tests: Traced the limiter, the retry path and the lock, measured where the time went, wrote the change and four tests; Before and after runs, the decision and this note: Ran the ramp three times on a throwaway local stack, checked the VM's access log for real client addresses (counts only, no addresses printed), and wrote both files | not recorded |
 | 2026-12-17 | [Next in line always gets the come-now text](../../changes/2026-12-17-next-in-line-gets-the-come-now-text.md) | Joseph Etse | #52 | Claude Code (Anthropic) | Diagnosis: Read the VM's tickets and SMS outbox and asked the live predictor for its range at the front of the line; The rule, its test, the decision and this note: Wrote them; checked the new test fails without the fix and the full backend suite passes (288) | not recorded |
@@ -158,9 +159,11 @@ fix the change file and run the script again. The paper's AI Use Declaration and
 | 2026-12-17 | [Final pass on the ACM paper with the final experiment results](../../changes/2026-12-17-paper-final-pass.md) | Joseph Etse | #13 | Claude Code (Anthropic) | `paper/main.tex` results, H4, probe, holds, predictor, UX and venue lines: Rewrote the lines from the repo's result files and kept the `% src:` comments; Gaps 1 to 3 check and COMPASS scope: Ran quick web searches and checked the ODK Tables DOI on Crossref; `paper/CHECKLIST.md`, `paper/main.pdf`, this note: Updated the checklist, rebuilt the PDF, wrote this note | not recorded |
 | 2026-12-17 | [Paper: load test results](../../changes/2026-12-17-paper-load-test.md) | Joseph Etse | #13 | Claude Code (Anthropic) | The subsection: Wrote it from `docs/performance/2026-12-06-integrated-load-test.md` and checked each number against that report; This note: Wrote it | not recorded |
 | 2026-12-17 | [The committed paper PDF matches the final text](../../changes/2026-12-17-paper-pdf-matches-the-final-text.md) | Joseph Etse | #13 | Claude Code (Anthropic) | PDF rebuild and this note: Ran `tectonic -X compile main.tex`, checked the page count and the new figures in the text, and wrote this note | not recorded |
+| 2026-12-17 | [Per-tap bound printed as 8.01e-05, not 8.00e-05](../../changes/2026-12-17-paper-per-tap-bound.md) | Joseph Etse | #13 | Claude Code (Anthropic) | `analyse.py`, RESULTS.md, `out/hypotheses.*`: Changed the two f-strings and reran `analyse.py --no-figures`; only the H1 line changed; Paper: Changed 8.00 to 8.01 in `main.tex` and CHECKLIST.md and rebuilt the PDF | not recorded |
 | 2026-12-17 | [Paper: ODK Tables read in full](../../changes/2026-12-17-paper-read-odk-tables.md) | Joseph Etse | #13 | Claude Code (Anthropic) | Reading ODK Tables: Downloaded the authors' copy from odk-x.org and read sections 5.2.1 (conflict resolution) and 6 (performance); The sentence, checklist line and this note: Rewrote the sentence from those sections and wrote the rest | not recorded |
 | 2026-12-17 | [The paper reports the user tests and drops two stale lines](../../changes/2026-12-17-paper-user-tests-and-last-fixes.md) | Joseph Etse | #13 | Claude Code (Anthropic) | Paper check: Read the paper against RESULTS.md, results.md and the decisions, and listed stale lines; New sentences and rebuild: Drafted the new and changed sentences, added the reference and CCS concepts, rebuilt the PDF | not recorded |
 | 2026-12-17 | [Web patients can cancel, see changes within 10 seconds, and read their ticket at 200% zoom](../../changes/2026-12-17-patient-page-cancel-refresh-and-narrow-screens.md) | Joseph Etse | #30 | Claude Code (Anthropic) | Backend route, shared cancel function and tests: Wrote them and ran the backend suite (290 passed) and ruff; Contract v0.2.7, decision and generated types: Wrote the route and notes, linted the contract, regenerated `schema.d.ts`; Ticket page, CSS and tests: Wrote them, ran tsc, eslint and vitest (267 passed), and checked five widths with Playwright; This note: Wrote it | not recorded |
+| 2026-12-17 | [README numbers after the burst runs](../../changes/2026-12-17-readme-h4-numbers.md) | Joseph Etse | #13 | Claude Code (Anthropic) | README numbers and alt text: Replaced the old numbers with the ones in RESULTS.md and out/bounds.csv, and recomputed the per-tap bound | not recorded |
 | 2026-12-17 | [README: remove the duplicate logo and stray animation](../../changes/2026-12-17-readme-remove-duplicate-logo.md) | Joseph Etse | none | Claude Code (Anthropic) | README and this note: Deleted the first ten lines and wrote this note | not recorded |
 | 2026-12-17 | [The README says the learned wait model is served](../../changes/2026-12-17-readme-says-the-learned-model-is-served.md) | Joseph Etse | #9 | Claude Code (Anthropic) | README lines and this note: Rewrote the three lines after checking the predictor setting on the VM and in `backend/app/predictor.py` | not recorded |
 | 2026-12-17 | [The README shows the user tests and Sprint 5's final points](../../changes/2026-12-17-readme-shows-the-user-tests.md) | Joseph Etse | #30 | Claude Code (Anthropic) | The two GIFs: Changed the animation source, re-rendered it and converted the clips to GIF; README lines: Drafted the paragraph and alt text | not recorded |
