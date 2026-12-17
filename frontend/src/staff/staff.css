@@ -550,7 +550,7 @@
 .muted {
   color: var(--color-muted);
 }
-small.muted {
+.queue__table small.muted {
   font-size: 11px;
   white-space: nowrap;
 }
@@ -747,6 +747,8 @@ small.muted {
 }
 .form input:not([type='checkbox']),
 .form select {
+  width: 100%;
+  min-width: 0;
   min-height: 48px;
   padding: 0 14px;
   border: 1.5px solid var(--color-field);
@@ -867,8 +869,10 @@ small.muted {
   font-size: 56px;
 }
 .sign-in__main {
-  flex: 2 1 420px;
+  flex: 2 1 320px;
+  min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: 32px 16px;
 }
@@ -1078,5 +1082,20 @@ small.muted {
   .dialog__buttons .btn {
     flex: 1 1 auto;
     min-height: 56px;
+  }
+}
+
+/* Phones: a short brand band, so the form and its Sign in button sit higher, clear of the keyboard. */
+@media (max-width: 700px) {
+  .sign-in__brand {
+    flex-basis: 100%;
+    padding: 24px 20px;
+    font-size: 40px;
+  }
+  .sign-in__main {
+    padding: 20px 16px 32px;
+  }
+  .sign-in__card {
+    padding: 22px 18px;
   }
 }
