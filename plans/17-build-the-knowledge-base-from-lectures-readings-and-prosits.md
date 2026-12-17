@@ -20,7 +20,7 @@ Turn everything the course has taught us into small linked notes, so nobody has 
 
 - [ ] Atomic notes in `knowledge/` from every lecture (1-14 so far; add each new lecture as its notes arrive), the course documents and readings
 - [ ] Learnings from Prosit 1, Prosit 2 and the AOS notification design in `learnings/`
-- [ ] Indexes generated
+- [x] Indexes generated
 - [ ] Each teammate reviews the notes for their own workstream and fixes errors
 
 ## Inputs and outputs
@@ -41,3 +41,4 @@ Turn everything the course has taught us into small linked notes, so nobody has 
 
 - 2026-11-14: Plan created with the repository setup.
 - 2026-11-14: First pass done: 258 knowledge notes (lectures 1-13, course documents, readings, our Prosit work) and 10 learnings, generated with AI help and deduplicated. Next: each owner reviews the notes for their workstream.
+- 2026-12-17: Ticked indexes: `scripts/index.py` builds every `index.md`, and the `indexes` workflow rebuilds them on each push to `main`.
