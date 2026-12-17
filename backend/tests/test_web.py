@@ -19,7 +19,8 @@ PUBLIC = {"id", "code", "status", "position", "predictedWait", "holdUntil", "tra
 
 @pytest.fixture(autouse=True)
 def fresh_limits():
-    for window in (limits.JOINS_PER_ADDRESS, limits.JOINS_PER_PHONE, limits.READS_PER_ADDRESS):
+    for window in (limits.JOINS_PER_ADDRESS, limits.JOINS_PER_ADDRESS_BURST, limits.JOINS_PER_PHONE,
+                   limits.READS_PER_ADDRESS):
         window.clear()
 
 
@@ -142,6 +143,52 @@ def test_joins_and_reads_per_address_are_limited(board, monkeypatch):
     read_again = web(board, ticket["id"])
     assert read_again.status_code == 429
     assert 0 < int(read_again.headers["retry-after"]) <= 60
+
+
+def test_a_shared_address_can_take_a_whole_web_day(monkeypatch):
+    # Many patients share one address (clinic Wi-Fi, a carrier's NAT), so the hourly limit per address is as high as
+    # the clinic's whole web day: the address limit never refuses a real clinic before the daily cap does.
+    monkeypatch.delenv("TWEN_WEB_JOINS_PER_ADDRESS_PER_HOUR", raising=False)
+    monkeypatch.delenv("TWEN_WEB_TICKETS_PER_DAY", raising=False)
+    assert limits.number("TWEN_WEB_JOINS_PER_ADDRESS_PER_HOUR", 300) >= int(queue.WEB_TICKETS_PER_DAY)
+    assert limits.JOINS_PER_ADDRESS.limit >= queue.WEB_TICKETS_PER_DAY
+    assert limits.JOINS_PER_ADDRESS_BURST.seconds == 60
+
+
+def test_a_flood_from_one_address_is_stopped_within_the_minute(board, monkeypatch):
+    monkeypatch.setattr(limits, "JOINS_PER_ADDRESS_BURST", limits.Window(1, 60))
+    assert join(board).status_code == 201
+    over = join(board, OTHER)
+    assert over.status_code == 429
+    assert 0 < int(over.headers["retry-after"]) <= 60
+
+
+def test_a_retry_of_an_answered_join_does_not_count_against_the_limits(board, monkeypatch):
+    # The reply was lost and the page sends the same key again: it gets its ticket back, never a 429.
+    monkeypatch.setattr(limits, "JOINS_PER_PHONE", limits.Window(1, 3600))
+    monkeypatch.setattr(limits, "JOINS_PER_ADDRESS_BURST", limits.Window(1, 60))
+    first = join(board, key="lost-reply")
+    again = join(board, key="lost-reply")
+    assert (first.status_code, again.status_code) == (201, 201)
+    assert again.json() == first.json()
+    assert join(board, OTHER, key="new-join").status_code == 429  # a new join still counts
+    assert len(board.queue()) == 1
+
+
+def test_two_copies_of_one_join_at_once_give_one_ticket(board):
+    answers = []
+    with engine.connect() as hold:
+        hold.execute(text("select from clinics where id = :c for no key update"), {"c": board.clinic})
+        threads = [threading.Thread(target=lambda: answers.append(join(board, key="double-tap"))) for _ in range(2)]
+        for t in threads:
+            t.start()
+        time.sleep(0.3)  # both wait: one at the clinic lock, the other at the first one's claim of the key
+        hold.rollback()
+    for t in threads:
+        t.join(5)
+    assert [a.status_code for a in answers] == [201, 201]
+    assert answers[0].json() == answers[1].json()
+    assert len(board.queue()) == 1
 
 
 def test_a_rate_limited_join_leaves_its_key_free(board, monkeypatch):

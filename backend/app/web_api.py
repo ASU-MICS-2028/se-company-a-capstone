@@ -4,6 +4,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Request
 from pydantic import BaseModel, ConfigDict, StringConstraints
+from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 
 from app import limits, queue
@@ -31,19 +32,35 @@ def address(request: Request) -> str:
     return request.client.host if request.client else "unknown"
 
 
+def answered(key: str | None) -> bool:
+    """True if this Idempotency-Key already has a stored answer (run_once's 24 hours), so the request is a replay."""
+    if key is None:
+        return False
+    with engine.connect() as conn:
+        return conn.execute(text("""
+            select 1 from idempotency_keys where scope = 'web' and key = :key and status_code is not null
+              and created_at >= now() - interval '24 hours'
+        """), {"key": key}).first() is not None
+
+
 @router.post("/clinics/{clinicId}/web-tickets", operation_id="joinFromWeb")
 def join_from_web(clinicId: ClinicId, body: WebTicketInput, request: Request,
                   key: IdempotencyKey = None):
-    # Limits first, before the key is claimed, so a 429 is never stored and replayed.
-    limited(limits.JOINS_PER_ADDRESS, address(request))
-    limited(limits.JOINS_PER_PHONE, limits.phone_key(body.phone))
+    # Limits first, before the key is claimed, so a 429 is never stored and replayed. A retry of a join that was
+    # already answered (the reply was lost) only reads the stored answer, so it doesn't count against the limits.
+    counted = [(limits.JOINS_PER_ADDRESS_BURST, address(request)), (limits.JOINS_PER_ADDRESS, address(request)),
+               (limits.JOINS_PER_PHONE, limits.phone_key(body.phone))]
+    if answered(key):
+        counted = []
+    for window, who in counted:
+        limited(window, who)
     try:
         return write(request, "web", clinicId, key, body, lambda conn: (201, queue.create_web_ticket(
             conn, clinicId, body.phone, body.travelBand, body.language)))
     except OperationalError:
         # The database failed, not the patient (main.py answers 503 or 500), so this try doesn't count.
-        limits.JOINS_PER_ADDRESS.give_back(address(request))
-        limits.JOINS_PER_PHONE.give_back(limits.phone_key(body.phone))
+        for window, who in counted:
+            window.give_back(who)
         raise
 
 

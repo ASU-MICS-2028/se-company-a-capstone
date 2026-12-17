@@ -54,7 +54,12 @@ def number(name: str, default: int) -> int:
     return int(os.environ.get(name, str(default)))
 
 
-JOINS_PER_ADDRESS = Window(number("TWEN_WEB_JOINS_PER_ADDRESS_PER_HOUR", 60), 3600)
+# Per address, two windows. The hour is as high as the clinic's whole web day (TWEN_WEB_TICKETS_PER_DAY, 300), so a
+# busy clinic behind one shared address (clinic Wi-Fi, a carrier's NAT) is never refused for sharing it: an
+# Obuasi-sized OPD has about 475 tickets a day across every channel. The minute stops a script that floods the page:
+# 30 a minute is still far above any real clinic's arrivals, and a flood of 300 takes at least 10 minutes.
+JOINS_PER_ADDRESS = Window(number("TWEN_WEB_JOINS_PER_ADDRESS_PER_HOUR", 300), 3600)
+JOINS_PER_ADDRESS_BURST = Window(number("TWEN_WEB_JOINS_PER_ADDRESS_PER_MINUTE", 30), 60)
 JOINS_PER_PHONE = Window(number("TWEN_WEB_JOINS_PER_PHONE_PER_HOUR", 5), 3600)
 READS_PER_ADDRESS = Window(number("TWEN_WEB_READS_PER_ADDRESS_PER_MINUTE", 120), 60)
 

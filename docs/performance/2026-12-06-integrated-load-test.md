@@ -85,7 +85,7 @@ From `backend/`, with the database up and migrated:
 
 ```bash
 for i in 1 2 3 4; do python -m app.seed load-$i "Load test OPD $i" B staff-load-$i; done   # note each token
-TWEN_WEB_JOINS_PER_ADDRESS_PER_HOUR=1000000 TWEN_WEB_READS_PER_ADDRESS_PER_MINUTE=1000000 \
+TWEN_WEB_JOINS_PER_ADDRESS_PER_HOUR=1000000 TWEN_WEB_JOINS_PER_ADDRESS_PER_MINUTE=1000000 TWEN_WEB_READS_PER_ADDRESS_PER_MINUTE=1000000 \
   TWEN_WEB_TICKETS_PER_DAY=100000 uvicorn app.main:app --port 8000 &
 pip install locust
 TWEN_LOAD_CLINICS="load-1:<token1>,load-2:<token2>,load-3:<token3>,load-4:<token4>" \
