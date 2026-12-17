@@ -1,13 +1,15 @@
 ---
 title: Contract v0.2.5 adds staff login and roles, and builds today's service status
 date: 2026-12-16
-status: proposed
+status: accepted
 deciders: Joseph Etse (Scrum Master), for Eric Sunu (contract owner, #7) and Kobina Opei Jr. (frontend, #10) to confirm
 issue: "#91, #54"
 ai_used: yes
 ---
 
 # Contract v0.2.5 adds staff login and roles, and builds today's service status
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

@@ -1,13 +1,15 @@
 ---
 title: Finish Liza's Direction A with the Unvibe house rules, keeping the maroon and gold brand
 date: 2026-12-16
-status: proposed
+status: accepted
 deciders: Kobina Opei Jr.
 issue: "#6"
 ai_used: yes
 ---
 
 # Finish Liza's Direction A with the Unvibe house rules, keeping the maroon and gold brand
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

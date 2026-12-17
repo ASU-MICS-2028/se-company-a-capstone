@@ -1,13 +1,15 @@
 ---
 title: Give the purpose notice on the web join page and in the first text, not on a USSD screen
 date: 2026-12-03
-status: proposed
+status: accepted
 deciders: Liza Aikins (Requirements and UX lead)
 issue: "#5"
 ai_used: yes
 ---
 
 # Give the purpose notice on the web join page and in the first text, not on a USSD screen
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

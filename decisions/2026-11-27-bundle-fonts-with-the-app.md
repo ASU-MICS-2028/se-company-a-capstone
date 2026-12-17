@@ -1,13 +1,15 @@
 ---
 title: Bundle the fonts with the frontend instead of loading them from Google Fonts
 date: 2026-11-27
-status: proposed
+status: accepted
 deciders: Kobina Opei Jr.
 issue: "#10"
 ai_used: yes
 ---
 
 # Bundle the fonts with the frontend instead of loading them from Google Fonts
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

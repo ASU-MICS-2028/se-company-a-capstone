@@ -1,13 +1,15 @@
 ---
 title: Check the wait-time models on real call-centre data (Anonymous Bank), and never commit that data
 date: 2026-12-15
-status: proposed
+status: accepted
 deciders: Henry Kofi Brandoh, Joseph Etse
 issue: "#9"
 ai_used: yes
 ---
 
 # Check the wait-time models on real call-centre data (Anonymous Bank), and never commit that data
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

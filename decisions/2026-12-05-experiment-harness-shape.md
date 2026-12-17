@@ -1,13 +1,15 @@
 ---
 title: How the experiment harness drives the board and breaks the network
 date: 2026-12-05
-status: proposed
+status: accepted
 deciders: Kobina Opei Jr., for the team (review in the harness PR)
 issue: "#13"
 ai_used: yes
 ---
 
 # How the experiment harness drives the board and breaks the network
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

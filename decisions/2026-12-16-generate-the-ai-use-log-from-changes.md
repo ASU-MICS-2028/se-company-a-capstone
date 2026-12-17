@@ -1,13 +1,15 @@
 ---
 title: Generate the AI-use log from changes/ with a script, not by hand
 date: 2026-12-16
-status: proposed
+status: accepted
 deciders: Kobina Opei Jr. (#14 owner)
 issue: "#14"
 ai_used: yes
 ---
 
 # Generate the AI-use log from changes/ with a script, not by hand
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

@@ -1,13 +1,15 @@
 ---
 title: The staff board shows the contract's ticket statuses with the five words from the prototypes
 date: 2026-11-27
-status: proposed
+status: accepted
 deciders: Kobina Opei Jr.
 issue: "#10"
 ai_used: yes
 ---
 
 # The staff board shows the contract's ticket statuses with the five words from the prototypes
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

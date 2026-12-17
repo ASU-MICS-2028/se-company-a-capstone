@@ -1,13 +1,15 @@
 ---
 title: The M/M/c baseline gives the 25th to 75th percentile wait, and uses the place in line when the clinic is overloaded
 date: 2026-11-28
-status: proposed
+status: accepted
 deciders: Henry Kofi Brandoh
 issue: "#9"
 ai_used: yes
 ---
 
 # The M/M/c baseline gives the 25th to 75th percentile wait, and uses the place in line when the clinic is overloaded
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

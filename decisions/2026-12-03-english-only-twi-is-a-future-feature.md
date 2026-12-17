@@ -1,13 +1,15 @@
 ---
 title: English only for now; Twi is a possible future feature
 date: 2026-12-03
-status: proposed
+status: accepted
 deciders: Joseph Etse (Scrum Master)
 issue: "#5"
 ai_used: yes
 ---
 
 # English only for now; Twi is a possible future feature
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

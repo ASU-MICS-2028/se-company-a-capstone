@@ -1,13 +1,15 @@
 ---
 title: Web patients can cancel their own ticket, and the ticket page refreshes every 10 seconds
 date: 2026-12-17
-status: proposed
+status: accepted
 deciders: Joseph Etse (Scrum Master), for Eric Sunu (contract owner, #7) and Kobina Opei Jr. (frontend, #10) to confirm
 issue: "#30 (found by the simulated-users run, #174)"
 ai_used: yes
 ---
 
 # Web patients can cancel their own ticket, and the ticket page refreshes every 10 seconds
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

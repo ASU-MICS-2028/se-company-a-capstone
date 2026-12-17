@@ -1,13 +1,15 @@
 ---
 title: Role-based staff login, with one seeded account per role
 date: 2026-12-03
-status: proposed
+status: accepted
 deciders: Joseph Etse (Scrum Master)
 issue: "#91"
 ai_used: yes
 ---
 
 # Role-based staff login, with one seeded account per role
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

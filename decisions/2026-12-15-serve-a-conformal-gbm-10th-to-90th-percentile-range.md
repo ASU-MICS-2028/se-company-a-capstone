@@ -1,13 +1,15 @@
 ---
 title: The learned predictor serves a conformalised gradient-boosting 10th to 90th percentile range, and stays in intelligence/ for now
 date: 2026-12-15
-status: proposed
+status: superseded by 2026-12-17-serve-the-learned-wait-model-by-default.md
 deciders: Henry Kofi Brandoh, Joseph Etse
 issue: "#9"
 ai_used: yes
 ---
 
 # The learned predictor serves a conformalised gradient-boosting 10th to 90th percentile range, and stays in intelligence/ for now
+
+**Superseded on 17 Dec:** the range rule here still stands, but the model no longer stays in `intelligence/`: the backend serves it by default. See [2026-12-17-serve-the-learned-wait-model-by-default.md](2026-12-17-serve-the-learned-wait-model-by-default.md).
 
 ## Context
 
