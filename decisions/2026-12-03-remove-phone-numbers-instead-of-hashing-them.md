@@ -1,13 +1,15 @@
 ---
 title: Remove phone numbers after 30 days instead of hashing them for analytics
 date: 2026-12-03
-status: proposed
+status: accepted
 deciders: Liza Aikins (Requirements and UX lead)
 issue: "#5"
 ai_used: yes
 ---
 
 # Remove phone numbers after 30 days instead of hashing them for analytics
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

@@ -1,13 +1,15 @@
 ---
 title: Adwoa, the primary persona, reads short English menus; Twi is a nice-to-have
 date: 2026-12-06
-status: proposed
+status: accepted
 deciders: Liza Aikins (Requirements and UX lead), after asking the team
 issue: "#6"
 ai_used: yes
 ---
 
 # Adwoa, the primary persona, reads short English menus; Twi is a nice-to-have
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

@@ -1,13 +1,15 @@
 ---
 title: Keep phone numbers 30 days after the service day, then remove them
 date: 2026-12-03
-status: proposed
+status: accepted
 deciders: Joseph Etse (Scrum Master) decides
 issue: "#5"
 ai_used: yes
 ---
 
 # Keep phone numbers 30 days after the service day, then remove them
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

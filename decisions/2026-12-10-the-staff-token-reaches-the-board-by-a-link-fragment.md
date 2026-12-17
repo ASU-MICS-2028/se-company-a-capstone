@@ -1,13 +1,15 @@
 ---
 title: The staff token reaches the board by a link fragment, never by the bundle
 date: 2026-12-10
-status: proposed
+status: accepted
 deciders: Eric Sunu (backend owner, #8), for Kobina Opei Jr. (frontend owner, #10) to confirm
 issue: "#113"
 ai_used: yes
 ---
 
 # The staff token reaches the board by a link fragment, never by the bundle
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

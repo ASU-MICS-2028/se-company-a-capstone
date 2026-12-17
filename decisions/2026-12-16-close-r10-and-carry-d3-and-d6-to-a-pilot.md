@@ -1,13 +1,15 @@
 ---
 title: Close risk R10 and carry the two open Act 843 questions to a pilot
 date: 2026-12-16
-status: proposed
+status: accepted
 deciders: Kobina Opei Jr. (R10 owner)
 issue: "#14"
 ai_used: yes
 ---
 
 # Close risk R10 and carry the two open Act 843 questions to a pilot
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

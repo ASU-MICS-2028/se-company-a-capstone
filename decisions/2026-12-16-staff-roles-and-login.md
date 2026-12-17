@@ -1,13 +1,15 @@
 ---
 title: Three staff roles, a login that hands out the board's usual bearer token, and scrypt for passwords
 date: 2026-12-16
-status: proposed
+status: accepted
 deciders: Joseph Etse (Scrum Master), for Eric Sunu (backend owner, #8) and Kobina Opei Jr. (frontend owner, #10) to confirm
 issue: "#91"
 ai_used: yes
 ---
 
 # Three staff roles, a login that hands out the board's usual bearer token, and scrypt for passwords
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

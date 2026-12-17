@@ -1,13 +1,15 @@
 ---
 title: The cloud's 901st ticket of the day answers "full for today", not a server error
 date: 2026-12-17
-status: proposed
+status: accepted
 deciders: Joseph Etse (Scrum Master), for Eric Sunu (contract owner, #7) and Kobina Opei Jr. (frontend, #10) to confirm
 issue: "none (bug found by scenario S7, #13)"
 ai_used: yes
 ---
 
 # The cloud's 901st ticket of the day answers "full for today", not a server error
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

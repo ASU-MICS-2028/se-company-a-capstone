@@ -1,13 +1,15 @@
 ---
 title: The paper measures whether the offline staff board keeps the queue correct through outages; the wait-time comparison is a smaller, labelled part
 date: 2026-12-01
-status: proposed
+status: accepted
 deciders: Micheal Boadi (paper, #13) makes the final call; Joseph Etse proposed the question; Kobina Opei Jr. and Eric Sunu build what is measured; Henry Kofi Brandoh (#9) runs the analysis
 issue: "#13"
 ai_used: yes
 ---
 
 # The paper measures whether the offline staff board keeps the queue correct through outages; the wait-time comparison is a smaller, labelled part
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

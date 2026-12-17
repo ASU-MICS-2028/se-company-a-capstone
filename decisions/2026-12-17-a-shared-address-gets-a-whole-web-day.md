@@ -1,13 +1,15 @@
 ---
 title: A shared address can take a whole web day; a per-minute cap stops floods
 date: 2026-12-17
-status: proposed
+status: accepted
 deciders: Joseph Etse
 issue: "#30"
 ai_used: yes
 ---
 
 # A shared address can take a whole web day; a per-minute cap stops floods
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

@@ -1,13 +1,15 @@
 ---
 title: Answer the class's shared USSD code in its own signed format, and save nothing for simulator sessions
 date: 2026-12-11
-status: proposed
+status: accepted
 deciders: Joseph Etse (#120); Eric Sunu, USSD owner, to accept in the pull request
 issue: "#120"
 ai_used: yes
 ---
 
 # Answer the class's shared USSD code in its own signed format, and save nothing for simulator sessions
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

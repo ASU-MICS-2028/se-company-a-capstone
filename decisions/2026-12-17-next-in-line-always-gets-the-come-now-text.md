@@ -1,13 +1,15 @@
 ---
 title: Next in line always gets the come-now text
 date: 2026-12-17
-status: proposed
+status: accepted
 deciders: Joseph Etse
 issue: "#52"
 ai_used: yes
 ---
 
 # Next in line always gets the come-now text
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

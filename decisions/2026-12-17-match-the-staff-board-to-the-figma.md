@@ -1,7 +1,7 @@
 ---
 title: Match the staff board to Liza's Figma, and give phones their own layout
 date: 2026-12-17
-status: proposed
+status: accepted
 deciders: Joseph Etse
 issue: "#6"
 supersedes: 2026-12-16-finish-direction-a-with-the-unvibe-house-rules (staff board only)
@@ -9,6 +9,8 @@ ai_used: yes
 ---
 
 # Match the staff board to Liza's Figma, and give phones their own layout
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

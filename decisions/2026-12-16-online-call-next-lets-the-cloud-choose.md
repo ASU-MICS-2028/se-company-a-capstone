@@ -1,13 +1,15 @@
 ---
 title: Online, "Call next" lets the cloud choose; offline, the board's own pick is replayed
 date: 2026-12-16
-status: proposed
+status: accepted
 deciders: Kobina Opei Jr. (#10 owner); Eric Sunu raised it
 issue: "#10"
 ai_used: yes
 ---
 
 # Online, "Call next" lets the cloud choose; offline, the board's own pick is replayed
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

@@ -1,13 +1,15 @@
 ---
 title: The clinic simulation uses Obuasi's 5-minute consultations, and runs 17.5 minutes as a sensitivity check
 date: 2026-12-15
-status: proposed
+status: accepted
 deciders: Henry Kofi Brandoh, Joseph Etse
 issue: "#9"
 ai_used: yes
 ---
 
 # The clinic simulation uses Obuasi's 5-minute consultations, and runs 17.5 minutes as a sensitivity check
+
+**Accepted on 17 Dec** by Joseph Etse (Scrum Master), for the team: the code and documents on `main` follow it.
 
 ## Context
 

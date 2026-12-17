@@ -1,13 +1,15 @@
 ---
 title: Text patients when their expected time moves by 15 minutes or more
 date: 2026-12-03
-status: proposed
+status: superseded by 2026-12-17-no-update-texts-for-now.md
 deciders: Liza Aikins (Requirements and UX lead)
 issue: "#5"
 ai_used: yes
 ---
 
 # Text patients when their expected time moves by 15 minutes or more
+
+**Superseded on 17 Dec:** update texts were not built; the "come now" text is the only text. See [2026-12-17-no-update-texts-for-now.md](2026-12-17-no-update-texts-for-now.md).
 
 ## Context
 

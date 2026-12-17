@@ -1,13 +1,15 @@
 ---
 title: Develop through an ngrok tunnel, and demo on an Oracle Cloud Always Free VM
 date: 2026-11-24
-status: proposed
+status: superseded by 2026-12-17-the-demo-runs-on-one-google-cloud-vm.md
 deciders: Eric Sunu (#7), for the team to agree
 issue: "#45"
 ai_used: yes
 ---
 
 # Develop through an ngrok tunnel, and demo on an Oracle Cloud Always Free VM
+
+**Superseded on 17 Dec:** the demo runs on one Google Cloud VM instead, and the ngrok tunnel was never needed. See [2026-12-17-the-demo-runs-on-one-google-cloud-vm.md](2026-12-17-the-demo-runs-on-one-google-cloud-vm.md).
 
 ## Context
 
