@@ -1,16 +1,6 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-reversed.svg">
-    <img src="docs/brand/logo.svg" alt="Nyansapo Systems logo: the Adinkra wisdom knot in maroon with a gold centre, and the word Nyansapo" width="240">
-  </picture>
-</p>
-
-<p align="center">
-  <img src="docs/media/hero.gif" width="820" alt="Animation from our talk: a staff board and the cloud. The link between them drops, the staff taps for tickets B-010 to B-015 wait on the laptop, and the front desk issues ticket B-901 while the link is down.">
-</p> -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-reversed.svg">
     <img src="docs/brand/logo.svg" alt="Nyansapo Systems logo: the Adinkra wisdom knot in maroon with a gold centre, and the word Nyansapo" width="380">
   </picture>
 </p>
