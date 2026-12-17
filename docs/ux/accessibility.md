@@ -10,7 +10,7 @@ This page answers three questions:
 
 The accessibility requirements (ACC01 to ACC10) are in the [requirements matrix](../requirements/requirements-matrix.md). This page shows where each one appears in the design.
 
-**How sure we are.** "Built" means the code on `main` does it. We checked this on 16 Dec by reading the frontend code and the component tests, not yet with a real screen reader (see "Still missing").
+**How sure we are.** "Built" means the code on `main` does it. We checked this on 16 Dec, and again on 17 Dec after #143, #149 and #150 merged, by reading the frontend code and the component tests, not yet with a real screen reader (see "Still missing").
 
 ## Where this comes from
 
@@ -31,7 +31,7 @@ In Prosit 1 two teams designed the same cafeteria app for different users: one f
 
 Columns are the people who might struggle. Our personas are in brackets ([personas](personas.md)). A ✓ means the design choice helps them.
 
-**Status:** Built = on `main`. #143 = in Kobina's open PR #143, not merged yet. Proposed = not agreed yet.
+**Status:** Built = on `main`. After ASERC = agreed, but Won't (this term) in the requirements ([decision](../../decisions/2026-12-17-accessibility-proposals-two-now-the-rest-after-aserc.md)).
 
 | Design choice | ID | Status | Low vision (Maame Akosua) | Blind, uses a screen reader | Colour-blind | Easily distracted or interrupted (ADHD) | Shaky hands or keyboard only | No smartphone or no phone (Adwoa) | Reads little English (Adwoa) | Deaf or hard of hearing |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -42,9 +42,9 @@ Columns are the people who might struggle. Our personas are in brackets ([person
 | Contrast at least 4.5:1; works at 200% zoom and 320 px wide | ACC08 | Built | ✓ | | ✓ | | | | | |
 | Everything works by keyboard with a visible focus ring; "Skip to the queue" link on the board | ACC04 | Built | | ✓ | | | ✓ | | | |
 | Dialogs keep focus inside, close with Escape, and return focus to the button that opened them | ACC10 | Built | | ✓ | | ✓ | ✓ | | | |
-| Buttons and chips at least 44 px | ACC09 | #143 | ✓ | | | | ✓ | | | |
-| Atkinson Hyperlegible font: 0 and O, 1 and l look different | ACC08 | #143 | ✓ | | | | | | ✓ | |
-| No animation when the phone asks for reduced motion | | #143 | | | | ✓ | | | | |
+| Buttons and chips at least 44 px | ACC09 | Built | ✓ | | | | ✓ | | | |
+| Atkinson Hyperlegible font: 0 and O, 1 and l look different | ACC08 | Built | ✓ | | | | | | ✓ | |
+| No animation when the phone asks for reduced motion | | Built | | | | ✓ | | | | |
 | Progress map on the ticket: four steps, current one named "current step" | | Built | ✓ | ✓ | ✓ | ✓ | | | ✓ | ✓ |
 | Joining asks two things on one page | | Built | ✓ | ✓ | | ✓ | ✓ | | ✓ | |
 | "We'll text you when to leave": the patient doesn't have to watch the page or remember a time | FR09 | Built | ✓ | ✓ | | ✓ | | ✓ | | ✓ |
@@ -52,7 +52,10 @@ Columns are the people who might struggle. Our personas are in brackets ([person
 | Desk ticket in the same queue for someone with no phone | ACC02 | Built | ✓ | ✓ | | | ✓ | ✓ | ✓ | |
 | Short plain English, numbers first, under 160 characters | USE04, CON08 | Built | ✓ | ✓ | | ✓ | | ✓ | ✓ | ✓ |
 | Staff move a pregnant, older or very ill patient up quietly, with the reason logged | FR16 | Built | ✓ | ✓ | | | ✓ | ✓ | ✓ | ✓ |
-| A − / A+ text size button on the patient pages | | Proposed | ✓ | | | | | | | |
+| Masked phone numbers are read as "number ending 11", not as stars | ACC05 | Built | | ✓ | | | | | | |
+| Pages say how to get back to a ticket: "dial \*920\*260# and choose 2" | ACC06 | Built | | ✓ | | ✓ | | ✓ | | ✓ |
+| "Open my ticket" button on the join page | ACC11 | After ASERC | | | | ✓ | | | ✓ | |
+| A − / A+ text size button on the patient pages | ACC12 | After ASERC | ✓ | | | | | | | |
 
 **Built for one group, useful to everyone** ([universal design](../../knowledge/universal-design.md)): the progress map, the "when to leave" text, statuses in words and short plain English. They came from the ADHD and low-vision work, but any patient on a busy morning benefits from them.
 
@@ -69,7 +72,7 @@ Columns are the people who might struggle. Our personas are in brackets ([person
 | 2.4.1 Bypass blocks | "Skip to the queue" link on the staff board | ACC04 | Built |
 | 2.4.3 Focus order | Focus moves to the first error, into dialogs, and to the message after each board action | ACC06, ACC10 | Built |
 | 2.4.7 and 2.4.11 Focus visible, not hidden | 3 px focus ring on every control | ACC04 | Built, to check that nothing covers it |
-| 2.5.8 Target size | At least 24 px everywhere; 44 px in #143 | ACC09 | #143 |
+| 2.5.8 Target size | At least 24 px everywhere; 44 px for buttons, chips and choices | ACC09 | Built |
 | 3.1.1 Language of page | The page says it is English (`lang="en"`) | | Built |
 | 3.3.1, 3.3.2, 3.3.3 Errors and labels | Visible labels; errors say what to fix | ACC05, ACC06 | Built |
 | 4.1.2 Name, role, value | Toggle buttons say "pressed"; row buttons name their ticket ("Move up B-011") | ACC05 | Built |
@@ -79,10 +82,10 @@ Columns are the people who might struggle. Our personas are in brackets ([person
 
 ## Still missing
 
-What we propose to do about these, plus getting back to a closed ticket page, is in [accessibility proposals](accessibility-proposals.md).
+The team decided on 17 Dec what to do about each gap ([decision](../../decisions/2026-12-17-accessibility-proposals-two-now-the-rest-after-aserc.md); the full [proposals](accessibility-proposals.md)). The masked-number fix and the "how to get back" wording are now built.
 
-1. **Masked phone numbers are read as "star star star".** A screen reader reads "+233 24\*\*\*\*\*11" symbol by symbol. Proposal for the frontend: give it a spoken name such as "number ending 11" ([learning](../../learnings/2026-12-16-masked-phone-numbers-are-read-out-as-stars.md)).
-2. **No test with a real screen reader yet.** One run with TalkBack on Android through join, ticket and "your turn" would confirm the Figma notes before ASERC.
-3. **A deaf patient with a button phone at the desk.** Staff call the ticket number out loud. A patient on the web page sees "It's your turn", but a patient on USSD gets no text at that moment. Options: show called numbers on a screen at the desk, or send a short text when called. Not decided.
-4. **People who speak Twi but can't read it.** Text in any language doesn't reach them. The front desk is their route today. An automated voice call that reads the "come now" message is future work, and Twi is on hold ([decision](../../decisions/2026-12-06-adwoa-reads-short-english-menus.md)).
-5. **Text size control (A− / A+).** Only 18% of mobile users with disabilities in Ghana know about their phone's magnifier ([personas](personas.md), Kwame). A small control on the patient page would help Maame Akosua. Proposed, not agreed.
+1. **No test with a real screen reader yet.** One run with TalkBack on Android through join, ticket and "your turn" would confirm the Figma notes.
+2. **Getting back to a closed ticket page** without dialling USSD: an "Open my ticket" button (ACC11, after ASERC).
+3. **Text size control (A− / A+).** Only 18% of mobile users with disabilities in Ghana know about their phone's magnifier ([personas](personas.md), Kwame). A small control would help Maame Akosua (ACC12, after ASERC).
+4. **A deaf patient with a button phone at the desk.** Staff call the ticket number out loud. A patient on the web page sees "It's your turn", but a patient on USSD gets no text at that moment. A text when called, or a screen at the desk (ACC13, after ASERC; to be chosen).
+5. **People who speak Twi but can't read it.** Text in any language doesn't reach them. The front desk is their route today. A voice call that reads the "come now" message is future work, and Twi is Won't for now ([decision](../../decisions/2026-12-06-adwoa-reads-short-english-menus.md)).
