@@ -1,0 +1,1121 @@
+persona,kind,endpoint,status,ms,throttled,t
+P005,ussd,USSD step 0,200,51,0,0.48
+P029,ussd,USSD step 0,200,35,0,0.49
+P033,ussd,USSD step 0,200,25,0,0.82
+P100,staff,POST /auth/login,200,57,0,0.82
+P099,staff,POST /auth/login,200,62,0,0.83
+P021,ussd,USSD step 0,200,22,0,0.83
+P098,staff,POST /auth/login,200,89,0,0.88
+P097,staff,POST /auth/login,200,95,0,0.88
+P099,staff,GET /clinics/:c/events,200,121,0,0.97
+P097,staff,GET /clinics/:c,200,104,0,0.98
+P099,staff,GET /clinics/:c/queue,200,126,0,0.98
+P098,staff,GET /clinics/:c,200,108,0,0.98
+P099,staff,GET /clinics/:c,200,130,0,0.98
+P098,staff,GET /clinics/:c/queue,200,123,0,0.99
+P098,staff,GET /clinics/:c/events,200,125,0,1.00
+P100,staff,GET /clinics/:c,200,66,0,1.00
+P097,staff,GET /clinics/:c/events,200,123,0,1.01
+P097,staff,GET /clinics/:c/queue,200,124,0,1.01
+P100,staff,GET /clinics/:c/events,200,86,0,1.02
+P100,staff,GET /clinics/:c/queue,200,86,0,1.02
+P024,ussd,USSD step 0,200,19,0,1.53
+P022,ussd,USSD step 0,200,9,0,1.71
+P028,ussd,USSD step 0,200,13,0,1.73
+P001,ussd,USSD step 0,200,14,0,1.97
+P021,ussd,USSD step 1,200,7,0,2.35
+P030,ussd,USSD step 0,200,19,0,2.72
+P033,ussd,USSD step 1,200,16,0,2.83
+P009,ussd,USSD step 0,200,83,0,3.22
+P097,staff,POST /clinics/:c/tickets,201,202,0,3.30
+P097,staff,GET /clinics/:c,200,26,0,3.33
+P097,staff,GET /clinics/:c/events,200,30,0,3.33
+P097,staff,GET /clinics/:c/queue,200,44,0,3.34
+P097,staff,GET /clinics/:c,200,10,0,3.35
+P097,staff,GET /clinics/:c/events,200,12,0,3.36
+P097,staff,GET /clinics/:c/queue,200,69,0,3.41
+P007,ussd,USSD step 0,200,5,0,3.46
+P002,ussd,USSD step 0,200,4,0,3.47
+P021,ussd,USSD step 2,200,82,0,3.95
+P097,staff,POST /clinics/:c/tickets,201,79,0,4.03
+P097,staff,GET /clinics/:c,200,24,0,4.05
+P097,staff,GET /clinics/:c/events,200,26,0,4.06
+P097,staff,GET /clinics/:c/queue,200,129,0,4.16
+P097,staff,GET /clinics/:c,200,11,0,4.17
+P097,staff,GET /clinics/:c/events,200,13,0,4.17
+P097,staff,GET /clinics/:c/queue,200,66,0,4.23
+P097,staff,POST /clinics/:c/tickets,201,53,0,4.38
+P029,ussd,USSD step 1,200,7,0,4.39
+P097,staff,GET /clinics/:c,200,9,0,4.39
+P097,staff,GET /clinics/:c/events,200,11,0,4.39
+P023,ussd,USSD step 0,200,6,0,4.39
+P097,staff,GET /clinics/:c/queue,200,72,0,4.45
+P097,staff,GET /clinics/:c,200,18,0,4.47
+P001,ussd,USSD step 1,200,13,0,4.48
+P097,staff,GET /clinics/:c/events,200,23,0,4.48
+P097,staff,GET /clinics/:c/queue,200,117,0,4.57
+P053,web,POST /clinics/:c/web-tickets,201,102,0,4.61
+P053,web,GET /web-tickets/:id,200,102,0,4.71
+P052,web,POST /clinics/:c/web-tickets,201,193,0,4.72
+P052,web,GET /web-tickets/:id,200,80,0,4.80
+P033,ussd,USSD step 2,200,69,0,4.90
+P005,ussd,USSD step 1,200,5,0,4.96
+P034,ussd,USSD step 0,200,7,0,5.31
+P043,web,POST /clinics/:c/web-tickets,201,54,0,5.52
+P043,web,GET /web-tickets/:id,200,66,0,5.59
+P097,staff,POST /clinics/:c/tickets,201,84,0,5.62
+P097,staff,GET /clinics/:c,200,12,0,5.63
+P097,staff,GET /clinics/:c/events,200,15,0,5.63
+P097,staff,GET /clinics/:c/queue,200,104,0,5.72
+P097,staff,GET /clinics/:c,200,15,0,5.74
+P097,staff,GET /clinics/:c/events,200,18,0,5.74
+P097,staff,GET /clinics/:c/queue,200,92,0,5.82
+P024,ussd,USSD step 1,200,7,0,5.83
+P019,ussd,USSD step 0,200,8,0,5.90
+P059,web,POST /clinics/:c/web-tickets,201,44,0,6.03
+P059,web,GET /web-tickets/:id,200,48,0,6.08
+P070,web,POST /clinics/:c/web-tickets,201,56,0,6.34
+P070,web,GET /web-tickets/:id,200,50,0,6.39
+P097,staff,POST /clinics/:c/tickets,201,45,0,6.43
+P097,staff,GET /clinics/:c,200,8,0,6.44
+P097,staff,GET /clinics/:c/events,200,10,0,6.44
+P097,staff,GET /clinics/:c/queue,200,67,0,6.50
+P097,staff,GET /clinics/:c,200,9,0,6.51
+P097,staff,GET /clinics/:c/events,200,11,0,6.51
+P010,ussd,USSD step 0,200,5,0,6.51
+P097,staff,GET /clinics/:c/queue,200,67,0,6.57
+P097,staff,POST /clinics/:c/tickets,201,46,0,6.68
+P097,staff,GET /clinics/:c,200,8,0,6.69
+P097,staff,GET /clinics/:c/events,200,12,0,6.69
+P097,staff,GET /clinics/:c/queue,200,71,0,6.75
+P097,staff,GET /clinics/:c,200,30,0,6.78
+P097,staff,GET /clinics/:c/events,200,34,0,6.79
+P097,staff,GET /clinics/:c/queue,200,121,0,6.87
+P030,ussd,USSD step 1,200,7,0,6.93
+P033,ussd,USSD step 1,200,89,0,6.98
+P056,web,POST /clinics/:c/web-tickets,201,106,0,6.99
+P022,ussd,USSD step 1,200,14,0,7.00
+P056,web,GET /web-tickets/:id,200,104,0,7.09
+P028,ussd,USSD step 1,200,7,0,7.10
+P097,staff,POST /clinics/:c/tickets,201,222,0,7.11
+P097,staff,GET /clinics/:c,200,23,0,7.13
+P097,staff,GET /clinics/:c/events,200,26,0,7.13
+P097,staff,GET /clinics/:c/queue,200,127,0,7.23
+P001,ussd,USSD step 2,200,260,0,7.23
+P097,staff,GET /clinics/:c,200,9,0,7.24
+P097,staff,GET /clinics/:c/events,200,11,0,7.25
+P009,ussd,USSD step 1,200,4,0,7.34
+P041,web,POST /clinics/:c/web-tickets,201,398,0,7.37
+P097,staff,GET /clinics/:c/queue,200,137,0,7.37
+P041,web,GET /web-tickets/:id,200,99,0,7.47
+P063,web,POST /clinics/:c/web-tickets,201,41,0,7.73
+P063,web,GET /web-tickets/:id,200,33,0,7.77
+P051,web,POST /clinics/:c/web-tickets,201,44,0,7.92
+P051,web,GET /web-tickets/:id,200,34,0,7.95
+P016,ussd,USSD step 0,200,5,0,8.07
+P007,ussd,USSD step 1,200,4,0,8.21
+P002,ussd,USSD step 1,200,3,0,8.24
+P097,staff,POST /clinics/:c/tickets,201,50,0,8.28
+P097,staff,GET /clinics/:c,200,11,0,8.29
+P097,staff,GET /clinics/:c/events,200,12,0,8.29
+P019,ussd,USSD step 1,200,5,0,8.35
+P029,ussd,USSD step 2,200,86,0,8.36
+P097,staff,GET /clinics/:c/queue,200,79,0,8.36
+P097,staff,GET /clinics/:c,200,15,0,8.38
+P097,staff,GET /clinics/:c/events,200,16,0,8.38
+P023,ussd,USSD step 1,200,8,0,8.45
+P097,staff,GET /clinics/:c/queue,200,91,0,8.46
+P015,ussd,USSD step 0,200,7,0,8.53
+P036,ussd,USSD step 0,200,33,0,8.89
+P034,ussd,USSD step 1,200,10,0,9.13
+P017,ussd,USSD step 0,200,6,0,9.18
+P005,ussd,USSD step 2,200,8,0,9.45
+P067,web,POST /clinics/:c/web-tickets,201,431,1,9.52
+P004,ussd,USSD step 0,200,5,0,9.68
+P001,ussd,USSD step 1,200,62,0,9.79
+P081,web,POST /clinics/:c/web-tickets,201,435,1,9.88
+P067,web,GET /web-tickets/:id,200,417,1,9.94
+P026,ussd,USSD step 0,200,9,0,10.01
+P097,staff,POST /clinics/:c/tickets,201,71,0,10.04
+P097,staff,GET /clinics/:c,200,17,0,10.06
+P097,staff,GET /clinics/:c/events,200,22,0,10.06
+P097,staff,GET /clinics/:c/queue,200,87,0,10.13
+P065,web,POST /clinics/:c/web-tickets,201,448,1,10.16
+P097,staff,GET /clinics/:c,200,31,0,10.16
+P097,staff,GET /clinics/:c/events,200,37,0,10.16
+P081,web,GET /web-tickets/:id,200,418,1,10.30
+P024,ussd,USSD step 2,200,200,0,10.32
+P097,staff,GET /clinics/:c/queue,200,208,0,10.34
+P015,ussd,USSD step 1,200,7,0,10.44
+P065,web,GET /web-tickets/:id,200,417,1,10.58
+P083,web,POST /clinics/:c/web-tickets,201,436,1,10.58
+P068,web,POST /clinics/:c/web-tickets,201,444,1,10.62
+P097,staff,POST /clinics/:c/tickets,201,449,0,10.66
+P097,staff,GET /clinics/:c,200,21,0,10.69
+P097,staff,GET /clinics/:c/events,200,24,0,10.69
+P097,staff,GET /clinics/:c/queue,200,164,0,10.83
+P097,staff,GET /clinics/:c,200,23,0,10.86
+P097,staff,GET /clinics/:c/events,200,31,0,10.87
+P049,web,POST /clinics/:c/web-tickets,201,629,1,10.88
+P097,staff,GET /clinics/:c/queue,200,159,0,10.99
+P019,ussd,USSD step 2,200,207,0,11.00
+P083,web,GET /web-tickets/:id,200,417,1,11.00
+P068,web,GET /web-tickets/:id,200,416,1,11.04
+P097,staff,POST /clinics/:c/tickets,201,107,0,11.19
+P097,staff,GET /clinics/:c,200,17,0,11.21
+P097,staff,GET /clinics/:c/events,200,20,0,11.21
+P049,web,GET /web-tickets/:id,200,415,1,11.30
+P097,staff,GET /clinics/:c/queue,200,107,0,11.30
+P030,ussd,USSD step 2,200,174,0,11.30
+P097,staff,GET /clinics/:c,200,12,0,11.31
+P097,staff,GET /clinics/:c/events,200,15,0,11.32
+P097,staff,GET /clinics/:c/queue,200,158,0,11.46
+P016,ussd,USSD step 1,200,25,0,11.50
+P010,ussd,USSD step 1,200,12,0,11.51
+P064,web,POST /clinics/:c/web-tickets,201,140,0,11.51
+P097,staff,POST /tickets/:id/arrived,200,242,0,11.63
+P064,web,GET /web-tickets/:id,200,117,0,11.63
+P097,staff,GET /clinics/:c,200,11,0,11.64
+P097,staff,GET /clinics/:c/events,200,13,0,11.64
+P038,ussd,USSD step 0,200,11,0,11.77
+P097,staff,GET /clinics/:c/queue,200,148,0,11.78
+P009,ussd,USSD step 2,200,349,0,11.79
+P025,ussd,USSD step 0,200,10,0,11.82
+P048,web,POST /clinics/:c/web-tickets,201,39,0,12.01
+P048,web,GET /web-tickets/:id,200,27,0,12.04
+P050,web,POST /clinics/:c/web-tickets,201,28,0,12.23
+P050,web,GET /web-tickets/:id,200,17,0,12.25
+P079,web,POST /clinics/:c/web-tickets,201,446,1,12.26
+P029,ussd,USSD step 1,200,78,0,12.32
+P015,ussd,USSD step 2,200,4,0,12.35
+P022,ussd,USSD step 2,200,97,0,12.38
+P036,ussd,USSD step 1,200,13,0,12.52
+P012,ussd,USSD step 0,200,15,0,12.53
+P028,ussd,USSD step 2,200,105,0,12.56
+P023,ussd,USSD step 2,200,131,0,12.62
+P014,ussd,USSD step 0,200,7,0,12.67
+P079,web,GET /web-tickets/:id,200,413,1,12.67
+P004,ussd,USSD step 1,200,6,0,12.88
+P007,ussd,USSD step 2,200,6,0,12.96
+P034,ussd,USSD step 2,200,31,0,12.97
+P002,ussd,USSD step 2,200,8,0,13.02
+P019,ussd,USSD step 1,200,42,0,13.49
+P069,web,POST /clinics/:c/web-tickets,201,57,0,13.68
+P069,web,GET /web-tickets/:id,200,58,0,13.74
+P097,staff,POST /tickets/:id/arrived,200,77,0,13.74
+P097,staff,GET /clinics/:c,200,15,0,13.76
+P097,staff,GET /clinics/:c/events,200,20,0,13.77
+P097,staff,GET /clinics/:c/queue,200,96,0,13.85
+P013,ussd,USSD step 0,200,5,0,13.86
+P055,web,POST /clinics/:c/web-tickets,201,79,0,13.90
+P055,web,GET /web-tickets/:id,200,68,0,13.97
+P097,staff,POST /clinics/:c/tickets,201,118,0,13.97
+P097,staff,GET /clinics/:c,200,8,0,13.97
+P097,staff,GET /clinics/:c/events,200,10,0,13.98
+P005,ussd,USSD step 3,200,161,0,14.08
+P097,staff,GET /clinics/:c/queue,200,117,0,14.08
+P097,staff,GET /clinics/:c,200,21,0,14.11
+P097,staff,GET /clinics/:c/events,200,26,0,14.11
+P039,ussd,USSD step 0,200,5,0,14.16
+P097,staff,GET /clinics/:c/queue,200,124,0,14.21
+P031,ussd,USSD step 0,200,8,0,14.22
+P015,ussd,USSD step 3,200,47,0,14.30
+P017,ussd,USSD step 1,200,6,0,14.52
+P006,ussd,USSD step 0,200,7,0,14.55
+P097,staff,POST /tickets/:id/arrived,200,85,0,14.73
+P097,staff,GET /clinics/:c,200,14,0,14.75
+P097,staff,GET /clinics/:c/events,200,23,0,14.76
+P097,staff,GET /clinics/:c/queue,200,75,0,14.81
+P012,ussd,USSD step 1,200,7,0,14.82
+P037,ussd,USSD step 0,200,8,0,14.84
+P008,ussd,USSD step 0,200,14,0,14.88
+P016,ussd,USSD step 2,200,42,0,14.96
+P046,web,POST /clinics/:c/web-tickets,201,71,0,15.02
+P038,ussd,USSD step 1,200,5,0,15.07
+P046,web,GET /web-tickets/:id,200,60,0,15.08
+P032,ussd,USSD step 0,200,7,0,15.27
+P026,ussd,USSD step 1,200,7,0,15.28
+P058,web,POST /clinics/:c/web-tickets,201,432,1,15.65
+P027,ussd,USSD step 0,200,5,0,15.75
+P099,staff,GET /clinics/:c,200,7,0,15.85
+P099,staff,GET /clinics/:c/events,200,9,0,15.85
+P097,staff,GET /clinics/:c,200,11,0,15.88
+P098,staff,GET /clinics/:c,200,12,0,15.88
+P097,staff,GET /clinics/:c/events,200,14,0,15.88
+P098,staff,GET /clinics/:c/events,200,22,0,15.89
+P099,staff,GET /clinics/:c/queue,200,80,0,15.92
+P100,staff,GET /clinics/:c,200,21,0,15.95
+P100,staff,GET /clinics/:c/events,200,23,0,15.95
+P098,staff,GET /clinics/:c/queue,200,123,0,16.00
+P097,staff,GET /clinics/:c/queue,200,152,0,16.02
+P100,staff,GET /clinics/:c,200,34,0,16.02
+P100,staff,GET /clinics/:c/events,200,36,0,16.02
+P058,web,GET /web-tickets/:id,200,415,1,16.07
+P100,staff,GET /clinics/:c/queue,200,173,0,16.16
+P004,ussd,USSD step 2,200,154,0,16.23
+P057,web,POST /clinics/:c/web-tickets,201,203,0,16.33
+P025,ussd,USSD step 1,200,4,0,16.43
+P036,ussd,USSD step 2,200,314,0,16.45
+P057,web,GET /web-tickets/:id,200,113,0,16.45
+P010,ussd,USSD step 2,200,139,0,16.63
+P042,web,POST /clinics/:c/web-tickets,201,62,0,16.73
+P039,ussd,USSD step 1,200,5,0,16.74
+P042,web,GET /web-tickets/:id,200,38,0,16.77
+P011,ussd,USSD step 0,200,5,0,16.82
+P066,web,POST /clinics/:c/web-tickets,201,448,1,16.84
+P012,ussd,USSD step 2,200,8,0,17.11
+P045,web,POST /clinics/:c/web-tickets,201,65,0,17.21
+P045,web,GET /web-tickets/:id,200,24,0,17.23
+P066,web,GET /web-tickets/:id,200,415,1,17.25
+P097,staff,POST /tickets/:id/arrived,200,29,0,17.31
+P097,staff,GET /clinics/:c,200,11,0,17.32
+P097,staff,GET /clinics/:c/events,200,13,0,17.33
+P097,staff,GET /clinics/:c/queue,200,65,0,17.38
+P097,staff,POST /tickets/:id/arrived,200,70,0,17.43
+P097,staff,GET /clinics/:c,200,7,0,17.44
+P097,staff,GET /clinics/:c/events,200,10,0,17.45
+P097,staff,GET /clinics/:c/queue,200,63,0,17.50
+P035,ussd,USSD step 0,200,6,0,17.50
+P037,ussd,USSD step 1,200,21,0,17.54
+P027,ussd,USSD step 1,200,8,0,17.58
+P013,ussd,USSD step 1,200,12,0,17.61
+P014,ussd,USSD step 1,200,7,0,17.72
+P007,ussd,USSD step 3,200,58,0,17.76
+P002,ussd,USSD step 3,200,35,0,17.82
+P031,ussd,USSD step 1,200,5,0,17.98
+P097,staff,POST /clinics/:c/tickets,201,56,0,18.07
+P097,staff,GET /clinics/:c,200,8,0,18.08
+P097,staff,GET /clinics/:c/events,200,9,0,18.08
+P097,staff,GET /clinics/:c/queue,200,36,0,18.11
+P097,staff,GET /clinics/:c,200,8,0,18.12
+P097,staff,GET /clinics/:c/events,200,10,0,18.12
+P097,staff,GET /clinics/:c/queue,200,69,0,18.18
+P097,staff,POST /tickets/:id/arrived,200,73,0,18.31
+P097,staff,GET /clinics/:c,200,8,0,18.32
+P097,staff,GET /clinics/:c/events,200,10,0,18.32
+P040,ussd,USSD step 0,200,7,0,18.32
+P097,staff,GET /clinics/:c/queue,200,44,0,18.35
+P038,ussd,USSD step 2,200,7,0,18.36
+P005,ussd,USSD step 1,200,18,0,18.58
+P032,ussd,USSD step 1,200,6,0,18.87
+P097,staff,POST /tickets/:id/arrived,200,39,0,18.89
+P003,ussd,USSD step 0,200,5,0,18.89
+P097,staff,GET /clinics/:c,200,8,0,18.90
+P097,staff,GET /clinics/:c/events,200,11,0,18.90
+P097,staff,GET /clinics/:c/queue,200,65,0,18.95
+P020,ussd,USSD step 0,200,5,0,19.03
+P008,ussd,USSD step 1,200,6,0,19.20
+P039,ussd,USSD step 2,200,32,0,19.35
+P006,ussd,USSD step 1,200,6,0,19.41
+P012,ussd,USSD step 3,200,70,0,19.47
+P027,ussd,USSD step 2,200,126,0,19.53
+P097,staff,POST /tickets/:id/arrived,200,221,0,19.65
+P097,staff,GET /clinics/:c,200,9,0,19.67
+P097,staff,GET /clinics/:c/events,200,11,0,19.67
+P097,staff,GET /clinics/:c/queue,200,96,0,19.75
+P040,ussd,USSD step 1,200,5,0,19.83
+P018,ussd,USSD step 0,200,5,0,19.88
+P017,ussd,USSD step 2,200,46,0,19.91
+P036,ussd,USSD step 1,200,52,0,20.11
+P062,web,POST /clinics/:c/web-tickets,201,27,0,20.19
+P062,web,GET /web-tickets/:id,200,21,0,20.22
+P037,ussd,USSD step 2,200,25,0,20.25
+P035,ussd,USSD step 1,200,5,0,20.29
+P026,ussd,USSD step 2,200,4,0,20.54
+P060,web,POST /clinics/:c/web-tickets,201,100,0,20.83
+P060,web,GET /web-tickets/:id,200,86,0,20.92
+P097,staff,POST /tickets/:id/arrived,200,203,0,20.92
+P097,staff,GET /clinics/:c,200,17,0,20.94
+P097,staff,GET /clinics/:c/events,200,27,0,20.95
+P097,staff,GET /clinics/:c/queue,200,82,0,21.00
+P025,ussd,USSD step 2,200,12,0,21.04
+P040,ussd,USSD step 2,200,8,0,21.34
+P013,ussd,USSD step 2,200,34,0,21.38
+P003,ussd,USSD step 1,200,5,0,21.52
+P010,ussd,USSD step 1,200,59,0,21.67
+P038,ussd,USSD step 3,200,59,0,21.71
+P031,ussd,USSD step 2,200,67,0,21.79
+P012,ussd,USSD step 1,200,61,0,21.82
+P011,ussd,USSD step 1,200,5,0,21.82
+P032,ussd,USSD step 2,200,104,0,22.57
+P014,ussd,USSD step 2,200,33,0,22.80
+P040,ussd,USSD step 3,200,92,0,22.93
+P035,ussd,USSD step 2,200,28,0,23.09
+P044,web,POST /clinics/:c/web-tickets,201,438,1,23.25
+P020,ussd,USSD step 1,200,5,0,23.44
+P097,staff,POST /tickets/:id/arrived,200,38,0,23.50
+P097,staff,GET /clinics/:c,200,7,0,23.51
+P097,staff,GET /clinics/:c/events,200,10,0,23.52
+P008,ussd,USSD step 2,200,6,0,23.52
+P097,staff,GET /clinics/:c/queue,200,65,0,23.57
+P097,staff,POST /tickets/:id/arrived,200,77,0,23.64
+P044,web,GET /web-tickets/:id,200,415,1,23.67
+P097,staff,GET /clinics/:c,200,83,0,23.73
+P097,staff,GET /clinics/:c/events,200,88,0,23.73
+P097,staff,GET /clinics/:c/queue,200,127,0,23.77
+P012,ussd,USSD step 2,200,30,0,24.13
+P018,ussd,USSD step 1,200,5,0,24.15
+P003,ussd,USSD step 2,200,28,0,24.16
+P054,web,POST /clinics/:c/web-tickets,201,431,1,24.28
+P006,ussd,USSD step 2,200,36,0,24.29
+P061,web,POST /clinics/:c/web-tickets,201,434,1,24.31
+P040,ussd,USSD step 1,200,58,0,24.49
+P054,web,GET /web-tickets/:id,200,415,1,24.69
+P097,staff,POST /tickets/:id/arrived,200,44,0,24.73
+P061,web,GET /web-tickets/:id,200,415,1,24.73
+P097,staff,GET /clinics/:c,200,10,0,24.74
+P097,staff,GET /clinics/:c/events,200,14,0,24.74
+P097,staff,GET /clinics/:c/queue,200,71,0,24.80
+P097,staff,POST /tickets/:id/arrived,200,105,0,24.89
+P097,staff,GET /clinics/:c,200,10,0,24.90
+P097,staff,GET /clinics/:c/events,200,14,0,24.90
+P097,staff,GET /clinics/:c/queue,200,74,0,24.96
+P013,ussd,USSD step 1,200,18,0,25.14
+P097,staff,POST /tickets/:id/arrived,200,41,0,25.47
+P097,staff,GET /clinics/:c,200,8,0,25.48
+P097,staff,GET /clinics/:c/events,200,11,0,25.49
+P097,staff,GET /clinics/:c/queue,200,64,0,25.54
+P031,ussd,USSD step 1,200,59,0,25.60
+P082,web,POST /clinics/:c/web-tickets,201,435,1,25.68
+P025,ussd,USSD step 3,200,66,0,25.70
+P026,ussd,USSD step 3,200,87,0,25.89
+P040,ussd,USSD step 2,200,76,0,26.06
+P082,web,GET /web-tickets/:id,200,415,1,26.10
+P097,staff,POST /tickets/:id/arrived,200,113,0,26.13
+P097,staff,GET /clinics/:c,200,14,0,26.15
+P097,staff,GET /clinics/:c/events,200,21,0,26.16
+P097,staff,GET /clinics/:c/queue,200,141,0,26.27
+P097,staff,POST /tickets/:id/arrived,200,200,0,26.40
+P097,staff,GET /clinics/:c,200,29,0,26.43
+P099,staff,POST /clinics/:c/queue/call-next,200,115,0,26.44
+P097,staff,GET /clinics/:c/events,200,38,0,26.44
+P098,staff,POST /clinics/:c/queue/call-next,200,101,0,26.45
+P099,staff,GET /clinics/:c,200,13,0,26.45
+P099,staff,GET /clinics/:c/events,200,21,0,26.46
+P098,staff,GET /clinics/:c/events,200,23,0,26.48
+P098,staff,GET /clinics/:c,200,23,0,26.48
+P047,web,POST /clinics/:c/web-tickets,201,432,1,26.48
+P097,staff,GET /clinics/:c/queue,200,226,0,26.63
+P099,staff,GET /clinics/:c/queue,200,206,0,26.64
+P098,staff,GET /clinics/:c/queue,200,211,0,26.66
+P097,staff,POST /tickets/:id/arrived,200,195,0,26.70
+P097,staff,GET /clinics/:c,200,27,0,26.73
+P097,staff,GET /clinics/:c/events,200,28,0,26.73
+P097,staff,GET /clinics/:c/queue,200,160,0,26.87
+P011,ussd,USSD step 2,200,104,0,26.91
+P047,web,GET /web-tickets/:id,200,439,1,26.92
+P080,web,POST /clinics/:c/web-tickets,201,453,1,27.66
+P020,ussd,USSD step 2,200,64,0,27.91
+P008,ussd,USSD step 3,200,129,0,27.96
+P080,web,GET /web-tickets/:id,200,412,1,28.08
+P018,ussd,USSD step 2,200,54,0,28.47
+P097,staff,POST /tickets/:id/arrived,200,54,0,28.80
+P097,staff,GET /clinics/:c,200,9,0,28.82
+P097,staff,GET /clinics/:c/events,200,12,0,28.82
+P097,staff,GET /clinics/:c/queue,200,68,0,28.87
+P013,ussd,USSD step 2,200,69,0,28.94
+P006,ussd,USSD step 1,200,23,0,29.16
+P031,ussd,USSD step 2,200,25,0,29.37
+P098,staff,POST /tickets/:id/seen,200,42,0,30.08
+P098,staff,GET /clinics/:c,200,12,0,30.09
+P098,staff,GET /clinics/:c/events,200,30,0,30.11
+P098,staff,GET /clinics/:c/queue,200,99,0,30.18
+P098,staff,POST /clinics/:c/queue/call-next,200,32,0,30.20
+P098,staff,GET /clinics/:c,200,15,0,30.21
+P098,staff,GET /clinics/:c/events,200,18,0,30.21
+P099,staff,POST /tickets/:id/seen,200,55,0,30.21
+P099,staff,GET /clinics/:c,200,19,0,30.24
+P099,staff,GET /clinics/:c/events,200,22,0,30.24
+P098,staff,GET /clinics/:c/queue,200,106,0,30.30
+P099,staff,GET /clinics/:c/queue,200,92,0,30.32
+P099,staff,POST /clinics/:c/queue/call-next,200,35,0,30.35
+P099,staff,GET /clinics/:c,200,12,0,30.36
+P099,staff,GET /clinics/:c/events,200,14,0,30.36
+P025,ussd,USSD step 1,200,92,0,30.40
+P099,staff,GET /clinics/:c/queue,200,76,0,30.43
+P097,staff,POST /tickets/:id/arrived,200,82,0,30.50
+P097,staff,GET /clinics/:c,200,20,0,30.52
+P097,staff,GET /clinics/:c/events,200,26,0,30.53
+P097,staff,GET /clinics/:c/queue,200,83,0,30.58
+P099,staff,GET /clinics/:c,200,9,0,30.85
+P099,staff,GET /clinics/:c/events,200,10,0,30.85
+P099,staff,GET /clinics/:c/queue,200,37,0,30.88
+P098,staff,GET /clinics/:c,200,19,0,30.89
+P098,staff,GET /clinics/:c/events,200,23,0,30.89
+P097,staff,GET /clinics/:c/events,200,23,0,30.89
+P097,staff,GET /clinics/:c,200,28,0,30.90
+P098,staff,GET /clinics/:c/queue,200,109,0,30.98
+P097,staff,GET /clinics/:c/queue,200,115,0,30.99
+P100,staff,GET /clinics/:c,200,10,0,30.99
+P100,staff,GET /clinics/:c,200,12,0,31.05
+P100,staff,GET /clinics/:c/events,200,15,0,31.05
+P100,staff,GET /clinics/:c/queue,200,142,0,31.16
+P097,staff,POST /tickets/:id/arrived,200,127,0,31.18
+P097,staff,GET /clinics/:c,200,10,0,31.19
+P097,staff,GET /clinics/:c/events,200,12,0,31.19
+P026,ussd,USSD step 1,200,100,0,31.25
+P097,staff,GET /clinics/:c/queue,200,98,0,31.28
+P097,staff,POST /tickets/:id/arrived,200,38,0,32.29
+P097,staff,GET /clinics/:c,200,14,0,32.30
+P097,staff,GET /clinics/:c/events,200,15,0,32.31
+P097,staff,GET /clinics/:c/queue,200,79,0,32.37
+P097,staff,POST /tickets/:id/arrived,200,99,0,32.45
+P097,staff,GET /clinics/:c,200,13,0,32.46
+P097,staff,GET /clinics/:c/events,200,21,0,32.47
+P097,staff,GET /clinics/:c/queue,200,99,0,32.55
+P018,ussd,USSD step 1,200,35,0,32.78
+P097,staff,POST /tickets/:id/arrived,200,38,0,33.04
+P097,staff,GET /clinics/:c,200,9,0,33.05
+P097,staff,GET /clinics/:c/events,200,10,0,33.05
+P097,staff,GET /clinics/:c/queue,200,72,0,33.11
+P097,staff,POST /tickets/:id/arrived,200,103,0,33.20
+P097,staff,GET /clinics/:c,200,7,0,33.21
+P097,staff,GET /clinics/:c/events,200,9,0,33.21
+P097,staff,GET /clinics/:c/queue,200,75,0,33.28
+P098,staff,POST /tickets/:id/seen,200,16,0,33.35
+P098,staff,GET /clinics/:c,200,13,0,33.36
+P098,staff,GET /clinics/:c/events,200,16,0,33.37
+P098,staff,GET /clinics/:c/queue,200,76,0,33.43
+P098,staff,POST /clinics/:c/queue/call-next,200,32,0,33.45
+P098,staff,GET /clinics/:c/events,200,16,0,33.47
+P098,staff,GET /clinics/:c,200,17,0,33.47
+P098,staff,GET /clinics/:c/queue,200,75,0,33.52
+P052,web,GET /web-tickets/:id,200,19,0,34.74
+P099,staff,POST /tickets/:id/seen,200,29,0,34.93
+P099,staff,GET /clinics/:c,200,13,0,34.95
+P099,staff,GET /clinics/:c/events,200,13,0,34.95
+P099,staff,GET /clinics/:c/queue,200,57,0,35.00
+P099,staff,POST /clinics/:c/queue/call-next,200,17,0,35.01
+P099,staff,GET /clinics/:c,200,16,0,35.04
+P099,staff,GET /clinics/:c/events,200,17,0,35.04
+P099,staff,GET /clinics/:c/queue,200,56,0,35.08
+P043,web,GET /web-tickets/:id,200,14,0,35.54
+P098,staff,POST /tickets/:id/seen,200,36,0,35.79
+P098,staff,GET /clinics/:c,200,16,0,35.81
+P098,staff,GET /clinics/:c/events,200,21,0,35.81
+P098,staff,GET /clinics/:c/queue,200,60,0,35.86
+P098,staff,POST /clinics/:c/queue/call-next,200,30,0,35.89
+P098,staff,GET /clinics/:c,200,15,0,35.91
+P098,staff,GET /clinics/:c/events,200,16,0,35.91
+P098,staff,GET /clinics/:c/queue,200,76,0,35.97
+P018,ussd,USSD step 2,200,45,0,37.09
+P063,web,GET /web-tickets/:id,200,38,0,37.78
+P051,web,GET /web-tickets/:id,200,45,0,37.97
+P097,staff,POST /tickets/:id/arrived,200,42,0,38.29
+P097,staff,GET /clinics/:c,200,10,0,38.30
+P097,staff,GET /clinics/:c/events,200,14,0,38.31
+P097,staff,GET /clinics/:c/queue,200,43,0,38.35
+P097,staff,POST /tickets/:id/arrived,200,50,0,38.40
+P097,staff,GET /clinics/:c,200,10,0,38.41
+P097,staff,GET /clinics/:c/events,200,12,0,38.41
+P099,staff,POST /tickets/:id/seen,200,19,0,38.42
+P099,staff,GET /clinics/:c,200,17,0,38.44
+P099,staff,GET /clinics/:c/events,200,19,0,38.44
+P097,staff,GET /clinics/:c/queue,200,134,0,38.53
+P099,staff,GET /clinics/:c/queue,200,146,0,38.57
+P097,staff,POST /tickets/:id/arrived,200,136,0,38.62
+P099,staff,POST /clinics/:c/queue/call-next,200,147,0,38.64
+P097,staff,GET /clinics/:c,200,9,0,38.64
+P097,staff,GET /clinics/:c/events,200,18,0,38.64
+P099,staff,GET /clinics/:c,200,12,0,38.65
+P099,staff,GET /clinics/:c/events,200,12,0,38.65
+P097,staff,GET /clinics/:c/queue,200,130,0,38.76
+P099,staff,GET /clinics/:c/queue,200,134,0,38.77
+P097,staff,POST /tickets/:id/arrived,200,142,0,38.83
+P097,staff,GET /clinics/:c,200,8,0,38.84
+P098,staff,POST /tickets/:id/seen,200,44,0,38.84
+P097,staff,GET /clinics/:c/events,200,16,0,38.84
+P098,staff,GET /clinics/:c,200,11,0,38.85
+P098,staff,GET /clinics/:c/events,200,12,0,38.85
+P097,staff,GET /clinics/:c/queue,200,162,0,38.99
+P098,staff,GET /clinics/:c/queue,200,157,0,39.00
+P097,staff,POST /tickets/:id/arrived,200,134,0,39.05
+P098,staff,POST /clinics/:c/queue/call-next,200,114,0,39.06
+P097,staff,GET /clinics/:c,200,11,0,39.07
+P097,staff,GET /clinics/:c/events,200,16,0,39.07
+P098,staff,GET /clinics/:c,200,11,0,39.08
+P098,staff,GET /clinics/:c/events,200,13,0,39.08
+P097,staff,GET /clinics/:c/queue,200,149,0,39.21
+P098,staff,GET /clinics/:c/queue,200,144,0,39.21
+P097,staff,POST /tickets/:id/arrived,200,119,0,39.28
+P097,staff,GET /clinics/:c,200,15,0,39.29
+P097,staff,GET /clinics/:c/events,200,23,0,39.30
+P097,staff,GET /clinics/:c/queue,200,107,0,39.38
+P097,staff,POST /tickets/:id/arrived,200,95,0,39.43
+P097,staff,GET /clinics/:c,200,14,0,39.44
+P097,staff,GET /clinics/:c/events,200,15,0,39.44
+P097,staff,GET /clinics/:c/queue,200,68,0,39.50
+P067,web,GET /web-tickets/:id,200,417,1,39.94
+P097,staff,POST /tickets/:id/arrived,200,60,0,40.03
+P097,staff,GET /clinics/:c,200,11,0,40.04
+P097,staff,GET /clinics/:c/events,200,16,0,40.05
+P097,staff,GET /clinics/:c/queue,200,48,0,40.08
+P081,web,GET /web-tickets/:id,200,419,1,40.31
+P068,web,GET /web-tickets/:id,200,416,1,41.04
+P049,web,GET /web-tickets/:id,200,416,1,41.30
+P064,web,GET /web-tickets/:id,200,119,0,41.63
+P097,staff,POST /tickets/:id/arrived,200,118,0,41.70
+P097,staff,GET /clinics/:c,200,11,0,41.72
+P097,staff,GET /clinics/:c/events,200,17,0,41.72
+P097,staff,GET /clinics/:c/queue,200,111,0,41.82
+P097,staff,POST /tickets/:id/arrived,200,131,0,41.90
+P097,staff,GET /clinics/:c,200,19,0,41.92
+P097,staff,GET /clinics/:c/events,200,25,0,41.93
+P097,staff,GET /clinics/:c/queue,200,137,0,42.04
+P048,web,GET /web-tickets/:id,200,121,0,42.13
+P097,staff,POST /tickets/:id/arrived,200,41,0,42.49
+P097,staff,GET /clinics/:c,200,10,0,42.50
+P097,staff,GET /clinics/:c/events,200,12,0,42.50
+P097,staff,GET /clinics/:c/queue,200,52,0,42.54
+P079,web,GET /web-tickets/:id,200,412,1,42.67
+P098,staff,POST /tickets/:id/seen,200,20,0,42.94
+P098,staff,GET /clinics/:c,200,13,0,42.95
+P098,staff,GET /clinics/:c/events,200,15,0,42.95
+P098,staff,GET /clinics/:c/queue,200,54,0,43.00
+P098,staff,POST /clinics/:c/queue/call-next,200,18,0,43.02
+P098,staff,GET /clinics/:c,200,14,0,43.03
+P098,staff,GET /clinics/:c/events,200,17,0,43.04
+P098,staff,GET /clinics/:c/queue,200,62,0,43.08
+P097,staff,POST /tickets/:id/arrived,200,68,0,43.14
+P099,staff,POST /tickets/:id/seen,200,77,0,43.15
+P097,staff,GET /clinics/:c,200,11,0,43.15
+P097,staff,GET /clinics/:c/events,200,23,0,43.16
+P099,staff,GET /clinics/:c,200,20,0,43.17
+P099,staff,GET /clinics/:c/events,200,22,0,43.17
+P099,staff,POST /clinics/:c/queue/call-next,200,13,0,43.27
+P099,staff,GET /clinics/:c,200,9,0,43.28
+P099,staff,GET /clinics/:c/events,200,9,0,43.28
+P097,staff,GET /clinics/:c/queue,200,160,0,43.30
+P099,staff,GET /clinics/:c/queue,200,157,0,43.31
+P099,staff,GET /clinics/:c,200,10,0,43.32
+P099,staff,GET /clinics/:c/events,200,11,0,43.32
+P099,staff,GET /clinics/:c/queue,200,114,0,43.38
+P099,staff,GET /clinics/:c/queue,200,141,0,43.45
+P069,web,GET /web-tickets/:id,200,27,0,43.71
+P055,web,GET /web-tickets/:id,200,21,0,43.92
+P097,staff,POST /tickets/:id/arrived,200,41,0,44.74
+P097,staff,GET /clinics/:c,200,10,0,44.75
+P097,staff,GET /clinics/:c/events,200,13,0,44.76
+P097,staff,GET /clinics/:c/queue,200,69,0,44.81
+P046,web,GET /web-tickets/:id,200,19,0,45.04
+P099,staff,GET /clinics/:c,200,30,0,45.87
+P099,staff,GET /clinics/:c/events,200,33,0,45.88
+P098,staff,GET /clinics/:c,200,17,0,45.89
+P098,staff,GET /clinics/:c/events,200,19,0,45.89
+P097,staff,GET /clinics/:c/events,200,19,0,45.89
+P097,staff,GET /clinics/:c,200,28,0,45.90
+P099,staff,GET /clinics/:c/queue,200,130,0,45.98
+P098,staff,GET /clinics/:c/queue,200,119,0,45.99
+P097,staff,GET /clinics/:c/queue,200,122,0,45.99
+P100,staff,GET /clinics/:c,200,11,0,46.03
+P100,staff,GET /clinics/:c/events,200,13,0,46.03
+P100,staff,GET /clinics/:c/events,200,24,0,46.11
+P100,staff,GET /clinics/:c,200,26,0,46.12
+P100,staff,GET /clinics/:c/queue,200,107,0,46.20
+P097,staff,POST /tickets/:id/arrived,200,95,0,46.38
+P097,staff,GET /clinics/:c,200,14,0,46.39
+P097,staff,GET /clinics/:c/events,200,16,0,46.39
+P099,staff,POST /tickets/:id/seen,200,15,0,46.42
+P099,staff,GET /clinics/:c,200,14,0,46.43
+P099,staff,GET /clinics/:c/events,200,16,0,46.43
+P097,staff,GET /clinics/:c/queue,200,114,0,46.49
+P099,staff,POST /clinics/:c/queue/call-next,200,22,0,46.49
+P099,staff,GET /clinics/:c,200,18,0,46.51
+P099,staff,GET /clinics/:c/events,200,19,0,46.51
+P099,staff,GET /clinics/:c/queue,200,124,0,46.54
+P099,staff,GET /clinics/:c,200,12,0,46.55
+P099,staff,GET /clinics/:c/events,200,15,0,46.56
+P099,staff,GET /clinics/:c/queue,200,125,0,46.62
+P099,staff,GET /clinics/:c/queue,200,141,0,46.68
+P042,web,GET /web-tickets/:id,200,29,0,46.76
+P045,web,GET /web-tickets/:id,200,43,0,47.25
+P098,staff,POST /tickets/:id/seen,200,16,0,47.37
+P098,staff,GET /clinics/:c,200,10,0,47.38
+P098,staff,GET /clinics/:c/events,200,16,0,47.38
+P098,staff,GET /clinics/:c/queue,200,76,0,47.44
+P098,staff,POST /clinics/:c/queue/call-next,200,17,0,47.45
+P098,staff,GET /clinics/:c,200,9,0,47.46
+P098,staff,GET /clinics/:c/events,200,10,0,47.47
+P098,staff,GET /clinics/:c/queue,200,68,0,47.52
+P099,staff,POST /tickets/:id/seen,200,21,0,48.81
+P099,staff,GET /clinics/:c,200,11,0,48.82
+P099,staff,GET /clinics/:c/events,200,11,0,48.82
+P099,staff,GET /clinics/:c/queue,200,53,0,48.87
+P099,staff,POST /clinics/:c/queue/call-next,200,19,0,48.90
+P099,staff,GET /clinics/:c,200,12,0,48.92
+P099,staff,GET /clinics/:c/events,200,16,0,48.92
+P099,staff,GET /clinics/:c/queue,200,75,0,48.98
+P097,staff,POST /tickets/:id/arrived,200,99,0,49.03
+P097,staff,GET /clinics/:c,200,13,0,49.05
+P097,staff,GET /clinics/:c/events,200,22,0,49.05
+P097,staff,GET /clinics/:c/queue,200,74,0,49.10
+P062,web,GET /web-tickets/:id,200,30,0,50.23
+P060,web,GET /web-tickets/:id,200,52,0,50.89
+P098,staff,POST /tickets/:id/seen,200,22,0,51.66
+P098,staff,GET /clinics/:c,200,12,0,51.67
+P098,staff,GET /clinics/:c/events,200,13,0,51.67
+P098,staff,GET /clinics/:c/queue,200,69,0,51.73
+P098,staff,POST /clinics/:c/queue/call-next,200,17,0,51.75
+P098,staff,GET /clinics/:c,200,11,0,51.77
+P098,staff,GET /clinics/:c/events,200,13,0,51.77
+P098,staff,GET /clinics/:c/queue,200,40,0,51.79
+P097,staff,POST /tickets/:id/arrived,200,35,0,52.62
+P097,staff,GET /clinics/:c,200,8,0,52.63
+P097,staff,GET /clinics/:c/events,200,9,0,52.63
+P097,staff,GET /clinics/:c/queue,200,63,0,52.68
+P044,web,GET /web-tickets/:id,200,411,1,53.66
+P099,staff,POST /tickets/:id/seen,200,21,0,53.99
+P099,staff,GET /clinics/:c,200,11,0,54.00
+P099,staff,GET /clinics/:c/events,200,12,0,54.00
+P099,staff,GET /clinics/:c/queue,200,51,0,54.06
+P099,staff,POST /clinics/:c/queue/call-next,200,18,0,54.08
+P099,staff,GET /clinics/:c,200,10,0,54.09
+P099,staff,GET /clinics/:c/events,200,12,0,54.09
+P099,staff,GET /clinics/:c/queue,200,74,0,54.16
+P098,staff,POST /tickets/:id/seen,200,15,0,54.36
+P098,staff,GET /clinics/:c,200,11,0,54.38
+P098,staff,GET /clinics/:c/events,200,12,0,54.38
+P098,staff,GET /clinics/:c/queue,200,74,0,54.44
+P098,staff,POST /clinics/:c/queue/call-next,200,19,0,54.45
+P098,staff,GET /clinics/:c,200,9,0,54.46
+P098,staff,GET /clinics/:c/events,200,9,0,54.46
+P098,staff,GET /clinics/:c/queue,200,121,0,54.57
+P061,web,GET /web-tickets/:id,200,413,1,54.73
+P082,web,GET /web-tickets/:id,200,414,1,56.10
+P047,web,GET /web-tickets/:id,200,404,1,56.89
+P080,web,GET /web-tickets/:id,200,411,1,58.08
+P099,staff,POST /tickets/:id/seen,200,23,0,58.76
+P099,staff,GET /clinics/:c,200,10,0,58.77
+P099,staff,GET /clinics/:c/events,200,10,0,58.77
+P099,staff,GET /clinics/:c/queue,200,50,0,58.82
+P099,staff,POST /clinics/:c/queue/call-next,200,17,0,58.84
+P099,staff,GET /clinics/:c,200,11,0,58.86
+P099,staff,GET /clinics/:c/events,200,12,0,58.86
+P099,staff,GET /clinics/:c/queue,200,46,0,58.89
+P098,staff,POST /tickets/:id/seen,200,18,0,59.39
+P098,staff,GET /clinics/:c,200,10,0,59.40
+P098,staff,GET /clinics/:c/events,200,11,0,59.40
+P098,staff,GET /clinics/:c/queue,200,56,0,59.46
+P098,staff,POST /clinics/:c/queue/call-next,200,13,0,59.47
+P098,staff,GET /clinics/:c,200,8,0,59.48
+P098,staff,GET /clinics/:c/events,200,11,0,59.48
+P098,staff,GET /clinics/:c/queue,200,43,0,59.51
+P099,staff,GET /clinics/:c,200,34,0,60.88
+P099,staff,GET /clinics/:c/events,200,36,0,60.88
+P098,staff,GET /clinics/:c,200,18,0,60.89
+P098,staff,GET /clinics/:c/events,200,23,0,60.89
+P097,staff,GET /clinics/:c,200,30,0,60.90
+P097,staff,GET /clinics/:c/events,200,30,0,60.90
+P099,staff,GET /clinics/:c/queue,200,141,0,60.98
+P097,staff,GET /clinics/:c/queue,200,120,0,60.99
+P098,staff,GET /clinics/:c/queue,200,127,0,61.00
+P100,staff,GET /clinics/:c,200,7,0,61.09
+P100,staff,GET /clinics/:c/events,200,8,0,61.09
+P100,staff,GET /clinics/:c/queue,200,88,0,61.17
+P099,staff,POST /tickets/:id/seen,200,19,0,61.35
+P099,staff,GET /clinics/:c,200,7,0,61.36
+P099,staff,GET /clinics/:c/events,200,9,0,61.36
+P099,staff,GET /clinics/:c/queue,200,42,0,61.40
+P098,staff,POST /tickets/:id/seen,200,21,0,63.35
+P098,staff,GET /clinics/:c,200,13,0,63.37
+P098,staff,GET /clinics/:c/events,200,14,0,63.37
+P098,staff,GET /clinics/:c/queue,200,60,0,63.42
+P098,staff,POST /clinics/:c/queue/call-next,200,17,0,63.43
+P098,staff,GET /clinics/:c,200,9,0,63.44
+P098,staff,GET /clinics/:c/events,200,10,0,63.45
+P098,staff,GET /clinics/:c/queue,200,64,0,63.50
+P098,staff,POST /tickets/:id/seen,200,23,0,66.64
+P098,staff,GET /clinics/:c,200,11,0,66.65
+P098,staff,GET /clinics/:c/events,200,11,0,66.65
+P098,staff,GET /clinics/:c/queue,200,76,0,66.73
+P098,staff,POST /clinics/:c/queue/call-next,200,20,0,66.75
+P098,staff,GET /clinics/:c,200,9,0,66.76
+P098,staff,GET /clinics/:c/events,200,9,0,66.76
+P098,staff,GET /clinics/:c/queue,200,103,0,66.86
+P098,staff,POST /tickets/:id/seen,200,42,0,71.73
+P098,staff,GET /clinics/:c,200,29,0,71.76
+P098,staff,GET /clinics/:c/events,200,31,0,71.76
+P098,staff,POST /clinics/:c/queue/call-next,200,13,0,71.80
+P098,staff,GET /clinics/:c,200,8,0,71.82
+P098,staff,GET /clinics/:c/events,200,9,0,71.82
+P098,staff,GET /clinics/:c/queue,200,94,0,71.82
+P098,staff,GET /clinics/:c,200,8,0,71.83
+P098,staff,GET /clinics/:c/events,200,9,0,71.83
+P098,staff,GET /clinics/:c/queue,200,58,0,71.86
+P098,staff,GET /clinics/:c/queue,200,83,0,71.91
+P098,staff,POST /tickets/:id/seen,200,23,0,75.02
+P098,staff,GET /clinics/:c,200,8,0,75.03
+P098,staff,GET /clinics/:c/events,200,9,0,75.03
+P098,staff,GET /clinics/:c/queue,200,49,0,75.07
+P098,staff,POST /clinics/:c/queue/call-next,200,14,0,75.11
+P098,staff,GET /clinics/:c,200,8,0,75.12
+P098,staff,GET /clinics/:c/events,200,8,0,75.12
+P098,staff,GET /clinics/:c/queue,200,66,0,75.18
+P099,staff,GET /clinics/:c,offline,,0,75.85
+P099,staff,GET /clinics/:c/queue,offline,,0,75.85
+P099,staff,GET /clinics/:c/events,offline,,0,75.85
+P098,staff,GET /clinics/:c,200,12,0,75.88
+P097,staff,GET /clinics/:c,200,12,0,75.88
+P098,staff,GET /clinics/:c/events,200,15,0,75.89
+P097,staff,GET /clinics/:c/events,200,17,0,75.89
+P098,staff,GET /clinics/:c/queue,200,98,0,75.97
+P099,staff,POST /tickets/:id/call,offline,,0,75.98
+P099,staff,POST /tickets/:id/call,offline,,0,75.98
+P097,staff,GET /clinics/:c/queue,200,115,0,75.98
+P100,staff,GET /clinics/:c,200,8,0,76.09
+P100,staff,GET /clinics/:c/events,200,8,0,76.09
+P100,staff,GET /clinics/:c/queue,200,81,0,76.17
+P099,staff,POST /tickets/:id/call,offline,,0,76.27
+P099,staff,POST /tickets/:id/call,offline,,0,76.27
+P099,staff,POST /tickets/:id/call,offline,,0,77.80
+P099,staff,POST /tickets/:id/call,offline,,0,77.80
+P099,staff,POST /tickets/:id/call,offline,,0,78.08
+P099,staff,POST /tickets/:id/call,offline,,0,78.08
+P099,staff,POST /tickets/:id/call,offline,,0,79.62
+P099,staff,POST /tickets/:id/call,offline,,0,79.62
+P099,staff,POST /tickets/:id/call,offline,,0,79.90
+P099,staff,POST /tickets/:id/call,offline,,0,79.90
+P098,staff,POST /tickets/:id/seen,200,26,0,80.07
+P098,staff,GET /clinics/:c,200,8,0,80.08
+P098,staff,GET /clinics/:c/events,200,8,0,80.08
+P098,staff,GET /clinics/:c/queue,200,72,0,80.16
+P098,staff,POST /clinics/:c/queue/call-next,200,26,0,80.19
+P098,staff,GET /clinics/:c,200,10,0,80.20
+P098,staff,GET /clinics/:c/events,200,14,0,80.20
+P098,staff,GET /clinics/:c/queue,200,66,0,80.26
+P099,staff,POST /tickets/:id/call,offline,,0,81.43
+P099,staff,POST /tickets/:id/call,offline,,0,81.43
+P099,staff,POST /tickets/:id/call,offline,,0,81.72
+P099,staff,POST /tickets/:id/call,offline,,0,81.72
+P098,staff,POST /tickets/:id/seen,200,20,0,82.50
+P098,staff,GET /clinics/:c,200,11,0,82.52
+P098,staff,GET /clinics/:c/events,200,12,0,82.52
+P098,staff,GET /clinics/:c/queue,200,49,0,82.57
+P098,staff,POST /clinics/:c/queue/call-next,200,19,0,82.58
+P098,staff,GET /clinics/:c/events,200,9,0,82.59
+P098,staff,GET /clinics/:c,200,9,0,82.59
+P098,staff,GET /clinics/:c/queue,200,63,0,82.65
+P098,staff,POST /tickets/:id/seen,200,56,0,85.31
+P098,staff,GET /clinics/:c,200,9,0,85.32
+P098,staff,GET /clinics/:c/events,200,10,0,85.32
+P098,staff,GET /clinics/:c/queue,200,40,0,85.35
+P098,staff,POST /clinics/:c/queue/call-next,200,18,0,85.40
+P098,staff,GET /clinics/:c,200,9,0,85.42
+P098,staff,GET /clinics/:c/events,200,10,0,85.42
+P098,staff,GET /clinics/:c/queue,200,40,0,85.44
+P098,staff,POST /tickets/:id/seen,200,25,0,89.16
+P098,staff,GET /clinics/:c,200,25,0,89.19
+P098,staff,GET /clinics/:c/events,200,32,0,89.19
+P098,staff,GET /clinics/:c/queue,200,74,0,89.24
+P098,staff,POST /clinics/:c/queue/call-next,200,24,0,89.27
+P098,staff,GET /clinics/:c,200,23,0,89.29
+P098,staff,GET /clinics/:c/events,200,24,0,89.29
+P098,staff,GET /clinics/:c/queue,200,87,0,89.36
+P099,staff,POST /tickets/:id/call,offline,,0,90.84
+P099,staff,POST /tickets/:id/call,offline,,0,90.84
+P098,staff,GET /clinics/:c,200,18,0,90.89
+P097,staff,GET /clinics/:c,200,17,0,90.89
+P098,staff,GET /clinics/:c/events,200,23,0,90.89
+P097,staff,GET /clinics/:c/events,200,33,0,90.90
+P098,staff,GET /clinics/:c/queue,200,111,0,90.98
+P097,staff,GET /clinics/:c/queue,200,117,0,90.99
+P100,staff,GET /clinics/:c,200,10,0,91.09
+P100,staff,GET /clinics/:c/events,200,12,0,91.10
+P100,staff,GET /clinics/:c/queue,200,75,0,91.16
+P098,staff,POST /tickets/:id/seen,200,28,0,93.96
+P098,staff,GET /clinics/:c,200,9,0,93.97
+P098,staff,GET /clinics/:c/events,200,9,0,93.97
+P098,staff,GET /clinics/:c/queue,200,53,0,94.03
+P098,staff,POST /clinics/:c/queue/call-next,200,19,0,94.05
+P098,staff,GET /clinics/:c,200,8,0,94.06
+P098,staff,GET /clinics/:c/events,200,9,0,94.06
+P098,staff,GET /clinics/:c/queue,200,39,0,94.09
+P098,staff,POST /tickets/:id/seen,200,21,0,96.72
+P098,staff,GET /clinics/:c,200,10,0,96.73
+P098,staff,GET /clinics/:c/events,200,10,0,96.73
+P098,staff,GET /clinics/:c/queue,200,51,0,96.79
+P098,staff,POST /clinics/:c/queue/call-next,200,16,0,96.81
+P098,staff,GET /clinics/:c,200,10,0,96.82
+P098,staff,GET /clinics/:c/events,200,11,0,96.82
+P098,staff,GET /clinics/:c/queue,200,36,0,96.84
+P098,staff,POST /tickets/:id/seen,200,24,0,99.58
+P098,staff,GET /clinics/:c,200,10,0,99.59
+P098,staff,GET /clinics/:c/events,200,11,0,99.59
+P098,staff,GET /clinics/:c/queue,200,83,0,99.66
+P098,staff,POST /clinics/:c/queue/call-next,200,19,0,99.66
+P098,staff,GET /clinics/:c,200,9,0,99.67
+P098,staff,GET /clinics/:c/events,200,9,0,99.67
+P098,staff,GET /clinics/:c/queue,200,65,0,99.73
+P099,staff,POST /tickets/:id/call,200,32,0,103.24
+P099,staff,POST /tickets/:id/seen,200,15,0,103.27
+P099,staff,POST /tickets/:id/call,200,14,0,103.28
+P099,staff,POST /tickets/:id/seen,200,10,0,103.30
+P099,staff,POST /tickets/:id/call,200,10,0,103.31
+P099,staff,POST /tickets/:id/seen,200,11,0,103.32
+P099,staff,POST /tickets/:id/call,200,9,0,103.33
+P099,staff,POST /tickets/:id/seen,200,10,0,103.35
+P099,staff,POST /tickets/:id/call,200,11,0,103.36
+P099,staff,GET /clinics/:c,200,8,0,103.37
+P099,staff,GET /clinics/:c/events,200,9,0,103.37
+P099,staff,GET /clinics/:c/queue,200,51,0,103.42
+P098,staff,POST /tickets/:id/seen,200,59,0,104.91
+P098,staff,GET /clinics/:c,200,12,0,104.92
+P098,staff,GET /clinics/:c/events,200,14,0,104.93
+P098,staff,GET /clinics/:c/queue,200,54,0,104.97
+P098,staff,POST /clinics/:c/queue/call-next,200,29,0,105.04
+P098,staff,GET /clinics/:c,200,13,0,105.06
+P098,staff,GET /clinics/:c/events,200,14,0,105.06
+P098,staff,GET /clinics/:c/queue,200,62,0,105.10
+P099,staff,GET /clinics/:c,200,13,0,105.86
+P099,staff,GET /clinics/:c/events,200,12,0,105.86
+P097,staff,GET /clinics/:c,200,14,0,105.89
+P098,staff,GET /clinics/:c,200,15,0,105.89
+P098,staff,GET /clinics/:c/events,200,16,0,105.89
+P097,staff,GET /clinics/:c/events,200,26,0,105.90
+P099,staff,GET /clinics/:c/queue,200,98,0,105.94
+P098,staff,GET /clinics/:c/queue,200,114,0,105.98
+P097,staff,GET /clinics/:c/queue,200,122,0,105.99
+P100,staff,GET /clinics/:c,200,8,0,106.09
+P100,staff,GET /clinics/:c/events,200,9,0,106.09
+P100,staff,GET /clinics/:c/queue,200,75,0,106.16
+P098,staff,POST /tickets/:id/seen,200,25,0,107.67
+P098,staff,GET /clinics/:c,200,9,0,107.69
+P098,staff,GET /clinics/:c/events,200,10,0,107.69
+P098,staff,GET /clinics/:c/queue,200,44,0,107.72
+P098,staff,POST /clinics/:c/queue/call-next,200,23,0,107.78
+P098,staff,GET /clinics/:c,200,13,0,107.80
+P098,staff,GET /clinics/:c/events,200,13,0,107.80
+P098,staff,GET /clinics/:c/queue,200,132,0,107.91
+P098,staff,POST /tickets/:id/seen,200,33,0,112.32
+P098,staff,GET /clinics/:c,200,9,0,112.33
+P098,staff,GET /clinics/:c/events,200,11,0,112.34
+P098,staff,GET /clinics/:c/queue,200,70,0,112.39
+P098,staff,POST /clinics/:c/queue/call-next,200,28,0,112.42
+P098,staff,GET /clinics/:c,200,18,0,112.44
+P098,staff,GET /clinics/:c/events,200,22,0,112.44
+P098,staff,GET /clinics/:c/queue,200,81,0,112.50
+P098,staff,POST /tickets/:id/seen,200,25,0,115.52
+P098,staff,GET /clinics/:c,200,12,0,115.54
+P098,staff,GET /clinics/:c/events,200,12,0,115.54
+P098,staff,GET /clinics/:c/queue,200,67,0,115.61
+P098,staff,POST /clinics/:c/queue/call-next,200,46,0,115.65
+P098,staff,GET /clinics/:c,200,30,0,115.68
+P098,staff,GET /clinics/:c/events,200,30,0,115.68
+P098,staff,GET /clinics/:c/queue,200,158,0,115.81
+P098,staff,POST /tickets/:id/seen,200,24,0,118.69
+P098,staff,GET /clinics/:c,200,15,0,118.70
+P098,staff,GET /clinics/:c/events,200,17,0,118.71
+P098,staff,GET /clinics/:c/queue,200,68,0,118.76
+P098,staff,POST /clinics/:c/queue/call-next,200,32,0,118.78
+P098,staff,GET /clinics/:c,200,9,0,118.79
+P098,staff,GET /clinics/:c/events,200,10,0,118.79
+P098,staff,GET /clinics/:c/queue,200,74,0,118.86
+P099,staff,GET /clinics/:c,200,16,0,120.86
+P099,staff,GET /clinics/:c/events,200,18,0,120.86
+P098,staff,GET /clinics/:c,200,20,0,120.89
+P097,staff,GET /clinics/:c,200,19,0,120.89
+P098,staff,GET /clinics/:c/events,200,24,0,120.89
+P097,staff,GET /clinics/:c/events,200,32,0,120.90
+P099,staff,GET /clinics/:c/queue,200,134,0,120.98
+P098,staff,GET /clinics/:c/queue,200,129,0,121.00
+P097,staff,GET /clinics/:c/queue,200,135,0,121.01
+P100,staff,GET /clinics/:c,200,8,0,121.09
+P100,staff,GET /clinics/:c/events,200,9,0,121.09
+P100,staff,GET /clinics/:c/queue,200,84,0,121.17
+P098,staff,POST /tickets/:id/seen,200,26,0,122.36
+P098,staff,GET /clinics/:c,200,8,0,122.37
+P098,staff,GET /clinics/:c/events,200,10,0,122.37
+P098,staff,GET /clinics/:c/queue,200,51,0,122.41
+P098,staff,POST /clinics/:c/queue/call-next,200,18,0,122.45
+P098,staff,GET /clinics/:c,200,9,0,122.46
+P098,staff,GET /clinics/:c/events,200,9,0,122.46
+P098,staff,GET /clinics/:c/queue,200,66,0,122.52
+P099,staff,POST /clinics/:c/queue/call-next,200,47,0,124.30
+P099,staff,GET /clinics/:c,200,14,0,124.31
+P099,staff,GET /clinics/:c/events,200,14,0,124.31
+P099,staff,GET /clinics/:c/queue,200,47,0,124.35
+P098,staff,POST /tickets/:id/seen,200,29,0,127.44
+P098,staff,GET /clinics/:c,200,14,0,127.46
+P098,staff,GET /clinics/:c/events,200,14,0,127.46
+P098,staff,GET /clinics/:c/queue,200,49,0,127.51
+P098,staff,POST /clinics/:c/queue/call-next,200,18,0,127.53
+P098,staff,GET /clinics/:c,200,9,0,127.54
+P098,staff,GET /clinics/:c/events,200,10,0,127.54
+P098,staff,GET /clinics/:c/queue,200,71,0,127.60
+P099,staff,POST /tickets/:id/seen,200,16,0,129.35
+P099,staff,GET /clinics/:c,200,8,0,129.37
+P099,staff,GET /clinics/:c/events,200,9,0,129.37
+P099,staff,GET /clinics/:c/queue,200,60,0,129.41
+P099,staff,POST /clinics/:c/queue/call-next,200,16,0,129.42
+P099,staff,GET /clinics/:c,200,11,0,129.44
+P099,staff,GET /clinics/:c/events,200,11,0,129.44
+P099,staff,GET /clinics/:c/queue,200,70,0,129.50
+P098,staff,POST /tickets/:id/seen,200,20,0,131.23
+P098,staff,GET /clinics/:c,200,13,0,131.25
+P098,staff,GET /clinics/:c/events,200,13,0,131.25
+P098,staff,GET /clinics/:c/queue,200,52,0,131.30
+P098,staff,POST /clinics/:c/queue/call-next,200,15,0,131.31
+P098,staff,GET /clinics/:c,200,8,0,131.32
+P098,staff,GET /clinics/:c/events,200,8,0,131.32
+P098,staff,GET /clinics/:c/queue,200,37,0,131.35
+P099,staff,POST /tickets/:id/seen,200,20,0,132.89
+P099,staff,GET /clinics/:c,200,9,0,132.90
+P099,staff,GET /clinics/:c/events,200,10,0,132.90
+P099,staff,GET /clinics/:c/queue,200,47,0,132.95
+P099,staff,POST /clinics/:c/queue/call-next,200,14,0,132.96
+P099,staff,GET /clinics/:c,200,9,0,132.98
+P099,staff,GET /clinics/:c/events,200,9,0,132.98
+P099,staff,GET /clinics/:c/queue,200,37,0,133.01
+P099,staff,GET /clinics/:c,200,12,0,135.85
+P099,staff,GET /clinics/:c/events,200,16,0,135.86
+P098,staff,GET /clinics/:c,200,19,0,135.89
+P097,staff,GET /clinics/:c,200,22,0,135.89
+P098,staff,GET /clinics/:c/events,200,25,0,135.90
+P097,staff,GET /clinics/:c/events,200,32,0,135.90
+P099,staff,GET /clinics/:c/queue,200,113,0,135.96
+P098,staff,GET /clinics/:c/queue,200,128,0,136.00
+P097,staff,GET /clinics/:c/queue,200,134,0,136.01
+P098,staff,POST /tickets/:id/seen,200,25,0,136.09
+P100,staff,GET /clinics/:c,200,13,0,136.10
+P100,staff,GET /clinics/:c/events,200,13,0,136.10
+P098,staff,GET /clinics/:c,200,12,0,136.10
+P098,staff,GET /clinics/:c/events,200,13,0,136.11
+P098,staff,POST /clinics/:c/queue/call-next,200,16,0,136.18
+P098,staff,GET /clinics/:c,200,6,0,136.19
+P098,staff,GET /clinics/:c/events,200,7,0,136.19
+P100,staff,GET /clinics/:c/queue,200,139,0,136.22
+P098,staff,GET /clinics/:c/queue,200,141,0,136.23
+P098,staff,GET /clinics/:c/events,200,8,0,136.24
+P098,staff,GET /clinics/:c,200,11,0,136.24
+P098,staff,GET /clinics/:c/queue,200,159,0,136.34
+P098,staff,GET /clinics/:c/queue,200,197,0,136.43
+P099,staff,POST /tickets/:id/seen,200,23,0,137.62
+P099,staff,GET /clinics/:c,200,8,0,137.63
+P099,staff,GET /clinics/:c/events,200,9,0,137.63
+P099,staff,GET /clinics/:c/queue,200,51,0,137.69
+P099,staff,POST /clinics/:c/queue/call-next,200,25,0,137.71
+P099,staff,GET /clinics/:c,200,13,0,137.73
+P099,staff,GET /clinics/:c/events,200,14,0,137.73
+P099,staff,GET /clinics/:c/queue,200,73,0,137.79
+P098,staff,POST /tickets/:id/seen,200,21,0,141.10
+P098,staff,GET /clinics/:c,200,11,0,141.12
+P098,staff,GET /clinics/:c/events,200,13,0,141.12
+P098,staff,GET /clinics/:c/queue,200,44,0,141.16
+P098,staff,POST /clinics/:c/queue/call-next,200,14,0,141.18
+P098,staff,GET /clinics/:c,200,8,0,141.19
+P098,staff,GET /clinics/:c/events,200,8,0,141.19
+P098,staff,GET /clinics/:c/queue,200,35,0,141.22
+P099,staff,POST /tickets/:id/seen,200,19,0,142.35
+P099,staff,GET /clinics/:c,200,9,0,142.36
+P099,staff,GET /clinics/:c/events,200,10,0,142.36
+P099,staff,GET /clinics/:c/queue,200,48,0,142.40
+P099,staff,POST /clinics/:c/queue/call-next,200,14,0,142.43
+P099,staff,GET /clinics/:c,200,10,0,142.44
+P099,staff,GET /clinics/:c/events,200,12,0,142.44
+P099,staff,GET /clinics/:c/queue,200,66,0,142.50
+P098,staff,POST /tickets/:id/seen,200,23,0,144.34
+P098,staff,GET /clinics/:c,200,15,0,144.35
+P098,staff,GET /clinics/:c/events,200,15,0,144.35
+P098,staff,GET /clinics/:c/queue,200,46,0,144.40
+P098,staff,POST /clinics/:c/queue/call-next,200,60,0,144.46
+P098,staff,GET /clinics/:c,200,8,0,144.47
+P098,staff,GET /clinics/:c/events,200,8,0,144.48
+P098,staff,GET /clinics/:c/queue,200,64,0,144.53
+P099,staff,POST /tickets/:id/seen,200,23,0,147.15
+P099,staff,GET /clinics/:c,200,8,0,147.16
+P099,staff,GET /clinics/:c/events,200,9,0,147.16
+P099,staff,GET /clinics/:c/queue,200,45,0,147.20
+P099,staff,POST /clinics/:c/queue/call-next,200,16,0,147.24
+P099,staff,GET /clinics/:c,200,9,0,147.25
+P099,staff,GET /clinics/:c/events,200,9,0,147.25
+P099,staff,GET /clinics/:c/queue,200,68,0,147.31
+P098,staff,POST /tickets/:id/seen,200,20,0,147.60
+P098,staff,GET /clinics/:c/events,200,9,0,147.61
+P098,staff,GET /clinics/:c,200,10,0,147.61
+P098,staff,GET /clinics/:c/queue,200,48,0,147.65
+P098,staff,POST /clinics/:c/queue/call-next,200,19,0,147.69
+P098,staff,GET /clinics/:c,200,8,0,147.71
+P098,staff,GET /clinics/:c/events,200,9,0,147.71
+P098,staff,GET /clinics/:c/queue,200,44,0,147.74
+P099,staff,GET /clinics/:c,200,51,0,150.90
+P099,staff,GET /clinics/:c/events,200,58,0,150.90
+P098,staff,GET /clinics/:c,200,39,0,150.91
+P097,staff,GET /clinics/:c,200,51,0,150.92
+P097,staff,GET /clinics/:c/events,200,60,0,150.93
+P098,staff,GET /clinics/:c/events,200,62,0,150.93
+P099,staff,POST /tickets/:id/seen,200,15,0,150.94
+P099,staff,GET /clinics/:c,200,10,0,150.96
+P099,staff,GET /clinics/:c/events,200,10,0,150.96
+P099,staff,POST /clinics/:c/queue/call-next,200,11,0,151.01
+P099,staff,GET /clinics/:c,200,6,0,151.02
+P099,staff,GET /clinics/:c/events,200,9,0,151.02
+P099,staff,GET /clinics/:c/queue,200,203,0,151.05
+P097,staff,GET /clinics/:c/queue,200,181,0,151.05
+P099,staff,GET /clinics/:c,200,10,0,151.06
+P099,staff,GET /clinics/:c/events,200,11,0,151.06
+P098,staff,GET /clinics/:c/queue,200,193,0,151.06
+P100,staff,GET /clinics/:c,200,9,0,151.09
+P100,staff,GET /clinics/:c/events,200,10,0,151.09
+P099,staff,GET /clinics/:c/queue,200,235,0,151.18
+P099,staff,GET /clinics/:c,200,6,0,151.19
+P099,staff,GET /clinics/:c/events,200,7,0,151.19
+P100,staff,GET /clinics/:c/queue,200,128,0,151.21
+P099,staff,GET /clinics/:c/queue,200,284,0,151.29
+P099,staff,GET /clinics/:c/queue,200,340,0,151.39
+P099,staff,GET /clinics/:c/queue,200,243,0,151.43
+P098,staff,POST /tickets/:id/seen,200,21,0,152.62
+P098,staff,GET /clinics/:c,200,15,0,152.64
+P098,staff,GET /clinics/:c/events,200,21,0,152.64
+P098,staff,GET /clinics/:c/queue,200,87,0,152.73
+P098,staff,POST /clinics/:c/queue/call-next,200,37,0,152.76
+P098,staff,GET /clinics/:c,200,20,0,152.79
+P098,staff,GET /clinics/:c/events,200,26,0,152.79
+P098,staff,GET /clinics/:c/queue,200,90,0,152.86
+P099,staff,POST /tickets/:id/seen,200,32,0,155.80
+P099,staff,GET /clinics/:c,200,17,0,155.82
+P099,staff,GET /clinics/:c/events,200,19,0,155.82
+P099,staff,GET /clinics/:c/queue,200,55,0,155.86
+P099,staff,POST /clinics/:c/queue/call-next,200,29,0,155.88
+P099,staff,GET /clinics/:c,200,20,0,155.91
+P099,staff,GET /clinics/:c/events,200,25,0,155.91
+P099,staff,GET /clinics/:c/queue,200,85,0,155.97
+P098,staff,POST /tickets/:id/seen,200,26,0,156.87
+P098,staff,GET /clinics/:c,200,14,0,156.89
+P098,staff,GET /clinics/:c/events,200,16,0,156.89
+P098,staff,GET /clinics/:c/queue,200,65,0,156.94
+P098,staff,POST /clinics/:c/queue/call-next,200,23,0,156.99
+P098,staff,GET /clinics/:c,200,13,0,157.00
+P098,staff,GET /clinics/:c/events,200,16,0,157.01
+P098,staff,GET /clinics/:c/queue,200,67,0,157.07
+P099,staff,POST /tickets/:id/seen,200,31,0,161.04
+P099,staff,GET /clinics/:c,200,15,0,161.07
+P099,staff,GET /clinics/:c/events,200,15,0,161.07
+P099,staff,GET /clinics/:c/queue,200,65,0,161.11
+P099,staff,POST /clinics/:c/queue/call-next,200,36,0,161.15
+P099,staff,GET /clinics/:c,200,23,0,161.18
+P099,staff,GET /clinics/:c/events,200,27,0,161.18
+P099,staff,GET /clinics/:c/queue,200,105,0,161.26
+P098,staff,POST /tickets/:id/seen,200,30,0,161.88
+P098,staff,GET /clinics/:c,200,11,0,161.90
+P098,staff,GET /clinics/:c/events,200,11,0,161.90
+P098,staff,GET /clinics/:c/queue,200,61,0,161.95
+P098,staff,POST /clinics/:c/queue/call-next,0,,0,161.96
+P098,staff,GET /clinics/:c,200,10,0,161.98
+P098,staff,GET /clinics/:c/events,200,15,0,161.98
+P098,staff,GET /clinics/:c/queue,200,52,0,162.02
+P099,staff,GET /clinics/:c,200,12,0,165.86
+P099,staff,GET /clinics/:c/events,200,16,0,165.86
+P098,staff,GET /clinics/:c,200,20,0,165.89
+P097,staff,GET /clinics/:c,200,22,0,165.89
+P098,staff,GET /clinics/:c/events,200,27,0,165.90
+P097,staff,GET /clinics/:c/events,200,33,0,165.90
+P099,staff,GET /clinics/:c/queue,200,145,0,165.99
+P098,staff,GET /clinics/:c/queue,200,150,0,166.02
+P097,staff,GET /clinics/:c/queue,200,153,0,166.02
+P100,staff,GET /clinics/:c/events,200,12,0,166.10
+P100,staff,GET /clinics/:c,200,17,0,166.10
+P100,staff,GET /clinics/:c/queue,200,108,0,166.19
+P099,staff,POST /tickets/:id/seen,200,38,0,166.32
+P099,staff,GET /clinics/:c,200,17,0,166.34
+P099,staff,GET /clinics/:c/events,200,20,0,166.34
+P099,staff,GET /clinics/:c/queue,200,103,0,166.43

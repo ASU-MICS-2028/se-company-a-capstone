@@ -1,0 +1,1436 @@
+[
+ {
+  "id": "P001",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "15_30",
+  "wrongKey": false,
+  "checksTicket": true,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 2497
+ },
+ {
+  "id": "P002",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "15_30",
+  "wrongKey": true,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": true,
+  "thinkMs": 4767
+ },
+ {
+  "id": "P003",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "30_60",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": true,
+  "thinkMs": 2620
+ },
+ {
+  "id": "P004",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 3199
+ },
+ {
+  "id": "P005",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": true,
+  "checksTicket": true,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 4474
+ },
+ {
+  "id": "P006",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "under_15",
+  "wrongKey": false,
+  "checksTicket": true,
+  "cancels": false,
+  "arrives": true,
+  "thinkMs": 4849
+ },
+ {
+  "id": "P007",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": true,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 4742
+ },
+ {
+  "id": "P008",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "under_15",
+  "wrongKey": true,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 4315
+ },
+ {
+  "id": "P009",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": true,
+  "thinkMs": 4109
+ },
+ {
+  "id": "P010",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": false,
+  "checksTicket": true,
+  "cancels": false,
+  "arrives": true,
+  "thinkMs": 4982
+ },
+ {
+  "id": "P011",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 4992
+ },
+ {
+  "id": "P012",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "30_60",
+  "wrongKey": true,
+  "checksTicket": true,
+  "cancels": true,
+  "arrives": true,
+  "thinkMs": 2285
+ },
+ {
+  "id": "P013",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "15_30",
+  "wrongKey": false,
+  "checksTicket": true,
+  "cancels": true,
+  "arrives": true,
+  "thinkMs": 3736
+ },
+ {
+  "id": "P014",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "under_15",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": true,
+  "thinkMs": 5048
+ },
+ {
+  "id": "P015",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "15_30",
+  "wrongKey": true,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": true,
+  "thinkMs": 1903
+ },
+ {
+  "id": "P016",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "under_15",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 3410
+ },
+ {
+  "id": "P017",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": true,
+  "thinkMs": 5337
+ },
+ {
+  "id": "P018",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "15_30",
+  "wrongKey": false,
+  "checksTicket": true,
+  "cancels": true,
+  "arrives": true,
+  "thinkMs": 4268
+ },
+ {
+  "id": "P019",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": false,
+  "checksTicket": true,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 2443
+ },
+ {
+  "id": "P020",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "30_60",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": true,
+  "thinkMs": 4404
+ },
+ {
+  "id": "P021",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "under_15",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": true,
+  "thinkMs": 1515
+ },
+ {
+  "id": "P022",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 5278
+ },
+ {
+  "id": "P023",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": true,
+  "thinkMs": 4040
+ },
+ {
+  "id": "P024",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 4289
+ },
+ {
+  "id": "P025",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "30_60",
+  "wrongKey": true,
+  "checksTicket": true,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 4600
+ },
+ {
+  "id": "P026",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": true,
+  "checksTicket": true,
+  "cancels": false,
+  "arrives": true,
+  "thinkMs": 5262
+ },
+ {
+  "id": "P027",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "15_30",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 1821
+ },
+ {
+  "id": "P028",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "15_30",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": true,
+  "thinkMs": 5354
+ },
+ {
+  "id": "P029",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": false,
+  "checksTicket": true,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 3887
+ },
+ {
+  "id": "P030",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 4200
+ },
+ {
+  "id": "P031",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": false,
+  "checksTicket": true,
+  "cancels": true,
+  "arrives": true,
+  "thinkMs": 3747
+ },
+ {
+  "id": "P032",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "30_60",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": true,
+  "thinkMs": 3594
+ },
+ {
+  "id": "P033",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "30_60",
+  "wrongKey": false,
+  "checksTicket": true,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 1995
+ },
+ {
+  "id": "P034",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": true,
+  "thinkMs": 3810
+ },
+ {
+  "id": "P035",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 2777
+ },
+ {
+  "id": "P036",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": false,
+  "checksTicket": true,
+  "cancels": false,
+  "arrives": true,
+  "thinkMs": 3614
+ },
+ {
+  "id": "P037",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": true,
+  "thinkMs": 2682
+ },
+ {
+  "id": "P038",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "over_60",
+  "wrongKey": true,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 3289
+ },
+ {
+  "id": "P039",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "30_60",
+  "wrongKey": false,
+  "checksTicket": false,
+  "cancels": false,
+  "arrives": false,
+  "thinkMs": 2575
+ },
+ {
+  "id": "P040",
+  "kind": "ussd",
+  "archetype": "button phone, USSD (Adwoa)",
+  "grounded": "personas.md Adwoa; F13; census [4]",
+  "band": "15_30",
+  "wrongKey": true,
+  "checksTicket": false,
+  "cancels": true,
+  "arrives": false,
+  "thinkMs": 1500
+ },
+ {
+  "id": "P041",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "15_30",
+  "viewport": [
+   412,
+   915
+  ],
+  "phoneFormat": "233",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": false,
+  "thinkMs": 2368
+ },
+ {
+  "id": "P042",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "15_30",
+  "viewport": [
+   412,
+   915
+  ],
+  "phoneFormat": "233",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 943
+ },
+ {
+  "id": "P043",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "15_30",
+  "viewport": [
+   412,
+   915
+  ],
+  "phoneFormat": "e164",
+  "typo": false,
+  "skipsConsent": true,
+  "slowNetwork": false,
+  "keyboardOnly": true,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 3209
+ },
+ {
+  "id": "P044",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "over_60",
+  "viewport": [
+   390,
+   844
+  ],
+  "phoneFormat": "233",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 1488
+ },
+ {
+  "id": "P045",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "under_15",
+  "viewport": [
+   390,
+   844
+  ],
+  "phoneFormat": "local-spaced",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 1908
+ },
+ {
+  "id": "P046",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "15_30",
+  "viewport": [
+   360,
+   780
+  ],
+  "phoneFormat": "local-spaced",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": true,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 2966
+ },
+ {
+  "id": "P047",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "over_60",
+  "viewport": [
+   412,
+   915
+  ],
+  "phoneFormat": "233",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 2908
+ },
+ {
+  "id": "P048",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "15_30",
+  "viewport": [
+   360,
+   780
+  ],
+  "phoneFormat": "local",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": true,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 3226
+ },
+ {
+  "id": "P049",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "over_60",
+  "viewport": [
+   412,
+   915
+  ],
+  "phoneFormat": "233",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 2556
+ },
+ {
+  "id": "P050",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "15_30",
+  "viewport": [
+   390,
+   844
+  ],
+  "phoneFormat": "e164",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": false,
+  "thinkMs": 2103
+ },
+ {
+  "id": "P051",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "under_15",
+  "viewport": [
+   360,
+   780
+  ],
+  "phoneFormat": "local",
+  "typo": false,
+  "skipsConsent": true,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 1523
+ },
+ {
+  "id": "P052",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "15_30",
+  "viewport": [
+   390,
+   844
+  ],
+  "phoneFormat": "e164",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 1369
+ },
+ {
+  "id": "P053",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "over_60",
+  "viewport": [
+   390,
+   844
+  ],
+  "phoneFormat": "e164",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": false,
+  "thinkMs": 1457
+ },
+ {
+  "id": "P054",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "15_30",
+  "viewport": [
+   390,
+   844
+  ],
+  "phoneFormat": "local-spaced",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": false,
+  "thinkMs": 2376
+ },
+ {
+  "id": "P055",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "30_60",
+  "viewport": [
+   360,
+   780
+  ],
+  "phoneFormat": "e164",
+  "typo": false,
+  "skipsConsent": true,
+  "slowNetwork": false,
+  "keyboardOnly": true,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 2277
+ },
+ {
+  "id": "P056",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "30_60",
+  "viewport": [
+   375,
+   812
+  ],
+  "phoneFormat": "e164",
+  "typo": true,
+  "skipsConsent": true,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": false,
+  "thinkMs": 2311
+ },
+ {
+  "id": "P057",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "30_60",
+  "viewport": [
+   390,
+   844
+  ],
+  "phoneFormat": "e164",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": false,
+  "thinkMs": 2333
+ },
+ {
+  "id": "P058",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "under_15",
+  "viewport": [
+   412,
+   915
+  ],
+  "phoneFormat": "local",
+  "typo": false,
+  "skipsConsent": true,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": false,
+  "thinkMs": 1602
+ },
+ {
+  "id": "P059",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "under_15",
+  "viewport": [
+   375,
+   812
+  ],
+  "phoneFormat": "e164",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": false,
+  "thinkMs": 2816
+ },
+ {
+  "id": "P060",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "over_60",
+  "viewport": [
+   412,
+   915
+  ],
+  "phoneFormat": "233",
+  "typo": false,
+  "skipsConsent": true,
+  "slowNetwork": false,
+  "keyboardOnly": true,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 2172
+ },
+ {
+  "id": "P061",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "30_60",
+  "viewport": [
+   375,
+   812
+  ],
+  "phoneFormat": "local-spaced",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 1389
+ },
+ {
+  "id": "P062",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "over_60",
+  "viewport": [
+   375,
+   812
+  ],
+  "phoneFormat": "e164",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 1920
+ },
+ {
+  "id": "P063",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "15_30",
+  "viewport": [
+   390,
+   844
+  ],
+  "phoneFormat": "233",
+  "typo": true,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": true,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 1302
+ },
+ {
+  "id": "P064",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "30_60",
+  "viewport": [
+   412,
+   915
+  ],
+  "phoneFormat": "e164",
+  "typo": true,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 1649
+ },
+ {
+  "id": "P065",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "30_60",
+  "viewport": [
+   412,
+   915
+  ],
+  "phoneFormat": "e164",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": false,
+  "thinkMs": 1448
+ },
+ {
+  "id": "P066",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "over_60",
+  "viewport": [
+   360,
+   780
+  ],
+  "phoneFormat": "local",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": false,
+  "thinkMs": 2799
+ },
+ {
+  "id": "P067",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "15_30",
+  "viewport": [
+   412,
+   915
+  ],
+  "phoneFormat": "local",
+  "typo": false,
+  "skipsConsent": true,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 1895
+ },
+ {
+  "id": "P068",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "under_15",
+  "viewport": [
+   412,
+   915
+  ],
+  "phoneFormat": "233",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 2255
+ },
+ {
+  "id": "P069",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "under_15",
+  "viewport": [
+   412,
+   915
+  ],
+  "phoneFormat": "local-spaced",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 1164
+ },
+ {
+  "id": "P070",
+  "kind": "web",
+  "archetype": "smartphone, web join (Kwame)",
+  "grounded": "personas.md Kwame; survey A1-A14",
+  "band": "30_60",
+  "viewport": [
+   390,
+   844
+  ],
+  "phoneFormat": "233",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": false,
+  "thinkMs": 2954
+ },
+ {
+  "id": "P071",
+  "kind": "web",
+  "archetype": "low vision, 200% zoom (Maame Akosua)",
+  "grounded": "personas.md Maame Akosua; ACC08; [7]",
+  "band": "over_60",
+  "viewport": [
+   360,
+   780
+  ],
+  "phoneFormat": "local-spaced",
+  "typo": false,
+  "skipsConsent": true,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 2,
+  "arrives": true,
+  "thinkMs": 6778
+ },
+ {
+  "id": "P072",
+  "kind": "web",
+  "archetype": "low vision, 200% zoom (Maame Akosua)",
+  "grounded": "personas.md Maame Akosua; ACC08; [7]",
+  "band": "under_15",
+  "viewport": [
+   360,
+   780
+  ],
+  "phoneFormat": "local-spaced",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 2,
+  "arrives": true,
+  "thinkMs": 4712
+ },
+ {
+  "id": "P073",
+  "kind": "web",
+  "archetype": "low vision, 200% zoom (Maame Akosua)",
+  "grounded": "personas.md Maame Akosua; ACC08; [7]",
+  "band": "under_15",
+  "viewport": [
+   360,
+   780
+  ],
+  "phoneFormat": "local-spaced",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 2,
+  "arrives": true,
+  "thinkMs": 6249
+ },
+ {
+  "id": "P074",
+  "kind": "web",
+  "archetype": "low vision, 200% zoom (Maame Akosua)",
+  "grounded": "personas.md Maame Akosua; ACC08; [7]",
+  "band": "over_60",
+  "viewport": [
+   360,
+   780
+  ],
+  "phoneFormat": "local-spaced",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 2,
+  "arrives": true,
+  "thinkMs": 4285
+ },
+ {
+  "id": "P075",
+  "kind": "web",
+  "archetype": "low vision, 200% zoom (Maame Akosua)",
+  "grounded": "personas.md Maame Akosua; ACC08; [7]",
+  "band": "30_60",
+  "viewport": [
+   360,
+   780
+  ],
+  "phoneFormat": "local-spaced",
+  "typo": true,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 2,
+  "arrives": false,
+  "thinkMs": 6905
+ },
+ {
+  "id": "P076",
+  "kind": "web",
+  "archetype": "low vision, 200% zoom (Maame Akosua)",
+  "grounded": "personas.md Maame Akosua; ACC08; [7]",
+  "band": "under_15",
+  "viewport": [
+   360,
+   780
+  ],
+  "phoneFormat": "local-spaced",
+  "typo": true,
+  "skipsConsent": false,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 2,
+  "arrives": false,
+  "thinkMs": 4035
+ },
+ {
+  "id": "P077",
+  "kind": "web",
+  "archetype": "low vision, 200% zoom (Maame Akosua)",
+  "grounded": "personas.md Maame Akosua; ACC08; [7]",
+  "band": "under_15",
+  "viewport": [
+   360,
+   780
+  ],
+  "phoneFormat": "local-spaced",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 2,
+  "arrives": false,
+  "thinkMs": 5067
+ },
+ {
+  "id": "P078",
+  "kind": "web",
+  "archetype": "low vision, 200% zoom (Maame Akosua)",
+  "grounded": "personas.md Maame Akosua; ACC08; [7]",
+  "band": "15_30",
+  "viewport": [
+   360,
+   780
+  ],
+  "phoneFormat": "local-spaced",
+  "typo": true,
+  "skipsConsent": true,
+  "slowNetwork": false,
+  "keyboardOnly": false,
+  "zoom": 2,
+  "arrives": true,
+  "thinkMs": 5410
+ },
+ {
+  "id": "P079",
+  "kind": "web",
+  "archetype": "small Android, 280-320 px",
+  "grounded": "QA of 17 Dec (PR #166)",
+  "band": "under_15",
+  "viewport": [
+   320,
+   640
+  ],
+  "phoneFormat": "local-spaced",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 1526
+ },
+ {
+  "id": "P080",
+  "kind": "web",
+  "archetype": "small Android, 280-320 px",
+  "grounded": "QA of 17 Dec (PR #166)",
+  "band": "over_60",
+  "viewport": [
+   280,
+   653
+  ],
+  "phoneFormat": "local-spaced",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 4085
+ },
+ {
+  "id": "P081",
+  "kind": "web",
+  "archetype": "small Android, 280-320 px",
+  "grounded": "QA of 17 Dec (PR #166)",
+  "band": "30_60",
+  "viewport": [
+   320,
+   640
+  ],
+  "phoneFormat": "local-spaced",
+  "typo": false,
+  "skipsConsent": true,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 1675
+ },
+ {
+  "id": "P082",
+  "kind": "web",
+  "archetype": "small Android, 280-320 px",
+  "grounded": "QA of 17 Dec (PR #166)",
+  "band": "30_60",
+  "viewport": [
+   320,
+   640
+  ],
+  "phoneFormat": "local",
+  "typo": false,
+  "skipsConsent": true,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": true,
+  "thinkMs": 3490
+ },
+ {
+  "id": "P083",
+  "kind": "web",
+  "archetype": "small Android, 280-320 px",
+  "grounded": "QA of 17 Dec (PR #166)",
+  "band": "under_15",
+  "viewport": [
+   280,
+   653
+  ],
+  "phoneFormat": "local-spaced",
+  "typo": false,
+  "skipsConsent": false,
+  "slowNetwork": true,
+  "keyboardOnly": false,
+  "zoom": 1,
+  "arrives": false,
+  "thinkMs": 1925
+ },
+ {
+  "id": "P084",
+  "kind": "desk",
+  "archetype": "no phone, desk walk-in",
+  "grounded": "F13; FR05; census [4]",
+  "arrives": true
+ },
+ {
+  "id": "P085",
+  "kind": "desk",
+  "archetype": "no phone, desk walk-in",
+  "grounded": "F13; FR05; census [4]",
+  "arrives": true
+ },
+ {
+  "id": "P086",
+  "kind": "desk",
+  "archetype": "no phone, desk walk-in",
+  "grounded": "F13; FR05; census [4]",
+  "arrives": true
+ },
+ {
+  "id": "P087",
+  "kind": "desk",
+  "archetype": "no phone, desk walk-in",
+  "grounded": "F13; FR05; census [4]",
+  "arrives": true
+ },
+ {
+  "id": "P088",
+  "kind": "desk",
+  "archetype": "no phone, desk walk-in",
+  "grounded": "F13; FR05; census [4]",
+  "arrives": true
+ },
+ {
+  "id": "P089",
+  "kind": "desk",
+  "archetype": "no phone, desk walk-in",
+  "grounded": "F13; FR05; census [4]",
+  "arrives": true
+ },
+ {
+  "id": "P090",
+  "kind": "desk",
+  "archetype": "no phone, desk walk-in",
+  "grounded": "F13; FR05; census [4]",
+  "arrives": true
+ },
+ {
+  "id": "P091",
+  "kind": "desk",
+  "archetype": "no phone, desk walk-in",
+  "grounded": "F13; FR05; census [4]",
+  "arrives": true
+ },
+ {
+  "id": "P092",
+  "kind": "desk",
+  "archetype": "no phone, desk walk-in",
+  "grounded": "F13; FR05; census [4]",
+  "arrives": true
+ },
+ {
+  "id": "P093",
+  "kind": "desk",
+  "archetype": "no phone, desk walk-in",
+  "grounded": "F13; FR05; census [4]",
+  "arrives": true
+ },
+ {
+  "id": "P094",
+  "kind": "desk",
+  "archetype": "no phone, desk walk-in",
+  "grounded": "F13; FR05; census [4]",
+  "arrives": true
+ },
+ {
+  "id": "P095",
+  "kind": "desk",
+  "archetype": "no phone, desk walk-in",
+  "grounded": "F13; FR05; census [4]",
+  "arrives": true
+ },
+ {
+  "id": "P096",
+  "kind": "desk",
+  "archetype": "no phone, desk walk-in",
+  "grounded": "F13; FR05; census [4]",
+  "arrives": true
+ },
+ {
+  "id": "P097",
+  "kind": "staff",
+  "role": "records",
+  "archetype": "records at the front desk",
+  "grounded": "F5; F13; F14",
+  "viewport": [
+   1366,
+   768
+  ],
+  "frontDesk": true
+ },
+ {
+  "id": "P098",
+  "kind": "staff",
+  "role": "nurse",
+  "archetype": "nurse calling patients",
+  "grounded": "personas.md Comfort; F5; F9",
+  "viewport": [
+   1440,
+   900
+  ]
+ },
+ {
+  "id": "P099",
+  "kind": "staff",
+  "role": "nurse",
+  "archetype": "nurse in a second room, loses the network",
+  "grounded": "F11",
+  "viewport": [
+   1280,
+   800
+  ],
+  "goesOffline": true
+ },
+ {
+  "id": "P100",
+  "kind": "staff",
+  "role": "admin",
+  "archetype": "administrator watching the board",
+  "grounded": "F15",
+  "viewport": [
+   1920,
+   1080
+  ]
+ }
+]

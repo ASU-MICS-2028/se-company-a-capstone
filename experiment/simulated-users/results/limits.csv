@@ -1,0 +1,3 @@
+test,tried,accepted,refused_429,first_refused
+"web joins from one address, one after another",70,60,10,61
+"ticket page reads from one address within a minute",130,120,10,121

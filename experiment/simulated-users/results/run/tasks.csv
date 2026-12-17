@@ -1,0 +1,422 @@
+persona,archetype,task,ok,ms,steps,note
+P099,"nurse in a second room, loses the network",sign in to the board,1,438,3,
+P100,administrator watching the board,sign in to the board,1,451,3,
+P097,records at the front desk,sign in to the board,1,532,3,
+P098,nurse calling patients,sign in to the board,1,532,3,
+P100,administrator watching the board,reload the board,1,77,1,
+P077,"low vision, 200% zoom (Maame Akosua)",open the join page,1,52,1,
+P059,"smartphone, web join (Kwame)",open the join page,1,57,1,
+P070,"smartphone, web join (Kwame)",open the join page,1,59,1,
+P053,"smartphone, web join (Kwame)",open the join page,1,73,1,
+P043,"smartphone, web join (Kwame)",open the join page,1,73,1,
+P052,"smartphone, web join (Kwame)",open the join page,1,62,1,
+P056,"smartphone, web join (Kwame)",open the join page,1,89,1,
+P041,"smartphone, web join (Kwame)",open the join page,1,71,1,
+P084,"no phone, desk walk-in",get a paper code at the desk,1,371,2,
+P021,"button phone, USSD (Adwoa)",join by USSD,1,3143,3,
+P085,"no phone, desk walk-in",get a paper code at the desk,1,351,2,
+P086,"no phone, desk walk-in",get a paper code at the desk,1,251,2,
+P053,"smartphone, web join (Kwame)",join on the web,1,1178,4,
+P053,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P052,"smartphone, web join (Kwame)",join on the web,1,1200,4,
+P033,"button phone, USSD (Adwoa)",join by USSD,1,4103,3,
+P052,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P051,"smartphone, web join (Kwame)",open the join page,1,61,1,
+P043,"smartphone, web join (Kwame)",reach the phone box by keyboard,1,0,2,2 tab presses
+P043,"smartphone, web join (Kwame)",join on the web,1,179,13,keyboard only; no consent:shown
+P043,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P087,"no phone, desk walk-in",get a paper code at the desk,1,340,2,
+P067,"smartphone, web join (Kwame)",open the join page,1,3735,1,
+P059,"smartphone, web join (Kwame)",join on the web,1,1641,4,
+P059,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P078,"low vision, 200% zoom (Maame Akosua)",open the join page,1,64,1,
+P049,"smartphone, web join (Kwame)",open the join page,1,3726,1,
+P063,"smartphone, web join (Kwame)",open the join page,1,60,1,
+P070,"smartphone, web join (Kwame)",join on the web,1,1693,4,
+P070,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P088,"no phone, desk walk-in",get a paper code at the desk,1,248,2,
+P068,"smartphone, web join (Kwame)",open the join page,1,3728,1,
+P081,"small Android, 280-320 px",open the join page,1,3728,1,
+P089,"no phone, desk walk-in",get a paper code at the desk,1,244,2,
+P033,"button phone, USSD (Adwoa)",check ticket by USSD,1,88,2,
+P083,"small Android, 280-320 px",open the join page,1,3731,1,
+P074,"low vision, 200% zoom (Maame Akosua)",open the join page,1,3727,1,
+P056,"smartphone, web join (Kwame)",join on the web,1,1657,7,short number:shown; no consent:shown
+P056,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P001,"button phone, USSD (Adwoa)",join by USSD,1,5282,3,
+P065,"smartphone, web join (Kwame)",open the join page,1,3725,1,
+P041,"smartphone, web join (Kwame)",join on the web,1,1863,4,
+P041,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P090,"no phone, desk walk-in",get a paper code at the desk,1,855,2,
+P063,"smartphone, web join (Kwame)",reach the phone box by keyboard,1,0,2,2 tab presses
+P063,"smartphone, web join (Kwame)",join on the web,1,148,14,keyboard only; short number:shown
+P063,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P076,"low vision, 200% zoom (Maame Akosua)",open the join page,1,3727,1,
+P051,"smartphone, web join (Kwame)",join on the web,1,1026,5,no consent:shown
+P051,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P029,"button phone, USSD (Adwoa)",join by USSD,1,7901,3,
+P091,"no phone, desk walk-in",get a paper code at the desk,1,245,2,
+P064,"smartphone, web join (Kwame)",open the join page,1,65,1,
+P048,"smartphone, web join (Kwame)",open the join page,1,65,1,
+P073,"low vision, 200% zoom (Maame Akosua)",open the join page,1,104,1,
+P050,"smartphone, web join (Kwame)",open the join page,1,106,1,
+P079,"small Android, 280-320 px",open the join page,1,3727,1,
+P001,"button phone, USSD (Adwoa)",check ticket by USSD,1,61,2,
+P092,"no phone, desk walk-in",get a paper code at the desk,1,243,2,
+P067,"smartphone, web join (Kwame)",join on the web,1,2352,5,no consent:shown
+P067,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P024,"button phone, USSD (Adwoa)",join by USSD,1,8805,3,
+P081,"small Android, 280-320 px",join on the web,1,2187,5,no consent:shown
+P081,"small Android, 280-320 px",see place in line,1,0,0,
+P065,"smartphone, web join (Kwame)",join on the web,1,2056,4,
+P065,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P093,"no phone, desk walk-in",get a paper code at the desk,1,845,2,
+P019,"button phone, USSD (Adwoa)",join by USSD,1,5107,3,
+P030,"button phone, USSD (Adwoa)",join by USSD,1,8602,3,
+P094,"no phone, desk walk-in",get a paper code at the desk,1,360,2,
+P083,"small Android, 280-320 px",join on the web,1,2440,4,
+P083,"small Android, 280-320 px",see place in line,1,0,0,
+P068,"smartphone, web join (Kwame)",join on the web,1,2538,4,
+P068,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P055,"smartphone, web join (Kwame)",open the join page,1,61,1,
+P097,records at the front desk,check a patient in,1,276,1,row appeared after 0.0 s
+P021,"button phone, USSD (Adwoa)",checked in at the desk,1,2164,0,
+P049,"smartphone, web join (Kwame)",join on the web,1,2871,4,
+P049,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P064,"smartphone, web join (Kwame)",join on the web,1,1378,6,short number:shown
+P064,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P069,"smartphone, web join (Kwame)",open the join page,1,61,1,
+P009,"button phone, USSD (Adwoa)",join by USSD,1,8655,3,
+P046,"smartphone, web join (Kwame)",open the join page,1,60,1,
+P048,"smartphone, web join (Kwame)",reach the phone box by keyboard,1,0,2,2 tab presses
+P048,"smartphone, web join (Kwame)",join on the web,1,156,10,keyboard only
+P048,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P066,"smartphone, web join (Kwame)",open the join page,1,3726,1,
+P050,"smartphone, web join (Kwame)",join on the web,1,1181,4,
+P050,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P029,"button phone, USSD (Adwoa)",check ticket by USSD,1,78,2,
+P022,"button phone, USSD (Adwoa)",join by USSD,1,10676,3,
+P057,"smartphone, web join (Kwame)",open the join page,1,58,1,
+P028,"button phone, USSD (Adwoa)",join by USSD,1,10836,3,
+P023,"button phone, USSD (Adwoa)",join by USSD,1,8228,3,
+P058,"smartphone, web join (Kwame)",open the join page,1,3723,1,
+P071,"low vision, 200% zoom (Maame Akosua)",open the join page,1,51,1,
+P034,"button phone, USSD (Adwoa)",join by USSD,1,7669,3,
+P079,"small Android, 280-320 px",join on the web,1,2097,4,
+P079,"small Android, 280-320 px",see place in line,1,0,0,
+P075,"low vision, 200% zoom (Maame Akosua)",open the join page,1,55,1,
+P019,"button phone, USSD (Adwoa)",check ticket by USSD,1,42,2,
+P097,records at the front desk,check a patient in,1,115,1,row appeared after 0.0 s
+P051,"smartphone, web join (Kwame)",checked in at the desk,1,231,0,
+P069,"smartphone, web join (Kwame)",join on the web,1,798,4,
+P069,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P055,"smartphone, web join (Kwame)",reach the phone box by keyboard,1,0,2,2 tab presses
+P055,"smartphone, web join (Kwame)",join on the web,1,193,14,keyboard only; no consent:shown
+P055,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P072,"low vision, 200% zoom (Maame Akosua)",open the join page,1,3729,1,
+P005,"button phone, USSD (Adwoa)",join by USSD,1,13651,4,wrong key: told what to press
+P095,"no phone, desk walk-in",get a paper code at the desk,1,373,2,
+P045,"smartphone, web join (Kwame)",open the join page,1,58,1,
+P015,"button phone, USSD (Adwoa)",join by USSD,1,5775,4,wrong key: told what to press
+P097,records at the front desk,check a patient in,1,127,1,row appeared after 0.0 s
+P052,"smartphone, web join (Kwame)",checked in at the desk,1,481,0,
+P046,"smartphone, web join (Kwame)",reach the phone box by keyboard,1,0,2,2 tab presses
+P016,"button phone, USSD (Adwoa)",join by USSD,1,6892,3,
+P046,"smartphone, web join (Kwame)",join on the web,1,173,10,keyboard only
+P046,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P042,"smartphone, web join (Kwame)",open the join page,1,65,1,
+P100,administrator watching the board,reload the board,1,30,1,
+P004,"button phone, USSD (Adwoa)",join by USSD,1,6564,3,
+P058,"smartphone, web join (Kwame)",join on the web,1,2139,5,no consent:shown
+P058,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P036,"button phone, USSD (Adwoa)",join by USSD,1,7591,3,
+P057,"smartphone, web join (Kwame)",join on the web,1,1650,4,
+P057,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P010,"button phone, USSD (Adwoa)",join by USSD,1,10121,3,
+P042,"smartphone, web join (Kwame)",join on the web,1,705,4,
+P042,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P062,"smartphone, web join (Kwame)",open the join page,1,52,1,
+P045,"smartphone, web join (Kwame)",join on the web,1,1182,4,
+P045,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P097,records at the front desk,check a patient in,1,63,1,row appeared after 0.0 s
+P043,"smartphone, web join (Kwame)",checked in at the desk,1,507,0,
+P097,records at the front desk,check a patient in,1,134,1,row appeared after 0.0 s
+P063,"smartphone, web join (Kwame)",checked in at the desk,1,338,0,
+P066,"smartphone, web join (Kwame)",join on the web,1,2715,4,
+P066,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P007,"button phone, USSD (Adwoa)",join by USSD,1,14301,4,wrong key: told what to press
+P002,"button phone, USSD (Adwoa)",join by USSD,1,14352,4,wrong key: told what to press
+P096,"no phone, desk walk-in",get a paper code at the desk,1,246,2,
+P097,records at the front desk,check a patient in,1,121,1,row appeared after 0.0 s
+P068,"smartphone, web join (Kwame)",checked in at the desk,1,659,0,
+P060,"smartphone, web join (Kwame)",open the join page,1,60,1,
+P005,"button phone, USSD (Adwoa)",check ticket by USSD,1,18,2,
+P097,records at the front desk,check a patient in,1,83,1,row appeared after 0.0 s
+P079,"small Android, 280-320 px",checked in at the desk,1,339,0,
+P039,"button phone, USSD (Adwoa)",join by USSD,1,5192,3,
+P012,"button phone, USSD (Adwoa)",join by USSD,1,6957,4,wrong key: told what to press
+P027,"button phone, USSD (Adwoa)",join by USSD,1,3783,3,
+P097,records at the front desk,check a patient in,1,266,1,row appeared after 0.0 s
+P069,"smartphone, web join (Kwame)",checked in at the desk,1,744,0,
+P082,"small Android, 280-320 px",open the join page,1,3725,1,
+P017,"button phone, USSD (Adwoa)",join by USSD,1,10734,3,
+P054,"smartphone, web join (Kwame)",open the join page,1,3726,1,
+P036,"button phone, USSD (Adwoa)",check ticket by USSD,1,51,2,
+P037,"button phone, USSD (Adwoa)",join by USSD,1,5421,3,
+P062,"smartphone, web join (Kwame)",join on the web,1,1152,4,
+P062,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P044,"smartphone, web join (Kwame)",open the join page,1,3729,1,
+P060,"smartphone, web join (Kwame)",reach the phone box by keyboard,1,0,2,2 tab presses
+P080,"small Android, 280-320 px",open the join page,1,3741,1,
+P097,records at the front desk,check a patient in,1,265,1,row appeared after 0.0 s
+P067,"smartphone, web join (Kwame)",checked in at the desk,1,736,0,
+P060,"smartphone, web join (Kwame)",join on the web,1,339,15,keyboard only; no consent:shown
+P060,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P013,"button phone, USSD (Adwoa)",join by USSD,1,7526,3,
+P047,"smartphone, web join (Kwame)",open the join page,1,3725,1,
+P061,"smartphone, web join (Kwame)",open the join page,1,3733,1,
+P010,"button phone, USSD (Adwoa)",check ticket by USSD,1,60,2,
+P038,"button phone, USSD (Adwoa)",join by USSD,1,9952,4,wrong key: told what to press
+P031,"button phone, USSD (Adwoa)",join by USSD,1,7577,3,
+P012,"button phone, USSD (Adwoa)",check ticket by USSD,1,60,2,
+P032,"button phone, USSD (Adwoa)",join by USSD,1,7305,3,
+P014,"button phone, USSD (Adwoa)",join by USSD,1,10146,3,
+P040,"button phone, USSD (Adwoa)",join by USSD,1,4613,4,wrong key: told what to press
+P035,"button phone, USSD (Adwoa)",join by USSD,1,5594,3,
+P097,records at the front desk,check a patient in,1,80,1,row appeared after 0.0 s
+P045,"smartphone, web join (Kwame)",checked in at the desk,1,326,0,
+P097,records at the front desk,check a patient in,1,136,1,row appeared after 0.0 s
+P048,"smartphone, web join (Kwame)",checked in at the desk,1,340,0,
+P044,"smartphone, web join (Kwame)",join on the web,1,2043,4,
+P044,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P012,"button phone, USSD (Adwoa)",cancel by USSD,1,2376,3,Ticket B-062 is cancelled. Dial again and choose 1 if you ne
+P003,"button phone, USSD (Adwoa)",join by USSD,1,5280,3,
+P006,"button phone, USSD (Adwoa)",join by USSD,1,9748,3,
+P040,"button phone, USSD (Adwoa)",check ticket by USSD,1,57,2,
+P097,records at the front desk,check a patient in,1,80,1,row appeared after 0.0 s
+P015,"button phone, USSD (Adwoa)",checked in at the desk,1,529,0,
+P097,records at the front desk,check a patient in,1,166,1,row appeared after 0.0 s
+P081,"small Android, 280-320 px",checked in at the desk,1,559,0,
+P054,"smartphone, web join (Kwame)",join on the web,1,2563,4,
+P054,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P061,"smartphone, web join (Kwame)",join on the web,1,2049,4,
+P061,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P013,"button phone, USSD (Adwoa)",check ticket by USSD,1,18,2,
+P097,records at the front desk,check a patient in,1,82,1,row appeared after 0.0 s
+P064,"smartphone, web join (Kwame)",checked in at the desk,1,150,0,
+P031,"button phone, USSD (Adwoa)",check ticket by USSD,1,59,2,
+P025,"button phone, USSD (Adwoa)",join by USSD,1,13894,4,wrong key: told what to press
+P026,"button phone, USSD (Adwoa)",join by USSD,1,15895,4,wrong key: told what to press
+P040,"button phone, USSD (Adwoa)",cancel by USSD,1,1633,3,Ticket B-074 is cancelled. Dial again and choose 1 if you ne
+P097,records at the front desk,check a patient in,1,169,1,row appeared after 0.0 s
+P042,"smartphone, web join (Kwame)",checked in at the desk,1,403,0,
+P097,records at the front desk,check a patient in,1,275,1,row appeared after 0.0 s
+P028,"button phone, USSD (Adwoa)",checked in at the desk,1,517,0,
+P082,"small Android, 280-320 px",join on the web,1,3079,5,no consent:shown
+P082,"small Android, 280-320 px",see place in line,1,0,0,
+P099,"nurse in a second room, loses the network",call the next patient,1,286,1,
+P098,nurse calling patients,call the next patient,1,299,1,
+P097,records at the front desk,check a patient in,1,290,1,row appeared after 0.0 s
+P046,"smartphone, web join (Kwame)",checked in at the desk,1,659,0,
+P011,"button phone, USSD (Adwoa)",join by USSD,1,10100,3,
+P047,"smartphone, web join (Kwame)",join on the web,1,2768,4,
+P047,"smartphone, web join (Kwame)",see place in line,1,0,0,
+P020,"button phone, USSD (Adwoa)",join by USSD,1,8884,3,
+P008,"button phone, USSD (Adwoa)",join by USSD,1,13101,4,wrong key: told what to press
+P080,"small Android, 280-320 px",join on the web,1,3491,4,
+P080,"small Android, 280-320 px",see place in line,1,0,0,
+P018,"button phone, USSD (Adwoa)",join by USSD,1,8601,3,
+P097,records at the front desk,check a patient in,1,96,1,row appeared after 0.0 s
+P055,"smartphone, web join (Kwame)",checked in at the desk,1,564,0,
+P013,"button phone, USSD (Adwoa)",cancel by USSD,1,3822,3,Ticket B-068 is cancelled. Dial again and choose 1 if you ne
+P006,"button phone, USSD (Adwoa)",check ticket by USSD,1,23,2,
+P031,"button phone, USSD (Adwoa)",cancel by USSD,1,3831,3,Ticket B-070 is cancelled. Dial again and choose 1 if you ne
+P098,nurse calling patients,mark a patient done,1,103,1,
+P099,"nurse in a second room, loses the network",mark a patient done,1,128,1,
+P025,"button phone, USSD (Adwoa)",check ticket by USSD,1,92,2,
+P098,nurse calling patients,call the next patient,1,300,1,
+P097,records at the front desk,check a patient in,1,193,1,row appeared after 0.0 s
+P049,"smartphone, web join (Kwame)",checked in at the desk,1,293,0,
+P099,"nurse in a second room, loses the network",call the next patient,1,317,1,
+P100,administrator watching the board,reload the board,1,63,1,
+P097,records at the front desk,check a patient in,1,195,1,row appeared after 0.0 s
+P002,"button phone, USSD (Adwoa)",checked in at the desk,1,617,0,
+P026,"button phone, USSD (Adwoa)",check ticket by USSD,1,99,2,
+P097,records at the front desk,check a patient in,1,91,1,row appeared after 0.0 s
+P014,"button phone, USSD (Adwoa)",checked in at the desk,1,444,0,
+P097,records at the front desk,check a patient in,1,167,1,row appeared after 0.0 s
+P009,"button phone, USSD (Adwoa)",checked in at the desk,1,560,0,
+P018,"button phone, USSD (Adwoa)",check ticket by USSD,1,35,2,
+P097,records at the front desk,check a patient in,1,83,1,row appeared after 0.0 s
+P023,"button phone, USSD (Adwoa)",checked in at the desk,1,390,0,
+P097,records at the front desk,check a patient in,1,166,1,row appeared after 0.0 s
+P034,"button phone, USSD (Adwoa)",checked in at the desk,1,430,0,
+P098,nurse calling patients,mark a patient done,1,51,1,
+P098,nurse calling patients,call the next patient,1,301,1,
+P052,"smartphone, web join (Kwame)",ticket page shows the check-in,1,20008,0,
+P099,"nurse in a second room, loses the network",mark a patient done,1,86,1,
+P099,"nurse in a second room, loses the network",call the next patient,1,292,1,
+P043,"smartphone, web join (Kwame)",ticket page shows the check-in,1,18232,0,
+P098,nurse calling patients,mark a patient done,1,90,1,
+P098,nurse calling patients,call the next patient,1,296,1,
+P018,"button phone, USSD (Adwoa)",cancel by USSD,1,4350,3,Ticket B-088 is cancelled. Dial again and choose 1 if you ne
+P063,"smartphone, web join (Kwame)",ticket page shows the check-in,1,20334,0,
+P051,"smartphone, web join (Kwame)",ticket page shows the check-in,1,24222,0,
+P097,records at the front desk,check a patient in,1,75,1,row appeared after 0.0 s
+P006,"button phone, USSD (Adwoa)",checked in at the desk,1,285,0,
+P097,records at the front desk,check a patient in,1,122,1,row appeared after 0.0 s
+P032,"button phone, USSD (Adwoa)",checked in at the desk,1,260,0,
+P099,"nurse in a second room, loses the network",mark a patient done,1,81,1,
+P097,records at the front desk,check a patient in,1,213,1,row appeared after 0.0 s
+P062,"smartphone, web join (Kwame)",checked in at the desk,1,444,0,
+P099,"nurse in a second room, loses the network",call the next patient,1,286,1,
+P097,records at the front desk,check a patient in,1,207,1,row appeared after 0.0 s
+P061,"smartphone, web join (Kwame)",checked in at the desk,1,362,0,
+P098,nurse calling patients,mark a patient done,1,129,1,
+P097,records at the front desk,check a patient in,1,246,1,row appeared after 0.0 s
+P003,"button phone, USSD (Adwoa)",checked in at the desk,1,301,0,
+P098,nurse calling patients,call the next patient,1,307,1,
+P097,records at the front desk,check a patient in,1,195,1,row appeared after 0.0 s
+P037,"button phone, USSD (Adwoa)",checked in at the desk,1,347,0,
+P097,records at the front desk,check a patient in,1,150,1,row appeared after 0.0 s
+P060,"smartphone, web join (Kwame)",checked in at the desk,1,251,0,
+P067,"smartphone, web join (Kwame)",ticket page shows the check-in,1,19018,0,
+P097,records at the front desk,check a patient in,1,100,1,row appeared after 0.0 s
+P036,"button phone, USSD (Adwoa)",checked in at the desk,1,306,0,
+P081,"small Android, 280-320 px",ticket page shows the check-in,1,15417,0,
+P077,"low vision, 200% zoom (Maame Akosua)",web journey,0,0,0,"locator.click: Timeout 30000ms exceeded. / - <span>We keep your number only to text you about this v…</span> from <div class=""field"">…</div> subtree intercepts pointer events / - <span>We keep your number only to text you about this v…</span> from <div class=""field"">…</div> subtree intercepts pointer events / - retrying click action / - waiting 500ms"
+P068,"smartphone, web join (Kwame)",ticket page shows the check-in,1,22740,0,
+P049,"smartphone, web join (Kwame)",ticket page shows the check-in,1,10805,0,
+P078,"low vision, 200% zoom (Maame Akosua)",web journey,0,0,0,"locator.click: Timeout 30000ms exceeded. / - <span>We keep your number only to text you about this v…</span> from <div class=""field"">…</div> subtree intercepts pointer events / - <span>We keep your number only to text you about this v…</span> from <div class=""field"">…</div> subtree intercepts pointer events / - retrying click action / - waiting 500ms"
+P064,"smartphone, web join (Kwame)",ticket page shows the check-in,1,16165,0,
+P097,records at the front desk,check a patient in,1,177,1,row appeared after 0.0 s
+P017,"button phone, USSD (Adwoa)",checked in at the desk,1,470,0,
+P076,"low vision, 200% zoom (Maame Akosua)",web journey,0,0,0,"locator.click: Timeout 30000ms exceeded. / - <span>We keep your number only to text you about this v…</span> from <div class=""field"">…</div> subtree intercepts pointer events / - <span>We keep your number only to text you about this v…</span> from <div class=""field"">…</div> subtree intercepts pointer events / - retrying click action / - waiting 500ms"
+P097,records at the front desk,check a patient in,1,200,1,row appeared after 0.0 s
+P044,"smartphone, web join (Kwame)",checked in at the desk,1,402,0,
+P048,"smartphone, web join (Kwame)",ticket page shows the check-in,1,18491,0,
+P097,records at the front desk,check a patient in,1,82,1,row appeared after 0.0 s
+P082,"small Android, 280-320 px",checked in at the desk,1,528,0,
+P079,"small Android, 280-320 px",ticket page shows the check-in,1,23789,0,
+P098,nurse calling patients,mark a patient done,1,60,1,
+P097,records at the front desk,check a patient in,1,156,1,row appeared after 0.0 s
+P010,"button phone, USSD (Adwoa)",checked in at the desk,1,501,0,
+P099,"nurse in a second room, loses the network",mark a patient done,1,141,1,
+P098,nurse calling patients,call the next patient,1,294,1,
+P099,"nurse in a second room, loses the network",call the next patient,1,337,1,
+P069,"smartphone, web join (Kwame)",ticket page shows the check-in,1,24053,0,
+P055,"smartphone, web join (Kwame)",ticket page shows the check-in,1,15111,0,
+P097,records at the front desk,check a patient in,1,91,1,row appeared after 0.0 s
+P020,"button phone, USSD (Adwoa)",checked in at the desk,1,437,0,
+P046,"smartphone, web join (Kwame)",ticket page shows the check-in,1,18329,0,
+P074,"low vision, 200% zoom (Maame Akosua)",web journey,0,0,0,"locator.click: Timeout 30000ms exceeded. / - <span>We keep your number only to text you about this v…</span> from <div class=""field"">…</div> subtree intercepts pointer events / - <span>We keep your number only to text you about this v…</span> from <div class=""field"">…</div> subtree intercepts pointer events / - retrying click action / - waiting 500ms"
+P100,administrator watching the board,reload the board,1,40,1,
+P097,records at the front desk,check a patient in,1,130,1,row appeared after 0.0 s
+P047,"smartphone, web join (Kwame)",checked in at the desk,1,213,0,
+P099,"nurse in a second room, loses the network",mark a patient done,1,60,1,
+P099,"nurse in a second room, loses the network",call the next patient,1,293,1,
+P042,"smartphone, web join (Kwame)",ticket page shows the check-in,1,20611,0,
+P045,"smartphone, web join (Kwame)",ticket page shows the check-in,1,23740,0,
+P098,nurse calling patients,mark a patient done,1,54,1,
+P098,nurse calling patients,call the next patient,1,300,1,
+P099,"nurse in a second room, loses the network",mark a patient done,1,91,1,
+P097,records at the front desk,check a patient in,1,146,1,row appeared after 0.0 s
+P080,"small Android, 280-320 px",checked in at the desk,1,493,0,
+P099,"nurse in a second room, loses the network",call the next patient,1,288,1,
+P073,"low vision, 200% zoom (Maame Akosua)",web journey,0,0,0,"locator.click: Timeout 30000ms exceeded. / - <span>We keep your number only to text you about this v…</span> from <div class=""field"">…</div> subtree intercepts pointer events / - <span>We keep your number only to text you about this v…</span> from <div class=""field"">…</div> subtree intercepts pointer events / - retrying click action / - waiting 500ms"
+P075,"low vision, 200% zoom (Maame Akosua)",web journey,0,0,0,"locator.click: Timeout 30000ms exceeded. / - <span>We keep your number only to text you about this v…</span> from <div class=""field"">…</div> subtree intercepts pointer events / - <label class=""consent"">…</label> from <div class=""field"">…</div> subtree intercepts pointer events / - retrying click action / - waiting 500ms"
+P062,"smartphone, web join (Kwame)",ticket page shows the check-in,1,11596,0,
+P060,"smartphone, web join (Kwame)",ticket page shows the check-in,1,11459,0,
+P098,nurse calling patients,mark a patient done,1,78,1,
+P098,nurse calling patients,call the next patient,1,282,1,
+P097,records at the front desk,check a patient in,1,94,1,row appeared after 0.0 s
+P026,"button phone, USSD (Adwoa)",checked in at the desk,1,114,0,
+P072,"low vision, 200% zoom (Maame Akosua)",web journey,0,0,0,"locator.click: Timeout 30000ms exceeded. / - <span>We keep your number only to text you about this v…</span> from <div class=""field"">…</div> subtree intercepts pointer events / - <span>We keep your number only to text you about this v…</span> from <div class=""field"">…</div> subtree intercepts pointer events / - retrying click action / - waiting 500ms"
+P044,"smartphone, web join (Kwame)",ticket page shows the check-in,1,11759,0,
+P071,"low vision, 200% zoom (Maame Akosua)",web journey,0,0,0,"locator.click: Timeout 30000ms exceeded. / - <span>We keep your number only to text you about this v…</span> from <div class=""field"">…</div> subtree intercepts pointer events / - <span>We keep your number only to text you about this v…</span> from <div class=""field"">…</div> subtree intercepts pointer events / - retrying click action / - waiting 500ms"
+P099,"nurse in a second room, loses the network",mark a patient done,1,88,1,
+P099,"nurse in a second room, loses the network",call the next patient,1,290,1,
+P098,nurse calling patients,mark a patient done,1,54,1,
+P098,nurse calling patients,call the next patient,1,298,1,
+P061,"smartphone, web join (Kwame)",ticket page shows the check-in,1,15899,0,
+P082,"small Android, 280-320 px",ticket page shows the check-in,1,13616,0,
+P047,"smartphone, web join (Kwame)",ticket page shows the check-in,1,10513,0,
+P080,"small Android, 280-320 px",ticket page shows the check-in,1,9057,0,
+P099,"nurse in a second room, loses the network",mark a patient done,1,75,1,
+P099,"nurse in a second room, loses the network",call the next patient,1,293,1,
+P098,nurse calling patients,mark a patient done,1,81,1,
+P098,nurse calling patients,call the next patient,1,302,1,
+P099,"nurse in a second room, loses the network",mark a patient done,1,60,1,
+P098,nurse calling patients,mark a patient done,1,61,1,
+P098,nurse calling patients,call the next patient,1,296,1,
+P098,nurse calling patients,mark a patient done,1,99,1,
+P098,nurse calling patients,call the next patient,1,308,1,
+P098,nurse calling patients,mark a patient done,1,92,1,
+P098,nurse calling patients,call the next patient,1,298,1,
+P098,nurse calling patients,mark a patient done,1,90,1,
+P098,nurse calling patients,call the next patient,1,294,1,
+P099,"nurse in a second room, loses the network",see that the board is offline,1,14561,0,
+P098,nurse calling patients,mark a patient done,1,76,1,
+P098,nurse calling patients,call the next patient,1,294,1,
+P098,nurse calling patients,mark a patient done,1,57,1,
+P098,nurse calling patients,call the next patient,1,300,1,
+P098,nurse calling patients,mark a patient done,1,126,1,
+P098,nurse calling patients,call the next patient,1,300,1,
+P098,nurse calling patients,mark a patient done,1,70,1,
+P098,nurse calling patients,call the next patient,1,317,1,
+P098,nurse calling patients,mark a patient done,1,91,1,
+P098,nurse calling patients,call the next patient,1,293,1,
+P098,nurse calling patients,mark a patient done,1,77,1,
+P098,nurse calling patients,call the next patient,1,301,1,
+P098,nurse calling patients,mark a patient done,1,83,1,
+P098,nurse calling patients,call the next patient,1,307,1,
+P099,"nurse in a second room, loses the network",send offline taps after reconnecting,1,19,8,"8 taps offline; 0 listed under ""Couldn't apply"""
+P099,"nurse in a second room, loses the network",call the next patient,1,291,1,
+P098,nurse calling patients,mark a patient done,1,133,1,
+P098,nurse calling patients,call the next patient,1,319,1,
+P098,nurse calling patients,mark a patient done,1,93,1,
+P098,nurse calling patients,call the next patient,1,298,1,
+P098,nurse calling patients,mark a patient done,1,93,1,
+P098,nurse calling patients,call the next patient,1,301,1,
+P098,nurse calling patients,mark a patient done,1,94,1,
+P098,nurse calling patients,call the next patient,1,297,1,
+P098,nurse calling patients,mark a patient done,1,78,1,
+P098,nurse calling patients,call the next patient,1,301,1,
+P099,"nurse in a second room, loses the network",call the next patient,0,0,1,"locator.click: Timeout 15000ms exceeded. / - waiting for getByRole('button', { name: 'Mark done B-037', exact: true }) / board showed: t=121.20 s | call button: aria-disabled=false | Today’s queue | Back online. 9 changes sent. | B-037 called to the desk. | Queue list | Logged today | This laptop"
+P098,nurse calling patients,mark a patient done,1,74,1,
+P098,nurse calling patients,call the next patient,1,312,1,
+P099,"nurse in a second room, loses the network",call the next patient,1,294,1,
+P098,nurse calling patients,mark a patient done,1,73,1,
+P098,nurse calling patients,call the next patient,1,303,1,
+P099,"nurse in a second room, loses the network",mark a patient done,1,66,1,
+P099,"nurse in a second room, loses the network",call the next patient,1,292,1,
+P098,nurse calling patients,mark a patient done,1,77,1,
+P098,nurse calling patients,call the next patient,1,294,1,
+P099,"nurse in a second room, loses the network",mark a patient done,1,88,1,
+P099,"nurse in a second room, loses the network",call the next patient,1,288,1,
+P098,nurse calling patients,mark a patient done,1,89,1,
+P098,nurse calling patients,call the next patient,1,300,1,
+P099,"nurse in a second room, loses the network",mark a patient done,1,89,1,
+P099,"nurse in a second room, loses the network",call the next patient,1,293,1,
+P098,nurse calling patients,mark a patient done,1,67,1,
+P098,nurse calling patients,call the next patient,1,296,1,
+P099,"nurse in a second room, loses the network",mark a patient done,1,87,1,
+P099,"nurse in a second room, loses the network",call the next patient,1,290,1,
+P098,nurse calling patients,mark a patient done,1,68,1,
+P098,nurse calling patients,call the next patient,1,297,1,
+P099,"nurse in a second room, loses the network",mark a patient done,1,87,1,
+P099,"nurse in a second room, loses the network",call the next patient,1,299,1,
+P098,nurse calling patients,mark a patient done,1,73,1,
+P098,nurse calling patients,call the next patient,1,305,1,
+P099,"nurse in a second room, loses the network",mark a patient done,1,55,1,
+P099,"nurse in a second room, loses the network",call the next patient,1,291,1,
+P098,nurse calling patients,mark a patient done,1,94,1,
+P098,nurse calling patients,call the next patient,1,326,1,
+P099,"nurse in a second room, loses the network",mark a patient done,1,78,1,
+P099,"nurse in a second room, loses the network",call the next patient,1,297,1,
+P098,nurse calling patients,mark a patient done,1,97,1,
+P098,nurse calling patients,call the next patient,1,318,1,
+P099,"nurse in a second room, loses the network",mark a patient done,1,94,1,
+P099,"nurse in a second room, loses the network",call the next patient,1,303,1,
+P098,nurse calling patients,mark a patient done,1,75,1,
+P099,"nurse in a second room, loses the network",mark a patient done,1,95,1,
