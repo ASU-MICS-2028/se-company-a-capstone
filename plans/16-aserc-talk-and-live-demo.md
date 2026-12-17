@@ -41,3 +41,4 @@ Issue: [#16](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/16)
 ## Log
 
 - 2026-11-14: Plan created with the repository setup.
+- 2026-12-17: Demo script drafted in `docs/presentation/aserc-demo-script.md` (live VM, a real phone on `*920*260#`, fallbacks). The recorded backup and the practice run are still to do, so no box is ticked yet.
