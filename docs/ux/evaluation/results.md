@@ -61,6 +61,21 @@ The lowest single answer was P1's 2 on item 9 ("I felt very confident using the 
 | **USSD: dialled again to see the full time.** P2 had to dial the code again to get the full time. | P2 | Matches expert finding [F02](heuristic-review.md) (the ticket and leave time are only on the closing screen). Deferred: the end screen already tells the patient they will get an SMS, and "Check my ticket" shows it again. A text on joining would cost one more SMS per patient |
 | **The staff board takes a little learning.** P1 and P2 both said it is simple "once you get used to it". | P1, P2 | No change. Both finished task 3 alone in 2 to 3 minutes |
 
+## Design review by one person
+
+Before the SUS sessions, one more person went through the whole platform looking only at the design: the colours, how things are arranged on each screen and how the screens fit together. They passed their comments to Joseph Etse. This was an informal review: no checklist, no severity ratings and no SUS, and the comments themselves were not written into the repo.
+
+Most of the design changes made in the last two days came from those comments:
+
+| PR | What changed |
+|---|---|
+| [#162](https://github.com/ASU-MICS-2028/se-company-a-capstone/pull/162) | The staff board and sign-in page match the Figma design, with a phone layout |
+| [#163](https://github.com/ASU-MICS-2028/se-company-a-capstone/pull/163) | A Back button on every page, and a Twɛn loading mark |
+| [#164](https://github.com/ASU-MICS-2028/se-company-a-capstone/pull/164) | A clearer start page with one card for patients and one for staff |
+| [#166](https://github.com/ASU-MICS-2028/se-company-a-capstone/pull/166) | Every screen fits narrow Android phones, and the sign-in page is shorter on phones |
+
+So the three SUS participants used the design after these changes.
+
 ## Against the issue's "done when"
 
 | From #30 | Status |
@@ -70,6 +85,7 @@ The lowest single answer was P1's 2 on item 9 ("I felt very confident using the 
 
 ## Limits
 
+- **The design review was informal.** One person, no written list of comments, so we can't count how many problems they found or rate them.
 - **Three people**, found by convenience, two of them under 25. None is a nurse. P2 used USSD, but we didn't record whether that phone was a button phone.
 - **Three tasks, not five.** Cancelling, finding a lost ticket and working offline were not tested with users.
 - **One facilitator**, who is also on the team, took the notes. Participants may have been kind to us.
