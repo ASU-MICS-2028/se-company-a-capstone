@@ -223,11 +223,13 @@ flowchart LR
 ```
 
 <p align="center">
-  <img src="docs/media/process.gif" width="820" alt="Animation from our talk: the double diamond. Discover, 18 to 26 Nov: 2 interviews and 9 survey replies. Define, 21 Nov to 3 Dec: 3 personas, a journey map and 16 stories. Develop, 23 Nov to 10 Dec: low-fi, then Figma hi-fi. Deliver, 30 Nov to 16 Dec: built in sprints 3 to 5; user tests not run.">
+  <img src="docs/media/process.gif" width="820" alt="Animation from our talk: the double diamond. Discover, 18 to 26 Nov: 2 interviews and 9 survey replies. Define, 21 Nov to 3 Dec: 3 personas, a journey map and 16 stories. Develop, 23 Nov to 10 Dec: low-fi, then Figma hi-fi. Deliver, 30 Nov to 17 Dec: built in sprints 3 to 5; 3 user tests, mean SUS 84.">
 </p>
 
+On 17 Dec three people tried the live system, two on the web and one over USSD. They finished 8 of 9 tasks without help and gave SUS scores of 80, 97.5 and 75 (mean 84.2), a rough sign with three people. One more person reviewed the colours and layout, and most of the last design changes came from those comments ([results](docs/ux/evaluation/results.md)).
+
 <p align="center">
-  <img src="docs/media/burndown.gif" width="820" alt="Animation from our talk: burndown charts, points left each day against the ideal line. Points done: Sprint 2, 21 of 41; Sprint 3, 74 of 83; Sprint 4, 23 of 38; Sprint 5, 23 of 47 by 15 Dec. Sprint 1 had no estimates.">
+  <img src="docs/media/burndown.gif" width="820" alt="Animation from our talk: burndown charts, points left each day against the ideal line. Points done: Sprint 2, 21 of 41; Sprint 3, 74 of 83; Sprint 4, 23 of 38; Sprint 5, 34 of 47 by 17 Dec. Sprint 1 had no estimates.">
 </p>
 
 Numbers in the boxes are GitHub issues. The Product Owner is the course lecturer, Dr Ebo Adjepon-Yamoah ([decision](decisions/2026-11-23-product-owner-is-the-instructor.md)). Owners were matched on 18 Nov to what each person had already built in public, and three issues nobody clearly fitted were drawn at random ([roles decision](decisions/2026-11-18-roles-and-workstream-owners.md)). Each issue has a plan in [`plans/`](plans/index.md) with its `owner`, and each merged change has a file in [`changes/`](changes/index.md) with its owner and contributors. Handovers are recorded in those files too: the backend offline rules (#76) moved from Eric to Joseph at Sprint 4 planning ([plan 76](plans/76-offline-staff-board-merge-backend.md)), and the Sprint 5 backlog lists the work the Scrum Master took over, with AI help, when the team ran out of time ([sprint 5 backlog](docs/scrum/sprint-5-backlog.md)). We ran four sprints from 16 Nov to 10 Dec and a final one to 18 Dec ([Scrum records](docs/scrum/)).
