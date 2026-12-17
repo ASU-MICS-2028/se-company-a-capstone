@@ -31,11 +31,11 @@
 
 ### Work that wasn't on the backlog
 
-42 PRs merged between 11 and 17 Dec (to 00:50 UTC): Joseph 31, Kobina 6, Eric 2, Henry 2, Liza 1. Those not counted above:
+43 PRs merged between 11 and 17 Dec (to 00:50 UTC): Joseph 32, Kobina 6, Eric 2, Henry 2, Liza 1. Those not counted above:
 
 - Texts and the shared gateway: the "come now" texts go through the class's shared gateway (#134, 15 Dec), and its error log keeps no phone number (#141, Eric, 16 Dec; #140 closed).
 - Staff sign in with a role account, and set whether the prescriber is in today (#139, 16 Dec). This closed #91 and #54, which the backlog had left out of the sprint.
-- Liza's hi-fi design brought into the product and the Figma file (#138, #143, #158, #162), the accessibility checks (#145 and #146 by Kobina, #147 by Liza, #149, #150), a clearer start page (#164) and a back button and loading mark (#163).
+- Liza's hi-fi design brought into the product and the Figma file (#138, #143, #158, #162), the accessibility checks (#145 and #146 by Kobina, #147 by Liza, #149, #150), a clearer start page (#164), a back button and loading mark (#163), and every screen fitting narrow Android phones (#166, 17 Dec).
 - Henry's M/M/c baseline with Erlang B for the first in line (#144, 16 Dec).
 - Twɛn as an iPhone app and an Android app, both shells around the live site (#153, #159).
 - Usability: expert heuristic review, cognitive walkthrough and accessibility check (#151, 17 Dec). The user tests with SUS (#30) were not run.
@@ -59,7 +59,7 @@ Not held yet. The review is the final presentation and ASERC. The live demo runs
 - The backlog counted 23 points done by 15 Dec. Item 16 met its Done-when the same morning, when #131 merged at 07:37, so the burndown now counts 25 by the end of 15 Dec.
 - Burndown: [sprint-5.svg](burndown/sprint-5.svg). 47 at the start, 46 at the end of Fri 11 and Sat 12, 39 on Sun 13, 33 on Mon 14, 22 on Tue 15, 18 on Wed 16 and 13 on Thu 17 (at 00:50 UTC).
 - By owner, done of committed: Joseph 23 of 31, Eric 7 of 7, Kobina 4 of 4, Micheal 0 of 5. Henry and Liza had no committed points. Eric's items 10 and 12 were finished by Joseph: the VM went up on Google Cloud, and the dial came from Joseph's phone.
-- Of the 42 PRs merged, 31 were Joseph's. Most of the sprint's work ran through one person with AI help, as the backlog said it would.
+- Of the 43 PRs merged, 32 were Joseph's. Most of the sprint's work ran through one person with AI help, as the backlog said it would.
 
 ## Sprint 4 actions, checked
 
@@ -86,9 +86,9 @@ Not held yet. The review is the final presentation and ASERC. The live demo runs
 
 *Drafted by the Scrum Master from the record, for the team to confirm.*
 
-- Most of the work went through one person: 31 of 42 merged PRs, and 23 of the 34 points done.
+- Most of the work went through one person: 32 of 43 merged PRs, and 23 of the 34 points done.
 - Joseph's PRs merged with almost no second reviewer, again.
-- 27 of the 42 PRs merged in about three hours, from 16 Dec 21:49 to 17 Dec 00:47, which left no time to review them.
+- 28 of the 43 PRs merged in about three hours, from 16 Dec 21:49 to 17 Dec 00:47, which left no time to review them.
 - The user tests with SUS (#30) never ran. The paper and README say so.
 - The backlog was written on 15 Dec, four days into the sprint, and its points are estimates made then, not a team vote.
 - The midnight CI failure came back on the night of the deadline, as the Sprint 4 retro warned.
