@@ -337,7 +337,7 @@ def hypotheses(runs, bounds, abl, holds) -> pd.DataFrame:
     lost, dup, n = int(full.lost.sum()), int(full["duplicated"].sum()), int(full.intended.sum())
     rows.append({"h": "H1", "verdict": "supported" if lost == dup == 0 else "not supported",
                  "evidence": f"{lost} lost and {dup} duplicated in {n} taps, full design, all rounds and faults; "
-                             f"one-sided 95% upper bound {allb.at['lost taps', 'upper95_one_sided']:.2e} per tap "
+                             f"one-sided 95% upper bound {upper_one_sided(lost, n):.2e} per tap "
                              f"(rule of three {3 / n:.2e})",
                  "source": "out/bounds.csv; summary.csv lost, duplicated, intended"})
 
@@ -347,7 +347,7 @@ def hypotheses(runs, bounds, abl, holds) -> pd.DataFrame:
     rows.append({"h": "H2", "verdict": "supported (on silent_diff_intent); see caveat on silent_diff_vs_ref"
                  if silent == 0 and miss == 0 else "not supported",
                  "evidence": f"silent_diff_intent {silent} of {touched} tickets touched (upper bound "
-                             f"{allb.at['silent differences (vs intent)', 'upper95_one_sided']:.2e}); conflicts "
+                             f"{upper_one_sided(silent, touched):.2e}); conflicts "
                              f"expected vs shown differ by {miss} in total over {int(full.conflicts_expected_409.sum())}; "
                              f"silent_diff_vs_ref total {vs_ref} (by round: "
                              + ", ".join(f"{r} {int(x.silent_diff_vs_ref.sum())}" for r, x in full.groupby("round"))
