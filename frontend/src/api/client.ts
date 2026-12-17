@@ -59,6 +59,8 @@ export interface TwenApi {
   joinFromWeb(clinicId: string, input: WebTicketInput, idempotencyKey?: string): Promise<PublicTicket>
   /** GET /web-tickets/{ticketId}. 404 for USSD and desk tickets. */
   getWebTicket(ticketId: string): Promise<PublicTicket>
+  /** POST /web-tickets/{ticketId}/cancel (v0.2.7). Waiting or notified only; 409 once checked in or called. */
+  cancelWebTicket(ticketId: string, idempotencyKey?: string): Promise<PublicTicket>
 }
 
 /**

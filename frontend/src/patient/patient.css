@@ -7,7 +7,7 @@
   max-width: 480px;
   margin: 0 auto;
   min-height: 100vh;
-  padding: 0 20px 32px;
+  padding: 0 clamp(12px, 5vw, 20px) 32px; /* narrower at 200% zoom on a small phone (about 180 px) */
   font-size: 16px;
 }
 .patient__top {
@@ -224,6 +224,32 @@
   opacity: 0.6;
   cursor: progress;
 }
+/* The quiet button: maroon words on paper, for "Cancel my ticket". 9.2:1. */
+.pbtn--quiet,
+.pbtn--quiet:hover,
+.pbtn--quiet:active {
+  border: 2px solid var(--color-maroon);
+  background: var(--color-paper);
+  color: var(--color-maroon);
+}
+.cancel-p {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cancel-p p[role='alert'] {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-maroon);
+}
+.cancel-p__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cancel-p__buttons .pbtn {
+  flex: 1 1 140px;
+}
 
 /* Ticket page */
 .ticket-head {
@@ -236,7 +262,8 @@
   color: var(--color-muted);
 }
 .patient h1.ticket-code {
-  font-size: 72px;
+  font-size: clamp(40px, 20vw, 72px); /* shrinks instead of breaking the code across two lines */
+  white-space: nowrap;
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -257,16 +284,17 @@
   flex-direction: column;
   gap: 12px;
   margin: 0;
-  padding: 20px;
+  padding: clamp(14px, 5vw, 20px);
   border-radius: var(--radius-card);
   background: var(--color-maroon);
   color: var(--color-paper);
 }
 .summary div {
   display: flex;
+  flex-wrap: wrap; /* on a very narrow screen the value drops under its label instead of running off the card */
   justify-content: space-between;
   align-items: baseline;
-  gap: 12px;
+  column-gap: 12px;
 }
 .summary dt {
   font-size: 15px;
@@ -275,16 +303,18 @@
 .summary dd {
   margin: 0;
   font-size: 17px;
+  margin-left: auto;
   font-weight: 600;
   text-align: right;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .card-p {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 22px;
+  padding: clamp(14px, 5vw, 22px);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
   background: var(--color-paper);
@@ -308,7 +338,7 @@
   font-variant-numeric: tabular-nums;
 }
 .card-p__big--md {
-  font-size: 34px;
+  font-size: clamp(26px, 9vw, 34px);
   line-height: 1.1;
 }
 /* "When to leave": the one gold card. Ink on pale gold: 15.2:1. */
@@ -352,7 +382,8 @@
 /* Progress: Booked, Leave home, Checked in, At the desk. Done steps are maroon, the current one gold and bold. */
 .progress {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 4px;
   margin: 4px 0 0;
   padding: 0;
   list-style: none;
@@ -366,6 +397,13 @@
   font-size: 13px;
   color: var(--color-muted);
   text-align: center;
+}
+/* At 200% zoom on a small phone four labels don't fit side by side: show only the current step's. The others keep
+   their text for screen readers (font-size 0 hides it from sight, not from the accessibility tree). */
+@media (max-width: 260px) {
+  .progress__step:not(.progress__step--now) {
+    font-size: 0;
+  }
 }
 /* The line to the previous step. */
 .progress__step + .progress__step::after {

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Twɛn Queue API
-  version: 0.2.6
+  version: 0.2.7
   summary: Virtual OPD queue for one clinic. USSD, web and desk tickets, a staff board, and "come now" SMS.
   description: |
     **Status:** v0.2 (#44). It is frozen once Kobina (#10), Henry (#9) and Joseph (#12) approve its pull request.
@@ -23,6 +23,9 @@ info:
     v0.2.6 adds one problem type, no fields: once the cloud has issued ticket 900 today, a desk ticket made online
     and a web join answer 409 with type `urn:twen:problem:day-full`, and a USSD join ends with "full for today". It
     was a 500, and the USSD caller got the apology (decisions/2026-12-17-the-clouds-901st-ticket-says-full-for-today.md).
+    v0.2.7 adds one route, `POST /web-tickets/{ticketId}/cancel`: a web patient cancels their own ticket, as USSD
+    patients already could, and the status page may poll every 10 seconds instead of 30
+    (decisions/2026-12-17-web-patients-can-cancel-and-see-changes-sooner.md).
     After that, any change needs a `decisions/` file and a version bump. It follows the proposed scope cut
     (decisions/2026-11-23-cut-scope-to-fit-milestone-2.md, with web booking kept by #58): one clinic, USSD, web
     and desk tickets, an online staff board, an SMS outbox, and predicted waits from the baselines.
@@ -571,7 +574,7 @@ paths:
       tags: [board]
       operationId: cancelTicket
       summary: Remove a ticket (patient left, or issued by mistake)
-      description: Allowed from `waiting`, `notified` or `arrived`. Patients can also cancel from the USSD menu.
+      description: Allowed from `waiting`, `notified` or `arrived`. Patients can also cancel from the USSD menu or, since v0.2.7, the web page.
       security: [ { staffToken: [] } ]
       parameters: [ { $ref: "#/components/parameters/idempotencyKey" } ]
       requestBody:
@@ -648,7 +651,9 @@ paths:
         an unknown id, so an old link shows nothing, and an old code (the counter starts again each day) is never
         mixed up with a new one.
 
-        The page polls at most every 30 seconds; the wait range changes slowly.
+        The page polls at most every 10 seconds (v0.2.7; it was 30), and again when the patient comes back to it,
+        so a check-in or a call shows soon. Reads are limited to 120 a minute per address, so up to 20 open pages
+        can share one address.
       security: []
       responses:
         "200":
@@ -657,6 +662,37 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/PublicTicket" }
         "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /web-tickets/{ticketId}/cancel:
+    parameters: [ { $ref: "#/components/parameters/ticketId" } ]
+    post:
+      tags: [patient]
+      operationId: cancelWebTicket
+      summary: A web patient cancels their own ticket (v0.2.7)
+      description: |
+        No login. The ticket `id` in the path is the key, as for `getWebTicket`, so a page can only cancel its own
+        ticket; ids of USSD and desk tickets, and any earlier day's, return 404. The same rule as the USSD menu: a
+        patient may cancel a `waiting` or `notified` ticket. Once checked in or called, the answer is 409
+        `urn:twen:problem:ticket-conflict` carrying the ticket as `PublicTicket`, and the patient asks at the desk.
+        A repeat on a cancelled ticket returns it again. The `cancelled` event has `actor: patient` and
+        `actorId: null`. Counts against the address's read limit.
+      security: []
+      parameters: [ { $ref: "#/components/parameters/idempotencyKey" } ]
+      responses:
+        "200":
+          description: The ticket, now cancelled
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PublicTicket" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: The ticket is checked in, called or closed; only staff can change it now.
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+              example: { type: "urn:twen:problem:ticket-conflict", title: Invalid transition, status: 409, detail: "Ticket B-015 is 'arrived'; ask at the front desk." }
+        "422": { $ref: "#/components/responses/Invalid" }
         "429": { $ref: "#/components/responses/TooManyRequests" }
 
   /gateway/{secret}/ussd:

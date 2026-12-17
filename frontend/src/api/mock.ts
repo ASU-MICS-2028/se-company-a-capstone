@@ -436,6 +436,25 @@ export function createMockApi(options: MockOptions = {}): TwenApi {
       return reply(publicView(t))
     },
 
+    cancelWebTicket(ticketId, key) {
+      return once(key, `web-cancel:${ticketId}`, () => {
+        const t = tickets.find((x) => x.id === ticketId)
+        if (!t || t.channel !== 'web') throw problem(404, 'Not found', 'No such ticket.')
+        // The patient may cancel only before check-in, as on USSD. The refusal carries the patient's view.
+        if (t.status !== 'cancelled' && t.status !== 'waiting' && t.status !== 'notified')
+          throw problem(409, 'Invalid transition', `Ticket ${t.code} is '${t.status}'; ask at the front desk.`, 'urn:twen:problem:ticket-conflict', {
+            ticket: publicView(t),
+          })
+        if (t.status !== 'cancelled') {
+          t.status = 'cancelled'
+          t.closedAt = stamp()
+          renumber()
+          log('cancelled', t.id)
+        }
+        return publicView(t)
+      })
+    },
+
     cancelTicket(ticketId, key, at) {
       return once(key, `cancel:${ticketId}`, () => {
         const t = find(ticketId)

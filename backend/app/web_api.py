@@ -1,4 +1,4 @@
-"""The patient web page's two endpoints (#59): join the queue, then follow the ticket. No login."""
+"""The patient web page's endpoints (#59): join the queue, follow the ticket, cancel it (v0.2.7). No login."""
 
 from typing import Annotated, Literal
 
@@ -53,3 +53,13 @@ def get_web_ticket(ticketId: TicketId, request: Request):
     limited(limits.READS_PER_ADDRESS, address(request))
     with engine.begin() as conn:
         return queue.web_ticket(conn, ticketId)
+
+
+@router.post("/web-tickets/{ticketId}/cancel", operation_id="cancelWebTicket")
+def cancel_web_ticket(ticketId: TicketId, request: Request, key: IdempotencyKey = None):
+    # The ticket id is the only key to the page, as for the read, so it can only ever cancel itself.
+    limited(limits.READS_PER_ADDRESS, address(request))
+    with engine.begin() as conn:
+        clinic = queue.web_clinic(conn, ticketId)
+    return write(request, "web", clinic, key, None,
+                 lambda conn: (200, queue.public_json(queue.patient_cancel(conn, clinic, ticketId))))

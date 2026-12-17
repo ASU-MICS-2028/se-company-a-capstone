@@ -219,3 +219,41 @@ def test_the_clouds_901st_web_ticket_says_full_for_today(board):
     assert response.status_code == 409 and response.headers["content-type"] == PROBLEM
     assert response.json()["type"] == "urn:twen:problem:day-full"
     assert response.json()["detail"] == "The clinic has given out all its tickets for today. Please come back tomorrow."
+
+
+def cancel(board, ticket_id, key=None):
+    return board.client.post(f"/web-tickets/{ticket_id}/cancel", headers={"Idempotency-Key": key} if key else {})
+
+
+def test_a_web_patient_cancels_their_own_ticket_once(board):
+    mine = join(board).json()
+    other = join(board, phone=OTHER).json()
+    response = cancel(board, mine["id"], key="k1")
+    assert response.status_code == 200
+    assert set(response.json()) == PUBLIC
+    assert (response.json()["status"], response.json()["position"]) == ("cancelled", None)
+    assert web(board, other["id"]).json()["status"] == "waiting"  # only the ticket named in the path
+    assert web(board, other["id"]).json()["position"] == 1
+    again = cancel(board, mine["id"], key="k1")
+    assert (again.status_code, again.json()) == (200, response.json())
+    assert cancel(board, mine["id"]).status_code == 200  # a repeat without the key still says cancelled
+    cancelled = [e for e in board.events() if e["type"] == "cancelled"]
+    assert [(e["ticketId"], e["actor"], e["actorId"]) for e in cancelled] == [(mine["id"], "patient", None)]
+
+
+def test_a_web_patient_cannot_cancel_once_checked_in(board):
+    mine = join(board).json()
+    assert board.post(f"/tickets/{mine['id']}/arrived").status_code == 200
+    response = cancel(board, mine["id"])
+    assert response.status_code == 409
+    assert response.headers["content-type"].startswith(PROBLEM)
+    assert response.json()["type"] == "urn:twen:problem:ticket-conflict"
+    assert set(response.json()["ticket"]) == PUBLIC  # the patient's view, never the staff one
+    assert web(board, mine["id"]).json()["status"] == "arrived"
+
+
+def test_only_a_web_ticket_of_today_can_be_cancelled_from_the_web(board):
+    desk = board.desk().json()
+    assert cancel(board, desk["id"]).status_code == 404
+    assert cancel(board, str(uuid.uuid4())).status_code == 404
+    assert board.queue()[0]["status"] == desk["status"]  # untouched

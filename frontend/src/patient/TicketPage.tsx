@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router'
-import { api as defaultApi, type TwenApi } from '../api/client'
+import { api as defaultApi, newIdempotencyKey, type TwenApi } from '../api/client'
 import { ApiError, type PublicTicket } from '../api/types'
 import { dayWord, formatRange, formatTime, ordinal } from '../lib/format'
 import { MaskedPhone } from '../lib/MaskedPhone'
@@ -9,18 +9,20 @@ import { PatientLayout } from './PatientLayout'
 import { BANDS, leaveAdvice, type Band } from './travel'
 
 const CLOSED = ['seen', 'no_show', 'cancelled']
+/** As on USSD (contract v0.2.7): a patient may cancel before check-in. After that it is staff's. */
+const PATIENT_CAN_CANCEL = ['waiting', 'notified']
 
 type State = { kind: 'loading' } | { kind: 'missing' } | { kind: 'error' } | { kind: 'ready'; ticket: PublicTicket; at: number; stale: boolean }
 
 interface Props {
   api?: TwenApi
-  /** The contract asks the page to poll at most every 30 s. */
+  /** The contract (v0.2.7) lets the page poll every 10 s: 6 reads a minute, so 20 pages fit one address's limit of 120. */
   refreshMs?: number
   now?: () => number
 }
 
 /** The patient's ticket page. It refreshes itself, and stops once the visit is over. */
-export function TicketPage({ api = defaultApi, refreshMs = 30_000, now = Date.now }: Props) {
+export function TicketPage({ api = defaultApi, refreshMs = 10_000, now = Date.now }: Props) {
   const { ticketId = '' } = useParams()
   const [state, setState] = useState<State>({ kind: 'loading' })
 
@@ -45,7 +47,13 @@ export function TicketPage({ api = defaultApi, refreshMs = 30_000, now = Date.no
   useEffect(() => {
     if (stop || refreshMs <= 0) return
     const id = setInterval(() => void load(), refreshMs)
-    return () => clearInterval(id)
+    // Coming back to the tab (or the phone waking) shows the news at once, not at the next tick.
+    const back = () => document.visibilityState === 'visible' && void load()
+    document.addEventListener('visibilitychange', back)
+    return () => {
+      clearInterval(id)
+      document.removeEventListener('visibilitychange', back)
+    }
   }, [load, refreshMs, stop])
 
   return (
@@ -67,6 +75,10 @@ export function TicketPage({ api = defaultApi, refreshMs = 30_000, now = Date.no
         </div>
       )}
       {state.kind === 'ready' && <TicketView ticket={state.ticket} now={now()} />}
+      {/* Mounted while the visit is open, so a refusal's message stays after the reload shows the check-in. */}
+      {state.kind === 'ready' && !closed && (
+        <CancelTicket api={api} ticket={state.ticket} onDone={(ticket) => setState({ kind: 'ready', ticket, at: now(), stale: false })} reload={load} />
+      )}
       {state.kind === 'ready' && (
         <p className="muted small">
           {state.stale ? 'No connection. Showing your ticket from ' : 'Updated '}
@@ -259,4 +271,68 @@ function LeaveDay({ at, now }: { at: Date; now: number }) {
 const withDay = (text: string, fromIso: string, now: number) => {
   const day = dayWord(new Date(fromIso), now)
   return day ? `${text} ${day}` : text
+}
+
+/** "Cancel my ticket", with a confirm step in the page (the contract's cancelWebTicket, v0.2.7). */
+function CancelTicket({ api, ticket, onDone, reload }: { api: TwenApi; ticket: PublicTicket; onDone: (t: PublicTicket) => void; reload: () => Promise<void> }) {
+  const [asking, setAsking] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const key = useRef('')
+  const keep = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (asking) keep.current?.focus()
+  }, [asking])
+
+  const ask = () => {
+    key.current = newIdempotencyKey() // one key per confirmation, reused if the patient taps again after a lost reply
+    setError('')
+    setAsking(true)
+  }
+  const confirm = async () => {
+    if (busy) return
+    setBusy(true)
+    try {
+      onDone(await api.cancelWebTicket(ticket.id, key.current))
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 409) {
+        setAsking(false)
+        setError('Staff have already checked you in or called you. Please ask at the front desk.')
+        void reload()
+      } else setError('We couldn’t cancel. Check your connection and try again.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const allowed = PATIENT_CAN_CANCEL.includes(ticket.status)
+  if (!asking || !allowed)
+    return error || allowed ? (
+      <div className="cancel-p">
+        {error && <p role="alert">{error}</p>}
+        {allowed && (
+          <button type="button" className="pbtn pbtn--quiet" onClick={ask}>
+            Cancel my ticket
+          </button>
+        )}
+      </div>
+    ) : null
+  return (
+    <section className="card-p card-p--plain cancel-p" role="alertdialog" aria-labelledby="cancel-title" aria-describedby="cancel-text">
+      <p id="cancel-title" className="card-p__kicker">
+        Cancel ticket {ticket.code}?
+      </p>
+      <p id="cancel-text">You will lose your place in the queue. To come later, you will need a new ticket.</p>
+      {error && <p role="alert">{error}</p>}
+      <div className="cancel-p__buttons">
+        <button ref={keep} type="button" className="pbtn" onClick={() => setAsking(false)}>
+          Keep my place
+        </button>
+        <button type="button" className="pbtn pbtn--quiet" aria-disabled={busy} onClick={() => void confirm()}>
+          {busy ? 'Cancelling…' : 'Yes, cancel'}
+        </button>
+      </div>
+    </section>
+  )
 }
