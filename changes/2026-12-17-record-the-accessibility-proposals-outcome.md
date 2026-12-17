@@ -4,7 +4,7 @@ date: 2026-12-17
 owner: Liza Aikins
 contributors: Kobina Opei Jr. (answered the proposals on #147)
 issue: "#6"
-pr: "#<PR number, once open>"
+pr: "#173"
 ai_used: yes
 ---
 
