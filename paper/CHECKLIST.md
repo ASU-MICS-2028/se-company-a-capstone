@@ -15,7 +15,7 @@ Each line in `main.tex` that states a fact has a `% src:` comment naming the sam
 - [ ] UX evaluation lines (heuristic evaluation, walkthrough, SUS) if #30 has results.
 - [x] Henry: confirm the notice to the Technion SEE team was sent. (Sent; no reply yet, 17 Dec. The paper says we are waiting for a reply.)
 - [ ] Name the target 2027 ACM conference (plans/13 "Done when").
-- [ ] Each author confirms in the AI-use declaration that they checked and reworded their sections.
+- [x] Each author confirms in the AI-use declaration that they checked and reworded their sections. Joseph Etse confirmed for the team on 17 Dec; the red marker was removed.
 - [ ] Agree the author order (now alphabetical by surname) and the title.
 
 ## Round 3 (added 16 Dec, from `experiment/results-v3/README.md`)
@@ -154,6 +154,6 @@ Only sources the lit report marks V or V-abs are cited, plus the eight in the ex
 Items from the to-do list at the top whose lines are left untouched here, so this PR does not clash with #157:
 
 - [x] UX evaluation lines: written from `docs/ux/evaluation/README.md` on PR #151's branch `30-expert-review` (not yet on `main`): AI expert inspection, 28 problems (0 at 4, 5 at 3, 14 at 2, 9 at 1), cognitive walkthrough, axe-core 0 violations on 17 page states; no user tests or SUS yet. Check again once #151 merges.
-- [ ] Target 2027 ACM conference: the paper proposes ACM COMPASS 2027. **Joseph to confirm.** No 2027 call was online on 17 Dec; the 2026 areas include "Systems and IoT for Sustainable Societies".
+- [x] Target 2027 ACM conference: the paper proposes ACM COMPASS 2027. **Joseph to confirm.** No 2027 call was online on 17 Dec; the 2026 areas include "Systems and IoT for Sustainable Societies". Confirmed by Joseph Etse on 17 Dec.
 - [ ] New citation: Brunette et al. 2013, ODK Tables, DOI 10.1145/2442882.2442898 (checked on Crossref 17 Dec). Its use (handles conflicts, reports no rates) rests on a search snippet; read the paper before submission.
 - [ ] Two sentences that a `% src:` comment had swallowed are now printed: "Outage sizes were 5, 25, 100 and 300 staff actions" (Evaluation) and the rest of the threats paragraph from "The per-tap bounds treat taps as independent". Check them in the PDF.

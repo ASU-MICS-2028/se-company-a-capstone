@@ -21,7 +21,7 @@ The 6-10 page ACM paper presented at ASERC. 20% of the project grade in the brie
 - [x] ACM `acmart` template set up (Overleaf or `paper/`) (`paper/main.tex`)
 - [x] Outline with every section the brief requires
 - [x] Related work: 10 or more sources, with BibTeX (41 entries in `paper/references.bib`)
-- [ ] A 2027 ACM conference identified as the target
+- [x] A 2027 ACM conference identified as the target
 - [ ] Full draft by 14 Dec; final by 16 Dec
 
 ## Inputs and outputs
@@ -42,3 +42,4 @@ The 6-10 page ACM paper presented at ASERC. 20% of the project grade in the brie
 ## Log
 
 - 2026-11-14: Plan created with the repository setup.
+- 2026-12-17: Target confirmed by Joseph Etse: ACM COMPASS 2027. The red author-check marker was removed from the AI-use declaration.

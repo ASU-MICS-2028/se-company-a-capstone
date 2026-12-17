@@ -17,6 +17,7 @@ ai_used: yes
 - Ethics: one sentence on the three participants' consent and what was not recorded.
 - AI use: points to the right section with `\ref`, and says Joseph ran the user tests, not the AI.
 - CCS concepts added above the keywords.
+- The red author-check marker is removed from the AI-use declaration (Joseph Etse confirmed for the team), and ACM COMPASS 2027 is confirmed as the target; plan 13 and the checklist are ticked to match.
 - `main.pdf` rebuilt with tectonic: 9 pages, no undefined references.
 
 ## Why
