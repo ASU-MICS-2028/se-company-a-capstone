@@ -4,7 +4,7 @@ date: 2026-12-17
 owner: Joseph Etse
 contributors: none
 issue: "#13"
-pr: "#168 --event com.github.pull_request.review.submitted.v1,com.github.pull_request.state.changed.v1"
+pr: "#168"
 ai_used: yes
 ---
 
