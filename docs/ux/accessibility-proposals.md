@@ -1,6 +1,6 @@
 # Accessibility proposals (16 Dec)
 
-**From:** Liza Aikins (#6). **To:** Kobina and Joseph (frontend and backend). **Status:** proposed, none agreed yet.
+**From:** Liza Aikins (#6). **To:** Kobina and Joseph (frontend and backend). **Status:** decided on 17 Dec: 1 and 2a are built; 2b, 3 and 4 come after ASERC (ACC11–ACC13); 5 is future work ([decision](../../decisions/2026-12-17-accessibility-proposals-two-now-the-rest-after-aserc.md)).
 
 These five came out of the [accessibility list](accessibility.md) and the screen-reader notes in Figma. The priorities are my suggestion: tell me if you disagree. When one is agreed, I'll add it to the [requirements matrix](../requirements/requirements-matrix.md) and write a decision file.
 

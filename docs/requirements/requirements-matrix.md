@@ -38,6 +38,7 @@ The [scope cut](../../decisions/2026-11-23-cut-scope-to-fit-milestone-2.md) (acc
 | NOTICE | [Purpose notice on the web join page and in the first text](../../decisions/2026-12-03-purpose-notice-on-the-web-page-and-in-the-first-text.md) (proposed) |
 | PARITY | [Button phones get everything smartphones get](../../decisions/2026-12-03-button-phones-get-everything-smartphones-get.md) (proposed) |
 | NOHASH | [Remove phone numbers instead of hashing them](../../decisions/2026-12-03-remove-phone-numbers-instead-of-hashing-them.md) (proposed) |
+| A11Y | [Accessibility proposals: two fixes now, the rest after ASERC](../../decisions/2026-12-17-accessibility-proposals-two-now-the-rest-after-aserc.md) |
 
 ## Functional (FR): what must the system do?
 
@@ -115,6 +116,9 @@ Every target is a number we can test. The targets marked *proposed* are this dra
 | ACC08 | "I can't read small or faint text." | Text shall have 4.5:1 contrast (3:1 for controls), and pages shall work at 200% zoom and 320 px wide with no sideways scrolling. | Must | Visual Access ACC04 | Staff board, web; 1.4.3, 1.4.11, 1.4.4, 1.4.10 |
 | ACC09 | "My hands shake; the buttons are small." | Targets shall be at least 24 × 24 CSS px, and the board's main actions larger. | Should | Visual Access ACC07 | Staff board, web; 2.5.8 |
 | ACC10 | "In a dialog I get lost." | The move-up and confirm dialogs shall keep focus inside, close with Escape, and return focus to the button that opened them. | Must | PROP §5 | Staff board; 2.4.3, 2.1.2 |
+| ACC11 | "I closed the page; how do I get my ticket back?" | The join page shall remember the ticket on that phone and offer "Open my ticket" until the visit is over. | Won't (this term) | A11Y (proposal 2b) | Web join page |
+| ACC12 | "The text is too small and I don't know how to zoom." | The patient pages shall have A− and A+ buttons that change the text size, remember the choice, and still fit 320 px wide. | Won't (this term) | A11Y (proposal 3) | Web; 1.4.4 |
+| ACC13 | "I can't hear my number being called." | A patient without the web page shall learn it is their turn without hearing, by a text or a screen at the desk (to be chosen). | Won't (this term) | A11Y (proposal 4) | SMS or desk screen |
 
 ## Usability (USE): what makes interaction easy and effective?
 
@@ -189,7 +193,7 @@ Every target is a number we can test. The targets marked *proposed* are this dra
 | UST | 5 | 1 | 0 | 6 |
 | **All** | **66** | **17** | **2** | **85** |
 
-Plus 15 constraints (CON01–CON15). UST05 (Twi) is Won't and not counted.
+Plus 15 constraints (CON01–CON15). UST05 (Twi) and ACC11–ACC13 (after ASERC) are Won't and not counted.
 
 ## Open questions for Liza
 
