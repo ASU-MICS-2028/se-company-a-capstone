@@ -2,7 +2,7 @@
 
 Part of the usability evaluation for [#30](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/30).
 
-**Status: not run.** No user test and no SUS questionnaire has been done for Twɛn yet. This page is a ready-to-use plan so the team can run them. Until results are added here, nothing in the paper or the slides should report SUS scores or user-test results.
+**Status: run on 17 Dec 2026, cut down to three tasks.** The results are in [results.md](results.md). This page is the full plan for a later round.
 
 ## Who and how many
 

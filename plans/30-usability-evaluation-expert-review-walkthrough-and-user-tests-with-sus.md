@@ -20,7 +20,7 @@ Run the Deliver stage of the double diamond: test the Figma prototype, then the 
 
 - [ ] Heuristic evaluation (Nielsen's 10) of the Figma prototype by 3+ teammates, problems rated by severity
 - [ ] Cognitive walkthrough of three tasks: join by USSD, check my wait, staff calls next
-- [ ] 3-5 think-aloud user tests with SUS; one on a button phone or the USSD simulator
+- [x] 3-5 think-aloud user tests with SUS; one on a button phone or the USSD simulator
 - [ ] Problems logged as issues and fixed or deferred with a reason
 - [ ] `docs/ux/evaluation/report.md`
 
@@ -44,3 +44,4 @@ Run the Deliver stage of the double diamond: test the Figma prototype, then the 
 ## Log
 
 - 2026-11-18: Plan created; owner Micheal Boadi (drawn at random; results feed his paper, #13).
+- 2026-12-17: User tests with 3 people run by Joseph Etse on the live site (one on USSD), 3 tasks, SUS 75, 80 and 97.5, mean 84.2. Results in `docs/ux/evaluation/results.md`.
