@@ -4,7 +4,7 @@ date: 2026-12-17
 owner: Joseph Etse
 contributors: none
 issue: "none (a records tidy-up across decisions/)"
-pr: "#<PR number, once open>"
+pr: "#186"
 ai_used: yes
 ---
 
