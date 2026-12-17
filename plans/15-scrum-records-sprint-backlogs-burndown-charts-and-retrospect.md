@@ -20,8 +20,8 @@ Keep the Scrum evidence current. Rubric: Planning and Tracking (5%), Team Collab
 
 - [ ] A sprint backlog snapshot per sprint
 - [x] Burndown chart per sprint (`docs/scrum/burndown/sprint-1.svg` to `sprint-5.svg`)
-- [ ] Retrospective summary per sprint (one file each in `docs/scrum/`)
-- [ ] Board export or screenshots at the end
+- [x] Retrospective summary per sprint (one file each in `docs/scrum/`)
+- [x] Board export or screenshots at the end
 
 ## Inputs and outputs
 
@@ -40,3 +40,4 @@ Keep the Scrum evidence current. Rubric: Planning and Tracking (5%), Team Collab
 
 - 2026-11-14: Plan created with the repository setup.
 - 2026-12-03: Sprint 2 review and retro, Sprint 3 backlog (reconstructed on 3 Dec), burndowns for Sprints 1–3 (`docs/scrum/burndown/`) and the first board export. Sprint 1 retro placeholders filled where evidence exists. No Done-when box is fully met yet: Sprint 1 has no backlog snapshot, Sprints 1 and 3 have no retro, Sprint 4 hasn't run, and the final board export is due at the end.
+- 2026-12-17: Sprint 5 review and retro (`docs/scrum/sprint-5-review-and-retro.md`), the Sprint 5 burndown run to 17 Dec, and the final board export (`docs/scrum/board/2026-12-17-board-export.md`). Every sprint now has a retro file; the Sprint 5 retro meeting and the team's own answers come after 18 Dec. Sprint 1 still has no backlog snapshot, so that box stays open.
