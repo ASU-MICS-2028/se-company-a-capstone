@@ -4,7 +4,7 @@ date: 2026-12-17
 owner: Joseph Etse
 contributors: none
 issue: "none (the root README; no issue owns it)"
-pr: "#"
+pr: "#167"
 ai_used: yes
 ---
 
