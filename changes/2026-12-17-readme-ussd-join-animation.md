@@ -4,7 +4,7 @@ date: 2026-12-17
 owner: Joseph Etse
 contributors: none
 issue: "none (a README and slide illustration; no issue owns it)"
-pr: "#<PR number, once open>"
+pr: "#180"
 ai_used: yes
 ---
 
