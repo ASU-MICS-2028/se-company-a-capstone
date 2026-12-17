@@ -115,7 +115,7 @@ SPRINTS = {
             (2, date(2026, 12, 17)),  # 12 a real dial on *920*260#, B-001 at 00:07 (#120)
             (8, None),                # 13 paper (#13)
             (5, None),                # 14 ASERC talk (#16)
-            (3, None),                # 15 ethics and AI use (#14)
+            (3, date(2026, 12, 17)),  # 15 ethics and AI use, PR #161 (00:47), #14 closed
             (2, date(2026, 12, 15)),  # 16 Scrum records, PR #131 (07:37)
             (1, date(2026, 12, 15)),  # 17 stale issues #2 #3 #11 #17 closed (07:20)
         ],
@@ -180,5 +180,5 @@ if __name__ == "__main__":
     assert a2 == [41, 33, 28, 28, 28, 25, 25, 25, 20], a2   # 21 of 41 points done
     assert a3 == [83, 83, 83, 83, 83, 71, 66, 9], a3  # 74 of 83 points done by 6 Dec
     assert a4 == [38, 20, 20, 15, 15], a4           # 23 of 38 points done by 10 Dec
-    assert a5 == [47, 46, 46, 39, 33, 22, 18, 16], a5  # 31 of 47 points done by 17 Dec
+    assert a5 == [47, 46, 46, 39, 33, 22, 18, 13], a5  # 34 of 47 points done by 17 Dec
     print("wrote", ", ".join(f"{k}.svg" for k in SPRINTS))
