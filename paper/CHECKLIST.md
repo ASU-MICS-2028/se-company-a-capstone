@@ -10,6 +10,7 @@ Each line in `main.tex` that states a fact has a `% src:` comment naming the sam
 
 - [x] Totals and bounds over all rounds (abstract, Table 1, conclusion): 32,550 taps, bound 9.20e-05; 18,346 tickets, 1.63e-04; 128 conflicts, 0.023; 307 runs, 0.010. Done 17 Dec from RESULTS.md (PR #152).
 - [x] H4: measured cells on the 14 to 16 Dec MTN trace (Results, RQ3; Evaluation, runs and deviations). Done 17 Dec from RESULTS.md H4 and results-measured/README.md.
+- [x] H4 after the burst runs 26 to 74 (abstract, method, Table 1, RQ3, holds, limits, conclusion; figure 1 redrawn): 37,399 taps, 8.01e-05; 21,333 tickets, 1.40e-04; 141 conflicts, 0.021; 354 runs, 0.008; H4 73 of 73, CP lower 0.951; holds 71. Done 17 Dec from RESULTS.md after the talk.
 - [x] Network probe numbers from the full file `probe-mtn-2026-12-14.csv` and out/probe_by_period.csv. Done 17 Dec.
 - [x] ACM Digital Library query for gaps 1 to 3. Done 17 Dec through Crossref, limited to ACM DOIs (10.1145): 14 queries, 264 distinct papers, every title screened, 11 abstracts read; plus all 113 PaPoC papers Crossref lists (2015 to 2026), titles screened. No paper measures duplicate or conflict rates after offline sync or studies idempotency keys or outboxes in clients. Closest: ODK Tables (Brunette et al. 2013), DeRenzi et al. 2007 (NSDR), Edwards 1997 (UIST). Script and hit lists in paper/lit-search/. Titles and abstracts only; IEEE Xplore and Scopus not searched.
 - [ ] UX evaluation lines (heuristic evaluation, walkthrough, SUS) if #30 has results.
@@ -48,9 +49,9 @@ Each line in `main.tex` that states a fact has a `% src:` comment naming the sam
 - [ ] The health centre we visited runs on paper. Source: findings.md F5, F11.
 - [ ] What Twɛn does (USSD, web, front desk; ticket, predicted wait, one "come now" text). Source: `README.md` "What we're building".
 - [ ] RQ1 to RQ3 wording. Source: `docs/quality/offline-board-experiment.md` "Research questions".
-- [ ] 307 outage runs; 32,550 taps; 0 lost, 0 duplicated; bound 9.20e-05; 128 conflicts all shown; 0 of 18,346 silent differences; H4 26 of 26 runs within 60 s. Source: `experiment/analysis/RESULTS.md` "Size of the data", H1, H2, H4 and RQ1 tables. (Was 140 runs, 15,505 taps, 1.93e-04, 76 conflicts before the final analysis.)
+- [ ] 354 outage runs; 37,399 taps; 0 lost, 0 duplicated; bound 8.01e-05; 141 conflicts all shown; 0 of 21,333 silent differences; H4 73 of 73 runs within 60 s. Source: `experiment/analysis/RESULTS.md` "Size of the data", H1, H2, H4 and RQ1 tables. (Was 140 runs, 15,505 taps, 1.93e-04, 76 conflicts before the final analysis, and 307 runs, 32,550 taps, 128 conflicts, H4 26 of 26 before the burst runs.)
 - [ ] A2/A3: largest step-time error bigger in every paired run, up to 13.2 s (13.222 round 1, 13.23 round 2). Source: RESULTS.md ablations table.
-- [ ] Conclusion: catch-up at most 33.1 s in rounds 1 to 3 (results-v2 lost-replies-300 max 33.11); measured: 26 of 26 size-100 runs within 60 s, measured-300 9 of 10. Source: RESULTS.md RQ3 table and H4.
+- [ ] Conclusion: catch-up at most 33.1 s in rounds 1 to 3 (results-v2 lost-replies-300 max 33.11); measured: 73 of 73 size-100 runs within 60 s, measured-300 9 of 10. Source: RESULTS.md RQ3 table and H4.
 - [ ] Call centre: GBM 25% lower MAE than naive. Source: `intelligence/RESULTS.md` real-data notes.
 
 ## Background and related work
@@ -120,14 +121,14 @@ Only sources the lit report marks V or V-abs are cited, plus the eight in the ex
 
 ## Results
 
-- [ ] Table 1 numbers (32,550; 18,346; 128; 307 runs; bounds 0.000092, 0.000163, 0.023, 0.010). Source: RESULTS.md RQ1 table, "all rounds" rows, and the per-run note.
-- [ ] silent_diff_vs_ref in round 3 (269) and the measured cells (216), not traced run by run; three measured-5 runs with differences had no cancels. Source: RESULTS.md H2; results-measured/README.md.
+- [ ] Table 1 numbers (37,399; 21,333; 141; 354 runs; bounds 0.000080, 0.000140, 0.021, 0.008). Source: RESULTS.md RQ1 table, "all rounds" rows, and the per-run note.
+- [ ] silent_diff_vs_ref in round 3 (269) and the measured cells (345), not traced run by run; three measured-5 runs with differences had no cancels. Source: RESULTS.md H2; results-measured/README.md.
 - [ ] silent_diff_vs_ref: 1,733 in round 1 (script artefact), 24 in round 2, all in the 5 runs with patient cancels. Source: CAVEATS.md; results-v2/README.md.
 - [ ] A2/A3: 10 of 10 pairs, p = 0.002 each round. Full design p50 0.02 s, p99 0.047 s (round 2). A3 median 8.2 s (8.223), max 13.2 s. A2 p90 8.6 s (8.635). Source: RESULTS.md ablation and tap-time tables, results-v2 rows.
 - [ ] "In a real outage the stored time would move by the outage length": **our inference from the mechanism**, not measured. Decide whether to keep it.
 - [ ] Rounds 1 and 2, A1: exactly one action reached the server in each lost-replies pass. Source: CAVEATS.md. (The paper no longer repeats CAVEATS' "recall and walk-ins are not repeat-safe"; round 3's README says no other command can do harm twice.)
-- [ ] Catch-up: rounds 1 to 3 all within 60 s; max 33.1 s; measured-300 9 of 10 within 60 s (run 1 91.7 s after 563.6 s; run 10 15.7 s after a 31.7-min wait, second try); H4 26 of 26, CP lower 0.87, slowest 33.2 s; burst cell 20 runs at 0.01 s or less, 5 at 20.4 to 27.1 s. Figure 1 is still rounds 1 and 2 (out/fig1 has overlapping panel titles); round 2 cut-300 median 24.1 s (24.12); flapping 100/300 about 0 s; 5-action cells about 11.5 s against about 5 s. Source: RESULTS.md RQ3; CAVEATS.md.
-- [ ] Holds: 62 (49 quiet, 13 pending); 52 closed, ended -110.65 to +0.02 s from the outbox emptying, longest 1,786.7 s (measured-300/10); 10 open at export, started -0.21 to +0.01 s. Source: RESULTS.md H5, holds table; CAVEATS.md.
+- [ ] Catch-up: rounds 1 to 3 all within 60 s; max 33.1 s; measured-300 9 of 10 within 60 s (run 1 91.7 s after 563.6 s; run 10 15.7 s after a 31.7-min wait, second try); H4 73 of 73, CP lower 0.951, slowest 33.2 s; burst cell 72 runs (43 and 44 left out, laptop slept), 55 at 0.02 s or less, 17 at 20.3 to 29.5 s; 15 failure runs, 3 to 7 times each. Figure 1 is still rounds 1 and 2 (out/fig1 has overlapping panel titles); round 2 cut-300 median 24.1 s (24.12); flapping 100/300 about 0 s; 5-action cells about 11.5 s against about 5 s. Source: RESULTS.md RQ3; CAVEATS.md.
+- [ ] Holds: 71 (58 quiet, 13 pending); 61 closed, ended -110.65 to +0.02 s from the outbox emptying, longest 1,786.7 s (measured-300/10); 10 open at export, started -0.21 to +0.01 s. Source: RESULTS.md H5, holds table; CAVEATS.md.
 - [ ] Probe, second file (14 Dec 14:17 to 16 Dec 14:35): 15,033 checks, 97.71% answered, median 188.7 ms, 15 failure runs, longest by count 189 checks (1,891 s, Mon 14 Dec afternoon), longest by time 3,022 s (55 checks, Tue 15 Dec night). Both files: 70.1 h, 25,253 checks, about 12 working-day hours; working day 95.2% (0.95165) against 98.5% (0.98483), 5.83 against 2.57 bursts per 10 h; 340 of 344 failures in the second file were name lookups. Source: out/probe_by_file.csv, out/probe_by_period.csv; RESULTS.md bursts table; CAVEATS.md.
 - [ ] Simulated days: 475 tickets, 5 doctors, 5-min consultations (Afrane and Appah via the proposal); 56.5% against 56.4%; 150/50/50 days; 23,602 test patients. Source: model card; intelligence/RESULTS.md.
 - [ ] GBM 11.76 (11.8), naive 34.19 (34.2), M/M/c 34.13 (34.1); 80% coverage 0.797; 66% gain is an upper bound; naive with the true 5 min scored 3.50 against GBM 3.8 on the simple generator; ranking holds in every setting; phone joiners 7.6 to 16.6. Source: intelligence/RESULTS.md.

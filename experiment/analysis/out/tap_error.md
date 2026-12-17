@@ -10,8 +10,8 @@
 | results | A3 | board_err_s | 300 | 0.019 | 0.024 | 0.026 | 0.028 | 0.094 | 0 |
 | results | A4 | server_err_s | 298 | 0.02 | 0.026 | 0.027 | 0.029 | 0.274 | 0 |
 | results | A4 | board_err_s | 300 | 0.02 | 0.026 | 0.027 | 0.029 | 0.274 | 0 |
-| results-measured | none | server_err_s | 8376 | 0.021 | 0.03 | 0.036 | 0.051 | 2.135 | 1 |
-| results-measured | none | board_err_s | 8516 | 0.021 | 0.03 | 0.036 | 0.05 | 2.135 | 1 |
+| results-measured | none | server_err_s | 13139 | 0.021 | 0.029 | 0.035 | 0.049 | 2.135 | 1 |
+| results-measured | none | board_err_s | 13365 | 0.021 | 0.029 | 0.035 | 0.049 | 2.135 | 1 |
 | results-v2 | none | server_err_s | 6391 | 0.02 | 0.028 | 0.03 | 0.047 | 23.071 | 1 |
 | results-v2 | none | board_err_s | 6553 | 0.02 | 0.028 | 0.03 | 0.047 | 23.071 | 1 |
 | results-v2 | A1 | server_err_s | 298 | 0.017 | 0.024 | 0.027 | 0.038 | 0.059 | 0 |

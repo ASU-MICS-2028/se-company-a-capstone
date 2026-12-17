@@ -18,7 +18,7 @@
 | results | measured | 300 | 5 | 1500 | 1500 | 0 | 0 |
 | results-measured | measured | 5 | 10 | 50 | 50 | 0 | 0 |
 | results-measured | measured | 25 | 10 | 247 | 247 | 0 | 0 |
-| results-measured | measured | 100 | 50 | 4918 | 4918 | 0 | 8 |
+| results-measured | measured | 100 | 97 | 9532 | 9532 | 0 | 21 |
 | results-measured | measured | 300 | 10 | 2901 | 2901 | 0 | 0 |
 | results-v2 | cut | 5 | 5 | 25 | 25 | 0 | 0 |
 | results-v2 | cut | 25 | 5 | 125 | 125 | 0 | 0 |

@@ -27,6 +27,15 @@ results-measured,measured,none,measured-burst-100/01,measured,100,quiet,2026-12-
 results-measured,measured,none,measured-burst-100/06,measured,100,quiet,2026-12-16 14:57:08.076394,2026-12-16 14:58:41.386165,93.31,121.146,-93.403,-0.093,experiment/results-measured/measured/measured-burst-100/06
 results-measured,measured,none,measured-burst-100/12,measured,100,quiet,2026-12-16 15:10:24.564026,2026-12-16 15:11:58.643506,94.079,121.299,-94.224,-0.144,experiment/results-measured/measured/measured-burst-100/12
 results-measured,measured,none,measured-burst-100/13,measured,100,quiet,2026-12-16 15:15:18.556321,2026-12-16 15:16:51.226254,92.67,159.524,-92.652,0.018,experiment/results-measured/measured/measured-burst-100/13
+results-measured,measured,none,measured-burst-100/28,measured,100,quiet,2026-12-17 07:35:48.411932,2026-12-17 07:37:17.239921,88.828,159.808,-88.82,0.008,experiment/results-measured/measured/measured-burst-100/28
+results-measured,measured,none,measured-burst-100/29,measured,100,quiet,2026-12-17 07:39:55.936443,2026-12-17 07:41:29.205455,93.269,120.962,-93.371,-0.102,experiment/results-measured/measured/measured-burst-100/29
+results-measured,measured,none,measured-burst-100/38,measured,100,quiet,2026-12-17 07:58:54.321969,2026-12-17 08:00:27.906087,93.584,120.97,-93.578,0.006,experiment/results-measured/measured/measured-burst-100/38
+results-measured,measured,none,measured-burst-100/39,measured,100,quiet,2026-12-17 08:03:47.126632,2026-12-17 08:05:17.550341,90.424,159.303,-90.52,-0.097,experiment/results-measured/measured/measured-burst-100/39
+results-measured,measured,none,measured-burst-100/41,measured,100,quiet,2026-12-17 08:10:19.172691,2026-12-17 08:11:51.742960,92.57,157.44,-92.694,-0.124,experiment/results-measured/measured/measured-burst-100/41
+results-measured,measured,none,measured-burst-100/42,measured,100,quiet,2026-12-17 08:14:32.713223,2026-12-17 08:16:06.038159,93.325,120.972,-93.391,-0.066,experiment/results-measured/measured/measured-burst-100/42
+results-measured,measured,none,measured-burst-100/50,measured,100,quiet,2026-12-17 08:43:06.771001,2026-12-17 08:44:35.885189,89.114,159.532,-89.228,-0.114,experiment/results-measured/measured/measured-burst-100/50
+results-measured,measured,none,measured-burst-100/64,measured,100,quiet,2026-12-17 09:11:12.076455,2026-12-17 09:12:42.242902,90.166,157.786,-90.256,-0.089,experiment/results-measured/measured/measured-burst-100/64
+results-measured,measured,none,measured-burst-100/65,measured,100,quiet,2026-12-17 09:15:23.282184,2026-12-17 09:16:55.339512,92.057,121.596,-92.158,-0.1,experiment/results-measured/measured/measured-burst-100/65
 results-v2,core,none,cut-300/01,cut,300,quiet,2026-12-13 04:03:58.747243,,,129.328,-0.043,,experiment/results-v2/core/cut-300/01
 results-v2,core,none,cut-300/02,cut,300,quiet,2026-12-13 04:08:27.161641,2026-12-13 04:08:27.170472,0.009,159.856,-0.039,-0.031,experiment/results-v2/core/cut-300/02
 results-v2,core,none,cut-300/03,cut,300,quiet,2026-12-13 04:12:27.417563,2026-12-13 04:12:27.421049,0.003,128.81,-0.232,-0.229,experiment/results-v2/core/cut-300/03
