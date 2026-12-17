@@ -104,7 +104,7 @@ From the repo root, with Docker running, after `npm ci` in `frontend/` and in `f
 ```bash
 experiment/simulated-users/stack.sh start                       # default limits
 node experiment/simulated-users/ramp.mjs limits                 # -> results/limits.csv
-experiment/simulated-users/stack.sh start TWEN_WEB_JOINS_PER_ADDRESS_PER_HOUR=100000 TWEN_WEB_READS_PER_ADDRESS_PER_MINUTE=100000
+experiment/simulated-users/stack.sh start TWEN_WEB_JOINS_PER_ADDRESS_PER_HOUR=100000 TWEN_WEB_JOINS_PER_ADDRESS_PER_MINUTE=100000 TWEN_WEB_READS_PER_ADDRESS_PER_MINUTE=100000
 node experiment/simulated-users/run.mjs                         # about 3 min -> results/run/*.csv
 node experiment/simulated-users/ramp.mjs ramp                   # about 2 min -> results/ramp.csv
 python3 experiment/simulated-users/summarise.py                 # -> results/summary.md

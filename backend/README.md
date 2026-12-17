@@ -145,7 +145,8 @@ The two web routes have no login, so they are rate-limited. Each limit is an env
 
 | Variable | Default | What it counts |
 |---|---|---|
-| `TWEN_WEB_JOINS_PER_ADDRESS_PER_HOUR` | 60 | Joins from one client address |
+| `TWEN_WEB_JOINS_PER_ADDRESS_PER_HOUR` | 300 | Joins from one client address (as high as a clinic's web day, so a shared address is never refused) |
+| `TWEN_WEB_JOINS_PER_ADDRESS_PER_MINUTE` | 30 | Joins from one client address in a minute (stops a flood) |
 | `TWEN_WEB_JOINS_PER_PHONE_PER_HOUR` | 5 | Joins for one phone number |
 | `TWEN_WEB_READS_PER_ADDRESS_PER_MINUTE` | 120 | Status reads from one client address |
 | `TWEN_WEB_TICKETS_PER_DAY` | 300 | Web tickets per clinic per day (USSD and desk still work past it) |

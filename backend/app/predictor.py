@@ -16,6 +16,11 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal, Protocol
 
+# One OpenMP thread per prediction. scikit-learn's default (every core) made one prediction take 50 ms instead of
+# 1.5 ms, and requests on uvicorn's threads then fought over the cores. The Docker image already sets this; here it
+# also covers uvicorn started by hand, scripts/demo.sh and the experiment stacks. Must run before scikit-learn loads.
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+
 log = logging.getLogger("twen.predictor")
 
 BUDGET_MS = 50  # the interface doc's p95 budget; a slower answer is still used, and logged
