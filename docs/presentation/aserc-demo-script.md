@@ -6,14 +6,17 @@
 
 ## Who does what
 
-Proposed. Confirm or swap at the practice run.
+As on the demo slide (agreed 17 Dec).
 
 | Part | Who | Screen |
 |---|---|---|
 | Narration | Micheal | None |
-| The phone: USSD join and the text | Joseph | His phone, held to the camera |
+| The phone: USSD join and the text | Eric | A team phone, held to the camera |
 | The staff board | Kobina | Laptop on `/staff`, projected |
-| Fallbacks and the backup video | Eric | Second laptop |
+| A second patient joining on the web | Liza | A team phone on `/join` |
+| Fallbacks and the backup video | To agree at the practice run | Second laptop |
+
+If the shared USSD code fails, the deck's last backup slide plays the USSD screens step by step (`docs/media/ussd-join.gif`).
 
 ## Before the session (30 minutes ahead)
 
