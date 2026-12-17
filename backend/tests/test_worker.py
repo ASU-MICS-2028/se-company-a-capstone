@@ -48,6 +48,17 @@ def test_the_first_in_line_gets_one_come_now_text(board, sent):
     assert types == ["joined", "notified", "sms_updated"]
 
 
+def test_next_in_line_is_texted_even_when_the_range_starts_past_their_travel_time(board, sent, monkeypatch):
+    # The learned model's range for the first in line started at 23 minutes on the VM (17 Dec), so on the wait alone
+    # an "under 15" patient was never texted.
+    from app import predictor
+    monkeypatch.setattr(predictor, "predict_many", lambda snaps: [predictor.WaitRange(23, 102, "gbm") for _ in snaps])
+    join(board, PHONE, "under_15")
+    join(board, "+233244000222", "under_15")  # second in line with one nurse on duty: not yet
+    worker.tick()
+    assert [p for p, _ in sent] == [PHONE]
+
+
 def test_a_ticket_far_back_is_not_texted_yet(board, sent):
     for _ in range(8):
         board.desk()  # eight patients already at the clinic, ahead in line
