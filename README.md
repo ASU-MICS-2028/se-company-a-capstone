@@ -69,7 +69,7 @@ Clinics lose their connection. Three of the five staff in our survey reported ou
 | **Architecture** | Modular monolith: one FastAPI app and one PostgreSQL database, with the queue rules in a hexagonal core ([decision](decisions/2026-11-24-architecture-modular-monolith-with-hexagonal-core.md)) |
 | **Research question** | Through a network outage, does an offline-first staff board keep a clinic queue correct? Split into RQ1 correctness, RQ2 which rules matter, RQ3 cost ([plan](docs/quality/offline-board-experiment.md)) |
 | **Experiment** | Playwright drives the real board, Toxiproxy breaks the link four ways (cut, lost replies, flapping, measured MTN delay), and an oracle compares every tap with the database. Three rounds, 11 to 15 Dec 2026 |
-| **Headline result** | All three rounds: **0 of 32,550 taps lost or applied twice** (95% upper bound 9.20 × 10⁻⁵ per tap), and **all 128** expected clashes shown to staff ([RESULTS.md](experiment/analysis/RESULTS.md)) |
+| **Headline result** | All three rounds: **0 of 37,399 taps lost or applied twice** (95% upper bound 8.01 × 10⁻⁵ per tap), and **all 141** expected clashes shown to staff ([RESULTS.md](experiment/analysis/RESULTS.md)) |
 | **Against a board with no offline mode** | It lost **1,127 of 1,152** taps in the longest cut ([results-v3](experiment/results-v3/README.md#online-only-board)) |
 | **Wait-time model** | On a real call-centre queue, gradient boosting cut mean absolute error from 0.87 to **0.65 minutes** (25%) against a queue-length rule ([intelligence/RESULTS.md](intelligence/RESULTS.md)) |
 | **Availability (modelled)** | Staff board 0.966 with no offline mode, **0.9989** with it ([availability](docs/quality/availability-and-reliability.md)) |
@@ -270,7 +270,7 @@ We set up the referee before the runs.
 - We found faults in our own referee and wrote them down. In round 1 the plan's measure "differs from the reference pass" counted 1,733 differences, but most came from the script picking patients by their place on screen. After the fix, round 2 counted 24, all in runs where patients cancelled by USSD during the cut. Oracle check 4 overstates the time error of recalled tickets, so we report a per-tap error instead. All of this is in [CAVEATS.md](experiment/analysis/CAVEATS.md).
 
 <p align="center">
-  <img src="experiment/analysis/out/fig3-failure-bounds.png" width="620" alt="Failure rate, observed and 95% upper bound, per fault, all three rounds. Lost taps: 0 of 7,332 (cut), 0 of 7,137 (lost replies), 0 of 6,649 (flapping), 0 of 10,766 (measured), 0 of 666 (lost-replies-many), 0 of 32,550 in all. Silent differences: 0 of 4,040, 0 of 3,763, 0 of 3,623, 0 of 6,478, 0 of 442, and 0 of 18,346 tickets in all. Every upper bound is below 1%.">
+  <img src="experiment/analysis/out/fig3-failure-bounds.png" width="620" alt="Failure rate, observed and 95% upper bound, per fault, all three rounds. Lost taps: 0 of 7,332 (cut), 0 of 7,137 (lost replies), 0 of 6,649 (flapping), 0 of 15,615 (measured), 0 of 666 (lost-replies-many), 0 of 37,399 in all. Silent differences: 0 of 4,040, 0 of 3,763, 0 of 3,623, 0 of 9,465, 0 of 442, and 0 of 21,333 tickets in all. Every upper bound is below 1%.">
 </p>
 
 The network data comes from a probe that sent one HTTPS request every 10 seconds from a laptop on an MTN phone hotspot to the deployed API ([scripts/network_probe.py](scripts/network_probe.py)). It covers MTN only, mostly nights and a weekend, and a failed name lookup looks the same whether MTN dropped or the laptop's Wi-Fi to the hotspot did.
@@ -281,11 +281,11 @@ The network data comes from a probe that sent one HTTPS request every 10 seconds
 
 | Outcome | Failures | Out of | 95% upper bound |
 |---|---|---|---|
-| Lost taps | 0 | 32,550 taps | 0.000092 |
-| Taps applied twice | 0 | 32,550 taps | 0.000092 |
-| Silent differences | 0 | 18,346 tickets | 0.000163 |
-| Clashes not shown | 0 | 128 clashes | 0.023 |
-| Failing runs | 0 | 307 runs | 0.010 |
+| Lost taps | 0 | 37,399 taps | 0.000080 |
+| Taps applied twice | 0 | 37,399 taps | 0.000080 |
+| Silent differences | 0 | 21,333 tickets | 0.000140 |
+| Clashes not shown | 0 | 141 clashes | 0.021 |
+| Failing runs | 0 | 354 runs | 0.008 |
 
 All three rounds and all four faults, full design, from [RESULTS.md](experiment/analysis/RESULTS.md#rq1-lost-duplicated-silent-differences-conflicts). In round 3's special scenarios (a USSD cancel during the cut, two boards, a skewed clock, an outage across midnight, a reload, two tabs, offline walk-ins, a closed laptop, a call replayed from a second room), 109 of 110 runs passed. The one failure was the test script's fault; after the fix all 30 reruns passed.
 
@@ -320,12 +320,12 @@ From [results-v3, online-only board](experiment/results-v3/README.md#online-only
 ### RQ3: what does it cost?
 
 <p align="center">
-  <img src="experiment/analysis/out/fig1-catch-up.png" width="620" alt="Catch-up time per run against outage size (5, 25, 100 and 300 staff actions) for rounds 1 and 2. Every point is under the 60 s line. The highest are lost-replies runs at 300 actions in round 2, at about 31 and 33 s. Flapping and measured runs at 100 and 300 actions are near 0 s.">
+  <img src="experiment/analysis/out/fig1-catch-up.png" width="620" alt="Catch-up time per run against outage size (5, 25, 100 and 300 staff actions), one panel each for rounds 1, 2 and 3 and the measured MTN trace. In rounds 1 to 3 every point is under the 60 s line; the highest are lost-replies runs at 300 actions in round 2, at about 31 and 33 s. In the measured panel the size-100 runs sit at 0 s or between about 20 and 33 s, and one 300-action run is above the line at 91.7 s.">
 </p>
 
 In rounds 1 to 3 every full-design run caught up within 60 s of the link returning; the slowest took 33.1 s (round 2, 300 actions, lost replies). Real-time cuts of 5 minutes, 30 minutes and 116.6 minutes lost and doubled nothing, and caught up in 13.0 s at most ([S9](experiment/results-v3/README.md#s9-real-time-outages)). With the laptop closed and taps queued, texts were held 120.01 to 120.36 s after the last good poll and released when the outbox emptied, in all 10 runs (S8).
 
-**H4 (catch-up within 60 s after a measured MTN cut) is supported on the observed share.** On replays of our MTN probe, all 26 size-100 runs in which the link went down emptied the outbox within 60 s of the link coming back; the slowest took 33.2 s. With 26 runs the exact two-sided 95% interval for that share starts at about 0.87, so these runs cannot show that the true share is above the planned 0.95. At 300 actions, 9 of 10 measured runs caught up within 60 s; one took 91.7 s ([RESULTS.md](experiment/analysis/RESULTS.md#the-measured-cells-and-h4)).
+**H4 (catch-up within 60 s after a measured MTN cut) is supported.** On replays of our MTN probe, all 73 size-100 runs in which the link went down emptied the outbox within 60 s of the link coming back; the slowest took 33.2 s. With 73 runs the exact two-sided 95% interval for that share starts at 0.951, just above the planned 0.95. 72 of those runs replay the probe's 15 failure runs, 3 to 7 times each, at 10 times speed, so this holds for these 15 outages, not for MTN outages in general. At 300 actions, 9 of 10 measured runs caught up within 60 s; one took 91.7 s ([RESULTS.md](experiment/analysis/RESULTS.md#the-measured-cells-and-h4)).
 
 ### The wait-time model
 
@@ -415,7 +415,7 @@ How to read it: the patient's page shows their code, their place in line and whe
 
 **Availability.** For one part, A = MTBF / (MTBF + MTTR). Parts in series multiply: A = A₁ × A₂ × …. Two paths in parallel give A = 1 − (1 − A₁)(1 − A₂), if they fail independently. The board has two paths, the cloud and its own local copy, but both run on one laptop and a long power cut can take down the router and the laptop together. So the honest answer is a range: **between 0.9795 (cuts fully correlated) and 0.9989** on the demo host, against 0.966 with no offline mode. Inputs, sources and the asserts that check the formulas are in [availability.py](docs/quality/availability.py); the write-up is [availability-and-reliability.md](docs/quality/availability-and-reliability.md).
 
-**Zero failures.** With 0 failures in n trials we report the exact one-sided 95% upper bound, 1 − 0.05^(1/n), next to the rule of three, 3/n. For n = 32,550 taps the exact bound is 9.20 × 10⁻⁵ and the rule of three gives 9.22 × 10⁻⁵. Ablations are compared with the full design pair by pair (same cell, same seed) with an exact Wilcoxon signed-rank test. With 5 pairs per cell the smallest possible two-sided p is 0.0625, so we pool two cells for 10 pairs ([RESULTS.md, RQ2](experiment/analysis/RESULTS.md#rq2-ablations-vs-full-design)).
+**Zero failures.** With 0 failures in n trials we report the exact one-sided 95% upper bound, 1 − 0.05^(1/n), next to the rule of three, 3/n. For n = 37,399 taps the exact bound is 8.01 × 10⁻⁵ and the rule of three gives 8.02 × 10⁻⁵. Ablations are compared with the full design pair by pair (same cell, same seed) with an exact Wilcoxon signed-rank test. With 5 pairs per cell the smallest possible two-sided p is 0.0625, so we pool two cells for 10 pairs ([RESULTS.md, RQ2](experiment/analysis/RESULTS.md#rq2-ablations-vs-full-design)).
 
 ## Reproduce it
 
