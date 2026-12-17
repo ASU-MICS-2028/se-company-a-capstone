@@ -5,6 +5,7 @@
 \documentclass[sigconf,nonacm]{acmart}
 
 \usepackage{xcolor}
+\usepackage{array}
 \newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
 % Results come from the final analysis (experiment/analysis/RESULTS.md, PR #152). Open items are marked \todo.
 
@@ -91,7 +92,26 @@ Progressive web apps (PWAs) let a web page cache itself and store data in the br
 
 \subsection{Offline health platforms}
 The main health platforms in low- and middle-income countries already work offline. The Community Health Toolkit documentation calls conflicts ``a natural and unavoidable part of working in a distributed system'' and warns that unresolved conflicts can make saved changes disappear without notice~\cite{cht2026conflicts}. DHIS2's Android app deletes sync-error records after 24 hours by default~\cite{dhis2sync}, so a conflict can expire before anyone sees it. Google's Open Health Stack gives design guidance for offline sync~\cite{googleohs}. Conflict research in user interfaces has looked at documents and version control~\cite{upwelling2023}. % src: lit report "Reading notes on the key sources", theme map
-None of these sources reports a measured rate of duplicates or lost actions.
+None of these sources reports a measured rate of duplicates or lost actions. Table~\ref{tab:related} puts them side by side.
+
+\begin{table}
+\caption{Offline sync in related systems, as each source describes it. ``Rates'' means a measured rate of duplicates, lost actions or conflicts.}
+\label{tab:related}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\columnwidth}>{\raggedright\arraybackslash}p{0.5\columnwidth}>{\raggedright\arraybackslash}p{0.15\columnwidth}@{}}
+\toprule
+System & What happens to a conflict & Rates \\
+\midrule
+Local-first with CRDTs~\cite{kleppmann2019localfirst,baquero2017pure} & Replicas merge without a central judge; they can converge and still lose what the user meant~\cite{litt2022peritext} & None \\
+ODK Tables~\cite{brunette2013odktables} & Found one table row at a time; the phone's user settles it & None; sync timed \\
+Community Health Toolkit~\cite{cht2026conflicts} & Left unresolved, it can make saved changes disappear without notice & None \\
+DHIS2 Android~\cite{dhis2sync} & Sync-error records deleted after 24 hours by default & None \\
+\midrule
+Twɛn (this paper) & Server decides in a per-clinic order; the board lists every command it refused & Yes, lab \\
+\bottomrule
+\end{tabular}
+\end{table}
+% src: same sources as the paragraphs above; no claim added beyond what the paper already cites
 
 \subsection{Wait-time prediction}
 Wait-time models often do not transfer between hospitals~\cite{walker2022edwait}. Gradient boosting has been used for outpatient waits in a children's hospital~\cite{li2023outpatientwait}. Ang et al.\ beat the best rolling average by more than 30\% in mean squared error, with queueing estimates among the features~\cite{ang2016edwait}. Kuo et al.\ found that neural networks, support vector machines and gradient boosting performed about the same, with about 20\% lower mean squared error~\cite{kuo2020edwait}. At a walk-in radiography facility, elastic net beat gradient boosting~\cite{curtis2018waittimes}. Sun et al.\ used quantile regression on queue sizes and flow rates and reached a median absolute error of 11.9 minutes~\cite{sun2012quantile}. Pak et al.\ argue for reporting the share of patients whose wait was underpredicted~\cite{pak2021edwait}. % src: lit report "The AI section's literature"
@@ -213,7 +233,7 @@ On 16 December we ran the measured cells again on the second probe file, Monday 
 \textbf{Deviations from the plan.} The plan asked for 25 runs per cell; we ran 5 per cell in round 1 and 10 per core cell over rounds 2 and 3, and only \texttt{measured-100} and \texttt{measured-burst-100} reached 25. In rounds 1 and 2, ablations ran on the 25-action cells only; round 3 added ablation runs on 25- and 100-action cells. The ``measured'' cells in round 1 replayed short night-time MTN samples with no failed slot, so they were delay only, never a cut; the 16 December runs replaced them for H4. \texttt{measured-burst-100} plays the trace 10 times faster, so a 30-minute failure lasts about 3 minutes. There is no Telecel trace yet. The experiment code for rounds 1 and 2 is tagged on experiment branches, not on \texttt{main}; round 3's tag is on \texttt{main}. In round 3, S3 and S4 moved the board's clock in the browser while the server's clock and day stayed real, so S4 tests the board's handling of yesterday's actions, not a server crossing midnight. S9 kept the core-grid tap counts and spread them out, one tap every 60 or 72~s. The plan expected to count the online-only board from the scripts; round 3 built it instead, and it does not simulate a nurse redoing a tap after the outage. % src: results/README.md "Deviations from the plan" 1, 2, 4, 8; CAVEATS.md "The measured cells and H4"; results-measured/README.md "What changed" 3; results-v3/README.md "Differences from the plan" 3, 6, 7
 
 % =====================================================================
-\section{Results}
+\section{Results}\label{sec:results}
 
 \subsection{RQ1: exactly once, and every conflict shown}
 Table~\ref{tab:rq1} gives the counts over all rounds: rounds 1 to 3 and the measured cells. The full design made 32,550 taps: none was lost and none was applied twice. The one-sided 95\% upper bound is $9.20\times10^{-5}$ per tap. Of 18,346 tickets touched, none had a silent difference against the nurse's taps (bound $1.63\times10^{-4}$). The board showed every one of the 128 conflicts the oracle expected (bound 0.023). Taps in one run share a database, a seed and a fault, so the per-tap bound is optimistic. Counted per run, 0 of 307 runs failed, with an upper bound of 0.010 per run. H1 is supported, and so is H2 on this measure. % src: RESULTS.md H1-H5 table and RQ1 bounds table, "all rounds" rows (upper95_one_sided 9.2e-05, 0.000163, 0.023132); RQ1 note on per-run bound (0 of 307, 0.010)
@@ -367,7 +387,7 @@ Offline walk-ins come from one device only. % src: offline board decision point 
 % =====================================================================
 \section{Ethical analysis and threats to validity}
 
-\subsection{Ethics}
+\subsection{Ethics}\label{sec:ethics}
 
 No real patient data was used. The three user-test participants each said yes to a consent line read to them; we recorded no names, phone numbers, audio or photos. The experiment used generated phone numbers that lived only in the run's database, which was reset before every pass. Results files hold counts only, and texts went to a fake adapter. The wait-time model was trained on simulated days. % src: offline-board-experiment.md "Set-up"; results/README.md; model-card.md
 
@@ -400,6 +420,9 @@ We plan to submit an extended version to ACM COMPASS 2027, the ACM SIGCAS/SIGCHI
 \begin{acks}
 We thank the Technion SEE Center for the Anonymous Bank call-centre data (Ilan Guedj and Avi Mandelbaum), and the nurse, patient and survey respondents who gave their time. % src: decisions/2026-12-15-check-the-models-on-real-call-centre-data.md (acknowledgement wording)
 \end{acks}
+
+\section*{Data and code availability}
+The code, the experiment harness, the per-run results and logs of every round, the analysis scripts and the design decisions are public~\cite{twen2026repo}. The git tags experiment-v1 to experiment-v3 mark the code each round ran on, \texttt{experiment/analysis/analyse.py} rebuilds the fault-injection tables and figures in Section~\ref{sec:results} from the committed results, and \texttt{intelligence/figures.py} redraws the wait-time figure. The call-centre data is not in the repository (Section~\ref{sec:ethics}); it can be requested from the Technion SEE Center. % src: git tags; experiment/results*/; experiment/analysis/analyse.py; intelligence/figures.py; decisions/2026-12-15-check-the-models-on-real-call-centre-data.md
 
 \section*{AI use declaration}
 The lecturer allowed the team to draft this paper with AI on 14 December 2026, provided the team checked every fact and reworded the text. Claude Code (Anthropic) wrote the first full draft of this paper from the team's repository: the experiment plan, results and caveats, the model card and results, the design decisions and a literature report. It also checked DOIs against Crossref and doi.org. On 17 December it made the final pass that replaced the earlier results with the final analysis, and on 16 December it did the expert usability inspection reported in Section~\ref{sec:method}. The user tests on 17 December were run by Joseph Etse, not by the AI. Earlier, Claude Code helped write the experiment harness, the analysis scripts, the wait-time models and several design records, as each change note in the repository records. The team checked each claim and number against its source and reworded the text in their own words. % src: changes/ AI-use tables; task brief (14 Dec lecturer confirmation)
