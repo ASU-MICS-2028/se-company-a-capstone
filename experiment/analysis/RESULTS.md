@@ -27,7 +27,7 @@ Derived columns in `runs.csv` (not in `summary.csv`): `actions_in_outage`, `outa
 | round | outage_passes | cells | taps | taps_in_outage | skipped_steps | tickets_touched |
 |---|---|---|---|---|---|---|
 | results | 80 | 16 | 8952 | 8552 |  | 4842 |
-| results-measured | 80 | 5 | 8516 | 8116 | 184.0 | 5123 |
+| results-measured | 127 | 5 | 13365 | 12730 | 270.0 | 8110 |
 | results-v2 | 60 | 12 | 6553 | 6253 | 197.0 | 3542 |
 | results-v3 | 87 | 14 | 8529 | 8094 | 171.0 | 4839 |
 
@@ -38,11 +38,11 @@ Derived columns in `runs.csv` (not in `summary.csv`): `actions_in_outage`, `outa
 
 | h | verdict | evidence | source |
 |---|---|---|---|
-| H1 | supported | 0 lost and 0 duplicated in 32550 taps, full design, all rounds and faults; one-sided 95% upper bound 9.20e-05 per tap (rule of three 9.22e-05) | out/bounds.csv; summary.csv lost, duplicated, intended |
-| H2 | supported (on silent_diff_intent); see caveat on silent_diff_vs_ref | silent_diff_intent 0 of 18346 tickets touched (upper bound 1.63e-04); conflicts expected vs shown differ by 0 in total over 128; silent_diff_vs_ref total 2242 (by round: results 1733, results-measured 216, results-v2 24, results-v3 269) | out/bounds.csv; summary.csv silent_diff_intent, silent_diff_vs_ref, conflicts_* |
+| H1 | supported | 0 lost and 0 duplicated in 37399 taps, full design, all rounds and faults; one-sided 95% upper bound 8.00e-05 per tap (rule of three 8.02e-05) | out/bounds.csv; summary.csv lost, duplicated, intended |
+| H2 | supported (on silent_diff_intent); see caveat on silent_diff_vs_ref | silent_diff_intent 0 of 21333 tickets touched (upper bound 1.40e-04); conflicts expected vs shown differ by 0 in total over 141; silent_diff_vs_ref total 2371 (by round: results 1733, results-measured 345, results-v2 24, results-v3 269) | out/bounds.csv; summary.csv silent_diff_intent, silent_diff_vs_ref, conflicts_* |
 | H3 | not supported as stated (4 of 5 ablations show a failure) | A1: no failure the full design does not also show | A1+A2: duplicated_by_intent higher in 9/10 pairs (results-v3, p=0.0039); silent_diff_intent higher in 9/10 pairs (results-v3, p=0.0039); server_err_max_s higher in 10/10 pairs (results-v3, p=0.002) | A2: server_err_max_s higher in 10/10 pairs (results, p=0.002); server_err_max_s higher in 10/10 pairs (results-v2, p=0.002) | A3: server_err_max_s higher in 10/10 pairs (results, p=0.002); server_err_max_s higher in 10/10 pairs (results-v2, p=0.002) | A4: dw_ticks_due_unheld_outage higher in 10/10 pairs (results-v3, p=0.002) | out/ablations.csv |
-| H4 | supported | measured, size 100, link went down: 26/26 runs empty within 60 s of the link coming back (CP 95% lower 0.87); all measured-100 runs by cell: measured-100 (results): 5/5 within 60 s, median 0.0 s, max 0.01 s, no failed slot (delay only); measured-100 (results-measured): 25/25 within 60 s, median 0.01 s, max 33.24 s, link went down in 1; measured-burst-100 (results-measured): 25/25 within 60 s, median 0.01 s, max 27.07 s, link went down in 25 | other faults, size 100: 116/116 runs within 60 s, max 33.24 s | out/catch_up.csv; summary.csv catch_up_s |
-| H5 | partly tested: texts sent during a hold cannot be counted (no SMS worker); every closed hold ended within 30 s of the outbox emptying | 62 holds (quiet 49, pending 13); 52 closed, 10 still open at export; closed holds ended at -110.65 to +0.02 s from the outbox emptying (minus = before); open holds started at -0.21 to +0.01 s from it; longest closed hold 1786.7 s | out/holds.csv; oracle.txt section 5; metrics.json |
+| H4 | supported | measured, size 100, link went down: 73/73 runs empty within 60 s of the link coming back (CP 95% lower 0.95); all measured-100 runs by cell: measured-100 (results): 5/5 within 60 s, median 0.0 s, max 0.01 s, no failed slot (delay only); measured-100 (results-measured): 25/25 within 60 s, median 0.01 s, max 33.24 s, link went down in 1; measured-burst-100 (results-measured): 72/72 within 60 s, median 0.01 s, max 29.5 s, link went down in 72 | other faults, size 100: 163/163 runs within 60 s, max 33.24 s | out/catch_up.csv; summary.csv catch_up_s |
+| H5 | partly tested: texts sent during a hold cannot be counted (no SMS worker); every closed hold ended within 30 s of the outbox emptying | 71 holds (quiet 58, pending 13); 61 closed, 10 still open at export; closed holds ended at -110.65 to +0.02 s from the outbox emptying (minus = before); open holds started at -0.21 to +0.01 s from it; longest closed hold 1786.7 s | out/holds.csv; oracle.txt section 5; metrics.json |
 
 - Verdict wording is mechanical (pass criteria from the plan); read it with the caveats below.
 
@@ -68,10 +68,10 @@ Zero-failure bounds, full design. `upper95_one_sided` is the exact bound 1 - 0.0
 | results | measured | duplicated taps | 0 | 2250 | taps | 0.001638 | 0.001331 | 0.001333 |
 | results | measured | silent differences (vs intent) | 0 | 1355 | tickets touched | 0.002719 | 0.002208 | 0.002214 |
 | results | measured | conflicts not shown | 0 | 0 | expected conflicts |  |  |  |
-| results-measured | measured | lost taps | 0 | 8516 | taps | 0.000433 | 0.000352 | 0.000352 |
-| results-measured | measured | duplicated taps | 0 | 8516 | taps | 0.000433 | 0.000352 | 0.000352 |
-| results-measured | measured | silent differences (vs intent) | 0 | 5123 | tickets touched | 0.00072 | 0.000585 | 0.000586 |
-| results-measured | measured | conflicts not shown | 0 | 8 | expected conflicts | 0.369417 | 0.312344 |  |
+| results-measured | measured | lost taps | 0 | 13365 | taps | 0.000276 | 0.000224 | 0.000224 |
+| results-measured | measured | duplicated taps | 0 | 13365 | taps | 0.000276 | 0.000224 | 0.000224 |
+| results-measured | measured | silent differences (vs intent) | 0 | 8110 | tickets touched | 0.000455 | 0.000369 | 0.00037 |
+| results-measured | measured | conflicts not shown | 0 | 21 | expected conflicts | 0.161098 | 0.132946 |  |
 | results-v2 | cut | lost taps | 0 | 2188 | taps | 0.001685 | 0.001368 | 0.001371 |
 | results-v2 | cut | duplicated taps | 0 | 2188 | taps | 0.001685 | 0.001368 | 0.001371 |
 | results-v2 | cut | silent differences (vs intent) | 0 | 1228 | tickets touched | 0.002999 | 0.002437 | 0.002443 |
@@ -104,10 +104,10 @@ Zero-failure bounds, full design. `upper95_one_sided` is the exact bound 1 - 0.0
 | results | all faults | duplicated taps | 0 | 8952 | taps | 0.000412 | 0.000335 | 0.000335 |
 | results | all faults | silent differences (vs intent) | 0 | 4842 | tickets touched | 0.000762 | 0.000619 | 0.00062 |
 | results | all faults | conflicts not shown | 0 | 36 | expected conflicts | 0.097394 | 0.079847 | 0.083333 |
-| results-measured | all faults | lost taps | 0 | 8516 | taps | 0.000433 | 0.000352 | 0.000352 |
-| results-measured | all faults | duplicated taps | 0 | 8516 | taps | 0.000433 | 0.000352 | 0.000352 |
-| results-measured | all faults | silent differences (vs intent) | 0 | 5123 | tickets touched | 0.00072 | 0.000585 | 0.000586 |
-| results-measured | all faults | conflicts not shown | 0 | 8 | expected conflicts | 0.369417 | 0.312344 |  |
+| results-measured | all faults | lost taps | 0 | 13365 | taps | 0.000276 | 0.000224 | 0.000224 |
+| results-measured | all faults | duplicated taps | 0 | 13365 | taps | 0.000276 | 0.000224 | 0.000224 |
+| results-measured | all faults | silent differences (vs intent) | 0 | 8110 | tickets touched | 0.000455 | 0.000369 | 0.00037 |
+| results-measured | all faults | conflicts not shown | 0 | 21 | expected conflicts | 0.161098 | 0.132946 |  |
 | results-v2 | all faults | lost taps | 0 | 6553 | taps | 0.000563 | 0.000457 | 0.000458 |
 | results-v2 | all faults | duplicated taps | 0 | 6553 | taps | 0.000563 | 0.000457 | 0.000458 |
 | results-v2 | all faults | silent differences (vs intent) | 0 | 3542 | tickets touched | 0.001041 | 0.000845 | 0.000847 |
@@ -116,13 +116,13 @@ Zero-failure bounds, full design. `upper95_one_sided` is the exact bound 1 - 0.0
 | results-v3 | all faults | duplicated taps | 0 | 8529 | taps | 0.000432 | 0.000351 | 0.000352 |
 | results-v3 | all faults | silent differences (vs intent) | 0 | 4839 | tickets touched | 0.000762 | 0.000619 | 0.00062 |
 | results-v3 | all faults | conflicts not shown | 0 | 44 | expected conflicts | 0.08042 | 0.065819 | 0.068182 |
-| all rounds | all faults | lost taps | 0 | 32550 | taps | 0.000113 | 9.2e-05 | 9.2e-05 |
-| all rounds | all faults | duplicated taps | 0 | 32550 | taps | 0.000113 | 9.2e-05 | 9.2e-05 |
-| all rounds | all faults | silent differences (vs intent) | 0 | 18346 | tickets touched | 0.000201 | 0.000163 | 0.000164 |
-| all rounds | all faults | conflicts not shown | 0 | 128 | expected conflicts | 0.028408 | 0.023132 | 0.023438 |
+| all rounds | all faults | lost taps | 0 | 37399 | taps | 9.9e-05 | 8e-05 | 8e-05 |
+| all rounds | all faults | duplicated taps | 0 | 37399 | taps | 9.9e-05 | 8e-05 | 8e-05 |
+| all rounds | all faults | silent differences (vs intent) | 0 | 21333 | tickets touched | 0.000173 | 0.00014 | 0.000141 |
+| all rounds | all faults | conflicts not shown | 0 | 141 | expected conflicts | 0.025823 | 0.021022 | 0.021277 |
 
 - Sources: `summary.csv` `lost`, `duplicated`, `intended` (taps), `silent_diff_intent` over `tickets_touched`, `conflicts_expected_409` vs `conflicts_shown`.
-- The unit is a tap (or a touched ticket). Taps within a run are not independent, so the bound per tap is optimistic. Per run (a run fails if it has any lost, duplicated, silent-vs-intent or unshown conflict): 0 failing of 307 runs, one-sided 95% upper bound 0.010 per run.
+- The unit is a tap (or a touched ticket). Taps within a run are not independent, so the bound per tap is optimistic. Per run (a run fails if it has any lost, duplicated, silent-vs-intent or unshown conflict): 0 failing of 354 runs, one-sided 95% upper bound 0.008 per run.
 
 ### silent_diff_vs_ref by round (the plan's measure)
 
@@ -132,7 +132,7 @@ Zero-failure bounds, full design. `upper95_one_sided` is the exact bound 1 - 0.0
 | results | flapping | 20 | 412.0 | 1309.0 | 1 | 15 |
 | results | lost-replies | 20 | 485.0 | 1752.0 | 2 | 15 |
 | results | measured | 20 | 452.0 | 1190.0 | 5 | 14 |
-| results-measured | measured | 80 | 216.0 | 7.0 | 27 | 31 |
+| results-measured | measured | 127 | 345.0 | 16.0 | 43 | 51 |
 | results-v2 | cut | 20 | 10.0 | 14.0 | 4 | 2 |
 | results-v2 | flapping | 20 | 1.0 | 2.0 | 3 | 1 |
 | results-v2 | lost-replies | 20 | 13.0 | 15.0 | 4 | 2 |
@@ -166,7 +166,7 @@ Zero-failure bounds, full design. `upper95_one_sided` is the exact bound 1 - 0.0
 | results | measured | 300 | 5 | 1500 | 1500 | 0 | 0 |
 | results-measured | measured | 5 | 10 | 50 | 50 | 0 | 0 |
 | results-measured | measured | 25 | 10 | 247 | 247 | 0 | 0 |
-| results-measured | measured | 100 | 50 | 4918 | 4918 | 0 | 8 |
+| results-measured | measured | 100 | 97 | 9532 | 9532 | 0 | 21 |
 | results-measured | measured | 300 | 10 | 2901 | 2901 | 0 | 0 |
 | results-v2 | cut | 5 | 5 | 25 | 25 | 0 | 0 |
 | results-v2 | cut | 25 | 5 | 125 | 125 | 0 | 0 |
@@ -329,7 +329,7 @@ See `experiment/analysis/out/cells.md` (85 rows).
 | results-measured | measured | measured-5 | measured | 5 | 10 | 0.0 | 0.01 | 0.02 | 10 | 3.08 |
 | results-measured | measured | measured-25 | measured | 25 | 10 | 0.0 | 0.01 | 0.01 | 10 | 18.295 |
 | results-measured | measured | measured-100 | measured | 100 | 25 | 0.0 | 0.01 | 33.24 | 25 | 64.94 |
-| results-measured | measured | measured-burst-100 | measured | 100 | 25 | 0.0 | 0.01 | 27.07 | 25 | 63.26 |
+| results-measured | measured | measured-burst-100 | measured | 100 | 72 | 0.0 | 0.01 | 29.5 | 72 | 62.980000000000004 |
 | results-measured | measured | measured-300 | measured | 300 | 10 | 0.0 | 0.005 | 91.68 | 9 | 182.285 |
 | results-v2 | core | cut-5 | cut | 5 | 5 | 11.48 | 11.72 | 11.87 | 5 | 1.73 |
 | results-v2 | core | cut-25 | cut | 25 | 5 | 4.86 | 5.33 | 5.36 | 5 | 8.46 |
@@ -397,6 +397,15 @@ See `experiment/analysis/out/cells.md` (85 rows).
 | results-measured | none | measured-burst-100/06 | quiet | 93.31 | -93.403 | -0.093 |
 | results-measured | none | measured-burst-100/12 | quiet | 94.079 | -94.224 | -0.144 |
 | results-measured | none | measured-burst-100/13 | quiet | 92.67 | -92.652 | 0.018 |
+| results-measured | none | measured-burst-100/28 | quiet | 88.828 | -88.82 | 0.008 |
+| results-measured | none | measured-burst-100/29 | quiet | 93.269 | -93.371 | -0.102 |
+| results-measured | none | measured-burst-100/38 | quiet | 93.584 | -93.578 | 0.006 |
+| results-measured | none | measured-burst-100/39 | quiet | 90.424 | -90.52 | -0.097 |
+| results-measured | none | measured-burst-100/41 | quiet | 92.57 | -92.694 | -0.124 |
+| results-measured | none | measured-burst-100/42 | quiet | 93.325 | -93.391 | -0.066 |
+| results-measured | none | measured-burst-100/50 | quiet | 89.114 | -89.228 | -0.114 |
+| results-measured | none | measured-burst-100/64 | quiet | 90.166 | -90.256 | -0.089 |
+| results-measured | none | measured-burst-100/65 | quiet | 92.057 | -92.158 | -0.1 |
 | results-v2 | none | cut-300/01 | quiet |  | -0.043 |  |
 | results-v2 | none | cut-300/02 | quiet | 0.009 | -0.039 | -0.031 |
 | results-v2 | none | cut-300/03 | quiet | 0.003 | -0.232 | -0.229 |
@@ -448,8 +457,8 @@ See `experiment/analysis/out/cells.md` (85 rows).
 | results | A3 | board_err_s | 300 | 0.019 | 0.024 | 0.026 | 0.028 | 0.094 | 0 |
 | results | A4 | server_err_s | 298 | 0.02 | 0.026 | 0.027 | 0.029 | 0.274 | 0 |
 | results | A4 | board_err_s | 300 | 0.02 | 0.026 | 0.027 | 0.029 | 0.274 | 0 |
-| results-measured | none | server_err_s | 8376 | 0.021 | 0.03 | 0.036 | 0.051 | 2.135 | 1 |
-| results-measured | none | board_err_s | 8516 | 0.021 | 0.03 | 0.036 | 0.05 | 2.135 | 1 |
+| results-measured | none | server_err_s | 13139 | 0.021 | 0.029 | 0.035 | 0.049 | 2.135 | 1 |
+| results-measured | none | board_err_s | 13365 | 0.021 | 0.029 | 0.035 | 0.049 | 2.135 | 1 |
 | results-v2 | none | server_err_s | 6391 | 0.02 | 0.028 | 0.03 | 0.047 | 23.071 | 1 |
 | results-v2 | none | board_err_s | 6553 | 0.02 | 0.028 | 0.03 | 0.047 | 23.071 | 1 |
 | results-v2 | A1 | server_err_s | 298 | 0.017 | 0.024 | 0.027 | 0.038 | 0.059 | 0 |
@@ -548,12 +557,13 @@ Edited by hand. `analyse.py` copies this list into RESULTS.md. Each point says w
 
 ### How the runs were made
 
-- Runs per cell: 5 in results/, 5 in results-v2 plus runs 6 to 10 in results-v3 (`core-6-10`), so 10 per core cell from rounds 2 and 3, not the plan's 25 (results/README.md, deviation 1). Measured cells (results-measured): 25 runs of `measured-100` and `measured-burst-100`, 10 of `measured-5`, `-25` and `-300`. Ablations in rounds 1 and 2 ran on `cut-25` and `lost-replies-25` only, 5 runs each (deviation 2). Round 3 added A1 and A1+A2 on `lost-replies-many-25/100` and A4 on `cut-100` and `lost-replies-100`, 5 runs each (results-v3/README.md).
+- Runs per cell: 5 in results/, 5 in results-v2 plus runs 6 to 10 in results-v3 (`core-6-10`), so 10 per core cell from rounds 2 and 3, not the plan's 25 (results/README.md, deviation 1). Measured cells (results-measured): 25 runs of `measured-100`, 72 of `measured-burst-100`, 10 of `measured-5`, `-25` and `-300`. Ablations in rounds 1 and 2 ran on `cut-25` and `lost-replies-25` only, 5 runs each (deviation 2). Round 3 added A1 and A1+A2 on `lost-replies-many-25/100` and A4 on `cut-100` and `lost-replies-100`, 5 runs each (results-v3/README.md).
 - Taps came every 250 ms plus the time a tap takes (`TWEN_GAP_MS=250`), not one a second (deviation 3). A "300-action" outage lasted 103 to 137 s with cut, lost replies or flapping (`outage_s` in out/runs.csv), not a morning. In rounds 1 and 2 the rules that use the real clock (two-minute hold, one-minute clock leeway, midnight) were not tested. Round 3 ran S3 and S4 with the board's clock moved in the browser (the server's clock and day are real), S8 in real time, and S9 with real 5, 30 and 120 min outages but the core-grid tap counts spread out, one tap every 60 or 72 s (results-v3/README.md, differences 3 and 7).
 - One laptop, one Chromium, API and database on the same machine. The only network faults are the ones Toxiproxy adds (limit 7).
 - In rounds 1 and 2 the script made no walk-ins (limit 9) and there was no second board (deviation 6). Round 3 has walk-ins in S7 and the `lost-replies-many` cells (20% of taps), and two boards in S2 and X2. There are still no web joins in the core grid, only USSD joins and cancels.
 - The tags `experiment-v1` and `experiment-v2` are on experiment branches, not on `main` (deviation 8; results-v2/README.md). `experiment-v3` is on `main` (PR #135).
 - Oracle checks 1 and 2 count every walk-in as one lost and one duplicated tap: the tap log calls it `walk_in` and the server `create` (results-v3/README.md). `analyse.py` takes `walk_ins` off `lost` and `duplicated` for full-design runs; the oracle's numbers are kept in `lost_oracle` and `duplicated_oracle` in out/runs.csv. In all 10 `lrm-full` runs `lost` and `duplicated` equalled `walk_ins` exactly.
+- A leftover background script added 13 USSD joins to round 3's A1+A2 `lost-replies-many-100` run 5 on 15 Dec: 10 in the outage pass (03:36:11 to 03:36:48) and 3 in the reference pass. It was the cloud script of run 4's reference pass, which failed on the walk-in dialog and never stopped it. Its seed makes joins only, and every run resets the database, so no other run got any. All the extra tickets stayed waiting at the back of the line and no staff tap touched them, so none of run 5's numbers counts them. The X2 runs with A2 started about 30 s after the script went quiet and have exactly their 150 seeded joins.
 - The online-only board (ablation `O`) is a separate build that tries each tap once and keeps nothing (results-v3/README.md, difference 6). It is left out of H3 and of the ablation pairs. Its `server_err_max_s` is not meaningful: taps it never saved are compared with the time of an earlier tap that was saved (e.g. results-v3 `online-only/cut-300/02`, B-032, 81.3 s).
 
 ### What the measures can and cannot show
@@ -577,9 +587,10 @@ Edited by hand. `analyse.py` copies this list into RESULTS.md. Each point says w
 
 - Round 1's measured cells replayed short night-time MTN samples with no failed slot, so "measured" meant delay only, never a cut (results/README.md, "Measured fault"). They are left out of the H4 verdict.
 - results-measured replays the full MTN probe (14 to 16 Dec). The trace keeps playing while the board catches up, and `catch_up_s` counts from the later of the last tap and the link coming back (metrics.json `linkUpAt`). Before, the fault stopped at the last tap. `waitedAfterTapsMs` in metrics.json has the wait from the last tap.
-- The plan's cells start the replay at a seeded point. The trace answers about 98% of checks, so in `measured-100` only 1 of 25 runs had a failed slot during the run. `measured-burst-100` starts every run at the first failed check of a failure run, picked by seed from the 15 in the file, so every run has an outage. 25 runs on 15 failure runs: some failure runs are used twice.
+- The plan's cells start the replay at a seeded point. The trace answers about 98% of checks, so in `measured-100` only 1 of 25 runs had a failed slot during the run. `measured-burst-100` starts every run at the first failed check of a failure run, picked by seed from the 15 in the file, so every run has an outage. 72 runs on 15 failure runs: every failure run is used, 3 to 7 times each, so the runs are not 72 independent outages.
 - `measured-burst-100` replays the trace 10 times faster (`TWEN_TRACE_SPEED=10`), so a 30-min failure run lasts about 3 min. The round trips themselves are not changed. Catch-up counts from the link coming back, so the shorter failure changes how long the board was offline, not the catch-up measure. In most runs the failure run ended before the last tap and the board had already sent its outbox (catch-up about 0 s).
-- H4's verdict uses only measured size-100 runs where the link went down (`link_went_down` in out/runs.csv): 25 `measured-burst-100` runs and 1 `measured-100` run. The plan asks for 95% of runs within 60 s. With 26 runs, even 26 of 26 gives an exact two-sided 95% interval starting at about 0.87 (one-sided lower bound about 0.89), so these runs cannot show the true share is above 0.95; the verdict reads the observed share.
+- H4's verdict uses only measured size-100 runs where the link went down (`link_went_down` in out/runs.csv): 72 `measured-burst-100` runs and 1 `measured-100` run. The plan asks for 95% of runs within 60 s. 73 of 73 gives an exact two-sided 95% interval starting at 0.951 (0.025^(1/73)), just above 0.95. The interval treats the runs as independent; they replay only 15 failure runs, so this holds for these 15 outages at 10× speed, not for MTN outages in general.
+- `measured-burst-100` runs 43 and 44 are left out: the laptop slept from 08:17:45 to 08:29:57 GMT on 17 Dec during them, so their catch-up and tap times are not valid (results-measured/README.md). Runs 73 and 74 replace them. Run 42 failed the harness's 1 s tap-time check on its reference pass only; its outage pass is counted.
 - `measured-300` run 10 started 4.5 min before the 31-min failure run of 14 Dec 15:29 and, at real speed, its outbox was still not empty when the first attempt stopped at the 25-min test limit. It was run again with a 60-min wait (results-measured/README.md).
 
 ### The network probe
