@@ -4,7 +4,7 @@ date: 2026-12-17
 owner: Joseph Etse
 contributors: none
 issue: "none (bug found by scenario S7, #13)"
-pr: "#"
+pr: "#170"
 ai_used: yes
 ---
 
