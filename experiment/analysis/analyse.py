@@ -520,10 +520,17 @@ def figsave(fig, out: Path, name: str):
     plt.close(fig)
 
 
+ROUND_NAMES = {"results": "Round 1", "results-v2": "Round 2", "results-v3": "Round 3",
+               "results-measured": "Measured MTN trace"}  # also the panel order
+FAULT_NAMES = {"cut": "cut", "lost-replies": "lost replies", "flapping": "flapping", "measured": "measured MTN trace",
+               "lost-replies-many": "lost replies (many)"}
+
+
 def fig_catch_up(runs, out):
+    """One panel per round, full page width (ACM figure*), so titles and ticks don't collide."""
     full = runs[runs.ablation == "none"]
-    rounds = sorted(full["round"].unique())
-    fig, axes = plt.subplots(1, len(rounds), figsize=(3.33, 2.0), sharey=True, squeeze=False)
+    rounds = sorted(full["round"].unique(), key=lambda r: list(ROUND_NAMES).index(r) if r in ROUND_NAMES else 99)
+    fig, axes = plt.subplots(1, len(rounds), figsize=(7.0, 2.2), sharey=True, squeeze=False)
     for ax, rnd in zip(axes[0], rounds):
         x = full[full["round"] == rnd]
         faults = [f for f in sorted(x.fault.unique(), key=fault_key)]
@@ -534,38 +541,49 @@ def fig_catch_up(runs, out):
             for j, s in enumerate(sizes):
                 v = x[(x.fault == f) & (x["size"] == s)].catch_up_s
                 xs = np.full(len(v), j + (i - (len(faults) - 1) / 2) * w)
-                ax.scatter(xs, v, s=9, marker=mk, facecolor=c if filled else "white", edgecolor=c,
-                           linewidth=0.7, label=f if j == 0 else None, zorder=3)
+                ax.scatter(xs, v, s=12, marker=mk, facecolor=c if filled else "white", edgecolor=c,
+                           linewidth=0.7, label=FAULT_NAMES.get(f, f) if j == 0 else None, zorder=3)
         ax.axhline(60, color="#777777", lw=0.6, ls="--")
         ax.set_xticks(range(len(sizes)), sizes)
-        ax.set_xlabel("Outage size (staff actions)")
-        ax.set_title(rnd)
+        ax.set_xlim(-0.6, len(sizes) - 0.4)
+        ax.set_title(ROUND_NAMES.get(rnd, rnd))
     axes[0][0].set_ylabel("Catch-up time (s)")
-    axes[0][0].text(-0.4, 61, "H4 limit 60 s", fontsize=6, va="bottom", color="#555555")
-    handles = {h.get_label(): h for ax in axes[0] for h in ax.collections if not h.get_label().startswith("_")}
-    axes[0][-1].legend(handles.values(), handles.keys(), frameon=False, loc="upper left", handletextpad=0.2)
-    figsave(fig, out, "fig1-catch-up")
+    axes[0][0].text(-0.5, 61.5, "H4 limit, 60 s", fontsize=7, va="bottom", color="#555555")
+    fig.supxlabel("Outage size (staff actions)", fontsize=8, y=0.1)
+    handles = {}
+    for ax in axes[0]:
+        for h in ax.collections:
+            if not h.get_label().startswith("_"):
+                handles.setdefault(h.get_label(), h)
+    fig.legend(handles.values(), handles.keys(), frameon=False, loc="lower center", ncol=len(handles),
+               bbox_to_anchor=(0.5, -0.06), handletextpad=0.3, columnspacing=1.2)
+    fig.tight_layout(pad=0.3, rect=(0, 0.08, 1, 1))
+    for ext in ("png", "svg"):
+        fig.savefig(out / f"fig1-catch-up.{ext}", bbox_inches="tight", metadata={"Date": None} if ext == "svg" else None)
+    plt.close(fig)
 
 
 def fig_tap_error(taps, out):
-    """ECDF of the per-tap error the server stored, full design vs each ablation, latest round."""
-    rnd = sorted(taps["round"].unique())[-1]
+    """ECDF of the per-tap error the server stored, full design vs each ablation, round 2."""
+    # Round 2: the round with every single-rule ablation (A1 to A4) on the same cells; round 3 changed the set.
+    rnd = "results-v2" if "results-v2" in set(taps["round"]) else sorted(taps["round"].unique())[-1]
     x = taps[taps["round"] == rnd]
-    fig, ax = plt.subplots(figsize=(3.33, 2.0))
-    styles = {"none": ("-", GREYS[0]), "A1": (":", GREYS[2]), "A2": ("--", GREYS[1]), "A3": ("-.", GREYS[0]),
-              "A4": (":", GREYS[1])}
+    fig, ax = plt.subplots(figsize=(3.33, 2.3))
+    styles = {"none": ("-", GREYS[0]), "A1": ((0, (1, 1)), GREYS[2]), "A2": ("--", GREYS[1]), "A3": ("-.", GREYS[0]),
+              "A4": ((0, (3, 1, 1, 1, 1, 1)), GREYS[1])}
     for abl in sorted(x.ablation.unique(), key=lambda a: "" if a == "none" else a):
         e = np.sort(x[x.ablation == abl].server_err_s.abs().dropna().clip(lower=1e-3))
         if len(e) == 0:
             continue
         ls, c = styles.get(abl, ("-", GREYS[2]))
         lab = "full design" if abl == "none" else abl
-        ax.step(e, np.arange(1, len(e) + 1) / len(e), where="post", ls=ls, color=c, lw=1, label=f"{lab} (n={len(e)})")
+        ax.step(e, np.arange(1, len(e) + 1) / len(e), where="post", ls=ls, color=c, lw=1.2, label=f"{lab} (n={len(e)})")
     ax.set_xscale("log")
     ax.set_xlabel("|Stored step time - tap time| (s, log scale)")
     ax.set_ylabel("Fraction of taps")
-    ax.set_title(f"Tap-time error per tap ({rnd})")
-    ax.legend(frameon=False, loc="center", bbox_to_anchor=(0.5, 0.52))
+    ax.set_title(f"Stored time error per tap, {ROUND_NAMES.get(rnd, rnd)}")
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.28), ncol=3, columnspacing=0.8,
+              handlelength=2.2)
     figsave(fig, out, "fig2-tap-time-error")
 
 
@@ -781,7 +799,7 @@ def results_md(runs, cells, bounds, abl, hyp, catch, tap_err, holds, online, net
           "| File | Shows | Answers |", "|---|---|---|",
           "| `fig1-catch-up` | Catch-up time per run by outage size and fault, full design, one panel per round, "
           "60 s line | RQ3, H4 |",
-          "| `fig2-tap-time-error` | ECDF of per-tap stored-time error, full design vs A1-A4, latest round | RQ2 (A2, A3) |",
+          "| `fig2-tap-time-error` | ECDF of per-tap stored-time error, full design vs A1-A4, round 2 | RQ2 (A2, A3) |",
           "| `fig3-failure-bounds` | Observed lost taps and silent differences (0) with the exact 95% upper "
           "bound, per fault | RQ1, H1, H2 |",
           "| `fig4-network-by-hour` | Failed checks (%) and RTT median/p90/p99 by hour of day | network |",
