@@ -1,0 +1,1710 @@
+{
+ "g1|offline data synchronization conflicts health": [
+  {
+   "doi": "10.1145/3464970.3468412",
+   "title": "Resolving synchronization conflicts in role-based multimodel-synchronization environments",
+   "venue": "Proceedings of the 13th ACM International Workshop on Context-Oriented Programming and Advanced Modularity",
+   "year": 2021
+  },
+  {
+   "doi": "10.1145/3199478.3199502",
+   "title": "An Audit Model Based On FSM for Offline Synchronization System",
+   "venue": "Proceedings of the 2nd International Conference on Cryptography, Security and Privacy",
+   "year": 2018
+  },
+  {
+   "doi": "10.1145/1842733.1842747",
+   "title": "Accurate offline synchronization of distributed traces using kernel-level events",
+   "venue": "ACM SIGOPS Operating Systems Review",
+   "year": 2010
+  },
+  {
+   "doi": "10.1145/3833450.3833454",
+   "title": "Beyond Geography: Socioeconomic Structure and the Synchronization of the Covid-19 Global Pandemic",
+   "venue": "Proceedings of the 2026 2nd International Conference on Health Big Data",
+   "year": 2026
+  },
+  {
+   "doi": "10.1145/2695664.2695969",
+   "title": "Parallel trajectory synchronization for aircraft conflicts resolution",
+   "venue": "Proceedings of the 30th Annual ACM Symposium on Applied Computing",
+   "year": 2015
+  },
+  {
+   "doi": "10.1145/3018661.3018672",
+   "title": "Online Actions with Offline Impact",
+   "venue": "Proceedings of the Tenth ACM International Conference on Web Search and Data Mining",
+   "year": 2017
+  },
+  {
+   "doi": "10.1145/3588706",
+   "title": "Transaction Scheduling: From Conflicts to Runtime Conflicts",
+   "venue": "Proceedings of the ACM on Management of Data",
+   "year": 2023
+  },
+  {
+   "doi": "10.1145/3770854.3780320",
+   "title": "Offline Behavioral Data Selection",
+   "venue": "Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1",
+   "year": 2026
+  },
+  {
+   "doi": "10.1145/3640457.3688021",
+   "title": "Learning Personalized Health Recommendations via Offline Reinforcement Learning",
+   "venue": "18th ACM Conference on Recommender Systems",
+   "year": 2024
+  },
+  {
+   "doi": "10.1145/3711896.3737066",
+   "title": "Offline Trajectory Optimization for Offline Reinforcement Learning",
+   "venue": "Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2",
+   "year": 2025
+  },
+  {
+   "doi": "10.1145/3596268",
+   "title": "BMAR",
+   "venue": "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",
+   "year": 2023
+  },
+  {
+   "doi": "10.1145/2745947.2745952",
+   "title": "Collaborative offline web applications using conflict-free replicated data types",
+   "venue": "Proceedings of the First Workshop on Principles and Practice of Consistency for Distributed Data",
+   "year": 2015
+  },
+  {
+   "doi": "10.1145/3305275.3305294",
+   "title": "Research on Factors Affecting Consumers' Offline Mobile Payment",
+   "venue": "Proceedings of the International Symposium on Big Data and Artificial Intelligence",
+   "year": 2018
+  },
+  {
+   "doi": "10.1145/2835776.2855112",
+   "title": "Understanding Offline Political Systems by Mining Online Political Data",
+   "venue": "Proceedings of the Ninth ACM International Conference on Web Search and Data Mining",
+   "year": 2016
+  },
+  {
+   "doi": "10.1145/3341620.3341635",
+   "title": "Application of Online/Offline Sales Big Data in Household Medical Device Industry",
+   "venue": "Proceedings of the 2019 International Conference on Big Data Engineering",
+   "year": 2019
+  },
+  {
+   "doi": "10.1145/2684822.2697040",
+   "title": "Offline Evaluation and Optimization for Interactive Systems",
+   "venue": "Proceedings of the Eighth ACM International Conference on Web Search and Data Mining",
+   "year": 2015
+  },
+  {
+   "doi": "10.1145/3335656.3335684",
+   "title": "Research on offline behavior similarity of consumers based on Spatio-temporal data set mining",
+   "venue": "Proceedings of the 2019 International Conference on Data Mining and Machine Learning",
+   "year": 2019
+  },
+  {
+   "doi": "10.1145/1517472.1517474",
+   "title": "Online effects of offline ads",
+   "venue": "Proceedings of the 2nd International Workshop on Data Mining and Audience Intelligence for Advertising",
+   "year": 2008
+  },
+  {
+   "doi": "10.1145/3725412",
+   "title": "Low Rank Learning for Offline Query Optimization",
+   "venue": "Proceedings of the ACM on Management of Data",
+   "year": 2025
+  },
+  {
+   "doi": "10.1145/3544548.3580723",
+   "title": "Towards Applied Remapped Physical-Virtual Interfaces: Synchronization Methods for Resolving Control State Conflicts",
+   "venue": "Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems",
+   "year": 2023
+  }
+ ],
+ "g1|intermittent connectivity clinic": [
+  {
+   "doi": "10.1145/1287791.1287792",
+   "title": "Distinguishing between connectivity, intermittent connectivity, and intermittent disconnectivity",
+   "venue": "Proceedings of the second ACM workshop on Challenged networks",
+   "year": 2007
+  },
+  {
+   "doi": "10.1145/1921081.1921090",
+   "title": "Remote physiological monitoring of first responders with intermittent network connectivity",
+   "venue": "Wireless Health 2010",
+   "year": 2010
+  },
+  {
+   "doi": "10.1145/3628353.3628550",
+   "title": "Intermittent Intelligent Camera with LEO sensor-to-satellite Connectivity",
+   "venue": "Proceedings of the 11th International Workshop on Energy Harvesting &amp; Energy-Neutral Sensing Systems",
+   "year": 2023
+  },
+  {
+   "doi": "10.1145/3030207.3030220",
+   "title": "Timeliness Evaluation of Intermittent Mobile Connectivity over Pub/Sub Systems",
+   "venue": "Proceedings of the 8th ACM/SPEC on International Conference on Performance Engineering",
+   "year": 2017
+  },
+  {
+   "doi": "10.1145/2342509.2342515",
+   "title": "Computing in cirrus clouds",
+   "venue": "Proceedings of the first edition of the MCC workshop on Mobile cloud computing",
+   "year": 2012
+  },
+  {
+   "doi": "10.1145/1364654.1364697",
+   "title": "Reproducing opportunistic connectivity traces using connectivity models",
+   "venue": "Proceedings of the 2007 ACM CoNEXT conference on   - CoNEXT '07",
+   "year": 2007
+  },
+  {
+   "doi": "10.1145/122413.122416",
+   "title": "Reducing edge connectivity to vertex connectivity",
+   "venue": "ACM SIGACT News",
+   "year": 1991
+  },
+  {
+   "doi": "10.1145/3610419.3610479",
+   "title": "Intermittent Control: Stability and performance analysis of intermittent threshold functions for unstable systems",
+   "venue": "Advances In Robotics - 6th International Conference of The Robotics Society",
+   "year": 2023
+  },
+  {
+   "doi": "10.1145/321637.321645",
+   "title": "On the Topological Properties of Quantized Spaces, II. Connectivity and Order of Connectivity",
+   "venue": "Journal of the ACM",
+   "year": 1971
+  },
+  {
+   "doi": "10.1145/3408127.3408196",
+   "title": "Distributed Algorithms for Cyclic Edge Connectivity and Cyclic Vertex Connectivity of Cubic Graphs",
+   "venue": "Proceedings of the 2020 4th International Conference on Digital Signal Processing",
+   "year": 2020
+  },
+  {
+   "doi": "10.1145/1070925.1070929",
+   "title": "Cascades and connectivity",
+   "venue": "eLearn",
+   "year": 2004
+  },
+  {
+   "doi": "10.1145/3718491.3718561",
+   "title": "Extracting High-order Connectivity of EEG-based Dynamic Functional Connectivity Networks for Diagnosis of Major Depressive Disorder",
+   "venue": "Proceedings of the 4th Asia-Pacific Artificial Intelligence and Big Data Forum",
+   "year": 2024
+  },
+  {
+   "doi": "10.1145/3543507.3593048",
+   "title": "CONNECTIVITY",
+   "venue": "Proceedings of the ACM Web Conference 2023",
+   "year": 2023
+  },
+  {
+   "doi": "10.1145/3711650.3711654",
+   "title": "Rural Connectivity: An Opportunistic Connectivity for Challenged Communities in Africa to Access Digital Public Goods/Infrastructures",
+   "venue": "Proceedings of the 2024 13th International Conference on Networks, Communication and Computing",
+   "year": 2024
+  },
+  {
+   "doi": "10.1145/3018787.3018797",
+   "title": "Linear-Work Parallel Graph Connectivity",
+   "venue": "Shared-Memory Parallelism Can Be Simple, Fast, and Scalable",
+   "year": 2017
+  },
+  {
+   "doi": "10.1145/2380718.2380749",
+   "title": "Designing for vigilance during intermittent use",
+   "venue": "Proceedings of the 4th Annual ACM Web Science Conference",
+   "year": 2012
+  },
+  {
+   "doi": "10.1145/3079856.3080238",
+   "title": "Clank",
+   "venue": "Proceedings of the 44th Annual International Symposium on Computer Architecture",
+   "year": 2017
+  },
+  {
+   "doi": "10.1145/2370216.2370332",
+   "title": "The occurrence of vigilance during intermittent use",
+   "venue": "Proceedings of the 2012 ACM Conference on Ubiquitous Computing",
+   "year": 2012
+  },
+  {
+   "doi": "10.1145/3200946",
+   "title": "The connectivity lab, UMSI",
+   "venue": "Interactions",
+   "year": 2018
+  },
+  {
+   "doi": "10.1145/1292520.1292532",
+   "title": "Optimising TCP/IP connectivity",
+   "venue": "Proceedings of the 2007 SIGPLAN workshop on ERLANG Workshop",
+   "year": 2007
+  }
+ ],
+ "g1|offline first mobile health sync": [
+  {
+   "doi": "10.1145/3711875.3734373",
+   "title": "Demo: FlyEnJoy: An Offline-First Mobile System for Trip Planning and In-Flight Social Interaction",
+   "venue": "Proceedings of the 23rd Annual International Conference on Mobile Systems, Applications and Services",
+   "year": 2025
+  },
+  {
+   "doi": "10.1145/2594449.2579466",
+   "title": "Frame Rate Exclusive Sync Management of Live Video Streams in Collaborative Mobile Production Environment",
+   "venue": "Proceedings of Workshop on Mobile Video Delivery",
+   "year": 2014
+  },
+  {
+   "doi": "10.1145/2579465.2579466",
+   "title": "Frame Rate Exclusive Sync Management of Live Video Streams in Collaborative Mobile Production Environment",
+   "venue": "Proceedings of Workshop on Mobile Video Delivery",
+   "year": 2014
+  },
+  {
+   "doi": "10.1145/3812835.3814859",
+   "title": "Poster: An Offline-First Modular mHealth Platform for Rural Youth Mental Wellness",
+   "venue": "Proceedings of the 24th Annual International Conference on Mobile Systems, Applications and Services Companion",
+   "year": 2026
+  },
+  {
+   "doi": "10.1145/1377999.1378053",
+   "title": "Create, sync, share",
+   "venue": "Proceedings of the 9th international conference on Human computer interaction with mobile devices and services",
+   "year": 2007
+  },
+  {
+   "doi": "10.1145/3383313.3412244",
+   "title": "Offline Contextual Multi-armed Bandits for Mobile Health Interventions: A Case Study on Emotion Regulation",
+   "venue": "Fourteenth ACM Conference on Recommender Systems",
+   "year": 2020
+  },
+  {
+   "doi": "10.1145/3786579.3804941",
+   "title": "Towards a Modular, Offline-First mHealth Template for Translational Reuse: From Sunrise to Farmer Mental Health Literacy",
+   "venue": "Proceedings of the 2026 ACM Interactive Health Conference",
+   "year": 2026
+  },
+  {
+   "doi": "10.1145/1868812.1868815",
+   "title": "D-sync",
+   "venue": "Proceedings of the Fifth ACM International Workshop on UnderWater Networks - WUWNet '10",
+   "year": 2010
+  },
+  {
+   "doi": "10.1145/3305275.3305294",
+   "title": "Research on Factors Affecting Consumers' Offline Mobile Payment",
+   "venue": "Proceedings of the International Symposium on Big Data and Artificial Intelligence",
+   "year": 2018
+  },
+  {
+   "doi": "10.1145/2037373.2037476",
+   "title": "Open-source platform",
+   "venue": "Proceedings of the 13th International Conference on Human Computer Interaction with Mobile Devices and Services",
+   "year": 2011
+  },
+  {
+   "doi": "10.1145/2462456.2464444",
+   "title": "Optimizing background email sync on smartphones",
+   "venue": "Proceeding of the 11th annual international conference on Mobile systems, applications, and services",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/3472349.3472352",
+   "title": "Analysis of Online and Offline Platforms in China",
+   "venue": "Proceedings of the 2021 International Conference on E-business and Mobile Commerce",
+   "year": 2021
+  },
+  {
+   "doi": "10.1145/1410107.1410115",
+   "title": "MU-Sync",
+   "venue": "Proceedings of the third ACM international workshop on Wireless network testbeds, experimental evaluation and characterization - WuWNeT '08",
+   "year": 2008
+  },
+  {
+   "doi": "10.1145/3007120.3007132",
+   "title": "Mobile Gait Match-on-Card Authentication from Acceleration Data with Offline-Simplified Models",
+   "venue": "Proceedings of the 14th International Conference on Advances in Mobile Computing and Multi Media",
+   "year": 2016
+  },
+  {
+   "doi": "10.1145/3007120.3007158",
+   "title": "Real-World Identification",
+   "venue": "Proceedings of the 14th International Conference on Advances in Mobile Computing and Multi Media",
+   "year": 2016
+  },
+  {
+   "doi": "10.1145/2462096.2462099",
+   "title": "Who do you sync you are?",
+   "venue": "Proceedings of the sixth ACM conference on Security and privacy in wireless and mobile networks",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/2786567.2801609",
+   "title": "What Happens when Students Go Offline in Mobile Devices?",
+   "venue": "Proceedings of the 17th International Conference on Human-Computer Interaction with Mobile Devices and Services Adjunct",
+   "year": 2015
+  },
+  {
+   "doi": "10.1145/544879.544883",
+   "title": "A first step towards providing health-care agent-based services to mobile users",
+   "venue": "Proceedings of the first international joint conference on Autonomous agents and multiagent systems part 2 - AAMAS '02",
+   "year": 2002
+  },
+  {
+   "doi": "10.1145/2757513.2757516",
+   "title": "Video Highlight Shot Extraction with Time-Sync Comment",
+   "venue": "Proceedings of the 7th International Workshop on Hot Topics in Planet-scale mObile computing and online Social neTworking",
+   "year": 2015
+  },
+  {
+   "doi": "10.1145/2030112.2030206",
+   "title": "Ubira",
+   "venue": "Proceedings of the 13th international conference on Ubiquitous computing",
+   "year": 2011
+  }
+ ],
+ "g1|duplicate records offline data collection": [
+  {
+   "doi": "10.1145/3377878",
+   "title": "Data Preparation for Duplicate Detection",
+   "venue": "Journal of Data and Information Quality",
+   "year": 2020
+  },
+  {
+   "doi": "10.1145/2065023.2065031",
+   "title": "Detection of near-duplicate user generated contents",
+   "venue": "Proceedings of the 3rd international workshop on Search and mining user-generated contents",
+   "year": 2011
+  },
+  {
+   "doi": "10.1145/506309.506311",
+   "title": "Collection statistics for fast duplicate document detection",
+   "venue": "ACM Transactions on Information Systems",
+   "year": 2002
+  },
+  {
+   "doi": "10.1145/1935826.1935859",
+   "title": "Detecting duplicate web documents using clickthrough data",
+   "venue": "Proceedings of the fourth ACM international conference on Web search and data mining",
+   "year": 2011
+  },
+  {
+   "doi": "10.1145/3018661.3018672",
+   "title": "Online Actions with Offline Impact",
+   "venue": "Proceedings of the Tenth ACM International Conference on Web Search and Data Mining",
+   "year": 2017
+  },
+  {
+   "doi": "10.1145/1458082.1458259",
+   "title": "Scaling up duplicate detection in graph data",
+   "venue": "Proceedings of the 17th ACM conference on Information and knowledge management",
+   "year": 2008
+  },
+  {
+   "doi": "10.1145/3677136",
+   "title": "Near-Duplicate Text Alignment with One Permutation Hashing",
+   "venue": "Proceedings of the ACM on Management of Data",
+   "year": 2024
+  },
+  {
+   "doi": "10.1145/3448016.3457548",
+   "title": "Allign: Aligning All-Pair Near-Duplicate Passages in Long Texts",
+   "venue": "Proceedings of the 2021 International Conference on Management of Data",
+   "year": 2021
+  },
+  {
+   "doi": "10.1145/3770854.3780320",
+   "title": "Offline Behavioral Data Selection",
+   "venue": "Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1",
+   "year": 2026
+  },
+  {
+   "doi": "10.1145/3672758.3672810",
+   "title": "Corpus-Based Deep Learning for Duplicate Data Detection",
+   "venue": "Proceedings of the 3rd International Conference on Computer, Artificial Intelligence and Control Engineering",
+   "year": 2024
+  },
+  {
+   "doi": "10.1145/3352591",
+   "title": "Transforming Pairwise Duplicates to Entity Clusters for High-quality Duplicate Detection",
+   "venue": "Journal of Data and Information Quality",
+   "year": 2019
+  },
+  {
+   "doi": "10.1145/3711896.3737066",
+   "title": "Offline Trajectory Optimization for Offline Reinforcement Learning",
+   "venue": "Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2",
+   "year": 2025
+  },
+  {
+   "doi": "10.1145/1873951.1874268",
+   "title": "Efficient and robust near-duplicate detection in large and growing image data-sets",
+   "venue": "Proceedings of the 18th ACM international conference on Multimedia",
+   "year": 2010
+  },
+  {
+   "doi": "10.1145/3448016.3452800",
+   "title": "Sliding Window-based Approximate Triangle Counting over Streaming Graphs with Duplicate Edges",
+   "venue": "Proceedings of the 2021 International Conference on Management of Data",
+   "year": 2021
+  },
+  {
+   "doi": "10.1145/3589324",
+   "title": "Near-Duplicate Sequence Search at Scale for Large Language Model Memorization Evaluation",
+   "venue": "Proceedings of the ACM on Management of Data",
+   "year": 2023
+  },
+  {
+   "doi": "10.1145/1651309.1651312",
+   "title": "Tree-pattern-based duplicate code detection",
+   "venue": "Proceedings of the ACM first international workshop on Data-intensive software management and mining",
+   "year": 2009
+  },
+  {
+   "doi": "10.1145/319983.319987",
+   "title": "Duplicate record elimination in large data files",
+   "venue": "ACM Transactions on Database Systems",
+   "year": 1983
+  },
+  {
+   "doi": "10.1145/956750.956759",
+   "title": "Adaptive duplicate detection using learnable string similarity measures",
+   "venue": "Proceedings of the ninth ACM SIGKDD international conference on Knowledge discovery and data mining",
+   "year": 2003
+  },
+  {
+   "doi": "10.1145/2584671.2584675",
+   "title": "VIREO-VH",
+   "venue": "ACM SIGMultimedia Records",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/1937728.1937751",
+   "title": "Speed up duplicate/near-duplicate image detection",
+   "venue": "Proceedings of the Second International Conference on Internet Multimedia Computing and Service",
+   "year": 2010
+  }
+ ],
+ "g1|data loss synchronization mobile health developing regions": [
+  {
+   "doi": "10.1145/1326571.1326577",
+   "title": "Reliable data collection in highly disconnected environments using mobile phones",
+   "venue": "Proceedings of the 2007 workshop on Networked systems for developing regions",
+   "year": 2007
+  },
+  {
+   "doi": "10.1145/2444776.2444790",
+   "title": "Open data kit 2.0",
+   "venue": "Proceedings of the 14th Workshop on Mobile Computing Systems and Applications",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/2493190.2493201",
+   "title": "Exploring the interplay between community media and mobile web in developing regions",
+   "venue": "Proceedings of the 15th international conference on Human-computer interaction with mobile devices and services",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/1836001.1836004",
+   "title": "FoneAstra",
+   "venue": "Proceedings of the 4th ACM Workshop on Networked Systems for Developing Regions",
+   "year": 2010
+  },
+  {
+   "doi": "10.1145/2037373.2037388",
+   "title": "Exploring display techniques for mobile collaborative learning in developing regions",
+   "venue": "Proceedings of the 13th International Conference on Human Computer Interaction with Mobile Devices and Services",
+   "year": 2011
+  },
+  {
+   "doi": "10.1145/1071246.1071295",
+   "title": "Scalable synchronization of intermittently connected database clients",
+   "venue": "Proceedings of the 6th international conference on Mobile data management",
+   "year": 2005
+  },
+  {
+   "doi": "10.1145/584818.584820",
+   "title": "Efficient synchronization for mobile XML data",
+   "venue": "Proceedings of the eleventh international conference on Information and knowledge management  - CIKM '02",
+   "year": 2002
+  },
+  {
+   "doi": "10.1145/584792.584820",
+   "title": "Efficient synchronization for mobile XML data",
+   "venue": "Proceedings of the eleventh international conference on Information and knowledge management",
+   "year": 2002
+  },
+  {
+   "doi": "10.1145/1836001.1836006",
+   "title": "Smart Connect",
+   "venue": "Proceedings of the 4th ACM Workshop on Networked Systems for Developing Regions",
+   "year": 2010
+  },
+  {
+   "doi": "10.1145/2207676.2208320",
+   "title": "mClerk",
+   "venue": "Proceedings of the SIGCHI Conference on Human Factors in Computing Systems",
+   "year": 2012
+  },
+  {
+   "doi": "10.1145/1326571.1326579",
+   "title": "DTLSR",
+   "venue": "Proceedings of the 2007 workshop on Networked systems for developing regions",
+   "year": 2007
+  },
+  {
+   "doi": "10.1145/3267955.3269024",
+   "title": "Data synchronization in Ad Hoc mobile networks",
+   "venue": "Proceedings of the 5th ACM Conference on Information-Centric Networking",
+   "year": 2018
+  },
+  {
+   "doi": "10.1145/2221924.2221956",
+   "title": "A novel approach to multi-sensor data synchronization using mobile phones",
+   "venue": "Proceedings of the Fifth International Conference on Body Area Networks",
+   "year": 2010
+  },
+  {
+   "doi": "10.1145/1326571.1326576",
+   "title": "TinyPC",
+   "venue": "Proceedings of the 2007 workshop on Networked systems for developing regions",
+   "year": 2007
+  },
+  {
+   "doi": "10.1145/2534142.2534145",
+   "title": "Network coding based bulk data synchronization in mobile ad hoc networks",
+   "venue": "Proceedings of the 9th Asian Internet Engineering Conference",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/1397705.1397713",
+   "title": "N-smarts",
+   "venue": "Proceedings of the second ACM SIGCOMM workshop on Networked systems for developing regions",
+   "year": 2008
+  },
+  {
+   "doi": "10.1145/2371574.2371603",
+   "title": "Creative cameraphone use in rural developing regions",
+   "venue": "Proceedings of the 14th international conference on Human-computer interaction with mobile devices and services",
+   "year": 2012
+  },
+  {
+   "doi": "10.1145/1242572.1242689",
+   "title": "Communication as information-seeking",
+   "venue": "Proceedings of the 16th international conference on World Wide Web",
+   "year": 2007
+  },
+  {
+   "doi": "10.1145/1397705.1397717",
+   "title": "Multistreamed web transport for developing regions",
+   "venue": "Proceedings of the second ACM SIGCOMM workshop on Networked systems for developing regions",
+   "year": 2008
+  },
+  {
+   "doi": "10.1145/2645791.2645833",
+   "title": "Designing and developing a free Data Loss Prevention system",
+   "venue": "Proceedings of the 18th Panhellenic Conference on Informatics",
+   "year": 2014
+  }
+ ],
+ "g2|idempotency key": [
+  {
+   "doi": "10.1145/1016850.1016871",
+   "title": "Types, potency, and idempotency",
+   "venue": "Proceedings of the ninth ACM SIGPLAN international conference on Functional programming",
+   "year": 2004
+  },
+  {
+   "doi": "10.1145/3767295.3803597",
+   "title": "Accurate and Ultra-Fast Launch-Time Validation of Idempotency for GPU Kernels",
+   "venue": "Proceedings of the 21st European Conference on Computer Systems",
+   "year": 2026
+  },
+  {
+   "doi": "10.1145/1016848.1016871",
+   "title": "Types, potency, and idempotency",
+   "venue": "ACM SIGPLAN Notices",
+   "year": 2004
+  },
+  {
+   "doi": "10.1145/568014.379547",
+   "title": "Reference idempotency analysis",
+   "venue": "ACM SIGPLAN Notices",
+   "year": 2001
+  },
+  {
+   "doi": "10.1145/379539.379547",
+   "title": "Reference idempotency analysis",
+   "venue": "Proceedings of the eighth ACM SIGPLAN symposium on Principles and practices of parallel programming",
+   "year": 2001
+  },
+  {
+   "doi": "10.1145/1152649.1152653",
+   "title": "Exploiting reference idempotency to reduce speculative storage overflow",
+   "venue": "ACM Transactions on Programming Languages and Systems",
+   "year": 2006
+  },
+  {
+   "doi": "10.1145/3249551",
+   "title": "Session details: Key management, key exchange, &amp; pseudo-random generation",
+   "venue": "Proceedings of the 12th ACM conference on Computer and communications security",
+   "year": 2005
+  },
+  {
+   "doi": "10.1145/3659467.3659903",
+   "title": "Tightly Secure ID-based Authenticated Key Exchange",
+   "venue": "Proceedings of the 11th ACM Asia Public-Key Cryptography Workshop",
+   "year": 2024
+  },
+  {
+   "doi": "10.1145/1161289.1161293",
+   "title": "Location dependent key management using random key-predistribution in sensor networks",
+   "venue": "Proceedings of the 5th ACM workshop on Wireless security",
+   "year": 2006
+  },
+  {
+   "doi": "10.1145/2484389.2484391",
+   "title": "On the properties of public key encryption from group signatures",
+   "venue": "Proceedings of the first ACM workshop on Asia public-key cryptography",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/2791405.2791448",
+   "title": "Secure Session Key Sharing Using Public Key Cryptography",
+   "venue": "Proceedings of the Third International Symposium on Women in Computing and Informatics",
+   "year": 2015
+  },
+  {
+   "doi": "10.1145/2179298.2179313",
+   "title": "Key questions for the day on cryptographic key management",
+   "venue": "Proceedings of the Seventh Annual Workshop on Cyber Security and Information Intelligence Research",
+   "year": 2011
+  },
+  {
+   "doi": "10.1145/3708821.3736209",
+   "title": "Key Extension: Multi-Key FHE Utilizing LWR",
+   "venue": "Proceedings of the 20th ACM Asia Conference on Computer and Communications Security",
+   "year": 2025
+  },
+  {
+   "doi": "10.1145/3803627.3805815",
+   "title": "Accelerating HQC Key Encapsulation Mechanism with AVX-512",
+   "venue": "Proceedings of the ACM ASIA Public-Key Cryptography Workshop",
+   "year": 2026
+  },
+  {
+   "doi": "10.1145/3664476.3670869",
+   "title": "Acceleration of DICE Key Generation using Key Caching",
+   "venue": "Proceedings of the 19th International Conference on Availability, Reliability and Security",
+   "year": 2024
+  },
+  {
+   "doi": "10.1145/2484389.2484399",
+   "title": "Secure group key management scheme based on dual receiver cryptosystem",
+   "venue": "Proceedings of the first ACM workshop on Asia public-key cryptography",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/28395.28436",
+   "title": "Searching a two key table under a single key",
+   "venue": "Proceedings of the nineteenth annual ACM conference on Theory of computing  - STOC '87",
+   "year": 1987
+  },
+  {
+   "doi": "10.1145/3603165.3607372",
+   "title": "Vehicle-Key: A Secret Key Establishment Scheme for LoRa-enabled IoV Communications",
+   "venue": "Proceedings of the ACM Turing Award Celebration Conference - China 2023",
+   "year": 2023
+  },
+  {
+   "doi": "10.1145/3358664.3358675",
+   "title": "Key-Finding Based on a Hidden Markov Model and Key Profiles",
+   "venue": "6th International Conference on Digital Libraries for Musicology",
+   "year": 2019
+  },
+  {
+   "doi": "10.1145/2600694.2600699",
+   "title": "Two applications of multilinear maps",
+   "venue": "Proceedings of the 2nd ACM workshop on ASIA public-key cryptography",
+   "year": 2014
+  }
+ ],
+ "g2|idempotent retries mobile client": [
+  {
+   "doi": "10.1145/2579465.2579469",
+   "title": "Characterizing Client Behavior of Commercial Mobile Video Streaming Services",
+   "venue": "Proceedings of Workshop on Mobile Video Delivery",
+   "year": 2014
+  },
+  {
+   "doi": "10.1145/570790.570805",
+   "title": "Supporting diverse mobile applications with client profiles",
+   "venue": "Proceedings of the 5th ACM international workshop on Wireless mobile multimedia",
+   "year": 2002
+  },
+  {
+   "doi": "10.1145/2594449.2579469",
+   "title": "Characterizing Client Behavior of Commercial Mobile Video Streaming Services",
+   "venue": "Proceedings of Workshop on Mobile Video Delivery",
+   "year": 2014
+  },
+  {
+   "doi": "10.1145/570801.570805",
+   "title": "Supporting diverse mobile applications with client profiles",
+   "venue": "Proceedings of the 5th ACM international workshop on Wireless mobile multimedia  - WOWMOM '02",
+   "year": 2002
+  },
+  {
+   "doi": "10.1145/2428616.2434256",
+   "title": "Making the Mobile Web Faster",
+   "venue": "Queue",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/3842721.3850221",
+   "title": "Strategic Client-Level Defense Placement in Mobile Federated Learning",
+   "venue": "Proceedings of the Twenty-seventh International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing",
+   "year": 2026
+  },
+  {
+   "doi": "10.1145/2542128.2542134",
+   "title": "Strategies for testing client-server interactions in mobile applications",
+   "venue": "Proceedings of the 2013 ACM workshop on Mobile development lifecycle",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/3446382.3448664",
+   "title": "Rethinking Client-Side Caching for the Mobile Web",
+   "venue": "Proceedings of the 22nd International Workshop on Mobile Computing Systems and Applications",
+   "year": 2021
+  },
+  {
+   "doi": "10.1145/2897073.2897098",
+   "title": "Evaluating BSS algorithms in a mobile context realized by a client-server architecture",
+   "venue": "Proceedings of the International Conference on Mobile Software Engineering and Systems",
+   "year": 2016
+  },
+  {
+   "doi": "10.1145/1363686.1364210",
+   "title": "Performability evaluation of mobile client-server systems",
+   "venue": "Proceedings of the 2008 ACM symposium on Applied computing",
+   "year": 2008
+  },
+  {
+   "doi": "10.1145/500721.500722",
+   "title": "PRAVTA---a light-weight mobile awareness client",
+   "venue": "ACM SIGGROUP Bulletin",
+   "year": 2001
+  },
+  {
+   "doi": "10.1145/1329469.1329489",
+   "title": "A physically-based client-server rendering solution for mobile devices",
+   "venue": "Proceedings of the 6th international conference on Mobile and ubiquitous multimedia",
+   "year": 2007
+  },
+  {
+   "doi": "10.1145/1506270.1506274",
+   "title": "An active anycast approach to improve roaming mobile IPv6 client performance in multi-server environment",
+   "venue": "Proceedings of the International Conference on Mobile Technology, Applications, and Systems - Mobility '08",
+   "year": 2008
+  },
+  {
+   "doi": "10.1145/1592606.1592626",
+   "title": "Self management of a mobile thin client service",
+   "venue": "Proceedings of the 1st ACM workshop on Networking, systems, and applications for mobile handhelds",
+   "year": 2009
+  },
+  {
+   "doi": "10.1145/3680207.3765245",
+   "title": "EdgeGaussian: Real-time Free-Viewpoint Video for Mobile VR via Edge-Client Collaborative Neural Rendering",
+   "venue": "Proceedings of the 31st Annual International Conference on Mobile Computing and Networking",
+   "year": 2025
+  },
+  {
+   "doi": "10.1145/3704413.3764433",
+   "title": "Lightweight Decentralized Federated Learning with Arbitrary Client Participation",
+   "venue": "Proceedings of the Twenty-sixth International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing",
+   "year": 2025
+  },
+  {
+   "doi": "10.1145/3402942.3403025",
+   "title": "Hits, Quits, and Retries - Player Response to Failure in a Challenging Video Game",
+   "venue": "International Conference on the Foundations of Digital Games",
+   "year": 2020
+  },
+  {
+   "doi": "10.1145/1815396.1815668",
+   "title": "WLAN location determination without active client collaboration",
+   "venue": "Proceedings of the 6th International Wireless Communications and Mobile Computing Conference",
+   "year": 2010
+  },
+  {
+   "doi": "10.1145/967900.968138",
+   "title": "Extending invalid-access prevention policy protocols for mobile-client data caching",
+   "venue": "Proceedings of the 2004 ACM symposium on Applied computing",
+   "year": 2004
+  },
+  {
+   "doi": "10.1145/319806.319814",
+   "title": "Client-server computing in mobile environments",
+   "venue": "ACM Computing Surveys",
+   "year": 1999
+  }
+ ],
+ "g2|offline outbox web application": [
+  {
+   "doi": "10.1145/3184558.3191655",
+   "title": "Towards Offline Support for RESTful Systems",
+   "venue": "Companion of the The Web Conference 2018 on The Web Conference 2018 - WWW '18",
+   "year": 2018
+  },
+  {
+   "doi": "10.1145/2851613.2852001",
+   "title": "Development of an O2O(offline to online) application case based on person wide web platform",
+   "venue": "Proceedings of the 31st Annual ACM Symposium on Applied Computing",
+   "year": 2016
+  },
+  {
+   "doi": "10.1145/3018661.3018672",
+   "title": "Online Actions with Offline Impact",
+   "venue": "Proceedings of the Tenth ACM International Conference on Web Search and Data Mining",
+   "year": 2017
+  },
+  {
+   "doi": "10.1145/2740908.2742566",
+   "title": "Offline Evaluation of Response Prediction in Online Advertising Auctions",
+   "venue": "Proceedings of the 24th International Conference on World Wide Web",
+   "year": 2015
+  },
+  {
+   "doi": "10.1145/2684822.2697040",
+   "title": "Offline Evaluation and Optimization for Interactive Systems",
+   "venue": "Proceedings of the Eighth ACM International Conference on Web Search and Data Mining",
+   "year": 2015
+  },
+  {
+   "doi": "10.1145/1367497.1367719",
+   "title": "Offline matching approximation algorithms in exchange markets",
+   "venue": "Proceedings of the 17th international conference on World Wide Web",
+   "year": 2008
+  },
+  {
+   "doi": "10.1145/2908131.2908190",
+   "title": "SPENCE",
+   "venue": "Proceedings of the 8th ACM Conference on Web Science",
+   "year": 2016
+  },
+  {
+   "doi": "10.1145/3485447.3512107",
+   "title": "OffDQ: An Offline Deep Learning Framework for QoS Prediction",
+   "venue": "Proceedings of the ACM Web Conference 2022",
+   "year": 2022
+  },
+  {
+   "doi": "10.1145/3696410.3714562",
+   "title": "Policy-Guided Causal State Representation for Offline Reinforcement Learning Recommendation",
+   "venue": "Proceedings of the ACM on Web Conference 2025",
+   "year": 2025
+  },
+  {
+   "doi": "10.1145/2464464.2464505",
+   "title": "A comparison between online and offline prayer",
+   "venue": "Proceedings of the 5th Annual ACM Web Science Conference",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/3442381.3449982",
+   "title": "Unifying Offline Causal Inference and Online Bandit Learning for Data Driven Decision",
+   "venue": "Proceedings of the Web Conference 2021",
+   "year": 2021
+  },
+  {
+   "doi": "10.1145/2567948.2580070",
+   "title": "Inferring offline hierarchical ties from online social networks",
+   "venue": "Proceedings of the 23rd International Conference on World Wide Web",
+   "year": 2014
+  },
+  {
+   "doi": "10.1145/1562868.1562871",
+   "title": "Using common Lisp to prototype offline work in web applications for rich domains",
+   "venue": "Proceedings of the 6th European Lisp Workshop",
+   "year": 2009
+  },
+  {
+   "doi": "10.1145/3308558.3313464",
+   "title": "Alleviating Users' Pain of Waiting: Effective Task Grouping for Online-to-Offline Food Delivery Services",
+   "venue": "The World Wide Web Conference",
+   "year": 2019
+  },
+  {
+   "doi": "10.1145/3254764",
+   "title": "Session details: Connecting online &amp; offline life workshop (COOL 2014)",
+   "venue": "Proceedings of the 23rd International Conference on World Wide Web",
+   "year": 2014
+  },
+  {
+   "doi": "10.1145/2872427.2882998",
+   "title": "Where Can I Buy a Boulder?",
+   "venue": "Proceedings of the 25th International Conference on World Wide Web",
+   "year": 2016
+  },
+  {
+   "doi": "10.1145/2745947.2745952",
+   "title": "Collaborative offline web applications using conflict-free replicated data types",
+   "venue": "Proceedings of the First Workshop on Principles and Practice of Consistency for Distributed Data",
+   "year": 2015
+  },
+  {
+   "doi": "10.1145/2829875.2829890",
+   "title": "User Interaction with Offline Web Applications",
+   "venue": "Proceedings of the XVI International Conference on Human Computer Interaction",
+   "year": 2015
+  },
+  {
+   "doi": "10.1145/2835776.2855112",
+   "title": "Understanding Offline Political Systems by Mining Online Political Data",
+   "venue": "Proceedings of the Ninth ACM International Conference on Web Search and Data Mining",
+   "year": 2016
+  },
+  {
+   "doi": "10.1145/3308558.3313666",
+   "title": "Auditing Offline Data Brokers via Facebook's Advertising Platform",
+   "venue": "The World Wide Web Conference",
+   "year": 2019
+  }
+ ],
+ "g2|service worker offline synchronization": [
+  {
+   "doi": "10.1145/3199478.3199502",
+   "title": "An Audit Model Based On FSM for Offline Synchronization System",
+   "venue": "Proceedings of the 2nd International Conference on Cryptography, Security and Privacy",
+   "year": 2018
+  },
+  {
+   "doi": "10.1145/1842733.1842747",
+   "title": "Accurate offline synchronization of distributed traces using kernel-level events",
+   "venue": "ACM SIGOPS Operating Systems Review",
+   "year": 2010
+  },
+  {
+   "doi": "10.1145/3427228.3427290",
+   "title": "Security Study of Service Worker Cross-Site Scripting.",
+   "venue": "Annual Computer Security Applications Conference",
+   "year": 2020
+  },
+  {
+   "doi": "10.1145/3596268",
+   "title": "BMAR",
+   "venue": "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",
+   "year": 2023
+  },
+  {
+   "doi": "10.1145/2556871.2556922",
+   "title": "Design and Implementation of Synchronization System Based on Web Service Database",
+   "venue": "Proceedings of the Second International Conference on Innovative Computing and Cloud Computing",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/3625156.3625162",
+   "title": "Research and Construction of Cloud Platform for Service Aggregation and Management of China Telecom's Offline Contacts",
+   "venue": "Proceedings of the 2023 6th International Conference on Information Science and Systems",
+   "year": 2023
+  },
+  {
+   "doi": "10.1145/2079353.2079356",
+   "title": "Identifying and verifying clock synchronization protocol parameters",
+   "venue": "Proceedings of the workshop on Internet of Things and Service Platforms",
+   "year": 2011
+  },
+  {
+   "doi": "10.1145/1080793.1080809",
+   "title": "Secure time synchronization service for sensor networks",
+   "venue": "Proceedings of the 4th ACM workshop on Wireless security",
+   "year": 2005
+  },
+  {
+   "doi": "10.1145/3404512.3404531",
+   "title": "Mini-Program Design and Evaluation to Create Online-Merge-Offline Service for Retailers",
+   "venue": "Proceedings of the 2020 2nd International Conference on Big Data Engineering",
+   "year": 2020
+  },
+  {
+   "doi": "10.1145/3380625.3380632",
+   "title": "Research on the Influencing Factors of Customer Loyalty in Offline Supermarket under New Retail Model",
+   "venue": "Proceedings of the 2020 4th International Conference on Management Engineering, Software Engineering and Service Sciences",
+   "year": 2020
+  },
+  {
+   "doi": "10.1145/3007669.3007698",
+   "title": "Novel Robust Audio Watermarking Scheme against Synchronization Attacks",
+   "venue": "Proceedings of the International Conference on Internet Multimedia Computing and Service",
+   "year": 2016
+  },
+  {
+   "doi": "10.1145/2737095.2742925",
+   "title": "CheepSync",
+   "venue": "Proceedings of the 14th International Conference on Information Processing in Sensor Networks",
+   "year": 2015
+  },
+  {
+   "doi": "10.1145/330560.331013",
+   "title": "Virtual synchronization",
+   "venue": "Proceedings of the 1998 ACM symposium on Applied Computing",
+   "year": 1998
+  },
+  {
+   "doi": "10.1145/3471621.3471845",
+   "title": "The Service Worker Hiding in Your Browser: The Next Web Attack Target?",
+   "venue": "24th International Symposium on Research in Attacks, Intrusions and Defenses",
+   "year": 2021
+  },
+  {
+   "doi": "10.1145/3832810.3832876",
+   "title": "FaaSHive: Addressing Limited Visibility in Function-as-a-Service via Worker-driven Scheduling",
+   "venue": "Proceedings of the 55th International Conference on Parallel Processing",
+   "year": 2026
+  },
+  {
+   "doi": "10.1145/3176653.3176719",
+   "title": "Enhancing Mobile Backend as a service framework to support synchronization of large object",
+   "venue": "Proceedings of the 2017 International Conference on Information Technology",
+   "year": 2017
+  },
+  {
+   "doi": "10.1145/3539618.3591828",
+   "title": "COUPA: An Industrial Recommender System for Online to Offline Service Platforms",
+   "venue": "Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval",
+   "year": 2023
+  },
+  {
+   "doi": "10.1145/3180374.3181335",
+   "title": "Development and Analysis of Synchronization Detection Framework in TDD",
+   "venue": "Proceedings of the 2018 2nd International Conference on Management Engineering, Software Engineering and Service Sciences",
+   "year": 2018
+  },
+  {
+   "doi": "10.1145/980159.980173",
+   "title": "TSync",
+   "venue": "ACM SIGMOBILE Mobile Computing and Communications Review",
+   "year": 2004
+  },
+  {
+   "doi": "10.1145/3132211.3134447",
+   "title": "Edgecourier",
+   "venue": "Proceedings of the Second ACM/IEEE Symposium on Edge Computing",
+   "year": 2017
+  }
+ ],
+ "g2|exactly once mobile app requests": [
+  {
+   "doi": "10.1145/3297280.3297660",
+   "title": "\"Hard to understand, easy to ignore:\" an automated approach to predict mobile app permission requests",
+   "venue": "Proceedings of the 34th ACM/SIGAPP Symposium on Applied Computing",
+   "year": 2019
+  },
+  {
+   "doi": "10.1145/3387940.3391492",
+   "title": "On Building an Automatic Identification of Country-Specific Feature Requests in Mobile App Reviews",
+   "venue": "Proceedings of the IEEE/ACM 42nd International Conference on Software Engineering Workshops",
+   "year": 2020
+  },
+  {
+   "doi": "10.1145/2684103.2684133",
+   "title": "Matching Information Requests with Node Profiles in Opportunistic Mobile Networks",
+   "venue": "Proceedings of the 12th International Conference on Advances in Mobile Computing and Multimedia",
+   "year": 2014
+  },
+  {
+   "doi": "10.1145/2897073.2897076",
+   "title": "Mobile app and app store analysis, testing and optimisation",
+   "venue": "Proceedings of the International Conference on Mobile Software Engineering and Systems",
+   "year": 2016
+  },
+  {
+   "doi": "10.1145/2503512.2503539",
+   "title": "CreatAR",
+   "venue": "ACM SIGGRAPH 2013 Mobile",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/2766498.2766517",
+   "title": "How talkative is your mobile device?",
+   "venue": "Proceedings of the 8th ACM Conference on Security &amp; Privacy in Wireless and Mobile Networks",
+   "year": 2015
+  },
+  {
+   "doi": "10.1145/3036699.3036701",
+   "title": "THE ONCE AND FUTURE INTERNET OF EVERYTHING",
+   "venue": "GetMobile: Mobile Computing and Communications",
+   "year": 2017
+  },
+  {
+   "doi": "10.1145/2542128.2542131",
+   "title": "Architecting mobile enterprise app",
+   "venue": "Proceedings of the 2013 ACM workshop on Mobile development lifecycle",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/3243218",
+   "title": "Proceedings of the 1st International Workshop on Advances in Mobile App Analysis",
+   "venue": "",
+   "year": 2018
+  },
+  {
+   "doi": "10.1145/2742647.2742653",
+   "title": "MAdScope",
+   "venue": "Proceedings of the 13th Annual International Conference on Mobile Systems, Applications, and Services",
+   "year": 2015
+  },
+  {
+   "doi": "10.1145/2999508.2999516",
+   "title": "Fingertip and card recognition mobile app for interactive play",
+   "venue": "SIGGRAPH ASIA 2016 Mobile Graphics and Interactive Applications",
+   "year": 2016
+  },
+  {
+   "doi": "10.1145/2341910.2341918",
+   "title": "Mobile augmented reality in advertising",
+   "venue": "ACM SIGGRAPH 2012 Mobile",
+   "year": 2012
+  },
+  {
+   "doi": "10.1145/2846661.2846668",
+   "title": "An interactive approach to mobile app verification",
+   "venue": "Proceedings of the 3rd International Workshop on Mobile Development Lifecycle",
+   "year": 2015
+  },
+  {
+   "doi": "10.1145/3387905.3388603",
+   "title": "Improving app quality despite flawed mobile analytics",
+   "venue": "Proceedings of the IEEE/ACM 7th International Conference on Mobile Software Engineering and Systems",
+   "year": 2020
+  },
+  {
+   "doi": "10.1145/2699343.2699365",
+   "title": "Mobile AD(D)",
+   "venue": "Proceedings of the 16th International Workshop on Mobile Computing Systems and Applications",
+   "year": 2015
+  },
+  {
+   "doi": "10.1145/2512276.2512300",
+   "title": "QuizPower",
+   "venue": "Proceedings of the 14th annual ACM SIGITE conference on Information technology education",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/2428955.2428968",
+   "title": "Evaluation of mobile app paradigms",
+   "venue": "Proceedings of the 10th International Conference on Advances in Mobile Computing &amp; Multimedia - MoMM '12",
+   "year": 2012
+  },
+  {
+   "doi": "10.1145/2541831.2541870",
+   "title": "AppDetox",
+   "venue": "Proceedings of the 12th International Conference on Mobile and Ubiquitous Multimedia",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/3545947.3573350",
+   "title": "Mobile Mixer",
+   "venue": "Proceedings of the 54th ACM Technical Symposium on Computer Science Education V. 2",
+   "year": 2022
+  },
+  {
+   "doi": "10.1145/3121264.3121265",
+   "title": "Mining mobile app markets for prioritization of security assessment effort",
+   "venue": "Proceedings of the 2nd ACM SIGSOFT International Workshop on App Market Analytics",
+   "year": 2017
+  }
+ ],
+ "g3|sync conflict user interface": [
+  {
+   "doi": "10.1145/3172944.3172966",
+   "title": "TSCSet",
+   "venue": "23rd International Conference on Intelligent User Interfaces",
+   "year": 2018
+  },
+  {
+   "doi": "10.1145/263407.263533",
+   "title": "Flexible conflict detection and management in collaborative applications",
+   "venue": "Proceedings of the 10th annual ACM symposium on User interface software and technology  - UIST '97",
+   "year": 1997
+  },
+  {
+   "doi": "10.1145/2984751.2984770",
+   "title": "Flying User Interface",
+   "venue": "Proceedings of the 29th Annual Symposium on User Interface Software and Technology",
+   "year": 2016
+  },
+  {
+   "doi": "10.1145/964474.964477",
+   "title": "An intelligent 3D user interface adapting to user control behaviors",
+   "venue": "Proceedings of the 9th international conference on Intelligent user interface  - IUI '04",
+   "year": 2004
+  },
+  {
+   "doi": "10.1145/3746058.3758422",
+   "title": "ConflictLens: LLM-Based Conflict Resolution Training in Romantic Relationship",
+   "venue": "Adjunct Proceedings of the 38th Annual ACM Symposium on User Interface Software and Technology",
+   "year": 2025
+  },
+  {
+   "doi": "10.1145/3586182.3616710",
+   "title": "User Interface Constraints to Influence User Behaviour when Reading and Writing",
+   "venue": "Adjunct Proceedings of the 36th Annual ACM Symposium on User Interface Software and Technology",
+   "year": 2023
+  },
+  {
+   "doi": "10.1145/3332167.3357115",
+   "title": "Stick User Interface",
+   "venue": "The Adjunct Publication of the 32nd Annual ACM Symposium on User Interface Software and Technology",
+   "year": 2019
+  },
+  {
+   "doi": "10.1145/62402.62420",
+   "title": "Interface usage measurements in a user interface management system",
+   "venue": "Proceedings of the 1st annual ACM SIGGRAPH symposium on User Interface Software",
+   "year": 1988
+  },
+  {
+   "doi": "10.1145/2380116.2380147",
+   "title": "User interface toolkit mechanisms for securing interface elements",
+   "venue": "Proceedings of the 25th annual ACM symposium on User interface software and technology",
+   "year": 2012
+  },
+  {
+   "doi": "10.1145/3565494.3565504",
+   "title": "What is a User Interface, again? A Survey of Definitions of User Interface",
+   "venue": "Proceedings of the 9th Mexican International Conference on Human-Computer Interaction",
+   "year": 2022
+  },
+  {
+   "doi": "10.1145/2380296.2380298",
+   "title": "Needle user interface",
+   "venue": "Adjunct proceedings of the 25th annual ACM symposium on User interface software and technology",
+   "year": 2012
+  },
+  {
+   "doi": "10.1145/320719.322578",
+   "title": "Nested user interface components",
+   "venue": "Proceedings of the 12th annual ACM symposium on User interface software and technology",
+   "year": 1999
+  },
+  {
+   "doi": "10.1145/1294211.1294256",
+   "title": "Evaluating user interface systems research",
+   "venue": "Proceedings of the 20th annual ACM symposium on User interface software and technology",
+   "year": 2007
+  },
+  {
+   "doi": "10.1145/1166253.1166301",
+   "title": "User interface fa\u00e7ades",
+   "venue": "Proceedings of the 19th annual ACM symposium on User interface software and technology",
+   "year": 2006
+  },
+  {
+   "doi": "10.1145/964528.964533",
+   "title": "User interface generation with OlivaNova model execution system",
+   "venue": "Proceedings of the 9th international conference on Intelligent user interface  - IUI '04",
+   "year": 2004
+  },
+  {
+   "doi": "10.1145/964539.964540",
+   "title": "Workshop on behavior-based user interface customization",
+   "venue": "Proceedings of the 9th international conference on Intelligent user interface  - IUI '04",
+   "year": 2004
+  },
+  {
+   "doi": "10.1145/62402.62411",
+   "title": "The architecture of a user interface toolkit",
+   "venue": "Proceedings of the 1st annual ACM SIGGRAPH symposium on User Interface Software",
+   "year": 1988
+  },
+  {
+   "doi": "10.1145/1866218.1866223",
+   "title": "User interface models for the cloud",
+   "venue": "Adjunct proceedings of the 23nd annual ACM symposium on User interface software and technology",
+   "year": 2010
+  },
+  {
+   "doi": "10.1145/3379337.3422379",
+   "title": "Design Justice and User Interface Design",
+   "venue": "Proceedings of the 33rd Annual ACM Symposium on User Interface Software and Technology",
+   "year": 2020
+  },
+  {
+   "doi": "10.1145/964442.964444",
+   "title": "User Interface, or User Interference?",
+   "venue": "Proceedings of the 9th international conference on Intelligent user interfaces",
+   "year": 2004
+  }
+ ],
+ "g3|showing conflicts to users offline": [
+  {
+   "doi": "10.1145/3308558.3313464",
+   "title": "Alleviating Users' Pain of Waiting: Effective Task Grouping for Online-to-Offline Food Delivery Services",
+   "venue": "The World Wide Web Conference",
+   "year": 2019
+  },
+  {
+   "doi": "10.1145/3170427.3188566",
+   "title": "Detecting Personality Unobtrusively from Users' Online and Offline Workplace Behaviors",
+   "venue": "Extended Abstracts of the 2018 CHI Conference on Human Factors in Computing Systems",
+   "year": 2018
+  },
+  {
+   "doi": "10.1145/3544109.3544342",
+   "title": "Research on Data Mining of Online and Offline E-commerce Users Based on Collaborative Filtering Algorithm",
+   "venue": "2022 3rd Asia-Pacific Conference on Image Processing, Electronics and Computers",
+   "year": 2022
+  },
+  {
+   "doi": "10.1145/3772318.3791336",
+   "title": "I-VAMOS: Independent Voting with Accessible Multimodal Offline System for Visually Impaired Users",
+   "venue": "Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+   "year": 2026
+  },
+  {
+   "doi": "10.1145/3411763.3451603",
+   "title": "\u201cI\u2019m Not a Millionaire\u201d: How Users\u2019 Online Behaviours and Offline Behaviours Impact Their Privacy",
+   "venue": "Extended Abstracts of the 2021 CHI Conference on Human Factors in Computing Systems",
+   "year": 2021
+  },
+  {
+   "doi": "10.1145/3830397.3841902",
+   "title": "PrivacyPeek: Showing Users What Their AI Chats Send Out, and When It Crosses a Line",
+   "venue": "Adjunct Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology",
+   "year": 2026
+  },
+  {
+   "doi": "10.1145/2914586.2914625",
+   "title": "What Happens Offline Stays Offline?",
+   "venue": "Proceedings of the 27th ACM Conference on Hypertext and Social Media",
+   "year": 2016
+  },
+  {
+   "doi": "10.1145/3779420",
+   "title": "Can Offline Metrics Measure Explanation Goals? A Comparative Survey Analysis of Offline Explanation Metrics in Recommender Systems",
+   "venue": "ACM Transactions on Recommender Systems",
+   "year": 2025
+  },
+  {
+   "doi": "10.1145/3018661.3018672",
+   "title": "Online Actions with Offline Impact",
+   "venue": "Proceedings of the Tenth ACM International Conference on Web Search and Data Mining",
+   "year": 2017
+  },
+  {
+   "doi": "10.1145/147001.147026",
+   "title": "Online reading and offline tradition",
+   "venue": "Proceedings of the 10th annual international conference on Systems documentation  - SIGDOC '92",
+   "year": 1992
+  },
+  {
+   "doi": "10.1145/3711896.3737066",
+   "title": "Offline Trajectory Optimization for Offline Reinforcement Learning",
+   "venue": "Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2",
+   "year": 2025
+  },
+  {
+   "doi": "10.1145/3457640.3457651",
+   "title": "Impact Analysis of Short Video on Users Behavior",
+   "venue": "2021 7th International Conference on E-Business and Applications",
+   "year": 2021
+  },
+  {
+   "doi": "10.1145/1122480.1122499",
+   "title": "2005",
+   "venue": "ACM SIGACT News",
+   "year": 2006
+  },
+  {
+   "doi": "10.1145/2635868.2666600",
+   "title": "Minimizing software conflicts through proactive detection of conflicts and task scheduling",
+   "venue": "Proceedings of the 22nd ACM SIGSOFT International Symposium on Foundations of Software Engineering",
+   "year": 2014
+  },
+  {
+   "doi": "10.1145/2405716.2405734",
+   "title": "Taking the new neologisms offline",
+   "venue": "Interactions",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/3640457.3688021",
+   "title": "Learning Personalized Health Recommendations via Offline Reinforcement Learning",
+   "venue": "18th ACM Conference on Recommender Systems",
+   "year": 2024
+  },
+  {
+   "doi": "10.1145/1015579.810955",
+   "title": "Using offline documentation online",
+   "venue": "ACM SIGSOC Bulletin",
+   "year": 1981
+  },
+  {
+   "doi": "10.1145/1520340.1520348",
+   "title": "Designing for all users",
+   "venue": "CHI '09 Extended Abstracts on Human Factors in Computing Systems",
+   "year": 2009
+  },
+  {
+   "doi": "10.1145/3313294.3313381",
+   "title": "Offline Consequences of Echo Chambers",
+   "venue": "Proceedings of the Fourth International Workshop on Social Sensing",
+   "year": 2019
+  },
+  {
+   "doi": "10.1145/3588706",
+   "title": "Transaction Scheduling: From Conflicts to Runtime Conflicts",
+   "venue": "Proceedings of the ACM on Management of Data",
+   "year": 2023
+  }
+ ],
+ "g3|local-first invariants": [
+  {
+   "doi": "10.1145/1342211.1342225",
+   "title": "Class-local object invariants",
+   "venue": "Proceedings of the 1st India software engineering conference",
+   "year": 2008
+  },
+  {
+   "doi": "10.1145/1837934.1837992",
+   "title": "Solving recurrence relations using local invariants",
+   "venue": "Proceedings of the 2010 International Symposium on Symbolic and Algebraic Computation",
+   "year": 2010
+  },
+  {
+   "doi": "10.1145/1390768.1390809",
+   "title": "Moving frames for laplace invariants",
+   "venue": "Proceedings of the twenty-first international symposium on Symbolic and algebraic computation",
+   "year": 2008
+  },
+  {
+   "doi": "10.1145/2487241.2485981",
+   "title": "Local Reasoning for Global Invariants, Part II",
+   "venue": "Journal of the ACM",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/2487241.2485982",
+   "title": "Local Reasoning for Global Invariants, Part I",
+   "venue": "Journal of the ACM",
+   "year": 2013
+  },
+  {
+   "doi": "10.1145/3313991.3313997",
+   "title": "Automatic Detection on Appearance Changes using Local Moment Invariants",
+   "venue": "Proceedings of the 2019 11th International Conference on Computer and Automation Engineering",
+   "year": 2019
+  },
+  {
+   "doi": "10.1145/2342441.2342452",
+   "title": "VeriFlow",
+   "venue": "Proceedings of the first workshop on Hot topics in software defined networks",
+   "year": 2012
+  },
+  {
+   "doi": "10.1145/3533767.3534381",
+   "title": "Almost correct invariants: synthesizing inductive invariants by fuzzing proofs",
+   "venue": "Proceedings of the 31st ACM SIGSOFT International Symposium on Software Testing and Analysis",
+   "year": 2022
+  },
+  {
+   "doi": "10.1145/545094.545099",
+   "title": "Local search for distributed SAT with complex local problems",
+   "venue": "Proceedings of the first international joint conference on Autonomous agents and multiagent systems part 3 - AAMAS '02",
+   "year": 2002
+  },
+  {
+   "doi": "10.1145/545056.545099",
+   "title": "Local search for distributed SAT with complex local problems",
+   "venue": "Proceedings of the first international joint conference on Autonomous agents and multiagent systems part 3 - AAMAS '02",
+   "year": 2002
+  },
+  {
+   "doi": "10.1145/1926180.1926194",
+   "title": "Local ground",
+   "venue": "Proceedings of the First ACM Symposium on Computing for Development",
+   "year": 2010
+  },
+  {
+   "doi": "10.1145/3261171",
+   "title": "Session details: Local distributed computation",
+   "venue": "Proceedings of the twenty-first annual symposium on Parallelism in algorithms and architectures",
+   "year": 2009
+  },
+  {
+   "doi": "10.1145/3632872",
+   "title": "Strong Invariants Are Hard: On the Hardness of Strongest Polynomial Invariants for (Probabilistic) Programs",
+   "venue": "Proceedings of the ACM on Programming Languages",
+   "year": 2024
+  },
+  {
+   "doi": "10.1145/3830438.3830957",
+   "title": "Local-First Distributed Configuration (Experience Report)",
+   "venue": "Proceedings of the 4th ACM SIGPLAN International Workshop on Functional Software Architecture",
+   "year": 2026
+  },
+  {
+   "doi": "10.1145/1015330.1015403",
+   "title": "Learning to cluster using local neighborhood structure",
+   "venue": "Twenty-first international conference on Machine learning  - ICML '04",
+   "year": 2004
+  },
+  {
+   "doi": "10.1145/1015330.1015399",
+   "title": "A needle in a haystack",
+   "venue": "Twenty-first international conference on Machine learning  - ICML '04",
+   "year": 2004
+  },
+  {
+   "doi": "10.1145/73007.73025",
+   "title": "Circuits and local computation",
+   "venue": "Proceedings of the twenty-first annual ACM symposium on Theory of computing  - STOC '89",
+   "year": 1989
+  },
+  {
+   "doi": "10.1145/267658.267722",
+   "title": "Adaptable local level arbitration of behaviors",
+   "venue": "Proceedings of the first international conference on Autonomous agents  - AGENTS '97",
+   "year": 1997
+  },
+  {
+   "doi": "10.1145/3650212.3685555",
+   "title": "Decentralized Near-Synchronous Local-First Programming Collaboration",
+   "venue": "Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis",
+   "year": 2024
+  },
+  {
+   "doi": "10.1145/1367798.1367801",
+   "title": "A differential notion of place for local search",
+   "venue": "Proceedings of the first international workshop on Location and the web",
+   "year": 2008
+  }
+ ],
+ "g3|conflict resolution operational dashboard": [
+  {
+   "doi": "10.1145/2145204.2145412",
+   "title": "Operational transformation for dependency conflict resolution in real-time collaborative 3D design systems",
+   "venue": "Proceedings of the ACM 2012 conference on Computer Supported Cooperative Work",
+   "year": 2012
+  },
+  {
+   "doi": "10.1145/2145204.2145411",
+   "title": "Operational transformation for orthogonal conflict resolution in real-time collaborative 2d editing systems",
+   "venue": "Proceedings of the ACM 2012 conference on Computer Supported Cooperative Work",
+   "year": 2012
+  },
+  {
+   "doi": "10.1145/3832783.3834654",
+   "title": "RELY-SE: A Dashboard for Measuring Operational Reliability of AI Coding Agents",
+   "venue": "Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering",
+   "year": 2026
+  },
+  {
+   "doi": "10.1145/3613904.3642159",
+   "title": "Rehearsal: Simulating Conflict to Teach Conflict Resolution",
+   "venue": "Proceedings of the CHI Conference on Human Factors in Computing Systems",
+   "year": 2024
+  },
+  {
+   "doi": "10.1145/1045343.1045364",
+   "title": "Production system conflict resolution strategies",
+   "venue": "ACM SIGART Bulletin",
+   "year": 1977
+  },
+  {
+   "doi": "10.1145/568948.568952",
+   "title": "Conflict resolution for readers and writers",
+   "venue": "ACM SIGAda Ada Letters",
+   "year": 2001
+  },
+  {
+   "doi": "10.1145/3171221.3171248",
+   "title": "\"Stop. I See a Conflict Happening.\"",
+   "venue": "Proceedings of the 2018 ACM/IEEE International Conference on Human-Robot Interaction",
+   "year": 2018
+  },
+  {
+   "doi": "10.1145/3278721.3278775",
+   "title": "Inverse Norm Conflict Resolution",
+   "venue": "Proceedings of the 2018 AAAI/ACM Conference on AI, Ethics, and Society",
+   "year": 2018
+  },
+  {
+   "doi": "10.1145/800085.802727",
+   "title": "The user-designer conflict and its resolution",
+   "venue": "Proceedings of the 17th annual computer personnel research conference on   -",
+   "year": 1980
+  },
+  {
+   "doi": "10.1145/41866.41916",
+   "title": "Micros and minis - conflict resolution",
+   "venue": "Proceedings of the 15th annual ACM SIGUCCS conference on User Services  - SIGUCCS '87",
+   "year": 1987
+  },
+  {
+   "doi": "10.1145/2407746.2407766",
+   "title": "3D Diff",
+   "venue": "SIGGRAPH Asia 2012 Technical Briefs",
+   "year": 2012
+  },
+  {
+   "doi": "10.1145/2343045.2343064",
+   "title": "3D diff",
+   "venue": "ACM SIGGRAPH 2012 Posters on - SIGGRAPH '12",
+   "year": 2012
+  },
+  {
+   "doi": "10.1145/1807167.1807193",
+   "title": "Data conflict resolution using trust mappings",
+   "venue": "Proceedings of the 2010 ACM SIGMOD International Conference on Management of data",
+   "year": 2010
+  },
+  {
+   "doi": "10.1145/3785022.3785090",
+   "title": "Linking Dashboard Elements and Retrospective Outcome Emotions in Dashboard Feedback: A Transmodal Analysis",
+   "venue": "Proceedings of the LAK26: 16th International Learning Analytics and Knowledge Conference",
+   "year": 2026
+  },
+  {
+   "doi": "10.1145/3234664.3234675",
+   "title": "A Multitask Conflict Resolution Spatio-temporal Access Control Model",
+   "venue": "Proceedings of the 2018 2nd High Performance Computing and Cluster Technologies Conference",
+   "year": 2018
+  },
+  {
+   "doi": "10.1007/s00165-016-0403-1",
+   "title": "Operational semantics of resolution and productivity in Horn clause logic",
+   "venue": "Formal Aspects of Computing",
+   "year": 2017
+  },
+  {
+   "doi": "10.1145/1409635.1409671",
+   "title": "Mixed-initiative conflict resolution for context-aware applications",
+   "venue": "Proceedings of the 10th international conference on Ubiquitous computing",
+   "year": 2008
+  },
+  {
+   "doi": "10.1145/66926.66945",
+   "title": "Conflict resolution of rules assigning values to virtual attributes",
+   "venue": "ACM SIGMOD Record",
+   "year": 1989
+  },
+  {
+   "doi": "10.1145/2567948.2578999",
+   "title": "Learning conflict resolution strategies for cross-language Wikipedia data fusion",
+   "venue": "Proceedings of the 23rd International Conference on World Wide Web",
+   "year": 2014
+  },
+  {
+   "doi": "10.1145/320599.322476",
+   "title": "Conflict resolution algorithm for interconnection networks (abstract only)",
+   "venue": "Proceedings of the 1985 ACM thirteenth annual conference on Computer Science  - CSC '85",
+   "year": 1985
+  }
+ ]
+}
