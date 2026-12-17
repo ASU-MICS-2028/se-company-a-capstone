@@ -98,7 +98,7 @@ flowchart LR
     api["API: FastAPI<br/>queue rules, USSD menu,<br/>predictor port"]
     db[("PostgreSQL<br/>tickets, events,<br/>SMS outbox")]
     worker["Outbox worker<br/>holds texts while<br/>the board is cut off"]
-    pred["Predicted wait<br/>naive rule served;<br/>M/M/c and GBM built"]
+    pred["Predicted wait<br/>learned model served,<br/>naive rule as fallback"]
 
     bp -- "USSD session" --> gw
     gw -- "signed JSON" --> api
@@ -347,7 +347,7 @@ In rounds 1 to 3 every full-design run caught up within 60 s of the link returni
 | | M/M/c | 0.70 min | 0.764 | 0.627 |
 | | Gradient boosting, quantile | **0.65 min** | 0.788 | 0.832 |
 
-From [intelligence/RESULTS.md](intelligence/RESULTS.md) and the [model card](docs/intelligence/model-card.md). No Ghanaian clinic publishes queue data, so we trained on simulated days tuned to published figures (Obuasi sizes; 56.5% waiting 120 minutes or more against Korle-Bu's 56.4%), then checked the same methods on a real bank call centre (Anonymous Bank, Israel, 1999). The backend still serves the naive rule; the learned model is built and tested but not wired in.
+From [intelligence/RESULTS.md](intelligence/RESULTS.md) and the [model card](docs/intelligence/model-card.md). No Ghanaian clinic publishes queue data, so we trained on simulated days tuned to published figures (Obuasi sizes; 56.5% waiting 120 minutes or more against Korle-Bu's 56.4%), then checked the same methods on a real bank call centre (Anonymous Bank, Israel, 1999). Since 17 Dec the backend serves the learned model by default, with the naive rule as the fallback if the model fails ([decision](decisions/2026-12-17-serve-the-learned-wait-model-by-default.md)). Its range never starts below about 23 minutes, so a patient next in line is texted whatever their travel time ([decision](decisions/2026-12-17-next-in-line-always-gets-the-come-now-text.md)).
 
 <p align="center">
   <img src="intelligence/figures/fig-accuracy-call-centre.png" width="620" alt="Mean absolute error in minutes on the real call-centre queue: naive 0.87, M/M/c 0.70, GBM point 0.71, GBM quantile 0.65, GBM quantile with conformal 0.65, linear quantile 0.66, linear quantile with conformal 0.66.">
@@ -521,7 +521,7 @@ How we work is in [CONTRIBUTING.md](CONTRIBUTING.md); coding assistants follow [
 - H4 rests on 26 runs replaying one MTN trace, too few to show the share is above 0.95. It needs more working-day cuts and a Telecel trace.
 - The cloud's 901st ticket in a day fails with a server error instead of a "full for today" message (found by scenario S7). That needs a fix.
 - The clock and midnight scenarios moved only the board's clock. They should be run with the server's clock moved too.
-- Only a pilot in a clinic can show whether staff understand the clash list, how long real holds last, and how many hours Twɛn saves a patient. Its event log would also give the clinic queue data a wait-time model needs, and the learned model could then be wired into the backend.
+- Only a pilot in a clinic can show whether staff understand the clash list, how long real holds last, and how many hours Twɛn saves a patient. Its event log would also give the clinic queue data the wait-time model needs, so it could be retrained on real clinic days instead of simulated ones.
 
 ## AI-use declaration
 
