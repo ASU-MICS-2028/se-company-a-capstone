@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Lang } from './language'
 import './patient.css'
+import { BackButton } from '../lib/BackButton'
 
 interface Props {
   children: ReactNode
@@ -13,7 +14,10 @@ export function PatientLayout({ children, lang, onLang }: Props) {
   return (
     <div className="patient">
       <header className="patient__top">
-        <span className="patient__logo">Twɛn</span>
+        <div className="patient__brand">
+          <BackButton />
+          <span className="patient__logo">Twɛn</span>
+        </div>
         {lang && onLang && (
           <div className="lang" role="group" aria-label="Language for your texts">
             <button type="button" aria-pressed={lang === 'en'} onClick={() => onLang('en')}>

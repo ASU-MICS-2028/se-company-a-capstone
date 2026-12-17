@@ -14,6 +14,7 @@ import { ServiceDialog } from './ServiceDialog'
 import { can, type StaffAction } from './session'
 import { boardOrder, CHANNEL_LABEL, STATUS_FILTERS, STATUS_LABEL, ticketNote } from './status'
 import { StaffLayout } from './StaffLayout'
+import { Loader } from '../lib/Loader'
 import { MaskedPhone } from '../lib/MaskedPhone'
 import { useBoard } from './useBoard'
 import { WalkInDialog } from './WalkInDialog'
@@ -282,7 +283,7 @@ export function QueuePage({ api = defaultApi, refreshMs, now = Date.now, store }
       <OfflineBar view={view} />
       <Refusals refusals={view.refusals} onDismiss={(key) => void sync.dismiss(key)} />
 
-      {state.kind === 'loading' && <p role="status">Loading the queue…</p>}
+      {state.kind === 'loading' && <Loader label="Loading the queue…" />}
 
       {state.kind === 'error' && (
         <div className="card notice notice--urgent" role="alert">

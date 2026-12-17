@@ -4,6 +4,7 @@ import { api as defaultApi, type TwenApi } from '../api/client'
 import { ApiError, type PublicTicket } from '../api/types'
 import { dayWord, formatRange, formatTime, ordinal } from '../lib/format'
 import { MaskedPhone } from '../lib/MaskedPhone'
+import { Loader } from '../lib/Loader'
 import { PatientLayout } from './PatientLayout'
 import { BANDS, leaveAdvice, type Band } from './travel'
 
@@ -49,7 +50,7 @@ export function TicketPage({ api = defaultApi, refreshMs = 30_000, now = Date.no
 
   return (
     <PatientLayout>
-      {state.kind === 'loading' && <p role="status">Loading your ticket…</p>}
+      {state.kind === 'loading' && <Loader label="Loading your ticket…" />}
       {state.kind === 'missing' && (
         <div className="card-p card-p--plain" role="alert">
           <h1>We can’t find this ticket</h1>

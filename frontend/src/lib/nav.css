@@ -1,0 +1,121 @@
+/* Back button and the loading mark, shared by the patient and staff pages. Colours from tokens.css. */
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 14px 0 8px;
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--color-maroon);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease);
+}
+.back:hover {
+  border-color: var(--color-maroon);
+  background: var(--color-maroon-wash);
+}
+.back--light {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-paper);
+}
+.back--light:hover {
+  border-color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.18);
+}
+.back--light:focus-visible {
+  outline-color: var(--color-paper);
+}
+
+/* The loading mark: five dots in a window of four. Every 0.8 s the line steps forward: the front dot leaves,
+   the next turns gold (called), and a new one joins at the back. */
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 40vh;
+  color: var(--color-maroon);
+}
+.loader__label {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+.queue-dots {
+  --dot: 12px;
+  --gap: 8px;
+  display: inline-flex;
+  gap: var(--gap);
+  width: calc(4 * var(--dot) + 3 * var(--gap));
+  overflow: hidden;
+  vertical-align: middle;
+}
+.queue-dots--sm {
+  --dot: 7px;
+  --gap: 5px;
+  margin-right: 8px;
+}
+.queue-dots i {
+  flex: none;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: currentColor;
+  animation: q-step 0.8s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+.queue-dots i:first-child {
+  background: var(--color-gold);
+  animation-name: q-leave;
+}
+.queue-dots i:nth-child(2) {
+  animation-name: q-next;
+}
+.queue-dots i:last-child {
+  animation-name: q-join;
+}
+@keyframes q-step {
+  to { transform: translateX(calc(-1 * (var(--dot) + var(--gap)))); }
+}
+@keyframes q-leave {
+  to { transform: translateX(calc(-1 * (var(--dot) + var(--gap)))) scale(0.4); opacity: 0; }
+}
+@keyframes q-next {
+  to { transform: translateX(calc(-1 * (var(--dot) + var(--gap)))); background: var(--color-gold); }
+}
+@keyframes q-join {
+  from { opacity: 0; }
+  to { transform: translateX(calc(-1 * (var(--dot) + var(--gap)))); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .queue-dots i {
+    animation: none;
+  }
+}
+
+/* Where the back button sits on each kind of page */
+.patient__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.staff-nav .back {
+  align-self: flex-start;
+}
+.sign-in__col {
+  width: min(400px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.sign-in__col .sign-in__card {
+  width: 100%;
+}
