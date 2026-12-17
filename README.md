@@ -52,6 +52,10 @@ Patients at Ghanaian outpatient departments (OPDs) wait for hours. At Korle-Bu T
   <img src="docs/media/twen-story.gif" width="820" alt="Animated illustration in six steps. Ama dials *920*260# to join the queue, gets ticket B-015 with a wait of about 30 to 60 minutes, waits at home while the clock ticks and the queue moves, receives a Come now text, is checked in by the nurse, and is seen by the doctor. The ticket and times are made-up examples.">
 </p>
 
+<p align="center">
+  <img src="docs/media/ussd-join.gif" width="820" alt="Animation of the USSD screens in six steps. Dial the class's shared code *920*260#. Choose 2, Twɛn, from 0. AutoCare, 1. Smart City, 2. Twɛn. Choose 1, Join the queue. Answer how long it takes to get here, including waiting for transport: 1. Under 15 min, 2. 15-30 min, 3. 30-60 min, 4. Over 1 hour; reply 3. The last screen says: Ticket B-015. 3rd in line. Expected 09:40-10:25. Leave home by 08:40. We will SMS you when to leave. Then one SMS: Twen: come now. Ticket B-015 at Demo District Hospital OPD. Show this text at the desk. The ticket and times are an example.">
+</p>
+
 ## Why this matters
 
 <p align="center">
