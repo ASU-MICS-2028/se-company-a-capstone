@@ -14,7 +14,8 @@ You are helping **Nyansapo Systems** (Eric Sunu, Henry Kofi Brandoh, Joseph Etse
 
 1. **Plan in small steps.** Explain each step in plain words before doing it. The person you're helping must be able to defend every step at ASERC Q&A.
 2. **Test each step**, including bad input, failures, repeats and races. Never report a test as passing without running it.
-3. **Stay in your workstream's folder.** Talk to other workstreams only through their written contracts (e.g. `docs/architecture/openapi.yaml`).
+3. **Changing the root README?** Follow [knowledge/readme-gold-standards.md](knowledge/readme-gold-standards.md): it names the two class repos to model it on.
+4. **Stay in your workstream's folder.** Talk to other workstreams only through their written contracts (e.g. `docs/architecture/openapi.yaml`).
 
 ## Close the loop in the same PR (required)
 

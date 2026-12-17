@@ -1,5 +1,13 @@
-<!-- GIF: hero (deck clip: title). Until it lands, the logo below stands in. Replace the <picture> block with:
-<p align="center"><img src="docs/media/hero.gif" width="820" alt="..."></p> -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-reversed.svg">
+    <img src="docs/brand/logo.svg" alt="Nyansapo Systems logo: the Adinkra wisdom knot in maroon with a gold centre, and the word Nyansapo" width="240">
+  </picture>
+</p>
+
+<p align="center">
+  <img src="docs/media/hero.gif" width="820" alt="Animation from our talk: a staff board and the cloud. The link between them drops, the staff taps for tickets B-010 to B-015 wait on the laptop, and the front desk issues ticket B-901 while the link is down.">
+</p> -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-reversed.svg">
@@ -46,12 +54,15 @@ Patients at Ghanaian outpatient departments (OPDs) wait for hours. At Korle-Bu T
 
 ## Why this matters
 
-<!-- GIF: problem (deck clip: problem). Alt text draft: "Counters show 56.4% of patients at Korle-Bu waiting 120 minutes or more, and a network line dropping for 31 minutes on a Monday afternoon." Check the counters against the final frame. -->
 <p align="center">
-  <img src="experiment/analysis/out/fig5-network-timeline.png" width="820" alt="Timeline of our MTN network probe, 11 to 15 December 2026, one row per day. Grey bars show when the probe ran, black blocks show failed checks: one block early on Sunday 13 December and two on Monday 14 December, at about 15:30 and 18:30. The working day, 08:00 to 16:00, is shaded.">
+  <img src="docs/media/problem.gif" width="820" alt="Animation from our talk: in October 2025 LHIMS, Ghana's hospital records system, was down for almost a week, and Komfo Anokye, Ejisu and Suntreso hospitals went back to exercise books. 56.4% of 274 Korle-Bu outpatients said they waited 120 minutes or more.">
 </p>
 
-Clinics lose their connection. Two of the three staff in our survey reported outages every week ([findings, F11](docs/ux/research/findings.md)), and our own probe on an MTN hotspot caught a 31-minute cut on a Monday afternoon. A board with no offline mode can only say "Not saved: no connection. Do it again when the connection is back." ([results-v3](experiment/results-v3/README.md#online-only-board)).
+<p align="center">
+  <img src="experiment/analysis/out/fig5-network-timeline.png" width="820" alt="Timeline of our MTN network probe, 11 to 16 December 2026, one row per day. Grey bars show when the probe ran, black blocks show failed checks: early on Sunday 13 December, at about 15:30 and 18:30 on Monday 14 December, at about 21:00 on Tuesday 15 December, and at about 02:00, 06:30 and between 12:30 and 13:40 on Wednesday 16 December. The working day, 08:00 to 16:00, is shaded.">
+</p>
+
+Clinics lose their connection. Three of the five staff in our survey reported outages every week ([findings, F11](docs/ux/research/findings.md)), and our own probe on an MTN hotspot caught a 31-minute cut on a Monday afternoon. A board with no offline mode can only say "Not saved: no connection. Do it again when the connection is back." ([results-v3](experiment/results-v3/README.md#online-only-board)).
 
 **The costly mistake is a silent one.** A tap that is lost, or applied twice, can call the wrong patient or skip someone, and nobody knows until the patient complains. A clash that the board shows ("the patient had already cancelled") can be checked with the patient there and then. So we designed the board to put every clash in front of staff, and we tested whether anything slipped through unseen.
 
@@ -64,17 +75,19 @@ Clinics lose their connection. Two of the three staff in our survey reported out
 | **Architecture** | Modular monolith: one FastAPI app and one PostgreSQL database, with the queue rules in a hexagonal core ([decision](decisions/2026-11-24-architecture-modular-monolith-with-hexagonal-core.md)) |
 | **Research question** | Through a network outage, does an offline-first staff board keep a clinic queue correct? Split into RQ1 correctness, RQ2 which rules matter, RQ3 cost ([plan](docs/quality/offline-board-experiment.md)) |
 | **Experiment** | Playwright drives the real board, Toxiproxy breaks the link four ways (cut, lost replies, flapping, measured MTN delay), and an oracle compares every tap with the database. Three rounds, 11 to 15 Dec 2026 |
-| **Headline result** | Rounds 1 and 2: **0 of 15,505 taps lost or applied twice** (95% upper bound 1.93 × 10⁻⁴ per tap), and **all 76** expected clashes shown to staff ([RESULTS.md](experiment/analysis/RESULTS.md)) |
+| **Headline result** | All three rounds: **0 of 32,550 taps lost or applied twice** (95% upper bound 9.20 × 10⁻⁵ per tap), and **all 128** expected clashes shown to staff ([RESULTS.md](experiment/analysis/RESULTS.md)) |
 | **Against a board with no offline mode** | It lost **1,127 of 1,152** taps in the longest cut ([results-v3](experiment/results-v3/README.md#online-only-board)) |
 | **Wait-time model** | On a real call-centre queue, gradient boosting cut mean absolute error from 0.87 to **0.65 minutes** (25%) against a queue-length rule ([intelligence/RESULTS.md](intelligence/RESULTS.md)) |
 | **Availability (modelled)** | Staff board 0.966 with no offline mode, **0.9989** with it ([availability](docs/quality/availability-and-reliability.md)) |
-| **Real-world check** | 13,711 probe checks over 38.1 hours on MTN: 98.1% succeeded, longest cut 1,891 s. User research with a nurse, a patient and 7 survey responses |
+| **Real-world check** | 25,253 probe checks over 70.1 hours on MTN: 98.5% answered (95.2% in working-day hours), longest cut 3,022 s. User research with a nurse, a patient and 9 survey responses |
 
-<!-- Results due 17 Dec: three-round totals for the headline row. Fill from experiment/analysis/RESULTS.md ("all rounds | all faults" rows) and out/bounds.csv after analyse.py is rerun with results-v3. -->
 
 ## How the pieces fit together
 
-<!-- GIF: design (deck clip: design, the offline board's outbox replaying taps). Alt text draft: "A staff board goes offline; taps drop into an outbox with a key and a time, the link comes back, the outbox empties into the server, and one refused tap appears under 'Couldn't apply after the outage'." -->
+<p align="center">
+  <img src="docs/media/architecture.gif" width="820" alt="Animation from our talk: USSD on any phone, the patient web page and the staff board talk to the API (FastAPI); the API, the outbox worker and PostgreSQL sit inside one dashed box, a modular monolith with a hexagonal core; the worker sends the come now text through the class SMS gateway. A USSD join is saved, the worker writes the text in the same transaction, then sends it: delivered at least once.">
+</p>
+
 
 ```mermaid
 flowchart LR
@@ -108,6 +121,10 @@ flowchart LR
     class db store
 ```
 
+<p align="center">
+  <img src="docs/media/outbox.gif" width="900" alt="Animation from our talk: the staff board comes back online and sends its outbox in order, each tap with a key and occurredAt. Meanwhile B-012 cancelled by USSD in the cloud. The check-in for B-010, the new walk-in B-901 and call this ticket for B-007 are applied; the check-in for B-012 is listed for staff.">
+</p>
+
 The board is the gold box. Every staff tap (check in, call, done, missed, recall, move up, desk ticket) goes into one outbox with its own `Idempotency-Key` and the time it happened (`occurredAt`). Online and offline use the same path. After a cut, the board replays "call this ticket" for the patient the nurse actually called, never "call next". The server answers a repeat with the first answer, refuses taps that clash with what happened in the cloud, and the board lists each refusal under "Couldn't apply after the outage". While the front-desk board is quiet for two minutes, or still has taps to send, the worker holds every "come now" text. The rules are in two decisions: [the board](decisions/2026-11-30-offline-staff-board-works-from-a-local-copy-and-replays-on-reconnect.md) and [the server's side](decisions/2026-12-01-offline-replay-backend-rules.md). The C4 views are in [docs/architecture/c4.md](docs/architecture/c4.md).
 
 ```mermaid
@@ -129,7 +146,10 @@ flowchart LR
     class out lead
 ```
 
-<!-- GIF: method (deck clip: method, breaking the network on purpose). Alt text draft: "The harness taps the board while Toxiproxy cuts the link; counters tick up the taps made and the taps the oracle has matched." -->
+<p align="center">
+  <img src="docs/media/drill.gif" width="900" alt="Animation from our talk: Playwright taps the real board, Toxiproxy breaks the link, the API and PostgreSQL start from a fresh database each pass, and a SQL oracle checks every tap. Four faults: clean cut, lost replies, flapping 20 s on and off, measured MTN. Outages of 5, 25, 100 and 300 taps. H1 to H5 fixed on 11 Dec.">
+</p>
+
 
 Every run is two passes with the same seed: an outage pass and a reference pass with no fault, each starting from 150 waiting tickets on a fresh database. Each round's raw exports and `summary.csv` are committed as they ran ([round 1](experiment/results/README.md), [round 2](experiment/results-v2/README.md), [round 3](experiment/results-v3/README.md)), and `analyse.py` rebuilds every table and figure from them in about 35 seconds. The wait-time numbers come from one deterministic run of `evaluate.py`: two runs on 15 Dec gave identical output ([intelligence/RESULTS.md](intelligence/RESULTS.md)).
 
@@ -198,6 +218,14 @@ flowchart LR
     style micheal fill:#FFFFFF,stroke:#6E2814
 ```
 
+<p align="center">
+  <img src="docs/media/process.gif" width="820" alt="Animation from our talk: the double diamond. Discover, 18 to 26 Nov: 2 interviews and 9 survey replies. Define, 21 Nov to 3 Dec: 3 personas, a journey map and 16 stories. Develop, 23 Nov to 10 Dec: low-fi, then Figma hi-fi. Deliver, 30 Nov to 16 Dec: built in sprints 3 to 5; user tests not run.">
+</p>
+
+<p align="center">
+  <img src="docs/media/burndown.gif" width="820" alt="Animation from our talk: burndown charts, points left each day against the ideal line. Points done: Sprint 2, 21 of 41; Sprint 3, 74 of 83; Sprint 4, 23 of 38; Sprint 5, 23 of 47 by 15 Dec. Sprint 1 had no estimates.">
+</p>
+
 Numbers in the boxes are GitHub issues. The Product Owner is the course lecturer, Dr Ebo Adjepon-Yamoah ([decision](decisions/2026-11-23-product-owner-is-the-instructor.md)). Owners were matched on 18 Nov to what each person had already built in public, and three issues nobody clearly fitted were drawn at random ([roles decision](decisions/2026-11-18-roles-and-workstream-owners.md)). Each issue has a plan in [`plans/`](plans/index.md) with its `owner`, and each merged change has a file in [`changes/`](changes/index.md) with its owner and contributors. Handovers are recorded in those files too: the backend offline rules (#76) moved from Eric to Joseph at Sprint 4 planning ([plan 76](plans/76-offline-staff-board-merge-backend.md)), and the Sprint 5 backlog lists the work the Scrum Master took over, with AI help, when the team ran out of time ([sprint 5 backlog](docs/scrum/sprint-5-backlog.md)). We ran four sprints from 16 Nov to 10 Dec and a final one to 18 Dec ([Scrum records](docs/scrum/)).
 
 ## The team
@@ -233,7 +261,10 @@ We have no separate contribution statements. Each line above comes from the plan
 
 ## How we know the counts are right
 
-<!-- GIF: RQ1 (deck clip: RQ1, counters for taps, lost, duplicated and conflicts shown). Alt text draft: "Counters climb to 15,505 taps with 0 lost and 0 applied twice, and 76 of 76 clashes shown to staff." Check the counters against the final frame. -->
+<p align="center">
+  <img src="docs/media/rq1-zero.gif" width="820" alt="Animation from our talk: 32,550 staff taps through outages in all three rounds, 0 lost and 0 applied twice. In the same 300-tap clean cut, 5 runs in round 3, an online-only board lost 1,127 of 1,152 taps and our offline board lost 0.">
+</p>
+
 
 We set up the referee before the runs.
 
@@ -243,7 +274,7 @@ We set up the referee before the runs.
 - We found faults in our own referee and wrote them down. In round 1 the plan's measure "differs from the reference pass" counted 1,733 differences, but most came from the script picking patients by their place on screen. After the fix, round 2 counted 24, all in runs where patients cancelled by USSD during the cut. Oracle check 4 overstates the time error of recalled tickets, so we report a per-tap error instead. All of this is in [CAVEATS.md](experiment/analysis/CAVEATS.md).
 
 <p align="center">
-  <img src="experiment/analysis/out/fig3-failure-bounds.png" width="620" alt="Failure rate, observed and 95% upper bound, per fault. Lost taps: 0 of 4,390 (cut), 0 of 4,419 (lost replies), 0 of 4,446 (flapping), 0 of 2,250 (measured), 0 of 15,505 in all. Silent differences: 0 of 2,298, 0 of 2,296, 0 of 2,435, 0 of 1,355, and 0 of 8,384 tickets in all. Every upper bound is below 0.25%.">
+  <img src="experiment/analysis/out/fig3-failure-bounds.png" width="620" alt="Failure rate, observed and 95% upper bound, per fault, all three rounds. Lost taps: 0 of 7,332 (cut), 0 of 7,137 (lost replies), 0 of 6,649 (flapping), 0 of 10,766 (measured), 0 of 666 (lost-replies-many), 0 of 32,550 in all. Silent differences: 0 of 4,040, 0 of 3,763, 0 of 3,623, 0 of 6,478, 0 of 442, and 0 of 18,346 tickets in all. Every upper bound is below 1%.">
 </p>
 
 The network data comes from a probe that sent one HTTPS request every 10 seconds from a laptop on an MTN phone hotspot to the deployed API ([scripts/network_probe.py](scripts/network_probe.py)). It covers MTN only, mostly nights and a weekend, and a failed name lookup looks the same whether MTN dropped or the laptop's Wi-Fi to the hotspot did.
@@ -254,20 +285,17 @@ The network data comes from a probe that sent one HTTPS request every 10 seconds
 
 | Outcome | Failures | Out of | 95% upper bound |
 |---|---|---|---|
-| Lost taps | 0 | 15,505 taps | 0.000193 |
-| Taps applied twice | 0 | 15,505 taps | 0.000193 |
-| Silent differences | 0 | 8,384 tickets | 0.000357 |
-| Clashes not shown | 0 | 76 clashes | 0.039 |
-| Failing runs | 0 | 140 runs | 0.021 |
+| Lost taps | 0 | 32,550 taps | 0.000092 |
+| Taps applied twice | 0 | 32,550 taps | 0.000092 |
+| Silent differences | 0 | 18,346 tickets | 0.000163 |
+| Clashes not shown | 0 | 128 clashes | 0.023 |
+| Failing runs | 0 | 307 runs | 0.010 |
 
-Rounds 1 and 2, full design, from [RESULTS.md](experiment/analysis/RESULTS.md#rq1-lost-duplicated-silent-differences-conflicts). Round 3's core runs 6 to 10 added 6,612 taps over 60 passes with the same result: nothing lost, nothing doubled, and all 41 expected clashes shown ([results-v3](experiment/results-v3/README.md#core-grid-runs-6-to-10)). In round 3's special scenarios (a USSD cancel during the cut, two boards, a skewed clock, an outage across midnight, a reload, two tabs, offline walk-ins, a closed laptop, a call replayed from a second room), 109 of 110 runs passed. The one failure was the test script's fault; after the fix all 30 reruns passed.
+All three rounds and all four faults, full design, from [RESULTS.md](experiment/analysis/RESULTS.md#rq1-lost-duplicated-silent-differences-conflicts). In round 3's special scenarios (a USSD cancel during the cut, two boards, a skewed clock, an outage across midnight, a reload, two tabs, offline walk-ins, a closed laptop, a call replayed from a second room), 109 of 110 runs passed. The one failure was the test script's fault; after the fix all 30 reruns passed.
 
-<!-- Results due 17 Dec: three-round totals for the RQ1 table (taps, tickets, clashes, runs and bounds). Fill from experiment/analysis/RESULTS.md "all rounds | all faults" rows and the per-run note, after analyse.py is rerun with results-v3. -->
-_Three-round totals: results due 17 Dec._
 
 ### Against a board with no offline mode
 
-<!-- GIF: baseline (deck clip: baseline, online-only board losing taps). Alt text draft: "Side by side in the 300-action cut: the online-only board loses 1,127 of 1,152 taps, the offline board loses 0." -->
 
 | Cell (5 runs each) | Taps | Lost | Told the nurse "not saved" | Tickets left wrong |
 |---|---|---|---|---|
@@ -279,7 +307,10 @@ From [results-v3, online-only board](experiment/results-v3/README.md#online-only
 
 ### RQ2: which rules matter?
 
-<!-- GIF: RQ2 (deck clip: RQ2 ablations, one rule removed at a time). Alt text draft: "Four rules switched off one at a time: without call-this-ticket a second patient is called; without occurredAt step times move by up to 13.2 s; without the text hold texts are due in every check; without the key nothing breaks unless call-this-ticket is also gone." -->
+<p align="center">
+  <img src="docs/media/rq2-rules.gif" width="820" alt="Animation from our talk: four rules switched off one at a time. A2, replay call next: a second patient called in 5 of 5 runs. A3, no tap time (occurredAt): step times off by up to 13.2 s, p = 0.002. A4, no text hold: texts due and unheld in every 2 s check. A1, no idempotency key: only with A2 off too, 26 and 84 extra calls.">
+</p>
+
 
 | Rule removed | What went wrong | Source |
 |---|---|---|
@@ -292,20 +323,20 @@ From [results-v3, online-only board](experiment/results-v3/README.md#online-only
 
 ### RQ3: what does it cost?
 
-<!-- GIF: RQ3 (deck clip: RQ3, catch-up after the link returns). Alt text draft: "After the link returns, the outbox empties; every run is under the 60 s line, the slowest at 33.1 s." -->
 <p align="center">
   <img src="experiment/analysis/out/fig1-catch-up.png" width="620" alt="Catch-up time per run against outage size (5, 25, 100 and 300 staff actions) for rounds 1 and 2. Every point is under the 60 s line. The highest are lost-replies runs at 300 actions in round 2, at about 31 and 33 s. Flapping and measured runs at 100 and 300 actions are near 0 s.">
 </p>
 
-Every full-design run caught up within 60 s of the link returning; the slowest took 33.1 s (round 2, 300 actions, lost replies). Real-time cuts of 5 minutes, 30 minutes and 116.6 minutes lost and doubled nothing, and caught up in 13.0 s at most ([S9](experiment/results-v3/README.md#s9-real-time-outages)). With the laptop closed and taps queued, texts were held 120.01 to 120.36 s after the last good poll and released when the outbox emptied, in all 10 runs (S8).
+In rounds 1 to 3 every full-design run caught up within 60 s of the link returning; the slowest took 33.1 s (round 2, 300 actions, lost replies). Real-time cuts of 5 minutes, 30 minutes and 116.6 minutes lost and doubled nothing, and caught up in 13.0 s at most ([S9](experiment/results-v3/README.md#s9-real-time-outages)). With the laptop closed and taps queued, texts were held 120.01 to 120.36 s after the last good poll and released when the outbox emptied, in all 10 runs (S8).
 
-**H4 (catch-up within 60 s after a measured MTN cut) is not tested yet.** Round 1's measured cells replayed night-time samples with no cut in them.
-<!-- Results due 17 Dec: H4 on measured MTN outages. Fill from experiment/analysis/RESULTS.md, H1-H5 table, H4 row, after the measured cells are run on the full working-day probe file. -->
-_H4 on measured MTN outages: results due 17 Dec._
+**H4 (catch-up within 60 s after a measured MTN cut) is supported on the observed share.** On replays of our MTN probe, all 26 size-100 runs in which the link went down emptied the outbox within 60 s of the link coming back; the slowest took 33.2 s. With 26 runs the exact two-sided 95% interval for that share starts at about 0.87, so these runs cannot show that the true share is above the planned 0.95. At 300 actions, 9 of 10 measured runs caught up within 60 s; one took 91.7 s ([RESULTS.md](experiment/analysis/RESULTS.md#the-measured-cells-and-h4)).
 
 ### The wait-time model
 
-<!-- GIF: AI (deck clip: the AI part, wait ranges). Alt text draft: "Bars shrink from naive 0.87 to M/M/c 0.70 to gradient boosting 0.65 minutes on the real call-centre queue; on simulated clinic days the gap is far wider, 34.2 to 11.8 minutes, labelled as an upper bound." -->
+<p align="center">
+  <img src="docs/media/wait-ranges.gif" width="820" alt="Animation from our talk: mean absolute error in minutes, lower is better. Simulated clinic days: naive 34.19, M/M/c 34.13, gradient boosting 11.76, a 66% gain crossed out. Real call centre (Israel, 1999): naive 0.87, M/M/c 0.70, gradient boosting 0.65, a 25% gain, the figure to quote.">
+</p>
+
 
 | Data | Method | Mean absolute error | Within 15 min (clinic) or 1 min (call centre) | Inside the 80% range |
 |---|---|---|---|---|
@@ -325,30 +356,29 @@ From [intelligence/RESULTS.md](intelligence/RESULTS.md) and the [model card](doc
 ### What the numbers do not prove
 
 - This was a lab, not a clinic. The nurse was a script on one laptop, the faults came from a proxy, and in the core runs taps came every 250 ms, so a "300-action" outage lasted 103 to 137 s, not a morning.
-- The per-tap bounds treat taps as independent, and they are not (taps in one run share a database, a seed and a fault). The per-run bound, 0 failing of 140 runs, is the safer figure.
+- The per-tap bounds treat taps as independent, and they are not (taps in one run share a database, a seed and a fault). The per-run bound, 0 failing of 307 runs (upper bound 0.010), is the safer figure.
 - We checked that every refused tap appears in the board's list. We did not check that staff understand the list and act on it.
 - The 66% gain of the model on simulated days says more about our generator than about the model. On our first, simpler generator, the naive rule given the true consultation time beat it. The 25% gain on real data is the honest figure, and it is on a call centre, not a clinic.
 
 ## The real-world check
 
 <p align="center">
-  <img src="experiment/analysis/out/fig4-network-by-hour.png" width="620" alt="Our MTN probe by hour of day: share of failed checks, and median, 90th and 99th percentile round-trip time.">
+  <img src="experiment/analysis/out/fig4-network-by-hour.png" width="620" alt="Our MTN probe, 11 to 16 December 2026, by hour of day: share of failed checks, and median, 90th and 99th percentile round-trip time.">
 </p>
 
-| Probe on MTN, 11 to 15 Dec 2026 | Value |
+| Probe on MTN, 11 to 16 Dec 2026 | Value |
 |---|---|
-| Checks (one every 10 s) | 13,711 over 38.1 hours |
-| Succeeded | 98.1% |
-| Round trip: median, 99th percentile | 187 ms, 1,019 ms |
-| Cuts of 30 s or more | 5 |
-| Longest cut | 1,891 s (31 minutes), Mon 14 Dec, 15:28 to 16:00 |
+| Checks (one every 10 s) | 25,253 over 70.1 hours, about 12 of them working-day hours |
+| Answered | 98.5% over all hours, 95.2% in working-day hours (Mon to Fri, 08:00 to 16:00) |
+| Round trip: median, 99th percentile | 189 ms, 883 ms |
+| Cuts of 30 s or more | 14 |
+| Longest cut | 3,022 s (50 minutes), Tue 15 Dec, 21:04 to 21:54 |
+| Longest working-day cut | 1,891 s (31.5 minutes), Mon 14 Dec, 15:29 to 16:00 |
 
-From [RESULTS.md, network profile](experiment/analysis/RESULTS.md#network-profile-mtn-probe-one-check-every-10-s). Only 1.7 working-day hours were covered at that snapshot, and that one 31-minute cut drives the working-day figures. There is no Telecel trace.
+From [RESULTS.md, network profile](experiment/analysis/RESULTS.md#network-profile-mtn-probe-one-check-every-10-s). In working-day hours failure bursts came at 5.83 per 10 hours, against 2.57 over all hours. Most failures were failed name lookups (340 of 344 in the second file), which look the same whether MTN dropped or the laptop's Wi-Fi link to the hotspot did. There is no Telecel trace.
 
-<!-- Results due 17 Dec: final network-probe numbers. Fill this table from experiment/analysis/RESULTS.md "Network profile" after analyse.py is rerun with the full probe file (experiment/analysis/probe/). -->
-_Final probe numbers, with the full working-day file: results due 17 Dec._
 
-The people side: on 23 Nov we interviewed a nurse and a patient at one community health centre, and three short surveys closed with 7 responses (3 patients, 3 staff, 1 administrator) ([findings](docs/ux/research/findings.md)). That is too few for percentages, so we used it for needs and workflows. Three findings shaped the board: the nurse does every job, so the board must take seconds and add no typing (F5); cuts are weekly, so offline mattered more than our first scope cut assumed (F11); and all three staff respondents had a desktop computer but only one a tablet, so the board is built for a desktop browser first (F14). We have not run Twɛn in a clinic.
+The people side: on 23 Nov we interviewed a nurse and a patient at one community health centre, and three short surveys closed with 9 responses (3 patients, 5 staff, 1 administrator) ([findings](docs/ux/research/findings.md)). That is too few for percentages, so we used it for needs and workflows. Three findings shaped the board: the nurse does every job, so the board must take seconds and add no typing (F5); cuts are weekly, so offline mattered more than our first scope cut assumed (F11); and all five staff respondents had a desktop computer but only two a tablet, so the board is built for a desktop browser first (F14). We have not run Twɛn in a clinic.
 
 ## Ethics, inclusion and privacy
 
@@ -366,7 +396,10 @@ A queue ticket shows that someone is seeking care at a named clinic on a named d
 
 ## The artefact
 
-<!-- GIF: demo (deck clip: live demo; or a screen recording of the board going offline, a check-in queued, the link back, the outbox emptying, and a USSD join on *920*260#). Alt text draft: "The staff board goes offline, shows 'Offline since', queues three taps, comes back online and sends them, and lists one clash under 'Couldn't apply after the outage'." -->
+<p align="center">
+  <img src="docs/media/close.gif" width="820" alt="Animation from our talk: the link between the staff board and the cloud is back, the taps for tickets B-010 to B-015 are kept and sent once, in order, and a come now text goes out.">
+</p>
+
 
 **Live demo:** <https://34.155.161.246.sslip.io>. Patients open [`/join`](https://34.155.161.246.sslip.io/join). Staff open [`/staff`](https://34.155.161.246.sslip.io/staff) and sign in; staff accounts are given out by the team on request. It runs on one VM with Docker Compose, as set out in [deploy/README.md](deploy/README.md).
 
@@ -379,11 +412,14 @@ How to read it: the patient's page shows their code, their place in line and whe
 
 ## The maths
 
-<!-- GIF: maths (deck clip: none in the current deck; add only if a clip of the availability model or the zero-failure bound is made). -->
+<p align="center">
+  <img src="docs/media/availability.gif" width="820" alt="Animation from our talk: the staff board on the demo host, per month. Cloud only: 0.966, 24.8 hours down. With the offline board on a shared laptop: 0.9989, 49 minutes down. If every local cut hits both paths at once: 0.9795.">
+</p>
+
 
 **Availability.** For one part, A = MTBF / (MTBF + MTTR). Parts in series multiply: A = A₁ × A₂ × …. Two paths in parallel give A = 1 − (1 − A₁)(1 − A₂), if they fail independently. The board has two paths, the cloud and its own local copy, but both run on one laptop and a long power cut can take down the router and the laptop together. So the honest answer is a range: **between 0.9795 (cuts fully correlated) and 0.9989** on the demo host, against 0.966 with no offline mode. Inputs, sources and the asserts that check the formulas are in [availability.py](docs/quality/availability.py); the write-up is [availability-and-reliability.md](docs/quality/availability-and-reliability.md).
 
-**Zero failures.** With 0 failures in n trials we report the exact one-sided 95% upper bound, 1 − 0.05^(1/n), next to the rule of three, 3/n. For n = 15,505 taps both give 1.93 × 10⁻⁴. Ablations are compared with the full design pair by pair (same cell, same seed) with an exact Wilcoxon signed-rank test. With 5 pairs per cell the smallest possible two-sided p is 0.0625, so we pool two cells for 10 pairs ([RESULTS.md, RQ2](experiment/analysis/RESULTS.md#rq2-ablations-vs-full-design)).
+**Zero failures.** With 0 failures in n trials we report the exact one-sided 95% upper bound, 1 − 0.05^(1/n), next to the rule of three, 3/n. For n = 32,550 taps the exact bound is 9.20 × 10⁻⁵ and the rule of three gives 9.22 × 10⁻⁵. Ablations are compared with the full design pair by pair (same cell, same seed) with an exact Wilcoxon signed-rank test. With 5 pairs per cell the smallest possible two-sided p is 0.0625, so we pool two cells for 10 pairs ([RESULTS.md, RQ2](experiment/analysis/RESULTS.md#rq2-ablations-vs-full-design)).
 
 ## Reproduce it
 
@@ -482,7 +518,7 @@ How we work is in [CONTRIBUTING.md](CONTRIBUTING.md); coding assistants follow [
 
 ## Limits and next steps
 
-- H4 is untested. It needs the measured cells run on working-day MTN and Telecel traces that include real cuts.
+- H4 rests on 26 runs replaying one MTN trace, too few to show the share is above 0.95. It needs more working-day cuts and a Telecel trace.
 - The cloud's 901st ticket in a day fails with a server error instead of a "full for today" message (found by scenario S7). That needs a fix.
 - The clock and midnight scenarios moved only the board's clock. They should be run with the server's clock moved too.
 - Only a pilot in a clinic can show whether staff understand the clash list, how long real holds last, and how many hours Twɛn saves a patient. Its event log would also give the clinic queue data a wait-time model needs, and the learned model could then be wired into the backend.
