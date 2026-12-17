@@ -16,7 +16,7 @@ Each line in `main.tex` that states a fact has a `% src:` comment naming the sam
 - [x] Henry: confirm the notice to the Technion SEE team was sent. (Sent; no reply yet, 17 Dec. The paper says we are waiting for a reply.)
 - [ ] Name the target 2027 ACM conference (plans/13 "Done when").
 - [x] Each author confirms in the AI-use declaration that they checked and reworded their sections. Joseph Etse confirmed for the team on 17 Dec; the red marker was removed.
-- [ ] Agree the author order (now alphabetical by surname) and the title.
+- [ ] Agree the author order (now alphabetical by surname) and the title. Author order agreed on 17 Dec: Micheal Boadi, Joseph Etse, Henry Kofi Brandoh, Liza Aikins, Eric Sunu, Kobina Opei Jr. Title still to confirm.
 
 ## Round 3 (added 16 Dec, from `experiment/results-v3/README.md`)
 
