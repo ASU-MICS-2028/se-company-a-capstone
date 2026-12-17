@@ -1,7 +1,15 @@
+/* The start page: what the phone apps open on (#153, #159), and the site's root. */
 .start {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 48px 16px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+}
+
+.start__brand {
+  background: var(--color-maroon-dark);
+  color: #fff;
+  padding: calc(56px + env(safe-area-inset-top)) 24px 40px;
 }
 
 .wordmark {
@@ -11,4 +19,70 @@
   color: var(--color-maroon);
   font-size: 48px;
   line-height: 1;
+}
+
+.start__brand .wordmark {
+  color: #fff;
+  font-size: 64px;
+}
+
+.start__tagline {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.4;
+  max-width: 22ch;
+}
+
+.start__choices {
+  display: grid;
+  gap: 16px;
+  padding: 32px 24px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.start__choice {
+  display: grid;
+  gap: 4px;
+  min-height: 88px;
+  align-content: center;
+  padding: 20px 24px;
+  border: 2px solid var(--color-maroon);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: background var(--ease);
+}
+
+.start__choice:hover {
+  background: var(--color-maroon-wash);
+}
+
+.start__choice--primary {
+  background: var(--color-maroon);
+  color: #fff;
+}
+
+.start__choice--primary:hover {
+  background: var(--color-maroon-deep);
+}
+
+.start__who {
+  font-size: 16px;
+}
+
+.start__what {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.start__foot {
+  margin: auto 24px calc(24px + env(safe-area-inset-bottom));
+  color: var(--color-muted);
+  font-size: 16px;
+  text-align: center;
 }
