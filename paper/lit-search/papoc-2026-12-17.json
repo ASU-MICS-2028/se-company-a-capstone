@@ -1,0 +1,2036 @@
+[
+ {
+  "DOI": "10.1145/3447865.3457971",
+  "title": [
+   "Array CRDTs Using Delta-Mutations"
+  ],
+  "container-title": [
+   "Proceedings of the 8th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021,
+     4,
+     26
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3517209.3524083",
+  "title": [
+   "Bilateral anti-entropy for eventual consistency"
+  ],
+  "container-title": [
+   "Proceedings of the 9th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     4,
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3301419.3323973",
+  "title": [
+   "Data Replication on the Cloud/Edge"
+  ],
+  "container-title": [
+   "Proceedings of the 6th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019,
+     3,
+     25
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3301419.3323968",
+  "title": [
+   "In Search of a Scalable Raft-based Replication Architecture"
+  ],
+  "container-title": [
+   "Proceedings of the 6th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019,
+     3,
+     25
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3578358.3591331",
+  "title": [
+   "Probabilistic Causal Contexts for Scalable CRDTs"
+  ],
+  "container-title": [
+   "Proceedings of the 10th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     5,
+     8
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3578358.3591326",
+  "title": [
+   "AMC: Towards Trustworthy and Explorable CRDT Applications with the Automerge Model Checker"
+  ],
+  "container-title": [
+   "Proceedings of the 10th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     5,
+     8
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3642976.3653034",
+  "title": [
+   "Logical Clocks and Monotonicity for Byzantine-Tolerant Replicated Data Types"
+  ],
+  "container-title": [
+   "Proceedings of the 11th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     4,
+     22
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3380787.3393681",
+  "title": [
+   "Paxos vs Raft"
+  ],
+  "container-title": [
+   "Proceedings of the 7th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     4,
+     27
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3642976.3653029",
+  "title": [
+   "Undo and Redo Support for Replicated Registers"
+  ],
+  "container-title": [
+   "Proceedings of the 11th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     4,
+     22
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3642976.3653031",
+  "title": [
+   "Wrapping Rings in Lattices: An Algebraic Symbiosis of Incremental View Maintenance and Eventual Consistency"
+  ],
+  "container-title": [
+   "Proceedings of the 11th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     4,
+     22
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3447865.3457964",
+  "title": [
+   "Towards the Synthesis of Coherence/Replication Protocols from Consistency Models via Real-Time Orderings"
+  ],
+  "container-title": [
+   "Proceedings of the 8th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021,
+     4,
+     26
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2745947.2745950",
+  "title": [
+   "Adaptive strength geo-replication strategy"
+  ],
+  "container-title": [
+   "Proceedings of the First Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015,
+     4,
+     21
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3301419.3323969",
+  "title": [
+   "Support of Strong Consistency on Fog Applications"
+  ],
+  "container-title": [
+   "Proceedings of the 6th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019,
+     3,
+     25
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3380787.3393685",
+  "title": [
+   "Flec"
+  ],
+  "container-title": [
+   "Proceedings of the 7th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     4,
+     27
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3578358.3591333",
+  "title": [
+   "On Extend-Only Directed Posets and Derived Byzantine-Tolerant Replicated Data Types"
+  ],
+  "container-title": [
+   "Proceedings of the 10th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     5,
+     8
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3380787.3393687",
+  "title": [
+   "Composing and decomposing op-based CRDTs with semidirect products"
+  ],
+  "container-title": [
+   "Proceedings of the 7th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     4,
+     27
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3578358.3591325",
+  "title": [
+   "Performance Trade-offs in Transactional Systems"
+  ],
+  "container-title": [
+   "Proceedings of the 10th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     5,
+     8
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2745947.2745951",
+  "title": [
+   "Claret"
+  ],
+  "container-title": [
+   "Proceedings of the First Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015,
+     4,
+     21
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2745947.2746687",
+  "title": [
+   "On the consistency of heterogeneous composite objects"
+  ],
+  "container-title": [
+   "Proceedings of the First Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015,
+     4,
+     21
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3380787.3393678",
+  "title": [
+   "A low-cost set CRDT based on causal lengths"
+  ],
+  "container-title": [
+   "Proceedings of the 7th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     4,
+     27
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3517209.3524038",
+  "title": [
+   "Ordering operations for generic replicated data types using version trees"
+  ],
+  "container-title": [
+   "Proceedings of the 9th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     4,
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3517209.3524084",
+  "title": [
+   "An oblivious observed-reset embeddable replicated counter"
+  ],
+  "container-title": [
+   "Proceedings of the 9th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     4,
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3578358.3591330",
+  "title": [
+   "[Short paper] Towards improved collaborative text editing CRDTs by using Natural Language Processing"
+  ],
+  "container-title": [
+   "Proceedings of the 10th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     5,
+     8
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3380787.3393679",
+  "title": [
+   "AutoCouch"
+  ],
+  "container-title": [
+   "Proceedings of the 7th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     4,
+     27
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3380787.3393675",
+  "title": [
+   "Preserving reciprocal consistency in distributed graph databases"
+  ],
+  "container-title": [
+   "Proceedings of the 7th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     4,
+     27
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3517209.3524042",
+  "title": [
+   "Making CRDTs Byzantine fault tolerant"
+  ],
+  "container-title": [
+   "Proceedings of the 9th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     4,
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3380787.3393674",
+  "title": [
+   "The intrinsic cost of causal consistency"
+  ],
+  "container-title": [
+   "Proceedings of the 7th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     4,
+     27
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3301419.3323974",
+  "title": [
+   "A Generic Replicated Data Type for Strong Eventual Consistency"
+  ],
+  "container-title": [
+   "Proceedings of the 6th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019,
+     3,
+     25
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3301419.3323967",
+  "title": [
+   "Techniques for safe and highly available cloud applications"
+  ],
+  "container-title": [
+   "Proceedings of the 6th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019,
+     3,
+     25
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3301419.3323970",
+  "title": [
+   "Invariant Safety for Distributed Applications"
+  ],
+  "container-title": [
+   "Proceedings of the 6th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019,
+     3,
+     25
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3578358.3591329",
+  "title": [
+   "Generic Checkpointing Support for Stream-based State-Machine Replication"
+  ],
+  "container-title": [
+   "Proceedings of the 10th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     5,
+     8
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3578358.3591324",
+  "title": [
+   "A Study of Semantics for CRDT-based Collaborative Spreadsheets"
+  ],
+  "container-title": [
+   "Proceedings of the 10th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     5,
+     8
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3301419.3323972",
+  "title": [
+   "Interleaving anomalies in collaborative text editors"
+  ],
+  "container-title": [
+   "Proceedings of the 6th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019,
+     3,
+     25
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3447865.3457969",
+  "title": [
+   "Advanced Domain-Driven Design for Consistency in Distributed Data-Intensive Systems"
+  ],
+  "container-title": [
+   "Proceedings of the 8th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021,
+     4,
+     26
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3447865.3457967",
+  "title": [
+   "Convergent Causal Consistency for Social Media Posts"
+  ],
+  "container-title": [
+   "Proceedings of the 8th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021,
+     4,
+     26
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3578358.3591328",
+  "title": [
+   "Verify, And Then Trust: Data Inconsistency Detection in ZooKeeper"
+  ],
+  "container-title": [
+   "Proceedings of the 10th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     5,
+     8
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3380787.3393680",
+  "title": [
+   "Chronofold"
+  ],
+  "container-title": [
+   "Proceedings of the 7th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     4,
+     27
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3447865.3457966",
+  "title": [
+   "Totally-Ordered Prefix Parallel Snapshot Isolation"
+  ],
+  "container-title": [
+   "Proceedings of the 8th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021,
+     4,
+     26
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3578358.3592148",
+  "title": [
+   "Trees and Turtles: Modular Abstractions for State Machine Replication Protocols"
+  ],
+  "container-title": [
+   "Proceedings of the 10th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     5,
+     8
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3721473.3722142",
+  "title": [
+   "Proof-Carrying CRDTs allow Succinct Non-Interactive Byzantine Update Validation"
+  ],
+  "container-title": [
+   "Proceedings of the 12th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     3,
+     30
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3578358.3591327",
+  "title": [
+   "Linearizable Low-latency Reads at the Edge"
+  ],
+  "container-title": [
+   "Proceedings of the 10th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     5,
+     8
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2745947.2745953",
+  "title": [
+   "Designing a causally consistent protocol for geo-distributed partial replication"
+  ],
+  "container-title": [
+   "Proceedings of the First Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015,
+     4,
+     21
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3642976.3653032",
+  "title": [
+   "Simplifying Snapshot Isolation: A New Definition, Equivalence, and Efficient Checking"
+  ],
+  "container-title": [
+   "Proceedings of the 11th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     4,
+     22
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3642976.3653033",
+  "title": [
+   "Bigger, not Badder: Safely Scaling BFT Protocols"
+  ],
+  "container-title": [
+   "Proceedings of the 11th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     4,
+     22
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3380787.3393684",
+  "title": [
+   "On combining fault tolerance and partial replication with causal consistency"
+  ],
+  "container-title": [
+   "Proceedings of the 7th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     4,
+     27
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2745947.2745948",
+  "title": [
+   "A study of CRDTs that do computations"
+  ],
+  "container-title": [
+   "Proceedings of the First Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015,
+     4,
+     21
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3721473.3722146",
+  "title": [
+   "CRDTs for Approximate Membership Queries"
+  ],
+  "container-title": [
+   "Proceedings of the 12th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     3,
+     30
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3447865.3457970",
+  "title": [
+   "Access Control Conflict Resolution in Distributed File Systems using CRDTs"
+  ],
+  "container-title": [
+   "Proceedings of the 8th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021,
+     4,
+     26
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3380787.3393683",
+  "title": [
+   "PushPin"
+  ],
+  "container-title": [
+   "Proceedings of the 7th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     4,
+     27
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3642976.3653035",
+  "title": [
+   "Unanimous 2PC: Fault-tolerant Distributed Transactions Can be Fast and Simple"
+  ],
+  "container-title": [
+   "Proceedings of the 11th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     4,
+     22
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3721473.3722144",
+  "title": [
+   "CRDT-Based Game State Synchronization in Peer-to-Peer VR"
+  ],
+  "container-title": [
+   "Proceedings of the 12th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     3,
+     30
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3380787.3393676",
+  "title": [
+   "Orion"
+  ],
+  "container-title": [
+   "Proceedings of the 7th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     4,
+     27
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3447865.3457963",
+  "title": [
+   "Cambria"
+  ],
+  "container-title": [
+   "Proceedings of the 8th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021,
+     4,
+     26
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3517209.3524040",
+  "title": [
+   "Relaxed Paxos"
+  ],
+  "container-title": [
+   "Proceedings of the 9th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     4,
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3380787.3393686",
+  "title": [
+   "Low-latency geo-replicated state machines with guaranteed writes"
+  ],
+  "container-title": [
+   "Proceedings of the 7th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     4,
+     27
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3447865.3457968",
+  "title": [
+   "Improving the Reactivity of Pure Operation-Based CRDTs"
+  ],
+  "container-title": [
+   "Proceedings of the 8th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021,
+     4,
+     26
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3721473.3722140",
+  "title": [
+   "Dynamic Distributed Shared Memory: When&amp;How?"
+  ],
+  "container-title": [
+   "Proceedings of the 12th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     3,
+     30
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3517209.3524041",
+  "title": [
+   "Merge what you can, fork what you can't"
+  ],
+  "container-title": [
+   "Proceedings of the 9th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     4,
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3721473.3722143",
+  "title": [
+   "Asymmetric Failure Assumptions for Reliable Distributed Systems"
+  ],
+  "container-title": [
+   "Proceedings of the 12th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     3,
+     30
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3517209.3524039",
+  "title": [
+   "Melda"
+  ],
+  "container-title": [
+   "Proceedings of the 9th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     4,
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3301419.3323971",
+  "title": [
+   "Higher-Order Patterns in Replicated Data Types"
+  ],
+  "container-title": [
+   "Proceedings of the 6th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019,
+     3,
+     25
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3578358.3591334",
+  "title": [
+   "Data Management for mobile applications dependent on geo-located data"
+  ],
+  "container-title": [
+   "Proceedings of the 10th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     5,
+     8
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2745947.2745949",
+  "title": [
+   "An empirical perspective on causal consistency"
+  ],
+  "container-title": [
+   "Proceedings of the First Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015,
+     4,
+     21
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2745947.2745955",
+  "title": [
+   "Minimizing coordination in replicated systems"
+  ],
+  "container-title": [
+   "Proceedings of the First Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015,
+     4,
+     21
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3447865.3457962",
+  "title": [
+   "Read-Write Quorum Systems Made Practical"
+  ],
+  "container-title": [
+   "Proceedings of the 8th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021,
+     4,
+     26
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2745947.2746688",
+  "title": [
+   "Reducing the vulnerability window in distributed transactional protocols"
+  ],
+  "container-title": [
+   "Proceedings of the First Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015,
+     4,
+     21
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3721473.3722139",
+  "title": [
+   "Towards Local-First Distributed Property Graphs"
+  ],
+  "container-title": [
+   "Proceedings of the 12th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     3,
+     30
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2745947.2745952",
+  "title": [
+   "Collaborative offline web applications using conflict-free replicated data types"
+  ],
+  "container-title": [
+   "Proceedings of the First Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015,
+     4,
+     21
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3721473.3722145",
+  "title": [
+   "ReDunT: Automatically Deriving Redundancy Relations for Pure Op-Based CRDTs"
+  ],
+  "container-title": [
+   "Proceedings of the 12th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     3,
+     30
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3517209.3524826",
+  "title": [
+   "Distributed access control for collaborative applications using CRDTs"
+  ],
+  "container-title": [
+   "Proceedings of the 9th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     4,
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2745947.2745954",
+  "title": [
+   "Lasp"
+  ],
+  "container-title": [
+   "Proceedings of the First Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015,
+     4,
+     21
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3578358.3591323",
+  "title": [
+   "For-Each Operations in Collaborative Apps"
+  ],
+  "container-title": [
+   "Proceedings of the 10th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     5,
+     8
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3721473.3722141",
+  "title": [
+   "Directed Acyclic Graph CRDTs"
+  ],
+  "container-title": [
+   "Proceedings of the 12th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     3,
+     30
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3380787.3393682",
+  "title": [
+   "Efficient renaming in sequence CRDTs"
+  ],
+  "container-title": [
+   "Proceedings of the 7th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     4,
+     27
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3642976.3653036",
+  "title": [
+   "Models for Storage in Database Backends"
+  ],
+  "container-title": [
+   "Proceedings of the 11th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     4,
+     22
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3447865.3457965",
+  "title": [
+   "SCEW"
+  ],
+  "container-title": [
+   "Proceedings of the 8th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021,
+     4,
+     26
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3380787.3393677",
+  "title": [
+   "Moving elements in list CRDTs"
+  ],
+  "container-title": [
+   "Proceedings of the 7th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     4,
+     27
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3642976.3653030",
+  "title": [
+   "Extending JSON CRDTs with Move Operations"
+  ],
+  "container-title": [
+   "Proceedings of the 11th Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     4,
+     22
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3064889.3064893",
+  "title": [
+   "Testing properties of weakly consistent programs with Repliss"
+  ],
+  "container-title": [
+   "Proceedings of the 3rd International Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017,
+     4,
+     23
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3194261.3194264",
+  "title": [
+   "Towards affordable externally consistent guarantees for geo-replicated systems"
+  ],
+  "container-title": [
+   "Proceedings of the 5th Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018,
+     4,
+     23
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3806077.3806697",
+  "title": [
+   "ConflictSync: Bandwidth Efficient Synchronization of Divergent State"
+  ],
+  "container-title": [
+   "Proceedings of the 13th International Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     4,
+     26
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2911151.2911160",
+  "title": [
+   "The CISE tool"
+  ],
+  "container-title": [
+   "Proceedings of the 2nd Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     4,
+     18
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2911151.2911165",
+  "title": [
+   "Coordinating distributed system configuration changes with humming consensus"
+  ],
+  "container-title": [
+   "Proceedings of the 2nd Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     4,
+     18
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3194261.3194269",
+  "title": [
+   "Towards causal datacenter networks"
+  ],
+  "container-title": [
+   "Proceedings of the 5th Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018,
+     4,
+     23
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3806077.3806699",
+  "title": [
+   "Towards Distributed Constraint Solving with CRDT"
+  ],
+  "container-title": [
+   "Proceedings of the 13th International Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     4,
+     26
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3806077.3806696",
+  "title": [
+   "CobbleDB: Modelling Levelled Storage by Composition"
+  ],
+  "container-title": [
+   "Proceedings of the 13th International Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     4,
+     26
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3064889.3064894",
+  "title": [
+   "Borrowing an Identity for a Distributed Counter"
+  ],
+  "container-title": [
+   "Proceedings of the 3rd International Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017,
+     4,
+     23
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3806077.3806691",
+  "title": [
+   "ERA: Epoch-Resolved Arbitration for Duelling Admins in Group Management CRDTs"
+  ],
+  "container-title": [
+   "Proceedings of the 13th International Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     4,
+     26
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3806077.3806698",
+  "title": [
+   "Bounding Byzantine Impact in Open CRDT Systems"
+  ],
+  "container-title": [
+   "Proceedings of the 13th International Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     4,
+     26
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3194261.3194267",
+  "title": [
+   "Fine-grained distributed consistency guarantees with effect orchestration"
+  ],
+  "container-title": [
+   "Proceedings of the 5th Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018,
+     4,
+     23
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2911151.2911159",
+  "title": [
+   "The problem with embedded CRDT counters and a solution"
+  ],
+  "container-title": [
+   "Proceedings of the 2nd Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     4,
+     18
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3194261.3194265",
+  "title": [
+   "A modular design for geo-distributed querying"
+  ],
+  "container-title": [
+   "Proceedings of the 5th Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018,
+     4,
+     23
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2911151.2911154",
+  "title": [
+   "Decoupling conflict resolution with CDVCS"
+  ],
+  "container-title": [
+   "Proceedings of the 2nd Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     4,
+     18
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3806077.3806695",
+  "title": [
+   "AegisSheet: A Compositional CRDT for Collaborative Spreadsheets"
+  ],
+  "container-title": [
+   "Proceedings of the 13th International Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     4,
+     26
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3194261.3194263",
+  "title": [
+   "Constraining the eventual in eventual consistency"
+  ],
+  "container-title": [
+   "Proceedings of the 5th Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018,
+     4,
+     23
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2911151.2911162",
+  "title": [
+   "Towards property-based consistency verification"
+  ],
+  "container-title": [
+   "Proceedings of the 2nd Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     4,
+     18
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3064889.3064895",
+  "title": [
+   "As Secure as Possible Eventual Consistency"
+  ],
+  "container-title": [
+   "Proceedings of the 3rd International Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017,
+     4,
+     23
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2911151.2911157",
+  "title": [
+   "Eventually consistent register revisited"
+  ],
+  "container-title": [
+   "Proceedings of the 2nd Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     4,
+     18
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2911151.2911164",
+  "title": [
+   "Serializable eventual consistency"
+  ],
+  "container-title": [
+   "Proceedings of the 2nd Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     4,
+     18
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3064889.3064891",
+  "title": [
+   "pluto"
+  ],
+  "container-title": [
+   "Proceedings of the 3rd International Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017,
+     4,
+     23
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2911151.2911163",
+  "title": [
+   "\u0394-CRDTs"
+  ],
+  "container-title": [
+   "Proceedings of the 2nd Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     4,
+     18
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3806077.3806700",
+  "title": [
+   "Semantic Conflict Model for Collaborative Data Structures"
+  ],
+  "container-title": [
+   "Proceedings of the 13th International Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     4,
+     26
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3194261.3194262",
+  "title": [
+   "Ensuring referential integrity under causal consistency"
+  ],
+  "container-title": [
+   "Proceedings of the 5th Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018,
+     4,
+     23
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3064889.3064896",
+  "title": [
+   "Bringing Hybrid Consistency Closer to Programmers"
+  ],
+  "container-title": [
+   "Proceedings of the 3rd International Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017,
+     4,
+     23
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2911151.2911161",
+  "title": [
+   "Weak consistency and stochastic environments"
+  ],
+  "container-title": [
+   "Proceedings of the 2nd Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     4,
+     18
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2911151.2911158",
+  "title": [
+   "Highly-scalable concurrent objects"
+  ],
+  "container-title": [
+   "Proceedings of the 2nd Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     4,
+     18
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3064889.3064892",
+  "title": [
+   "Compact Resettable Counters through Causal Stability"
+  ],
+  "container-title": [
+   "Proceedings of the 3rd International Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017,
+     4,
+     23
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2911151.2911166",
+  "title": [
+   "PhysiCS-NMSI"
+  ],
+  "container-title": [
+   "Proceedings of the 2nd Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     4,
+     18
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3194261.3194268",
+  "title": [
+   "Making consistency more consistent"
+  ],
+  "container-title": [
+   "Proceedings of the 5th Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018,
+     4,
+     23
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3064889.3064898",
+  "title": [
+   "Transparent cross-system consistency"
+  ],
+  "container-title": [
+   "Proceedings of the 3rd International Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017,
+     4,
+     23
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2911151.2911167",
+  "title": [
+   "Making weak consistency great again"
+  ],
+  "container-title": [
+   "Proceedings of the 2nd Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     4,
+     18
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/3064889.3064897",
+  "title": [
+   "FMKe"
+  ],
+  "container-title": [
+   "Proceedings of the 3rd International Workshop on Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017,
+     4,
+     23
+    ]
+   ]
+  }
+ },
+ {
+  "DOI": "10.1145/2911151.2911156",
+  "title": [
+   "Big(ger) sets"
+  ],
+  "container-title": [
+   "Proceedings of the 2nd Workshop on the Principles and Practice of Consistency for Distributed Data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     4,
+     18
+    ]
+   ]
+  }
+ }
+]

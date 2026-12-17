@@ -5,6 +5,7 @@
 \documentclass[sigconf,nonacm]{acmart}
 
 \usepackage{xcolor}
+\usepackage{array}
 \newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
 % Results come from the final analysis (experiment/analysis/RESULTS.md, PR #152). Open items are marked \todo.
 
@@ -91,7 +92,26 @@ Progressive web apps (PWAs) let a web page cache itself and store data in the br
 
 \subsection{Offline health platforms}
 The main health platforms in low- and middle-income countries already work offline. The Community Health Toolkit documentation calls conflicts ``a natural and unavoidable part of working in a distributed system'' and warns that unresolved conflicts can make saved changes disappear without notice~\cite{cht2026conflicts}. DHIS2's Android app deletes sync-error records after 24 hours by default~\cite{dhis2sync}, so a conflict can expire before anyone sees it. Google's Open Health Stack gives design guidance for offline sync~\cite{googleohs}. Conflict research in user interfaces has looked at documents and version control~\cite{upwelling2023}. % src: lit report "Reading notes on the key sources", theme map
-None of these sources reports a measured rate of duplicates or lost actions.
+None of these sources reports a measured rate of duplicates or lost actions. Table~\ref{tab:related} puts them side by side.
+
+\begin{table}
+\caption{Offline sync in related systems, as each source describes it. ``Rates'' means a measured rate of duplicates, lost actions or conflicts.}
+\label{tab:related}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\columnwidth}>{\raggedright\arraybackslash}p{0.5\columnwidth}>{\raggedright\arraybackslash}p{0.15\columnwidth}@{}}
+\toprule
+System & What happens to a conflict & Rates \\
+\midrule
+Local-first with CRDTs~\cite{kleppmann2019localfirst,baquero2017pure} & Replicas merge without a central judge; they can converge and still lose what the user meant~\cite{litt2022peritext} & None \\
+ODK Tables~\cite{brunette2013odktables} & Found one table row at a time; the phone's user settles it & None; sync timed \\
+Community Health Toolkit~\cite{cht2026conflicts} & Left unresolved, it can make saved changes disappear without notice & None \\
+DHIS2 Android~\cite{dhis2sync} & Sync-error records deleted after 24 hours by default & None \\
+\midrule
+Twɛn (this paper) & Server decides in a per-clinic order; the board lists every command it refused & Yes, lab \\
+\bottomrule
+\end{tabular}
+\end{table}
+% src: same sources as the paragraphs above; no claim added beyond what the paper already cites
 
 \subsection{Wait-time prediction}
 Wait-time models often do not transfer between hospitals~\cite{walker2022edwait}. Gradient boosting has been used for outpatient waits in a children's hospital~\cite{li2023outpatientwait}. Ang et al.\ beat the best rolling average by more than 30\% in mean squared error, with queueing estimates among the features~\cite{ang2016edwait}. Kuo et al.\ found that neural networks, support vector machines and gradient boosting performed about the same, with about 20\% lower mean squared error~\cite{kuo2020edwait}. At a walk-in radiography facility, elastic net beat gradient boosting~\cite{curtis2018waittimes}. Sun et al.\ used quantile regression on queue sizes and flow rates and reached a median absolute error of 11.9 minutes~\cite{sun2012quantile}. Pak et al.\ argue for reporting the share of patients whose wait was underpredicted~\cite{pak2021edwait}. % src: lit report "The AI section's literature"
@@ -108,7 +128,7 @@ Our literature search supports six gap statements, each phrased as what we did n
 \item We found no trial of an SMS ``come now'' message for in-person outpatient care.
 \item We found no time-and-motion OPD study and no digital-queue study in Ghana.
 \end{enumerate}
-On 17 December we ran a short web search limited to the ACM Digital Library for gaps 1 to 3. It found no paper that measures duplicate or conflict rates after offline sync. The closest, ODK Tables, keeps field workers' Android phones in step with a server, finds conflicts one table row at a time and leaves the phone's user to settle them; its evaluation times the sync and reports no conflict or duplicate rates~\cite{brunette2013odktables}. This was a quick check, not a systematic search, and we have not searched the PaPoC proceedings, so gaps 1 to 3 still need a full search before submission. % src: lit report caution after the six gaps; web search of dl.acm.org, 17 Dec 2026 (changes/2026-12-17-paper-final-pass.md); DOI 10.1145/2442882.2442898 checked on Crossref; ODK Tables read in full 17 Dec (sec. 5.2.1 conflict resolution, sec. 6 performance)
+On 17 December we searched ACM's own records (DOI prefix 10.1145) through Crossref with 14 queries for gaps 1 to 3, which returned 264 distinct papers, and listed all 113 papers from the PaPoC workshop (2015 to 2026) that Crossref holds. We screened every title and read the abstracts of the 11 that looked relevant. None measures duplicate or conflict rates after offline sync, and none studies idempotency keys or outboxes in web or mobile clients. Three come closest. ODK Tables keeps field workers' Android phones in step with a server, finds conflicts one table row at a time and leaves the phone's user to settle them; its evaluation times the sync and reports no conflict or duplicate rates~\cite{brunette2013odktables}. DeRenzi et al.\ proposed extending a phone-based data collection framework so that field workers could keep working in disconnected places~\cite{derenzi2007reliable}. Edwards built a toolkit that detects conflicts in collaborative applications and shows standing conflicts in their interfaces~\cite{edwards1997conflict}; it addresses shared documents, not operational boards. We screened titles and abstracts, not full texts, and did not search IEEE Xplore or Scopus, so this is a targeted search, not a systematic review. % src: lit report caution after the six gaps; paper/lit-search/ (acm_search.py, hit lists, 17 Dec 2026); earlier web search of dl.acm.org, 17 Dec 2026 (changes/2026-12-17-paper-final-pass.md); DOI 10.1145/2442882.2442898 checked on Crossref; ODK Tables read in full 17 Dec (sec. 5.2.1 conflict resolution, sec. 6 performance)
 This paper addresses gaps 1 and 2 on one system, in a lab.
 
 % =====================================================================
@@ -120,6 +140,16 @@ Texts go out through a shared SMS gateway run for the class, by way of a transac
  the worker marks a ticket as notified and adds the ``send SMS'' row in one transaction, then sends in a later step, so delivery is at least once. % src: same decision
 Endpoints are synchronous, and each request is one transaction. Every write locks the clinic's row first, then the ticket, so two writes cannot deadlock and two nurses tapping ``call next'' at once call two different patients. % src: decisions/2026-11-24-backend-stack-sync-fastapi-and-postgres.md; decisions/2026-12-01-every-write-locks-the-clinic-first.md
 The staff board is a React and TypeScript PWA that polls the server's event log. % src: README.md badges; architecture decision ("Client-server, polling the event log")
+Figure~\ref{fig:arch} shows the parts and what passes between them.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig-architecture.png}
+\caption{Twɛn's parts. The staff board keeps a local copy and an outbox of commands; on reconnect it replays them in order, and the server lists any it refused. Patients join on the web page or by USSD through the class gateway; the outbox worker sends the ``come now'' text through the same gateway.}
+\Description{Block diagram. Left: patient web page, and the staff board containing an outbox and a local copy. Centre: the backend on one VM with the FastAPI API, PostgreSQL and an outbox worker. Right: the class gateway (USSD and SMS) and the patient's phone.}
+\label{fig:arch}
+\end{figure*}
+% src: paper/figures/architecture.py; decisions/2026-11-24-architecture-modular-monolith-with-hexagonal-core.md; decisions/2026-12-15-send-texts-through-the-shared-class-gateway.md
 
 \subsection{The offline staff board}
 The design comes from the team's offline board decision and the backend rules that answer it~\cite{twen2026repo}. % src: decisions/2026-11-30-offline-staff-board-works-from-a-local-copy-and-replays-on-reconnect.md; decisions/2026-12-01-offline-replay-backend-rules.md
@@ -203,7 +233,7 @@ On 16 December we ran the measured cells again on the second probe file, Monday 
 \textbf{Deviations from the plan.} The plan asked for 25 runs per cell; we ran 5 per cell in round 1 and 10 per core cell over rounds 2 and 3, and only \texttt{measured-100} and \texttt{measured-burst-100} reached 25. In rounds 1 and 2, ablations ran on the 25-action cells only; round 3 added ablation runs on 25- and 100-action cells. The ``measured'' cells in round 1 replayed short night-time MTN samples with no failed slot, so they were delay only, never a cut; the 16 December runs replaced them for H4. \texttt{measured-burst-100} plays the trace 10 times faster, so a 30-minute failure lasts about 3 minutes. There is no Telecel trace yet. The experiment code for rounds 1 and 2 is tagged on experiment branches, not on \texttt{main}; round 3's tag is on \texttt{main}. In round 3, S3 and S4 moved the board's clock in the browser while the server's clock and day stayed real, so S4 tests the board's handling of yesterday's actions, not a server crossing midnight. S9 kept the core-grid tap counts and spread them out, one tap every 60 or 72~s. The plan expected to count the online-only board from the scripts; round 3 built it instead, and it does not simulate a nurse redoing a tap after the outage. % src: results/README.md "Deviations from the plan" 1, 2, 4, 8; CAVEATS.md "The measured cells and H4"; results-measured/README.md "What changed" 3; results-v3/README.md "Differences from the plan" 3, 6, 7
 
 % =====================================================================
-\section{Results}
+\section{Results}\label{sec:results}
 
 \subsection{RQ1: exactly once, and every conflict shown}
 Table~\ref{tab:rq1} gives the counts over all rounds: rounds 1 to 3 and the measured cells. The full design made 32,550 taps: none was lost and none was applied twice. The one-sided 95\% upper bound is $9.20\times10^{-5}$ per tap. Of 18,346 tickets touched, none had a silent difference against the nurse's taps (bound $1.63\times10^{-4}$). The board showed every one of the 128 conflicts the oracle expected (bound 0.023). Taps in one run share a database, a seed and a fault, so the per-tap bound is optimistic. Counted per run, 0 of 307 runs failed, with an upper bound of 0.010 per run. H1 is supported, and so is H2 on this measure. % src: RESULTS.md H1-H5 table and RQ1 bounds table, "all rounds" rows (upper95_one_sided 9.2e-05, 0.000163, 0.023132); RQ1 note on per-run bound (0 of 307, 0.010)
@@ -285,12 +315,12 @@ Under flapping, catch-up after 100 or 300 actions was about 0~s, because the boa
 H4 is supported on the observed share. In 26 measured size-100 runs the link went down (25 in \texttt{measured-burst-100} and 1 in \texttt{measured-100}), and all 26 emptied the outbox within 60~s of the link coming back; the slowest took 33.2~s. With 26 runs, the exact two-sided 95\% interval for that share starts at about 0.87, so these runs cannot show that the true share is above the planned 0.95. In 20 of the 25 \texttt{measured-burst-100} runs the failure ended before the last tap and catch-up was 0.01~s or less; the other 5 took 20.4 to 27.1~s. The round-1 measured cells had no cut and are left out. % src: RESULTS.md H4 (26/26, CP 95% lower 0.87; measured-100 max 33.24 s, link went down in 1; measured-burst-100 max 27.07 s); CAVEATS.md "The measured cells and H4"; results-measured/README.md "Results"
 At 300 actions, 9 of 10 measured runs caught up within 60~s. Run 1 took 91.7~s, after a wait of 563.6~s from the last tap. Run 10 started 4.5 minutes before the 31-minute failure of 14 December at 15:29; on its first try the outbox still held 14 taps at the 25-minute test limit, so we ran it again with a 60-minute wait. The board then waited 31.7 minutes for the link and emptied its outbox 15.7~s after the link came back. % src: RESULTS.md RQ3 table (results-measured measured-300: 9 within 60 s, max 91.68); results-measured/README.md "Failed tests" and "Runs where the link went down"
 
-\begin{figure}
-\includegraphics[width=\columnwidth]{figures/fig1-catch-up.png}
-\caption{Catch-up time per run (link back to outbox empty) by outage size and fault, full design, rounds 1 and 2. The dashed line is H4's 60~s limit.}
+\begin{figure*}
+\includegraphics[width=\textwidth]{figures/fig1-catch-up.png}
+\caption{Catch-up time per run (link back to outbox empty) by outage size and fault, full design. One panel per round; the last panel is the measured MTN cells of 16 December, where the size-100 points include \texttt{measured-burst-100}. The round-1 measured cells had no cut, so they sit at 0. The dashed line is H4's 60~s limit; the one point above it is a \texttt{measured-300} run.}
 \label{fig:catchup}
 % src: experiment/analysis/out/fig1-catch-up.png
-\end{figure}
+\end{figure*}
 
 Over all rounds the server logged 62 text holds with the full design (49 because the board went quiet, 13 because it reported taps still to send). The 52 that closed before the export ended between 110.65~s before and 0.02~s after the outbox emptied. The longest, 1,786.7~s, was in \texttt{measured-300} run 10, which replayed the 31-minute failure. The other 10 started within about 0.2~s of the outbox emptying and were cut off by the export. % src: RESULTS.md H5 (62 holds, quiet 49, pending 13; 52 closed, 10 open; -110.65 to +0.02 s; open at -0.21 to +0.01 s; longest 1786.7 s) and "Text holds" table (results-measured measured-300/10); CAVEATS.md
 In rounds 1 and 2 no worker ran, so the ``quiet'' holds were recorded when the board's next request arrived, not two minutes into the outage. S8 tested the hold with the dry worker: the front-desk laptop was closed with taps still queued. In all 10 runs texts were held once, 120.01 to 120.36~s after the last good poll, and released on the first poll that reported an empty outbox. While texts were held, the worker never had a text due and unheld. No text was sent, so the first half of H5 is tested only through the dry worker's count. % src: RESULTS.md H5; CAVEATS.md; results-v3/README.md S8 and "S8 timings"
@@ -357,7 +387,7 @@ Offline walk-ins come from one device only. % src: offline board decision point 
 % =====================================================================
 \section{Ethical analysis and threats to validity}
 
-\subsection{Ethics}
+\subsection{Ethics}\label{sec:ethics}
 
 No real patient data was used. The three user-test participants each said yes to a consent line read to them; we recorded no names, phone numbers, audio or photos. The experiment used generated phone numbers that lived only in the run's database, which was reset before every pass. Results files hold counts only, and texts went to a fake adapter. The wait-time model was trained on simulated days. % src: offline-board-experiment.md "Set-up"; results/README.md; model-card.md
 
@@ -390,6 +420,9 @@ We plan to submit an extended version to ACM COMPASS 2027, the ACM SIGCAS/SIGCHI
 \begin{acks}
 We thank the Technion SEE Center for the Anonymous Bank call-centre data (Ilan Guedj and Avi Mandelbaum), and the nurse, patient and survey respondents who gave their time. % src: decisions/2026-12-15-check-the-models-on-real-call-centre-data.md (acknowledgement wording)
 \end{acks}
+
+\section*{Data and code availability}
+The code, the experiment harness, the per-run results and logs of every round, the analysis scripts and the design decisions are public~\cite{twen2026repo}. The git tags experiment-v1 to experiment-v3 mark the code each round ran on, \texttt{experiment/analysis/analyse.py} rebuilds the fault-injection tables and figures in Section~\ref{sec:results} from the committed results, and \texttt{intelligence/figures.py} redraws the wait-time figure. The call-centre data is not in the repository (Section~\ref{sec:ethics}); it can be requested from the Technion SEE Center. % src: git tags; experiment/results*/; experiment/analysis/analyse.py; intelligence/figures.py; decisions/2026-12-15-check-the-models-on-real-call-centre-data.md
 
 \section*{AI use declaration}
 The lecturer allowed the team to draft this paper with AI on 14 December 2026, provided the team checked every fact and reworded the text. Claude Code (Anthropic) wrote the first full draft of this paper from the team's repository: the experiment plan, results and caveats, the model card and results, the design decisions and a literature report. It also checked DOIs against Crossref and doi.org. On 17 December it made the final pass that replaced the earlier results with the final analysis, and on 16 December it did the expert usability inspection reported in Section~\ref{sec:method}. The user tests on 17 December were run by Joseph Etse, not by the AI. Earlier, Claude Code helped write the experiment harness, the analysis scripts, the wait-time models and several design records, as each change note in the repository records. The team checked each claim and number against its source and reworded the text in their own words. % src: changes/ AI-use tables; task brief (14 Dec lecturer confirmation)

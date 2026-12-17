@@ -537,7 +537,7 @@ RTT percentiles by hour: `experiment/analysis/out/probe_by_hour.md`.
 | File | Shows | Answers |
 |---|---|---|
 | `fig1-catch-up` | Catch-up time per run by outage size and fault, full design, one panel per round, 60 s line | RQ3, H4 |
-| `fig2-tap-time-error` | ECDF of per-tap stored-time error, full design vs A1-A4, latest round | RQ2 (A2, A3) |
+| `fig2-tap-time-error` | ECDF of per-tap stored-time error, full design vs A1-A4, round 2 | RQ2 (A2, A3) |
 | `fig3-failure-bounds` | Observed lost taps and silent differences (0) with the exact 95% upper bound, per fault | RQ1, H1, H2 |
 | `fig4-network-by-hour` | Failed checks (%) and RTT median/p90/p99 by hour of day | network |
 | `fig5-network-timeline` | Probe coverage and failure bursts per day | network |
