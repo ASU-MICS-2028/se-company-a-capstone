@@ -16,10 +16,10 @@
 | results | measured | duplicated taps | 0 | 2250 | taps | 0.0 | 0.0 | 0.001638 | 0.001331 | 0.001333 |
 | results | measured | silent differences (vs intent) | 0 | 1355 | tickets touched | 0.0 | 0.0 | 0.002719 | 0.002208 | 0.002214 |
 | results | measured | conflicts not shown | 0 | 0 | expected conflicts |  |  |  |  |  |
-| results-measured | measured | lost taps | 0 | 8516 | taps | 0.0 | 0.0 | 0.000433 | 0.000352 | 0.000352 |
-| results-measured | measured | duplicated taps | 0 | 8516 | taps | 0.0 | 0.0 | 0.000433 | 0.000352 | 0.000352 |
-| results-measured | measured | silent differences (vs intent) | 0 | 5123 | tickets touched | 0.0 | 0.0 | 0.00072 | 0.000585 | 0.000586 |
-| results-measured | measured | conflicts not shown | 0 | 8 | expected conflicts | 0.0 | 0.0 | 0.369417 | 0.312344 |  |
+| results-measured | measured | lost taps | 0 | 13365 | taps | 0.0 | 0.0 | 0.000276 | 0.000224 | 0.000224 |
+| results-measured | measured | duplicated taps | 0 | 13365 | taps | 0.0 | 0.0 | 0.000276 | 0.000224 | 0.000224 |
+| results-measured | measured | silent differences (vs intent) | 0 | 8110 | tickets touched | 0.0 | 0.0 | 0.000455 | 0.000369 | 0.00037 |
+| results-measured | measured | conflicts not shown | 0 | 21 | expected conflicts | 0.0 | 0.0 | 0.161098 | 0.132946 |  |
 | results-v2 | cut | lost taps | 0 | 2188 | taps | 0.0 | 0.0 | 0.001685 | 0.001368 | 0.001371 |
 | results-v2 | cut | duplicated taps | 0 | 2188 | taps | 0.0 | 0.0 | 0.001685 | 0.001368 | 0.001371 |
 | results-v2 | cut | silent differences (vs intent) | 0 | 1228 | tickets touched | 0.0 | 0.0 | 0.002999 | 0.002437 | 0.002443 |
@@ -52,10 +52,10 @@
 | results | all faults | duplicated taps | 0 | 8952 | taps | 0.0 | 0.0 | 0.000412 | 0.000335 | 0.000335 |
 | results | all faults | silent differences (vs intent) | 0 | 4842 | tickets touched | 0.0 | 0.0 | 0.000762 | 0.000619 | 0.00062 |
 | results | all faults | conflicts not shown | 0 | 36 | expected conflicts | 0.0 | 0.0 | 0.097394 | 0.079847 | 0.083333 |
-| results-measured | all faults | lost taps | 0 | 8516 | taps | 0.0 | 0.0 | 0.000433 | 0.000352 | 0.000352 |
-| results-measured | all faults | duplicated taps | 0 | 8516 | taps | 0.0 | 0.0 | 0.000433 | 0.000352 | 0.000352 |
-| results-measured | all faults | silent differences (vs intent) | 0 | 5123 | tickets touched | 0.0 | 0.0 | 0.00072 | 0.000585 | 0.000586 |
-| results-measured | all faults | conflicts not shown | 0 | 8 | expected conflicts | 0.0 | 0.0 | 0.369417 | 0.312344 |  |
+| results-measured | all faults | lost taps | 0 | 13365 | taps | 0.0 | 0.0 | 0.000276 | 0.000224 | 0.000224 |
+| results-measured | all faults | duplicated taps | 0 | 13365 | taps | 0.0 | 0.0 | 0.000276 | 0.000224 | 0.000224 |
+| results-measured | all faults | silent differences (vs intent) | 0 | 8110 | tickets touched | 0.0 | 0.0 | 0.000455 | 0.000369 | 0.00037 |
+| results-measured | all faults | conflicts not shown | 0 | 21 | expected conflicts | 0.0 | 0.0 | 0.161098 | 0.132946 |  |
 | results-v2 | all faults | lost taps | 0 | 6553 | taps | 0.0 | 0.0 | 0.000563 | 0.000457 | 0.000458 |
 | results-v2 | all faults | duplicated taps | 0 | 6553 | taps | 0.0 | 0.0 | 0.000563 | 0.000457 | 0.000458 |
 | results-v2 | all faults | silent differences (vs intent) | 0 | 3542 | tickets touched | 0.0 | 0.0 | 0.001041 | 0.000845 | 0.000847 |
@@ -64,7 +64,7 @@
 | results-v3 | all faults | duplicated taps | 0 | 8529 | taps | 0.0 | 0.0 | 0.000432 | 0.000351 | 0.000352 |
 | results-v3 | all faults | silent differences (vs intent) | 0 | 4839 | tickets touched | 0.0 | 0.0 | 0.000762 | 0.000619 | 0.00062 |
 | results-v3 | all faults | conflicts not shown | 0 | 44 | expected conflicts | 0.0 | 0.0 | 0.08042 | 0.065819 | 0.068182 |
-| all rounds | all faults | lost taps | 0 | 32550 | taps | 0.0 | 0.0 | 0.000113 | 9.2e-05 | 9.2e-05 |
-| all rounds | all faults | duplicated taps | 0 | 32550 | taps | 0.0 | 0.0 | 0.000113 | 9.2e-05 | 9.2e-05 |
-| all rounds | all faults | silent differences (vs intent) | 0 | 18346 | tickets touched | 0.0 | 0.0 | 0.000201 | 0.000163 | 0.000164 |
-| all rounds | all faults | conflicts not shown | 0 | 128 | expected conflicts | 0.0 | 0.0 | 0.028408 | 0.023132 | 0.023438 |
+| all rounds | all faults | lost taps | 0 | 37399 | taps | 0.0 | 0.0 | 9.9e-05 | 8e-05 | 8e-05 |
+| all rounds | all faults | duplicated taps | 0 | 37399 | taps | 0.0 | 0.0 | 9.9e-05 | 8e-05 | 8e-05 |
+| all rounds | all faults | silent differences (vs intent) | 0 | 21333 | tickets touched | 0.0 | 0.0 | 0.000173 | 0.00014 | 0.000141 |
+| all rounds | all faults | conflicts not shown | 0 | 141 | expected conflicts | 0.0 | 0.0 | 0.025823 | 0.021022 | 0.021277 |
