@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { api as defaultApi, type TwenApi } from '../api/client'
 import { clearSignIn, currentStaff, ROLE_LABEL } from './session'
 import './staff.css'
+import { BackButton } from '../lib/BackButton'
 import queueIcon from './assets/queue.svg'
 // The board's own faces, from Liza's Figma: Poppins for text, JetBrains Mono for codes, times and phones.
 // Bundled, not loaded from Google, so the board still looks right offline.
@@ -34,6 +35,7 @@ export function StaffLayout({ children, api = defaultApi }: { children: ReactNod
         Skip to the queue
       </a>
       <nav className="staff-nav" aria-label="Main">
+        <BackButton light />
         <span className="staff-nav__logo">Twɛn</span>
         <ul>
           <li>

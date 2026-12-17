@@ -130,6 +130,8 @@ describe('join page', () => {
   it('works with the keyboard alone', async () => {
     const user = userEvent.setup()
     renderApp(createMockApi({ delayMs: 0, now }))
+    await user.tab() // Back
+    expect(screen.getByRole('button', { name: 'Back' })).toHaveFocus()
     await user.tab() // phone
     expect(screen.getByLabelText('Your phone number')).toHaveFocus()
     await user.keyboard('0244000111')

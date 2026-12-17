@@ -71,6 +71,8 @@ describe('staff queue screen', () => {
     await screen.findByRole('table')
     await user.tab() // skip link
     expect(screen.getByRole('link', { name: 'Skip to the queue' })).toHaveFocus()
+    await user.tab() // Back
+    expect(screen.getByRole('button', { name: 'Back' })).toHaveFocus()
     await user.tab() // Live queue
     await user.tab() // Sign out
     expect(screen.getByRole('button', { name: 'Sign out' })).toHaveFocus()

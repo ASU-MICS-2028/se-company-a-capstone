@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import { api as defaultApi, CLINIC_ID, newIdempotencyKey, type TwenApi } from '../api/client'
 import { ApiError } from '../api/types'
 import type { Lang } from './language'
+import { Loader } from '../lib/Loader'
 import { PatientLayout } from './PatientLayout'
 import { toE164 } from './phone'
 import { BANDS, type Band } from './travel'
@@ -131,7 +132,14 @@ export function JoinPage({ api = defaultApi }: { api?: TwenApi }) {
         )}
 
         <button type="submit" className="pbtn" aria-disabled={busy}>
-          {busy ? 'Getting your ticket…' : 'Get my ticket'}
+          {busy ? (
+            <>
+              <Loader inline />
+              Getting your ticket…
+            </>
+          ) : (
+            'Get my ticket'
+          )}
         </button>
       </form>
     </PatientLayout>
