@@ -18,7 +18,7 @@ Issue: [#16](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/16)
 
 ## Done when
 
-- [ ] Slides on the Ashesi template with the Nyansapo Systems brand
+- [x] Slides on the Ashesi template with the Nyansapo Systems brand
 - [ ] Demo script, plus a recorded backup
 - [ ] Practice run on 17 Dec, with Q&A rehearsal on availability, ethics and architecture
 
@@ -42,3 +42,4 @@ Issue: [#16](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/16)
 
 - 2026-11-14: Plan created with the repository setup.
 - 2026-12-17: Demo script drafted in `docs/presentation/aserc-demo-script.md` (live VM, a real phone on `*920*260#`, fallbacks). The recorded backup and the practice run are still to do, so no box is ticked yet.
+- 2026-12-17: Slides moved to the Ashesi beige template's frame (its background, logo bottom right, maroon Garamond titles), keeping the kente strips and the Nyansapo ticket mark, so the first box is ticked. The deck is in the team's Drive folder for the final; it is built outside the repo. The recorded backup and the practice run are still to do.
