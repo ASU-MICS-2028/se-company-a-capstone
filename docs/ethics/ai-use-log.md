@@ -6,9 +6,9 @@ fix the change file and run the script again. The paper's AI Use Declaration and
 
 ## Totals
 
-- Change files: **149**. With `ai_used: yes`: **149**.
-- Rows in their AI-use tables: **367**.
-- Changes whose AI-use table has no "what a person checked" column: **92**.
+- Change files: **150**. With `ai_used: yes`: **150**.
+- Rows in their AI-use tables: **369**.
+- Changes whose AI-use table has no "what a person checked" column: **93**.
 - Rows whose check column says not yet checked, reviewed, done or confirmed, or is empty: **31**.
 - Changes marked `ai_used: yes` with no AI-use table: **0**.
 
@@ -16,7 +16,7 @@ fix the change file and run the script again. The paper's AI Use Declaration and
 
 | Tool | Rows |
 |---|---|
-| Claude Code (Anthropic) | 363 |
+| Claude Code (Anthropic) | 365 |
 | OpenAI image generation | 1 |
 | AI coding assistant | 1 |
 | Gemini | 1 |
@@ -26,7 +26,7 @@ fix the change file and run the script again. The paper's AI Use Declaration and
 
 | Owner | Changes |
 |---|---|
-| Joseph Etse | 99 |
+| Joseph Etse | 100 |
 | Eric Sunu | 19 |
 | Kobina Opei Jr. | 19 |
 | Liza Aikins | 7 |
@@ -157,6 +157,7 @@ fix the change file and run the script again. The paper's AI Use Declaration and
 | 2026-12-17 | [The paper lists its authors in the order the team agreed](../../changes/2026-12-17-paper-author-order.md) | Joseph Etse | #13 | Claude Code (Anthropic) | Author block and rebuild: Reordered the authors, updated the running head and checklist, rebuilt the PDF | not recorded |
 | 2026-12-17 | [Paper: clearer figures, an architecture figure, a related-systems table, data availability and the ACM search](../../changes/2026-12-17-paper-figures-table-and-acm-search.md) | Joseph Etse | #13 | Claude Code (Anthropic) | Figures: Changed the layout code in analyse.py and wrote architecture.py; looked at each render and fixed overlaps; Related-systems table, availability section: Drafted both from sources the paper already cites and from the repo's tags and folders; ACM search: Wrote and ran the Crossref queries, screened the titles, read 11 abstracts, fetched the two new references' BibTeX from doi.org | not recorded |
 | 2026-12-17 | [Final pass on the ACM paper with the final experiment results](../../changes/2026-12-17-paper-final-pass.md) | Joseph Etse | #13 | Claude Code (Anthropic) | `paper/main.tex` results, H4, probe, holds, predictor, UX and venue lines: Rewrote the lines from the repo's result files and kept the `% src:` comments; Gaps 1 to 3 check and COMPASS scope: Ran quick web searches and checked the ODK Tables DOI on Crossref; `paper/CHECKLIST.md`, `paper/main.pdf`, this note: Updated the checklist, rebuilt the PDF, wrote this note | not recorded |
+| 2026-12-17 | [IEEE version of the paper](../../changes/2026-12-17-paper-ieee-version.md) | Joseph Etse | #13 | Claude Code (Anthropic) | `paper/ieee.py`: Wrote the script that swaps the ACM preamble, author block and bibliography style for IEEE ones; `paper/main-ieee.tex`, `paper/main-ieee.pdf`: Ran the script, compiled with tectonic and checked the rendered pages | not recorded |
 | 2026-12-17 | [Paper: load test results](../../changes/2026-12-17-paper-load-test.md) | Joseph Etse | #13 | Claude Code (Anthropic) | The subsection: Wrote it from `docs/performance/2026-12-06-integrated-load-test.md` and checked each number against that report; This note: Wrote it | not recorded |
 | 2026-12-17 | [The committed paper PDF matches the final text](../../changes/2026-12-17-paper-pdf-matches-the-final-text.md) | Joseph Etse | #13 | Claude Code (Anthropic) | PDF rebuild and this note: Ran `tectonic -X compile main.tex`, checked the page count and the new figures in the text, and wrote this note | not recorded |
 | 2026-12-17 | [Per-tap bound printed as 8.01e-05, not 8.00e-05](../../changes/2026-12-17-paper-per-tap-bound.md) | Joseph Etse | #13 | Claude Code (Anthropic) | `analyse.py`, RESULTS.md, `out/hypotheses.*`: Changed the two f-strings and reran `analyse.py --no-figures`; only the H1 line changed; Paper: Changed 8.00 to 8.01 in `main.tex` and CHECKLIST.md and rebuilt the PDF | not recorded |
