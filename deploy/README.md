@@ -5,6 +5,7 @@ One Linux VM runs everything with Docker Compose: Caddy (HTTPS, the staff board 
 | File | What it does |
 |---|---|
 | `compose.yaml` | The five services. PostgreSQL and the API publish no port; only Caddy listens on 80 and 443. |
+| `compose.coolify.yaml` | The same app for the class Coolify server: no public ports, a memory limit per service. See the Coolify section below. |
 | `Caddyfile` | HTTPS for `TWEN_DOMAIN`, the built app (any unknown path gets `index.html`), and `/api/*` passed to the API with `/api` taken off. |
 | `web.Dockerfile` | Builds the frontend with Node 22, with no staff token, and puts it in a Caddy image. |
 | `../backend/Dockerfile` | The image the API, the worker and the migrations run from. |
@@ -161,6 +162,17 @@ docker compose up -d
 ## On another Ubuntu VM (Oracle)
 
 Use the same steps from step 2. Open ports 80 and 443 in Oracle's security list as well. The images are built on the VM, so an Arm shape builds Arm images by itself.
+
+## On the class Coolify
+
+The live copy since 19 Dec is https://se-a-twen.asumics.online. The class guide is [deploy-on-coolify.md](https://github.com/ASU-MICS-2028/playbooks/blob/main/deploy-on-coolify.md). Our settings:
+
+- Build pack **Docker Compose**, base directory `/`, compose file `/deploy/compose.coolify.yaml`, server **asumics-apps**.
+- Domain `https://se-a-twen.asumics.online` on the `caddy` service. Add no DNS record: the wildcard covers it.
+- No passwords to type in. Coolify makes every `SERVICE_PASSWORD_*` value and shows them under the app's environment variables.
+- After the first deploy, run this once in the `api` container to make the clinic and the staff accounts: `python -m app.seed accounts demo-opd "Demo District Hospital OPD" B`.
+
+USSD and texts are not connected there ([decision](../decisions/2026-12-19-the-live-copy-moves-to-the-class-coolify.md)).
 
 ## Try it on a laptop first
 
