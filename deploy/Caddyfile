@@ -5,6 +5,12 @@
 # secret. Caddy still logs a request that fails (the API is down, say) with its path, so the filter below hides it.
 
 {
+	# Behind another proxy (Coolify, with Cloudflare in front) the visitor's address comes in a header. It is believed
+	# only from TWEN_TRUSTED_PROXIES. The VM leaves that unset, so there the caller's own address is always used.
+	servers {
+		trusted_proxies static {$TWEN_TRUSTED_PROXIES:127.0.0.1/32}
+		client_ip_headers Cf-Connecting-Ip X-Forwarded-For
+	}
 	log {
 		format filter {
 			request>uri regexp ^/api/gateway/[^/?]+ /api/gateway/HIDDEN
@@ -16,9 +22,11 @@
 	encode gzip
 
 	# The same as the Vite dev proxy (frontend/vite.config.ts): /api/... goes to the backend with /api taken off.
-	# Caddy sends the caller's real address in X-Forwarded-For and drops any value the caller sent itself.
+	# X-Forwarded-For carries one address, the visitor's; any value the caller sent itself is dropped.
 	handle_path /api/* {
-		reverse_proxy api:8000
+		reverse_proxy api:8000 {
+			header_up X-Forwarded-For {client_ip}
+		}
 	}
 
 	handle {

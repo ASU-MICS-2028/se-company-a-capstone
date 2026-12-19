@@ -1,0 +1,92 @@
+# Twɛn on the class Coolify (https://server.asumics.online). The demo VM keeps using compose.yaml.
+# What differs from compose.yaml:
+# - No service publishes a port. Coolify's proxy does HTTPS and passes requests to caddy on port 80.
+# - Coolify makes the SERVICE_PASSWORD_* values and keeps them, so no secret is typed in or stored in the repo.
+# - Every service has a memory limit, because all the class's apps share one server.
+# - USSD and texts go through the class toolkit at https://kit.asumics.online. Its app ID and secret are typed into
+#   Coolify as USSD_GATEWAY_APP_ID and USSD_GATEWAY_SECRET. Left empty, USSD is refused and texts are never sent.
+# In Coolify: build pack Docker Compose, base directory /, compose file /deploy/compose.coolify.yaml.
+
+services:
+  db:
+    image: postgres:16
+    # terse: PostgreSQL's own log leaves out the DETAIL line that lists a refused row (backend/README.md).
+    command: ["postgres", "-c", "log_error_verbosity=terse"]
+    environment:
+      POSTGRES_USER: twen
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_DB}
+      POSTGRES_DB: twen
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "twen", "-d", "twen"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    mem_limit: 192m
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: twen-coolify-backend
+    # Migrate, then start. One uvicorn process: the web rate limits are counted in its memory (backend/app/limits.py).
+    command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    environment:
+      DATABASE_URL: postgresql://twen:${SERVICE_PASSWORD_DB}@db:5432/twen
+      # Only caddy can reach this port, and it sends one address: the visitor's (see Caddyfile).
+      FORWARDED_ALLOW_IPS: "*"
+      TWEN_GATEWAY_SECRET: ${SERVICE_PASSWORD_64_GATEWAY}
+      TWEN_USSD_CLINIC_ID: demo-opd
+      USSD_GATEWAY_SECRET: ${USSD_GATEWAY_SECRET:-}
+      # Read only by `python -m app.seed accounts demo-opd "Demo District Hospital OPD" B`, run once after the first deploy.
+      TWEN_PASSWORD_NURSE: ${SERVICE_PASSWORD_NURSE}
+      TWEN_PASSWORD_RECORDS: ${SERVICE_PASSWORD_RECORDS}
+      TWEN_PASSWORD_ADMIN: ${SERVICE_PASSWORD_ADMIN}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+    mem_limit: 256m
+
+  worker:
+    image: twen-coolify-backend
+    pull_policy: never # built by api
+    command: ["python", "-m", "app.worker"]
+    environment:
+      DATABASE_URL: postgresql://twen:${SERVICE_PASSWORD_DB}@db:5432/twen
+      USSD_GATEWAY_URL: https://kit.asumics.online
+      USSD_GATEWAY_APP_ID: ${USSD_GATEWAY_APP_ID:-}
+      USSD_GATEWAY_SECRET: ${USSD_GATEWAY_SECRET:-}
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+    mem_limit: 192m
+
+  caddy:
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+    image: twen-coolify-web
+    environment:
+      TWEN_DOMAIN: ":80" # plain HTTP inside the server; the proxy in front has the certificate
+      TWEN_TRUSTED_PROXIES: private_ranges
+    expose: ["80"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+    mem_limit: 64m
+
+volumes:
+  db:

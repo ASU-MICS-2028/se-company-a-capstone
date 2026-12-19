@@ -10,6 +10,7 @@ Settings, from the environment (backend/.env, which git ignores, or the server's
     USSD_GATEWAY_APP_ID   our app's ID on the gateway.
     USSD_GATEWAY_SECRET   the secret it showed once at registration, the same one that signs USSD requests.
 Either unset: every send fails with SmsError, so nothing is sent.
+    USSD_GATEWAY_URL      where the gateway runs. Unset: the address in GATEWAY_URL below.
 """
 
 import json
@@ -18,7 +19,7 @@ import re
 import urllib.error
 import urllib.request
 
-GATEWAY_URL = "https://kit.mesorablocks.online"
+GATEWAY_URL = os.environ.get("USSD_GATEWAY_URL") or "https://kit.mesorablocks.online"
 
 
 class SmsError(Exception):
