@@ -18,18 +18,20 @@ The talk is done and the project is submitted, but the VM costs money every hour
 ## Decision
 
 - **Live copy:** https://se-a-twen.asumics.online, on the class Coolify, from `deploy/compose.coolify.yaml`.
-- **The VM:** stopped, not deleted. Its disk and its database stay on Google Cloud.
-- **USSD and texts:** not connected on Coolify. The class's `*920*260#` code still points at the VM, so choosing Twɛn there does not work while the VM is stopped.
+- **The VM:** stopped on 19 Dec, to be deleted with its disk and its address. Its database is not kept: it held test and demo visits.
+- **USSD and texts:** through a copy of the class toolkit on the same Coolify, https://kit.asumics.online. Twɛn is registered there as option 2. `USSD_GATEWAY_URL` tells the worker which toolkit to use.
 
 ## Options we rejected
 
 - **Keep the VM running until grading is over:** it keeps everything working, USSD included, but it costs money for a site that Coolify can serve.
+- **Keep using the toolkit at kit.mesorablocks.online:** changing our address there needs the app secret that was on the VM.
 
 ## Consequences
 
-- The old address, https://34.155.161.246.sslip.io, stops answering. The `v1.0` release and the older records still show it.
+- The old address, https://34.155.161.246.sslip.io, stops answering for good. The `v1.0` release and the older records still show it.
 - The Coolify copy starts with an empty database and has no backups yet. Set them up before real use.
-- To bring USSD back, start the VM again, or point the class gateway at `https://se-a-twen.asumics.online/api/ussd/shared` and add the two `USSD_GATEWAY_*` keys to the Coolify app and its compose file.
+- A real phone on `*920*260#` still reaches the old toolkit, whose entry for Twɛn points at the stopped VM. USSD works from a phone again once Nalo's callback points at the new toolkit, which must first hold the other groups' apps too.
+- Texts need the toolkit admin to switch SMS on for Twɛn.
 - The class shares that server, so each service has a memory limit (704 MB in all).
 
 ## AI use

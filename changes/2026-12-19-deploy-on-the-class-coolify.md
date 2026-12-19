@@ -14,6 +14,7 @@ ai_used: yes
 
 - `deploy/compose.coolify.yaml` runs the web app, the API, the SMS worker and PostgreSQL on the class Coolify. It publishes no ports, sets a memory limit on each service, and lets Coolify make the passwords.
 - `deploy/Caddyfile` can now read the visitor's address from a header when it sits behind another proxy, so the web rate limits still count each visitor separately. It does this only where `TWEN_TRUSTED_PROXIES` is set. The VM doesn't set it, so nothing changes there.
+- `backend/app/sms.py` reads the toolkit's address from `USSD_GATEWAY_URL`. Unset, it uses the same address as before.
 - `deploy/README.md` has a Coolify section.
 - A decision records that the live copy moves from the VM to Coolify.
 
@@ -31,7 +32,7 @@ The VM costs money every hour it runs, and the class server is already there. Se
 
 | Part of the change | Tool | What the AI did |
 |---|---|---|
-| Compose file and Caddyfile | Claude Code | Wrote them, tested them in Docker on a laptop, and created and deployed the Coolify app |
+| Compose file, Caddyfile and `sms.py` | Claude Code | Wrote them, tested them, and created and deployed the Coolify app. Also deployed the class toolkit there and registered Twɛn on it |
 | Visit test | Claude Code | Wrote the script that Joseph ran on the live address; all 12 checks passed |
 | README section, decision and this note | Claude Code | Wrote them |
 

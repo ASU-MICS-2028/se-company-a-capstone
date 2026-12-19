@@ -172,7 +172,9 @@ The live copy since 19 Dec is https://se-a-twen.asumics.online. The class guide 
 - No passwords to type in. Coolify makes every `SERVICE_PASSWORD_*` value and shows them under the app's environment variables.
 - After the first deploy, run this once in the `api` container to make the clinic and the staff accounts: `python -m app.seed accounts demo-opd "Demo District Hospital OPD" B`.
 
-USSD and texts are not connected there ([decision](../decisions/2026-12-19-the-live-copy-moves-to-the-class-coolify.md)).
+- USSD and texts go through the class toolkit at https://kit.asumics.online. Register `https://se-a-twen.asumics.online/api/ussd/shared` there with the format **gateway**, then put the app ID and secret into `USSD_GATEWAY_APP_ID` and `USSD_GATEWAY_SECRET` in Coolify and redeploy.
+
+Why it moved, and what is not connected yet: [decision](../decisions/2026-12-19-the-live-copy-moves-to-the-class-coolify.md).
 
 ## Try it on a laptop first
 

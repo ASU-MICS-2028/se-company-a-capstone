@@ -3,7 +3,8 @@
 # - No service publishes a port. Coolify's proxy does HTTPS and passes requests to caddy on port 80.
 # - Coolify makes the SERVICE_PASSWORD_* values and keeps them, so no secret is typed in or stored in the repo.
 # - Every service has a memory limit, because all the class's apps share one server.
-# - No USSD_GATEWAY_* keys: the class's *920*260# code points at the VM. Here texts are queued and never sent.
+# - USSD and texts go through the class toolkit at https://kit.asumics.online. Its app ID and secret are typed into
+#   Coolify as USSD_GATEWAY_APP_ID and USSD_GATEWAY_SECRET. Left empty, USSD is refused and texts are never sent.
 # In Coolify: build pack Docker Compose, base directory /, compose file /deploy/compose.coolify.yaml.
 
 services:
@@ -38,6 +39,7 @@ services:
       FORWARDED_ALLOW_IPS: "*"
       TWEN_GATEWAY_SECRET: ${SERVICE_PASSWORD_64_GATEWAY}
       TWEN_USSD_CLINIC_ID: demo-opd
+      USSD_GATEWAY_SECRET: ${USSD_GATEWAY_SECRET:-}
       # Read only by `python -m app.seed accounts demo-opd "Demo District Hospital OPD" B`, run once after the first deploy.
       TWEN_PASSWORD_NURSE: ${SERVICE_PASSWORD_NURSE}
       TWEN_PASSWORD_RECORDS: ${SERVICE_PASSWORD_RECORDS}
@@ -59,6 +61,9 @@ services:
     command: ["python", "-m", "app.worker"]
     environment:
       DATABASE_URL: postgresql://twen:${SERVICE_PASSWORD_DB}@db:5432/twen
+      USSD_GATEWAY_URL: https://kit.asumics.online
+      USSD_GATEWAY_APP_ID: ${USSD_GATEWAY_APP_ID:-}
+      USSD_GATEWAY_SECRET: ${USSD_GATEWAY_SECRET:-}
     depends_on:
       api: { condition: service_healthy }
     restart: unless-stopped
