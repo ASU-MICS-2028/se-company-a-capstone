@@ -14,7 +14,7 @@
 
 <p align="center">
   <img alt="Product: Twɛn" src="https://img.shields.io/badge/product-Tw%C9%9Bn-8a1c2b?style=flat-square">
-  <img alt="ASERC 18 Dec 2026" src="https://img.shields.io/badge/ASERC-18_Dec_2026-e0a21b?style=flat-square">
+  <img alt="ASERC 17 Dec 2026" src="https://img.shields.io/badge/ASERC-17_Dec_2026-e0a21b?style=flat-square">
   <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-22181a?style=flat-square">
   <img alt="React + TypeScript + Vite" src="https://img.shields.io/badge/frontend-React_%2B_TS_%2B_Vite-22181a?style=flat-square">
   <img alt="PostgreSQL" src="https://img.shields.io/badge/db-PostgreSQL-22181a?style=flat-square">
@@ -34,7 +34,7 @@
 
 Patients at Ghanaian outpatient departments (OPDs) wait for hours. At Korle-Bu Teaching Hospital, 56.4% of 274 sampled outpatients said they waited 120 minutes or more ([ethics notes, section 2](docs/ethics/README.md)). Each morning the patient decides when to leave home, and the nurse at the desk decides who is called next. Twɛn gives the patient a ticket from any phone (USSD on `*920*260#`, or the web), a predicted wait, and one "come now" text when their turn is near. It gives the nurse a staff board that keeps working through a network cut and sends every tap once the link is back. **Our research question is whether that offline board really keeps the queue correct when the network fails.**
 
-**Status:** final submission for Milestone 3. We present at the Ashesi Software Engineering Research Conference (ASERC) on 18 Dec 2026. The paper is in [`paper/`](paper/main.pdf). The demo runs on one cloud VM ([deploy/README.md](deploy/README.md)): <https://34.155.161.246.sslip.io>.
+**Status:** final submission for Milestone 3. We presented at the Ashesi Software Engineering Research Conference (ASERC) on 17 Dec 2026 and submitted on 18 Dec. The paper is in [`paper/`](paper/main.pdf). Since 19 Dec the live copy runs on the class Coolify ([deploy/README.md](deploy/README.md#on-the-class-coolify)): <https://se-a-twen.asumics.online>.
 
 ## How it works
 
@@ -397,7 +397,7 @@ A queue ticket shows that someone is seeking care at a named clinic on a named d
 </p>
 
 
-**Live demo:** <https://34.155.161.246.sslip.io>. Patients open [`/join`](https://34.155.161.246.sslip.io/join). Staff open [`/staff`](https://34.155.161.246.sslip.io/staff) and sign in; staff accounts are given out by the team on request. It runs on one VM with Docker Compose, as set out in [deploy/README.md](deploy/README.md).
+**Live demo:** <https://se-a-twen.asumics.online>. Patients open [`/join`](https://se-a-twen.asumics.online/join). Staff open [`/staff`](https://se-a-twen.asumics.online/staff) and sign in; staff accounts are given out by the team on request. It runs on the class Coolify from `deploy/compose.coolify.yaml`, as set out in [deploy/README.md](deploy/README.md#on-the-class-coolify). The talk and the user tests used a Google Cloud VM at https://34.155.161.246.sslip.io, which was stopped on 19 Dec. Until the class USSD code points at the new toolkit, a real phone on `*920*260#` does not reach this copy, and texts wait for the toolkit admin to switch SMS on ([decision](decisions/2026-12-19-the-live-copy-moves-to-the-class-coolify.md)).
 
 <p float="left" align="center">
   <img src="docs/ux/wireframes/patient-ticket-leave-home-around.png" width="300" alt="Wireframe of the patient ticket page: ticket B-015, 'Leave home around 10:20', based on 30 to 60 minutes of travel, with texts going to a masked number ending 0111.">
@@ -496,7 +496,7 @@ The seed makes one login account per role (`nurse`, `records`, `admin`) and prin
 |---|---|
 | [`backend/`](backend/README.md) | FastAPI app, queue rules, USSD menu, SMS worker, predictor port, tests |
 | [`frontend/`](frontend/README.md) | Patient page and staff board (React, TypeScript, Vite), offline outbox; [`frontend/e2e/`](frontend/e2e/README.md) is the experiment harness |
-| [`deploy/`](deploy/README.md) | Docker Compose, Caddy and the runbook for one VM |
+| [`deploy/`](deploy/README.md) | Docker Compose, Caddy, and the runbooks for one VM and for the class Coolify |
 | [`experiment/`](experiment/analysis/RESULTS.md) | Raw results of rounds 1 to 3, the analysis script, its tables and figures, and the caveats |
 | [`intelligence/`](intelligence/README.md) | Clinic generator, baselines, the wait-time model, its results and figures |
 | [`paper/`](paper/main.pdf) | The ACM paper (`main.tex`, `main.pdf`) and its claim checklist |
@@ -514,7 +514,7 @@ How we work is in [CONTRIBUTING.md](CONTRIBUTING.md); coding assistants follow [
 
 ## Limits and next steps
 
-- H4 rests on 26 runs replaying one MTN trace, too few to show the share is above 0.95. It needs more working-day cuts and a Telecel trace.
+- H4 is supported for the 15 MTN outages our probe caught (73 runs), not for MTN outages in general. It needs more working-day cuts and a Telecel trace.
 - The cloud's 901st ticket in a day fails with a server error instead of a "full for today" message (found by scenario S7). That needs a fix.
 - The clock and midnight scenarios moved only the board's clock. They should be run with the server's clock moved too.
 - Only a pilot in a clinic can show whether staff understand the clash list, how long real holds last, and how many hours Twɛn saves a patient. Its event log would also give the clinic queue data the wait-time model needs, so it could be retrained on real clinic days instead of simulated ones.
