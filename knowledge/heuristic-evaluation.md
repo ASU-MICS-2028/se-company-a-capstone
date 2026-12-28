@@ -1,7 +1,7 @@
 ---
 title: Heuristic evaluation
 tags: [ux, quality, evaluation]
-source: "Harte et al. 2017 (JMIR Human Factors); concurrency-teaching-tool MSc dissertation (Nielsen 1994)"
+source: "Harte et al. 2017 (JMIR Human Factors); Nielsen 1994"
 ---
 
 # Heuristic evaluation
@@ -20,7 +20,7 @@ Nielsen's ten usability heuristics (paraphrased):
 9. Help users recognise, diagnose and recover from errors.
 10. Help and documentation.
 
-Harte et al. used heuristic evaluation in Phase 2 with small multidisciplinary groups. They clustered the problems they found by heuristic, so each could be tracked through the design cycle. The concurrency-teaching-tool dissertation evaluated its GUI the same way.
+Harte et al. used heuristic evaluation in Phase 2 with small multidisciplinary groups. They clustered the problems they found by heuristic, so each could be tracked through the design cycle.
 
 Limits: experts are not real users. It misses context-specific problems, so follow it with user testing.
 
