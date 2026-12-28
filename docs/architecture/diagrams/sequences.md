@@ -185,7 +185,7 @@ sequenceDiagram
 ### Notes on Figure SD-3
 
 - **Why B waits instead of skipping** ([decision](../../../decisions/2026-12-01-every-write-locks-the-clinic-first.md)): the first design used `SKIP LOCKED`, which skips any ticket another write holds, even a double tap that changes nothing. Joseph's review showed it calling patient 2 before patient 1. Every write already waits at the clinic row for the next event number, so waiting costs nothing new.
-- **One lock order for every write:** the idempotency key, the clinic, the day's ticket counter, then the ticket. Two writes can't each hold what the other wants, so they can't deadlock ([deadlock](../../../knowledge/deadlock.md)).
+- **One lock order for every write:** the idempotency key, the clinic, the day's ticket counter, then the ticket. Two writes can't each hold what the other wants, so they can't deadlock.
 - **What the board sends today.** The staff board (#10) picks the first arrived ticket from its own copy and sends `POST /tickets/{ticketId}/call`, online and offline alike, so the patient called in the system is the one called in the room. It goes through the same clinic lock. If both boards picked B-047, nurse B's tap waits, finds B-047 already called, and gets 200 with B-047 unchanged (the last `alt` branch): nobody is called twice, but nurse B must tap again for B-049. `call-next` stays in the contract and in the API.
 - **Who did it** (SEC07): each event carries the staff user from the token (`actorId`).
 

@@ -477,7 +477,7 @@ The cost: writes for one clinic take turns. Since every write now locks the clin
 
 ### Lock order, so nothing deadlocks
 
-A deadlock is two transactions each waiting for a row the other holds ([note](../../knowledge/deadlock.md)). Every write takes its locks in the same order, and touches at most one ticket ([decision](../../decisions/2026-12-01-every-write-locks-the-clinic-first.md)):
+A deadlock is two transactions each waiting for a row the other holds. Every write takes its locks in the same order, and touches at most one ticket ([decision](../../decisions/2026-12-01-every-write-locks-the-clinic-first.md)):
 
 1. the `idempotency_keys` row (first, so a repeated request waits before doing anything)
 2. **the clinic row**, with `select from clinics where id = :clinic_id for no key update`. The same first step closes any ticket left open from an earlier day ([close at midnight](../../decisions/2026-11-30-close-open-tickets-at-midnight.md)).
