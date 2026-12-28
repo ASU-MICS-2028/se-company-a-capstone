@@ -2,7 +2,7 @@
 
 **Status:** draft for [#85](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/85), part of [#7](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/7). See the [diagram list](README.md) for the other figures and the key to "built" and "designed".
 
-A state diagram shows the states one thing can be in and the only moves allowed between them ([state pattern](../../../knowledge/state-pattern.md)). Every rule of the queue hangs on the ticket's state: who can be called, who has a place, who gets a text. So this is the diagram to check first when a test fails or a nurse asks "why can't I do that?".
+A state diagram shows the states one thing can be in and the only moves allowed between them (state pattern). Every rule of the queue hangs on the ticket's state: who can be called, who has a place, who gets a text. So this is the diagram to check first when a test fails or a nurse asks "why can't I do that?".
 
 **State names.** Issue #85 says `done` and `missed`. This figure uses the contract's names (`seen`, `no_show`), because the API and the database use them; staff see Done and Missed on the board (table below).
 

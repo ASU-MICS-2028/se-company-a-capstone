@@ -57,12 +57,12 @@ Auntie Akosua protects her stock on a Thursday evening.
 - **Low literacy and local language.** Every alert has a short voice note in Twi or English. We pre-record a fixed set of templates in team members' voices, which is cheaper and more dependable than live text-to-speech. Khaya offers Twi TTS [10], but its docs flag open issues, so it is a Should.
 - **Low-end phones and poor connectivity.** Offline-capable PWA; SMS reaches any phone; one-tap reporting works offline.
 - **Honest uncertainty.** We show "7 in 10 chance", not a red-amber-green colour. Status is always shown as words and an icon, never by colour alone (a Visual Access lesson: [learning](../../../learnings/status-shown-only-by-colour-fails-screen-reader-users.md)).
-- **Screen readers.** Labelled controls, one action per screen, and large tap targets ([accessibility notes](../../../knowledge/designing-for-screen-reader-users.md)).
+- **Screen readers.** Labelled controls, one action per screen, and large tap targets.
 - **Alert fatigue.** User-set threshold and quiet hours; at most two alerts a day.
 
 ## 6. Architecture and programming model
 
-**Style:** a modular monolith API with an **event-driven alert path** (publish-subscribe with a transactional outbox and queued workers). The forecast runs as a **batch job**. Forecasts change hourly, so batch is enough. Alerts must not block or be lost, so they reuse our outbox design ([learning](../../../learnings/order-notifications-must-be-async-transactional-outbox.md); [transactional outbox](../../../knowledge/transactional-outbox.md)). Microservices rejected: too much to run in 3.5 weeks.
+**Style:** a modular monolith API with an **event-driven alert path** (publish-subscribe with a transactional outbox and queued workers). The forecast runs as a **batch job**. Forecasts change hourly, so batch is enough. Alerts must not block or be lost, so they reuse our outbox design ([learning](../../../learnings/order-notifications-must-be-async-transactional-outbox.md); transactional outbox). Microservices rejected: too much to run in 3.5 weeks.
 
 ```
  GridWatch data ──> [ETL + training (Python, nightly)] ──> model file
@@ -88,7 +88,7 @@ ASSUMED: API host 0.99, PostgreSQL 0.995, alert worker 0.99, push 0.95, SMS 0.98
 Push and SMS in parallel: 1 − (0.05 × 0.02) = 0.999.
 Alert path end to end: 0.99 × 0.995 × 0.99 × 0.999 ≈ **0.974**.
 
-Without the SMS fallback, the path is 0.99 × 0.995 × 0.99 × 0.95 ≈ 0.926. The fallback removes about two-thirds of the downtime ([build redundancy into systems](../../../knowledge/build-redundancy-into-systems.md)). If the forecast job fails, the API serves the last good forecast with its age. Cloud hosting keeps our servers off the Accra grid. The paper sets our availability beside the grid's A = 1 − SAIDI/8,760.
+Without the SMS fallback, the path is 0.99 × 0.995 × 0.99 × 0.95 ≈ 0.926. The fallback removes about two-thirds of the downtime (build redundancy into systems). If the forecast job fails, the API serves the last good forecast with its age. Cloud hosting keeps our servers off the Accra grid. The paper sets our availability beside the grid's A = 1 − SAIDI/8,760.
 
 ## 7. Data requirements
 

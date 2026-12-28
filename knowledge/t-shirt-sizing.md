@@ -13,9 +13,3 @@ Why use it: early on (in the Define stage of the Double Diamond, or first backlo
 ## Use it in the capstone
 
 T-shirt-size every candidate feature at proposal time. With 6 weeks, anything XL either gets split or goes to "future work" in the feasibility scope.
-
-## Related
-
-- [Story points and planning poker](story-points-and-planning-poker.md)
-- [Double Diamond](double-diamond.md)
-- [Estimate effort before assigning work](estimate-effort-before-assigning-work.md)

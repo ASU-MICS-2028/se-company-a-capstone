@@ -13,7 +13,7 @@ ai_used: yes
 
 ## Context
 
-The "come now" SMS goes through an outbox table ([transactional outbox](../knowledge/transactional-outbox.md)): the ticket change and the message row commit together, and something else sends the message later. The proposal's rule is never to call an external service inside the committing request. That something else needs a shape: a thread, a process, or a message broker. Volume is a few hundred messages a day for one clinic.
+The "come now" SMS goes through an outbox table (transactional outbox): the ticket change and the message row commit together, and something else sends the message later. The proposal's rule is never to call an external service inside the committing request. That something else needs a shape: a thread, a process, or a message broker. Volume is a few hundred messages a day for one clinic.
 
 ## Decision
 
@@ -26,7 +26,7 @@ The "come now" SMS goes through an outbox table ([transactional outbox](../knowl
 
 ## Options we rejected
 
-- **A thread inside the API process:** cheaper to start, but a hung SMS call or a crash then takes the API down with it. A separate process is isolated and restarts on its own ([threads vs processes](../knowledge/threads-vs-processes.md)).
+- **A thread inside the API process:** cheaper to start, but a hung SMS call or a crash then takes the API down with it. A separate process is isolated and restarts on its own (threads vs processes).
 - **Redis with Celery, or Kafka:** a second service to host, secure and monitor, for a volume a table handles easily. PostgreSQL already gives us the locking we need.
 - **Sending inside the request:** a slow provider would freeze the board, and a crash between commit and send loses the message.
 

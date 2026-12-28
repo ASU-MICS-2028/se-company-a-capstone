@@ -13,11 +13,11 @@ Each of us owns a part, and the rest of the team relies on what you write about 
 | A task | A **GitHub issue** + `plans/` | `plans/<issue>-<slug>.md` | [plans/TEMPLATE.md](plans/TEMPLATE.md) |
 | A change (code, docs, diagram, paper, slides) | `changes/` | `YYYY-MM-DD-<slug>.md` | [changes/TEMPLATE.md](changes/TEMPLATE.md) |
 | A decision | `decisions/` | `YYYY-MM-DD-<slug>.md` | [decisions/TEMPLATE.md](decisions/TEMPLATE.md) |
-| A fact, concept or procedure from the course | `knowledge/` | `<idea>.md` | [knowledge/TEMPLATE.md](knowledge/TEMPLATE.md) |
+| A fact, concept or procedure from a reading | `knowledge/` | `<idea>.md` | [knowledge/TEMPLATE.md](knowledge/TEMPLATE.md) |
 | Something we learned by doing | `learnings/` | `<lesson>.md` | [learnings/TEMPLATE.md](learnings/TEMPLATE.md) |
 | A deliverable (proposal, diagrams, test plan…) | `docs/<area>/` | Your choice | [docs/README.md](docs/README.md) |
 
-**One idea per file.** If a file needs two headings for two ideas, it should be two files that link to each other with relative markdown links: `[Idempotency keys](idempotency-keys.md)`. Those links work on GitHub and in Obsidian, so you can open the repo as an Obsidian vault.
+**One idea per file.** If a file needs two headings for two ideas, it should be two files that link to each other with relative markdown links: `[Deadlock](deadlock.md)`. Those links work on GitHub and in Obsidian, so you can open the repo as an Obsidian vault.
 
 ## No merge conflicts: never edit a file someone else might be editing
 

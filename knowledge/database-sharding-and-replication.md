@@ -21,5 +21,3 @@ At our scale, one managed Postgres with automated backups is enough. In the depl
 ## Related
 
 - [System design blueprint](system-design-blueprint.md)
-- [Load balancing](load-balancing.md)
-- [Privacy vs security](privacy-vs-security.md)

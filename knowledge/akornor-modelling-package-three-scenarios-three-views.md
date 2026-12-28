@@ -28,8 +28,5 @@ Reuse the scenario-per-view grid for capstone design docs: one table row per sce
 
 ## Related
 
-- [Multiple diagram perspectives](multiple-diagram-perspectives.md)
-- [Scenarios group requirements](scenarios-group-requirements.md)
-- [Include versus extend in use case diagrams](include-versus-extend.md)
 - [Accessibility Layer as its own sequence lifeline](accessibility-layer-as-its-own-sequence-lifeline.md)
 - [Traceability matrices let us defend every decision](../learnings/traceability-matrices-let-us-defend-every-decision.md)

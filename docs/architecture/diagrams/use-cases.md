@@ -2,9 +2,9 @@
 
 **Status:** draft for [#85](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/85), part of [#7](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/7). See the [diagram list](README.md) for the other figures and the key to "built" and "designed".
 
-A use case diagram shows who uses a system and what goals they reach with it, not the order of steps ([note](../../../knowledge/use-case-diagram.md)). An **actor** is anything outside the system that takes part: a person, or an outside system such as the SMS gateway ([external services as actors](../../../knowledge/external-services-as-use-case-actors.md)). Each oval is a goal, written in the user's words. There are two figures, one for patients and one for staff, so each stays readable on a slide.
+A use case diagram shows who uses a system and what goals they reach with it, not the order of steps. An **actor** is anything outside the system that takes part: a person, or an outside system such as the SMS gateway (external services as actors). Each oval is a goal, written in the user's words. There are two figures, one for patients and one for staff, so each stays readable on a slide.
 
-**How to read them.** A rounded box is a use case, inside the Twɛn boundary. Dark blue boxes are people, grey boxes are outside systems or the clock. A plain line means the actor takes part. A dotted arrow marked «include» means the first use case always runs the second; «extend» means the first one adds to the second only under the condition in brackets ([include versus extend](../../../knowledge/include-versus-extend.md)). A dashed border means designed, not built yet. Mermaid has no use case diagram, so these are flowcharts drawn in UML's shapes.
+**How to read them.** A rounded box is a use case, inside the Twɛn boundary. Dark blue boxes are people, grey boxes are outside systems or the clock. A plain line means the actor takes part. A dotted arrow marked «include» means the first use case always runs the second; «extend» means the first one adds to the second only under the condition in brackets (include versus extend). A dashed border means designed, not built yet. Mermaid has no use case diagram, so these are flowcharts drawn in UML's shapes.
 
 ## Figure UC-1: patients and the outside systems
 

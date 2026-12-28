@@ -26,8 +26,4 @@ Cache ML predictions or slow external API results with a TTL (Python `functools.
 
 ## Related
 
-- [Proxy pattern](proxy-pattern.md)
 - [System design blueprint](system-design-blueprint.md)
-- [Performance versus reliability](performance-versus-reliability.md)
-- [Cache-aside pattern](cache-aside-pattern.md)
-- [Caching and PWAs for poor connectivity](caching-and-pwa-for-poor-connectivity.md)

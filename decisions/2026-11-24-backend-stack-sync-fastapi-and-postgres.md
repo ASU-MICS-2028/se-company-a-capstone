@@ -13,7 +13,7 @@ ai_used: yes
 
 ## Context
 
-The proposal (§6) picked FastAPI, PostgreSQL and scikit-learn, and described the programming model as "async webhook handlers". CI already runs Python 3.12 against PostgreSQL 16 (`.github/workflows/code.yml`). The brief asks for a programming-model justification: thread-based or event-loop async, and why ([threads vs processes](../knowledge/threads-vs-processes.md)). Load is one clinic: at most a few requests a second.
+The proposal (§6) picked FastAPI, PostgreSQL and scikit-learn, and described the programming model as "async webhook handlers". CI already runs Python 3.12 against PostgreSQL 16 (`.github/workflows/code.yml`). The brief asks for a programming-model justification: thread-based or event-loop async, and why (threads vs processes). Load is one clinic: at most a few requests a second.
 
 ## Decision
 

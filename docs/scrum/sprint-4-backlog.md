@@ -6,7 +6,7 @@
 
 **Why this goal:** Milestone 2 is Thu 10 Dec and covers architecture, UX and the core demo. Sprint 3 wrote most of the code but merged almost none of it ([review](sprint-3-review-and-retro.md)). This sprint is about getting it onto `main` and filling the gaps the demo needs, not starting new work.
 
-**Product Owner:** Dr. Adjepon-Yamoah, who has given the team full authority; the team ranks and accepts its own work.
+**Product Owner:** the instructor, who has given the team full authority; the team ranks and accepts its own work.
 **Scrum Master:** Joseph Etse
 
 Points use the same Fibonacci scale: 1 is a few hours and 8 is most of a week for one person. Items carried over from Sprint 3 are **re-estimated by the work left**, not their original size.

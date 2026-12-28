@@ -86,4 +86,4 @@ Proposed from the evidence. The team should confirm or replace them; Joseph to r
 | Review every non-draft PR within 24 hours, and merge as soon as it has one approval, not in a batch | Joseph | Each stand-up |
 | Each item over 3 points shows a first PR (even a draft) by the Wednesday of the sprint | each owner | Mid-sprint stand-up (Sprint 4: Tue 8 Dec) |
 | Rerun `burndown.py` every evening and commit the chart with the Scrum records | Joseph | Daily |
-| Hold the review with the PO from Sprint 3 on, because the brief says the PO accepts work at the review ([sprint review](../../knowledge/sprint-review.md)) | Joseph | Sprint 3 review |
+| Hold the review with the PO from Sprint 3 on, because the brief says the PO accepts work at the review (sprint review) | Joseph | Sprint 3 review |

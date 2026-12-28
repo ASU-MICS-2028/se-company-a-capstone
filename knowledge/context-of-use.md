@@ -24,5 +24,3 @@ Write one context-of-use paragraph per persona in the proposal (place, device, c
 ## Related
 
 - [Human-centred design (ISO 9241-210)](human-centred-design-iso-9241-210.md)
-- [Personas from evidence](personas-from-evidence.md)
-- [UX design definition](ux-design-definition.md)

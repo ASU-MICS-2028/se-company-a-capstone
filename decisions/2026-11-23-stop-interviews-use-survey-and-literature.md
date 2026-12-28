@@ -36,7 +36,7 @@ The competitor review stays, because it is desk work.
 - `docs/ux/research/findings.md` and the paper's Methodology must state the limitation: two interviews at one low-volume health centre, plus a convenience-sample survey and the published studies.
 - Personas (#6) take the problem from the literature and the details (channels, transport, cost) from the survey and the interviews. Each persona says which source backs it.
 - The #29 plan's "done when" changes from 6–12 interviews to two interviews and this decision.
-- We tell the Product Owner (Dr. Adjepon-Yamoah) at the next class, because this is a scope change. If he asks for more interviews, we write a new decision that supersedes this one.
+- We tell the Product Owner (our instructor) at the next class, because this is a scope change. If he asks for more interviews, we write a new decision that supersedes this one.
 - If a busy polyclinic visit becomes possible later in the sprint, one observation session is a cheap way to add evidence.
 
 ## AI use

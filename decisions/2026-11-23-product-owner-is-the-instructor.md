@@ -15,7 +15,7 @@ ai_used: yes
 
 ## Decision
 
-**Scrum roles:** the lecturer, Dr. Adjepon-Yamoah, is Product Owner. Joseph Etse is Scrum Master. All six team members are developers.
+**Scrum roles:** the instructor is Product Owner. Joseph Etse is Scrum Master. All six team members are developers.
 
 **Liza Aikins** keeps #5 Requirements and #6 UX and wireframes, as **Requirements and UX lead**. She writes the user stories and acceptance criteria and keeps the backlog ready for the Product Owner to order. She has built several mobile app interfaces.
 

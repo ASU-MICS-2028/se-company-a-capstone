@@ -1,7 +1,7 @@
 ---
 title: Builder pattern
 tags: [prior-work, patterns, gof, creational]
-source: "ICS530 Builder and Memento deck, Joseph Etse (5 Nov 2026); Gamma et al., Design Patterns (1994); Lecture 11; Ashesi CSIS Capstone Design Patterns & DS&A deck"
+source: "ICS530 Builder and Memento deck, Joseph Etse (5 Nov 2026); Gamma et al., Design Patterns (1994)"
 ---
 
 # Builder pattern
@@ -35,13 +35,3 @@ Candidate: building an order (items, options, fulfilment, payment) and validatin
 
 - [Memento pattern](memento-pattern.md)
 
-## Also in Lecture 11
-
-- In the class presentation, Builder was paired with the Adinkra symbol *Ananse Ntontan* (spider's web): building one piece at a time.
-- The lecturer's framing: Builder is creational. Its trade-off is that it is over-engineering when you already know every parameter and its type. See also [Gang of Four pattern catalogue](gang-of-four-catalogue.md).
-
-## Also in Ashesi CSIS Capstone Design Patterns & DS&A deck
-
-Deck example: a complex student profile with optional academic records, courses and payment history. The deck's rule: use Builder when you vary the *assembly steps* of one complex object.
-
-**Campus example:** an Akornor order built step by step (meal, sides, spice level, allergy note, pickup time, then `build()`).

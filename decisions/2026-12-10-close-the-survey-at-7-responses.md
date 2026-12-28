@@ -38,7 +38,7 @@ The final instruments are in [survey.md](../docs/ux/research/survey.md).
 - The #29 plan's "done when" changes from "at least 20 responses" to 7 responses and this decision.
 - `findings.md`, the personas and the paper's Methodology and Threats to validity must state the limit: a 7-response convenience sample, no read-aloud responses, no button-phone users.
 - The usability tests (#30) are the next chance to reach a button-phone user. If one takes part, record it there.
-- We tell the Product Owner (Dr. Adjepon-Yamoah) at the next class, because the target was in the plan. If he asks for more responses, we write a new decision that supersedes this one.
+- We tell the Product Owner (our instructor) at the next class, because the target was in the plan. If he asks for more responses, we write a new decision that supersedes this one.
 
 ## AI use
 

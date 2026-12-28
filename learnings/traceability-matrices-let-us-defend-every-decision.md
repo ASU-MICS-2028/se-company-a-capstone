@@ -27,4 +27,3 @@ Start the matrix with the requirements, not at the end. Keep IDs stable across d
 
 - [Akornor requirements matrix in six classes](../knowledge/akornor-requirements-matrix-in-six-classes.md)
 - [Akornor modelling package: three scenarios, three views](../knowledge/akornor-modelling-package-three-scenarios-three-views.md)
-- [Labelling requirements with IDs](../knowledge/labelling-requirements-with-ids.md)

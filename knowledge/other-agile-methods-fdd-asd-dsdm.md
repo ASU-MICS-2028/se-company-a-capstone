@@ -24,6 +24,4 @@ Our situation is DSDM's: the 18 Dec deadline and our time are fixed, so scope mu
 
 ## Related
 
-- [MoSCoW prioritisation](moscow-prioritisation.md)
-- [Agile Manifesto](agile-manifesto.md)
 - [Extreme Programming practices](extreme-programming-practices.md)

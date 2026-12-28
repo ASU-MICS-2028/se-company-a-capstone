@@ -2,7 +2,7 @@
 
 **Owner:** Liza Aikins (#5). **Used by:** the diagrams (#7), the test plan (#11) and the paper (#13).
 
-A **scenario** is a group of requirements that makes sense on its own and delivers one service ([scenarios group requirements](../../knowledge/scenarios-group-requirements.md)). Each scenario below is one piece of a clinic day. It names the [user stories](user-stories.md) it covers and the [requirements](requirements-matrix.md) it holds, and suggests a diagram for it. The diagrams are Eric's call (#7); the suggestions are a starting point.
+A **scenario** is a group of requirements that makes sense on its own and delivers one service (scenarios group requirements). Each scenario below is one piece of a clinic day. It names the [user stories](user-stories.md) it covers and the [requirements](requirements-matrix.md) it holds, and suggests a diagram for it. The diagrams are Eric's call (#7); the suggestions are a starting point.
 
 Every requirement has exactly one home scenario, so the list adds up to the matrix's 85. UST05 (Twi) is Won't and has none. Constraints (CON) apply to every scenario.
 
@@ -20,7 +20,7 @@ Every requirement has exactly one home scenario, so the list adds up to the matr
 | S8 | End of the day | Administrator, system | US14 | Must (admin numbers Could) | none needed |
 | S9 | Predicting the wait | System | US01, US04 (indirectly) | Must (learned model live Should) | Component: the predictor port and its three adapters |
 
-The whole set fits one **use case diagram**: patient, nurse, records staff, administrator, and the SMS and USSD provider as an external actor ([external services as actors](../../knowledge/external-services-as-use-case-actors.md)).
+The whole set fits one **use case diagram**: patient, nurse, records staff, administrator, and the SMS and USSD provider as an external actor (external services as actors).
 
 ## S1. Join the queue from home
 

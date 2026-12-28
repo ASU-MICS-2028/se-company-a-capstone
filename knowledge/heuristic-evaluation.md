@@ -26,10 +26,9 @@ Limits: experts are not real users. It misses context-specific problems, so foll
 
 ## Use it in the capstone
 
-Run a one-hour heuristic review of our high-fidelity wireframes before Milestone 2. Log each issue with its heuristic number and a [severity rating](usability-problem-severity-rating.md), and fix the high-severity ones in the next sprint.
+Run a one-hour heuristic review of our high-fidelity wireframes before Milestone 2. Log each issue with its heuristic number and a severity rating, and fix the high-severity ones in the next sprint.
 
 ## Related
 
 - [Cognitive walkthrough](cognitive-walkthrough.md)
 - [Harte et al. 2017: three-phase HCD methodology](harte-2017-three-phase-hcd-methodology.md)
-- [UX research methods](ux-research-methods.md)

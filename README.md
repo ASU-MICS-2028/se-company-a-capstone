@@ -222,7 +222,7 @@ On 17 Dec three people tried the live system, two on the web and one over USSD. 
   <img src="docs/media/burndown.gif" width="820" alt="Animation from our talk: burndown charts, points left each day against the ideal line. Points done: Sprint 2, 21 of 41; Sprint 3, 74 of 83; Sprint 4, 23 of 38; Sprint 5, 34 of 47 by 17 Dec. Sprint 1 had no estimates.">
 </p>
 
-Numbers in the boxes are GitHub issues. The Product Owner is the course lecturer, Dr Ebo Adjepon-Yamoah ([decision](decisions/2026-11-23-product-owner-is-the-instructor.md)). Owners were matched on 18 Nov to what each person had already built in public, and three issues nobody clearly fitted were drawn at random ([roles decision](decisions/2026-11-18-roles-and-workstream-owners.md)). Each issue has a plan in [`plans/`](plans/index.md) with its `owner`, and each merged change has a file in [`changes/`](changes/index.md) with its owner and contributors. Handovers are recorded in those files too: the backend offline rules (#76) moved from Eric to Joseph at Sprint 4 planning ([plan 76](plans/76-offline-staff-board-merge-backend.md)), and the Sprint 5 backlog lists the work the Scrum Master took over, with AI help, when the team ran out of time ([sprint 5 backlog](docs/scrum/sprint-5-backlog.md)). We ran four sprints from 16 Nov to 10 Dec and a final one to 18 Dec ([Scrum records](docs/scrum/)).
+Numbers in the boxes are GitHub issues. The Product Owner is the instructor ([decision](decisions/2026-11-23-product-owner-is-the-instructor.md)). Owners were matched on 18 Nov to what each person had already built in public, and three issues nobody clearly fitted were drawn at random ([roles decision](decisions/2026-11-18-roles-and-workstream-owners.md)). Each issue has a plan in [`plans/`](plans/index.md) with its `owner`, and each merged change has a file in [`changes/`](changes/index.md) with its owner and contributors. Handovers are recorded in those files too: the backend offline rules (#76) moved from Eric to Joseph at Sprint 4 planning ([plan 76](plans/76-offline-staff-board-merge-backend.md)), and the Sprint 5 backlog lists the work the Scrum Master took over, with AI help, when the team ran out of time ([sprint 5 backlog](docs/scrum/sprint-5-backlog.md)). We ran four sprints from 16 Nov to 10 Dec and a final one to 18 Dec ([Scrum records](docs/scrum/)).
 
 ## The team
 
@@ -507,7 +507,7 @@ The seed makes one login account per role (`nurse`, `records`, `admin`) and prin
 | [`docs/ethics/`](docs/ethics/README.md) | Ethics notes and the AI-use log compiled from `changes/` |
 | [`docs/scrum/`](docs/scrum/) | Sprint backlogs, reviews, retros and burndowns |
 | [`plans/`](plans/index.md) · [`changes/`](changes/index.md) · [`decisions/`](decisions/index.md) | One plan per issue, one file per merged change, one file per decision |
-| [`knowledge/`](knowledge/index.md) · [`learnings/`](learnings/index.md) | Course notes and lessons from doing, one idea per file |
+| [`knowledge/`](knowledge/index.md) · [`learnings/`](learnings/index.md) | Notes from readings and lessons from doing, one idea per file |
 | [`scripts/`](scripts/) | One-command demo, USSD helper, experiment pieces, network probe, index and AI-log builders |
 
 How we work is in [CONTRIBUTING.md](CONTRIBUTING.md); coding assistants follow [AGENTS.md](AGENTS.md).

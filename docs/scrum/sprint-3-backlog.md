@@ -6,7 +6,7 @@
 
 **Why this goal:** Milestone 2 is on Thu 10 Dec. After this sprint only Sprint 4 (7–10 Dec) remains, for integration and the demo. Hardening and the paper's measurements follow, up to ASERC on 18 Dec.
 
-**Product Owner:** Dr. Adjepon-Yamoah.
+**Product Owner:** the instructor.
 **Scrum Master:** Joseph Etse
 
 Points use the same Fibonacci scale as Sprint 2: 1 is a few hours and 8 is most of a week for one person.

@@ -2,7 +2,7 @@
 
 **Owner:** Joseph Etse (quality). **Status:** v1, 3 Dec 2026. Reviewed at each sprint review, and updated when a feature lands or the requirements matrix (#5) merges.
 
-This plan says what we test, at which level, with which tools, who runs it, and when a level counts as done. It covers both halves of V&V ([verification versus validation](../../knowledge/verification-versus-validation.md)). Validation is the user and acceptance tests. Verification, in our case, is checking the queue rules cell by cell against the state table in the contract. We don't do formal proofs, and the paper will say so.
+This plan says what we test, at which level, with which tools, who runs it, and when a level counts as done. It covers both halves of V&V (verification versus validation). Validation is the user and acceptance tests. Verification, in our case, is checking the queue rules cell by cell against the state table in the contract. We don't do formal proofs, and the paper will say so.
 
 ## 1. Scope
 
@@ -24,7 +24,7 @@ Shoulds (service status, the live learned model, fault injection) are tested if 
 
 | | Unit | Integration | System (end to end) | Acceptance |
 |---|---|---|---|---|
-| **Checks** | One function or component on its own: queue rules, phone and travel-band parsing, status words, the generator, the baselines, the offline command log | Parts working together: API with PostgreSQL 16, migrations, the API against the contract (drift tests), the frontend against the mock built from the contract, the board's outbox against IndexedDB | A whole feature through the real containers, as a user does it ([end-to-end testing](../../knowledge/end-to-end-testing.md)): USSD in the Africa's Talking sandbox → API → board → SMS | The Given/When/Then scenarios in §5, run by people against the deployed demo; usability with SUS (#30) |
+| **Checks** | One function or component on its own: queue rules, phone and travel-band parsing, status words, the generator, the baselines, the offline command log | Parts working together: API with PostgreSQL 16, migrations, the API against the contract (drift tests), the frontend against the mock built from the contract, the board's outbox against IndexedDB | A whole feature through the real containers, as a user does it (end-to-end testing): USSD in the Africa's Talking sandbox → API → board → SMS | The Given/When/Then scenarios in §5, run by people against the deployed demo; usability with SUS (#30) |
 | **Tools** | pytest (backend, intelligence), Vitest + Testing Library (frontend), unittest (repo scripts) | pytest with a real PostgreSQL 16 and FastAPI's TestClient; Vitest with `fake-indexeddb`; Redocly lint on `openapi.yaml` | Playwright for the board and patient page (to add, #18); the Africa's Talking simulator for USSD and SMS; locust for load ([`locustfile.py`](https://github.com/ASU-MICS-2028/se-company-a-capstone/pull/88)) | A checklist run in a sprint review; SUS questionnaire; screen recording as evidence |
 | **Who** | Whoever writes the code, in the same PR: Eric (backend), Kobina (frontend), Henry (intelligence) | Same authors; the reviewer reruns them | Joseph, with the owner of each part; Micheal for the demo rehearsal | Joseph runs the checklist. The Product Owner (the instructor) accepts it at the sprint review. Liza runs the user tests (#30) |
 | **When** | Every push (CI) | Every push (CI) | Each integration step in Sprint 3–4 (#18), and before 10 Dec and 18 Dec | Sprint review; the 10 Dec demo; before the 18 Dec talk |

@@ -61,7 +61,7 @@ Tapping **Report** sends the masked message to a review queue. Confirmed reports
 
 ## 6. Architecture and programming model
 
-We use a **layered client-server design with a stateless prediction API**. Classification needs no database, so it fails independently of reporting, which is a separate write path. Microservices are not justified for one small model in six weeks ([trade-off reasoning](../../../knowledge/architectural-trade-off-reasoning.md)).
+We use a **layered client-server design with a stateless prediction API**. Classification needs no database, so it fails independently of reporting, which is a separate write path. Microservices are not justified for one small model in six weeks (trade-off reasoning).
 
 ```
 [PWA: React, service worker, local rules, report queue]
@@ -71,7 +71,7 @@ We use a **layered client-server design with a stateless prediction API**. Class
       +----/reports (idempotency key)--> [PostgreSQL] <-- [Dashboard, analyst login]
 ```
 
-**FastAPI:** the model is Python, and we get an OpenAPI contract free. **scikit-learn:** fast, small, and LR coefficients explain themselves. **PostgreSQL:** a unique constraint enforces the [idempotency key](../../../knowledge/idempotency-keys.md). **React PWA:** share target and offline cache without app-store review.
+**FastAPI:** the model is Python, and we get an OpenAPI contract free. **scikit-learn:** fast, small, and LR coefficients explain themselves. **PostgreSQL:** a unique constraint enforces the idempotency key. **React PWA:** share target and offline cache without app-store review.
 
 **First-pass availability. All figures ASSUMED; to be replaced by measurements.** Static host 0.999; API host (student tier) 0.99; managed PostgreSQL 0.995; local rules on a device with the cached app 0.999.
 
@@ -81,7 +81,7 @@ Series: A = A1 × A2 × … Parallel: A = 1 − (1 − A1)(1 − A2).
 - Any verdict after install: 1 − (1 − 0.989)(1 − 0.999) = **0.99999**.
 - Dashboard: 0.999 × 0.99 × 0.995 = **0.984**.
 
-Caveat: the fallback is *degraded*; rules alone miss scams the classifier catches, so we report both numbers and measure rules-only recall. The dashboard can accept lower availability because nobody loses money while viewing it ([performance versus reliability](../../../knowledge/performance-versus-reliability.md)).
+Caveat: the fallback is *degraded*; rules alone miss scams the classifier catches, so we report both numbers and measure rules-only recall. The dashboard can accept lower availability because nobody loses money while viewing it (performance versus reliability).
 
 ## 7. Data requirements
 

@@ -2,7 +2,7 @@
 
 **Status:** draft for [#85](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/85), part of [#7](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/7). See the [diagram list](README.md) for the other figures and the key to "built" and "designed".
 
-A sequence diagram shows who talks to whom, in what order, during one scenario ([note](../../../knowledge/sequence-diagram.md)). Time runs down the page and every message is numbered, so the Q&A can point at a step. The issue asked for three; the first is split in two (SD-1 and SD-2), because joining and texting happen minutes or hours apart and in different processes.
+A sequence diagram shows who talks to whom, in what order, during one scenario. Time runs down the page and every message is numbered, so the Q&A can point at a step. The issue asked for three; the first is split in two (SD-1 and SD-2), because joining and texting happen minutes or hours apart and in different processes.
 
 | Figure | Scenario | Built? |
 |---|---|---|
@@ -244,7 +244,7 @@ sequenceDiagram
 
 ### Notes on Figure SD-4
 
-- **One path online and offline.** Every tap, online too, is saved as a command first and then sent ([command pattern](../../../knowledge/command-pattern.md)). Offline, the sending just waits, so there is one way of working to test.
+- **One path online and offline.** Every tap, online too, is saved as a command first and then sent (command pattern). Offline, the sending just waits, so there is one way of working to test.
 - **Why replay is safe** (NFR08, NFR10): each tap keeps the key it got when staff tapped. A tap sent twice happens once. Every tap ends up applied or listed for staff; none is dropped (the four `alt` branches).
 - **Why "call" and not "call next"** (step 6): the cloud's order now includes patients who joined during the outage. Replaying "call next" could call someone else; `POST /tickets/{ticketId}/call` calls the one staff called in the room (FR22).
 - **Walk-ins offline** (FR23): codes 901 to 999 are the offline block, and the cloud's counter stops at 900, so the two never meet. Only the front desk board issues tickets offline, so two laptops can't both hand out B-901.

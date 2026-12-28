@@ -27,4 +27,3 @@ For every spoken string, ask "is this safe to say out loud in the hall?" Default
 ## Related
 
 - [Visual Access accessibility requirements](../knowledge/visual-access-accessibility-requirements.md)
-- [Privacy vs security](../knowledge/privacy-vs-security.md)

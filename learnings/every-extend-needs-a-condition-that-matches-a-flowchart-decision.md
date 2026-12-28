@@ -25,5 +25,4 @@ After drawing, list every «extend» condition and tick off its diamond and `alt
 
 ## Related
 
-- [Include versus extend in use case diagrams](../knowledge/include-versus-extend.md)
 - [Akornor modelling package: three scenarios, three views](../knowledge/akornor-modelling-package-three-scenarios-three-views.md)

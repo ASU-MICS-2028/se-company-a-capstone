@@ -21,5 +21,3 @@ Use a burnup for the whole project (release level), with scope as total backlog 
 ## Related
 
 - [Burndown chart](burndown-chart.md)
-- [Handling feedback mid-sprint](handling-feedback-mid-sprint.md)
-- [Scrum board and burn charts](scrum-board-and-burn-charts.md)

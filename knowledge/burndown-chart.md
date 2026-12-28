@@ -25,6 +25,3 @@ The brief explicitly asks for burndown charts. Record remaining points every day
 ## Related
 
 - [Burnup chart](burnup-chart.md)
-- [Story points and planning poker](story-points-and-planning-poker.md)
-- [Agile practices catalogue](agile-practices-catalogue.md)
-- [Scrum board and burn charts](scrum-board-and-burn-charts.md)

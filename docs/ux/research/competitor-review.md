@@ -2,7 +2,7 @@
 
 **Owner:** Liza Aikins (#29). **Used by:** the requirements (#5, the "similar systems" source), the hi-fi design (#6) and the paper's related work (#13).
 
-The course asks us to take requirements from three sources, in order: the literature, similar systems, then stakeholders ([three sources of requirements](../../../knowledge/three-sources-of-requirements.md)). This is the "similar systems" source. It covers two systems already used in Ghana, one Ghanaian booking app, three hosted virtual-queue products, and one Ghanaian USSD health service.
+The course asks us to take requirements from three sources, in order: the literature, similar systems, then stakeholders (three sources of requirements). This is the "similar systems" source. It covers two systems already used in Ghana, one Ghanaian booking app, three hosted virtual-queue products, and one Ghanaian USSD health service.
 
 **How it was done.** Every cell comes from the source linked in its row, read on 6 Dec 2026. "Not stated" means the source doesn't say. Nothing is filled from memory. Most sources are the vendors' own marketing pages, so they show what each product claims, not what we tested.
 

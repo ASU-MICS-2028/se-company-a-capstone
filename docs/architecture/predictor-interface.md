@@ -4,7 +4,7 @@
 
 ## What it is
 
-The backend asks one question many times a minute: *how long will this ticket wait?* It asks through one **port**, an interface written in the queue's own terms ([hexagonal architecture](../../knowledge/hexagonal-architecture-ports-and-adapters.md)). Three **adapters** can answer:
+The backend asks one question many times a minute: *how long will this ticket wait?* It asks through one **port**, an interface written in the queue's own terms (hexagonal architecture). Three **adapters** can answer:
 
 | Adapter | `method` | What it does | Built in |
 |---|---|---|---|

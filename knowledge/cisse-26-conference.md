@@ -23,9 +23,3 @@ The theme words matter: **intelligent**, **secured** and **inclusive**. They mat
 ## Use it in the capstone
 
 Frame the paper title and talk around the theme: an intelligent, secure system that widens inclusion in an African setting. Expect an outside audience (industry, policy makers), so explain impact in plain terms.
-
-## Related
-
-- [Capstone milestones and dates](capstone-milestones-and-dates.md)
-- [Capstone rubric criteria](capstone-rubric-criteria.md)
-- [Capstone presentation format](capstone-presentation-format.md)

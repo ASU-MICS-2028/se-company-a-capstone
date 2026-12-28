@@ -24,4 +24,3 @@ Write usability non-functional requirements with measurable targets. For example
 
 - [Human-centred design (ISO 9241-210)](human-centred-design-iso-9241-210.md)
 - [System Usability Scale](system-usability-scale.md)
-- [UX design definition](ux-design-definition.md)

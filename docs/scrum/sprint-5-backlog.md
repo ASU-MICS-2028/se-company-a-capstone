@@ -6,7 +6,7 @@
 
 **Why this goal:** Milestone 3 (the final presentation and ASERC) is due on 18 Dec. This is the last sprint, so anything not done by then is not in the submission.
 
-**Product Owner:** Dr. Adjepon-Yamoah, who has given the team full authority; the team ranks and accepts its own work.
+**Product Owner:** the instructor, who has given the team full authority; the team ranks and accepts its own work.
 **Scrum Master:** Joseph Etse
 
 Points use the same Fibonacci scale: 1 is a few hours and 8 is most of a week for one person.

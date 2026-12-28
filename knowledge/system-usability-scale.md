@@ -25,4 +25,3 @@ Give the SUS to every test user in sprint review. Report the mean and range in t
 
 - [Usability, human factors and UX defined](usability-iso-definition.md)
 - [Harte et al. 2017: three-phase HCD methodology](harte-2017-three-phase-hcd-methodology.md)
-- [Correlation is not causation](correlation-is-not-causation.md)

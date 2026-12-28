@@ -26,5 +26,4 @@ Walk our core task (for example, first sign-up through first result) with a team
 ## Related
 
 - [Heuristic evaluation](heuristic-evaluation.md)
-- [Personas from evidence](personas-from-evidence.md)
 - [Harte et al. 2017: three-phase HCD methodology](harte-2017-three-phase-hcd-methodology.md)
