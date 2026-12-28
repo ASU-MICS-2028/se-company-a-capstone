@@ -14,18 +14,18 @@ The accessibility requirements (ACC01 to ACC10) are in the [requirements matrix]
 
 ## Where this comes from
 
-In Prosit 1 two teams designed the same cafeteria app for different users: one for visually impaired students, one for students with ADHD ([Prosit 1](../../knowledge/prosit-1-inclusive-akornor-ux.md)). The lecturer's feedback is in the knowledge notes. We reused it here:
+In Prosit 1 two teams designed the same cafeteria app for different users: one for visually impaired students, one for students with ADHD (Prosit 1). We reused the lecturer's feedback on it here:
 
 | Idea from the course | Where it shows in Twɛn |
 |---|---|
-| Screen-reader flow written into the design, alt text shown ([note](../../knowledge/designing-for-screen-reader-users.md)) | The screen-reader notes in Figma |
-| Status as words, not colour alone ([note](../../knowledge/universal-design.md)) | Every status on the board and ticket is a word (ACC03) |
-| A progress map, "you are X steps from your food" ([ADHD note](../../knowledge/designing-for-adhd-users.md)) | The ticket's four steps: Booked, Leave home, Checked in, At the desk |
-| One clear path, few choices ([ADHD note](../../knowledge/designing-for-adhd-users.md)) | Joining asks two things: a phone number and a travel time |
-| Interruption recovery ([ADHD note](../../knowledge/designing-for-adhd-users.md)) | Nobody has to keep watching: Twɛn texts when to leave |
-| Disabilities come in combinations: check a needs matrix ([note](../../knowledge/disabilities-come-in-combinations.md)) | The table below |
-| Discreet help, no stigma ([note](../../knowledge/assistive-technology-has-a-social-context.md)) | Priority patients are moved up quietly by staff, not put in a separate visible line |
-| Languages that are spoken more than read ([note](../../knowledge/design-for-languages-that-are-spoken-not-written.md)) | Short plain English, numbers first, and the front desk; a voice call is future work |
+| Screen-reader flow written into the design, alt text shown | The screen-reader notes in Figma |
+| Status as words, not colour alone | Every status on the board and ticket is a word (ACC03) |
+| A progress map, "you are X steps from your food" | The ticket's four steps: Booked, Leave home, Checked in, At the desk |
+| One clear path, few choices | Joining asks two things: a phone number and a travel time |
+| Interruption recovery | Nobody has to keep watching: Twɛn texts when to leave |
+| Disabilities come in combinations: check a needs matrix | The table below |
+| Discreet help, no stigma | Priority patients are moved up quietly by staff, not put in a separate visible line |
+| Languages that are spoken more than read | Short plain English, numbers first, and the front desk; a voice call is future work |
 
 ## Needs against design choices
 
@@ -57,7 +57,7 @@ Columns are the people who might struggle. Our personas are in brackets ([person
 | "Open my ticket" button on the join page | ACC11 | After ASERC | | | | ✓ | | | ✓ | |
 | A − / A+ text size button on the patient pages | ACC12 | After ASERC | ✓ | | | | | | | |
 
-**Built for one group, useful to everyone** ([universal design](../../knowledge/universal-design.md)): the progress map, the "when to leave" text, statuses in words and short plain English. They came from the ADHD and low-vision work, but any patient on a busy morning benefits from them.
+**Built for one group, useful to everyone** (universal design): the progress map, the "when to leave" text, statuses in words and short plain English. They came from the ADHD and low-vision work, but any patient on a busy morning benefits from them.
 
 ## WCAG 2.2 AA points we meet
 

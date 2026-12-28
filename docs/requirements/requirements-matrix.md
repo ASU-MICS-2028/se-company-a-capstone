@@ -1,7 +1,7 @@
 # Twɛn requirements matrix
 
 **Status:** drafted by Joseph Etse; reviewed and extended by Liza Aikins on 3 Dec. Liza agreed with most of the draft, changed it where she disagreed, and added FR31, US15, US16, CON15 and the scenarios (see [what was resolved](traceability.md#resolved-on-3-dec-by-liza)).
-**Format:** the team's Prosit 1 format ([six classes](../../knowledge/akornor-requirements-matrix-in-six-classes.md), [IDs](../../knowledge/labelling-requirements-with-ids.md), [MoSCoW](../../knowledge/moscow-prioritisation.md)). Accessibility is judged against WCAG 2.2 AA.
+**Format:** the team's Prosit 1 format ([six classes](../../knowledge/akornor-requirements-matrix-in-six-classes.md), IDs, MoSCoW). Accessibility is judged against WCAG 2.2 AA.
 **Used by:** [user stories](user-stories.md), [traceability](traceability.md), the test plan (#11), the diagrams (#7) and the paper (#13).
 
 Each row has the ID, the need in the user's words, the requirement ("The system shall…"), a MoSCoW priority, the source it comes from, and the screen, channel or WCAG criterion it belongs to. People are named by **user role** (patient, nurse, records staff, administrator). The personas are #6's work.

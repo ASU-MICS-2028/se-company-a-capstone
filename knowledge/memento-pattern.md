@@ -1,7 +1,7 @@
 ---
 title: Memento pattern
 tags: [prior-work, patterns, gof, behavioural]
-source: "ICS530 Builder and Memento deck, Joseph Etse (5 Nov 2026); Gamma et al., Design Patterns (1994); Lecture 11; Ashesi CSIS Capstone Design Patterns & DS&A deck"
+source: "ICS530 Builder and Memento deck, Joseph Etse (5 Nov 2026); Gamma et al., Design Patterns (1994)"
 ---
 
 # Memento pattern
@@ -30,13 +30,3 @@ Fits NFR02 from Prosit 1: cart and checkout survive an app close, crash or lost 
 - [Builder pattern](builder-pattern.md)
 - [Payments need an idempotency key](../learnings/payments-need-an-idempotency-key.md)
 
-## Also in Lecture 11
-
-- The lecturer linked Memento to BitTorrent-style downloads (resuming from where you stopped), and above all to **caching**. In African settings you need to cache on the device, and Memento is a pattern that makes that easier. See [Caching and PWAs for poor connectivity](caching-and-pwa-for-poor-connectivity.md).
-- In the class presentation it was paired with the Adinkra symbol *Sankofa* ("go back and take what you left").
-
-## Also in Ashesi CSIS Capstone Design Patterns & DS&A deck
-
-Deck uses: undo/redo in editors, form wizards, and transaction rollback in capstone systems.
-
-**Campus example:** Prosit 2's ADHD scenario, where an interrupted order is saved and restored when the student returns. This is a [universal design](universal-design.md) feature that helps everyone.

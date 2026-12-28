@@ -22,5 +22,3 @@ Databases can deadlock too, when two transactions update the same rows in opposi
 ## Related
 
 - [Critical section ground rules](critical-section-ground-rules.md)
-- [Race condition](race-condition.md)
-- [Java synchronized keyword and locks](java-synchronized-and-locks.md)

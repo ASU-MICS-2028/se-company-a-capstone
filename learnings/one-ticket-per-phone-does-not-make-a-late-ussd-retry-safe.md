@@ -27,6 +27,4 @@ When a rule is said to make retries safe, write the test where the state has mov
 
 ## Related
 
-- [Idempotency keys](../knowledge/idempotency-keys.md)
-- [Event-driven consumers must be idempotent](../knowledge/event-driven-consumers-must-be-idempotent.md)
 - [Data model: one active ticket per phone](../docs/architecture/data-model.md)

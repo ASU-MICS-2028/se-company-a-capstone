@@ -1,7 +1,7 @@
 # Sprint 3 review and retrospective (30 Nov–6 Dec 2026)
 
 **Written:** Sat 5 Dec 2026, by Joseph Etse (Scrum Master), from GitHub evidence: merge dates, PR reviews and commits. Updated Sun 6 Dec at the close, after everything merged that day. The sprint ends Sun 6 Dec at 23:59; anything else merged before then is added at the close.
-**Review:** team-only, as in every sprint so far. Dr. Ebo, our PO, has given the team full authority over its work, so the team accepts its own work at the review. "Done" means the item's Done-when is met in the repo.
+**Review:** team-only, as in every sprint so far. Our instructor, the PO, has given the team full authority over its work, so the team accepts its own work at the review. "Done" means the item's Done-when is met in the repo.
 **Retrospective:** run on WhatsApp, like Sprint 1's. The "went well / didn't / actions" below come from the evidence. Each person's own answers go under "Team input" once they reply.
 
 **Sprint goal:** a thin slice working end to end on the real backend: a ticket joined by USSD or web reaches the staff board, the board keeps working offline, a "come now" SMS goes out through the outbox, and each ticket shows a predicted wait. In parallel, finish the requirements and the design artifacts the docs package needs.

@@ -51,8 +51,8 @@ The intelligent part, demonstrable live:
 - **No smartphone needed.** USSD and SMS are primary because millions of adults have no smartphone [4].
 - **Low literacy, local language.** Short fixed templates in Twi and English; the time and position come first.
 - **No phone at all.** Desk tickets join the same queue; phone owners never jump ahead.
-- **Staff board.** Runs on a low-end laptop; large targets, keyboard shortcuts, status by text and icon, never colour alone, screen-reader labelled (from our Visual Access work; [screen-reader notes](../../../knowledge/designing-for-screen-reader-users.md)).
-- **Poor connectivity.** Local-first board ([PWA notes](../../../knowledge/caching-and-pwa-for-poor-connectivity.md)).
+- **Staff board.** Runs on a low-end laptop; large targets, keyboard shortcuts, status by text and icon, never colour alone, screen-reader labelled (from our Visual Access work).
+- **Poor connectivity.** Local-first board.
 - **Honest uncertainty.** Predictions show a range ("10:30–11:00").
 
 ## 6. Architecture and programming model
@@ -71,7 +71,7 @@ The intelligent part, demonstrable live:
 
 **Style.** Client-server, with an **event-driven publish-subscribe** notification path and a **local-first** clinic edge. We trade strong consistency for queue availability. This is safe because each clinic's board is the single writer for its queue; remote tickets merge in issue order on reconnect.
 
-**Why an outbox.** Our team's rule: never call an external service inside the committing request. A ticket change and its event are saved in one transaction; a worker sends SMS at a controlled rate, retries with backoff, and drops duplicates by `ticketId + eventType + seq` ([outbox learning](../../../learnings/order-notifications-must-be-async-transactional-outbox.md), [idempotency keys](../../../knowledge/idempotency-keys.md), [publish-subscribe with queued workers](../../../knowledge/publish-subscribe-with-queued-workers.md)). A slow SMS provider grows a backlog; it never freezes the queue.
+**Why an outbox.** Our team's rule: never call an external service inside the committing request. A ticket change and its event are saved in one transaction; a worker sends SMS at a controlled rate, retries with backoff, and drops duplicates by `ticketId + eventType + seq` ([outbox learning](../../../learnings/order-notifications-must-be-async-transactional-outbox.md), idempotency keys, publish-subscribe with queued workers). A slow SMS provider grows a backlog; it never freezes the queue.
 
 **Programming model.** Async webhook handlers; an append-only event log (joined, called, arrived, no-show, override); the model served in-process, retrained offline.
 

@@ -19,7 +19,7 @@ After each phase, problems are logged and fixed, and the process can loop back.
 
 **Findings.** The method was applied successfully to WIISEL and uncovered usability and human-factors problems before deployment. The authors argue it scales to other connected-health products and to projects of different sizes.
 
-**Concepts to reuse:** [HCD per ISO 9241-210](human-centred-design-iso-9241-210.md), [usability definition](usability-iso-definition.md), [severity rating](usability-problem-severity-rating.md), [universal design](universal-design.md).
+**Concepts to reuse:** [HCD per ISO 9241-210](human-centred-design-iso-9241-210.md), [usability definition](usability-iso-definition.md), severity rating, universal design.
 
 ## Use it in the capstone
 

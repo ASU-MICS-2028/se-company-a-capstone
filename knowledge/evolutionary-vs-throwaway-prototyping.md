@@ -24,6 +24,4 @@ Our build is evolutionary *within* Scrum. Each sprint's increment grows into the
 
 ## Related
 
-- [Prototyping to understand the problem](prototyping-to-understand-the-problem.md)
-- [Agile versus waterfall](agile-versus-waterfall.md)
 - [Concurrency teaching tool dissertation](concurrency-teaching-tool-dissertation.md)

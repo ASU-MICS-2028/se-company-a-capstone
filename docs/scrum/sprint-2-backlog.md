@@ -4,7 +4,7 @@
 
 **Why this goal:** Milestone 2 (10 Dec) needs working code, not slides. After this sprint, two more remain before it (30 Nov–6 Dec and 7–10 Dec).
 
-**Product Owner:** Dr. Adjepon-Yamoah. He approves the order of this list at planning and accepts the work at the sprint review.
+**Product Owner:** the instructor. He approves the order of this list at planning and accepts the work at the sprint review.
 **Scrum Master:** Joseph Etse
 
 Points use a Fibonacci scale: 1 is a few hours and 8 is most of a week for one person. Anything bigger than 8 gets split.

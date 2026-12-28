@@ -2,7 +2,7 @@
 
 **Status:** drafted by Joseph Etse; reviewed and extended by Liza Aikins on 3 Dec. Liza agreed with most of the draft, changed it where she disagreed, and added FR31, US15, US16, CON15 and the scenarios (see [what was resolved](traceability.md#resolved-on-3-dec-by-liza)).
 
-Sixteen stories, one per need. Each has a MoSCoW priority, the requirement IDs it covers ([matrix](requirements-matrix.md)), and acceptance criteria as Given / When / Then. Each criterion is short and can be ticked off ([acceptance criteria](../../knowledge/acceptance-criteria-specific-and-simple.md)). People are named by user role; the personas are #6's work.
+Sixteen stories, one per need. Each has a MoSCoW priority, the requirement IDs it covers ([matrix](requirements-matrix.md)), and acceptance criteria as Given / When / Then. Each criterion is short and can be ticked off (acceptance criteria). People are named by user role; the personas are #6's work.
 
 | ID | User role | Story | Priority |
 |---|---|---|---|

@@ -12,7 +12,7 @@ depends_on: none
 
 ## Goal
 
-The final demo runs on a public HTTPS address, not localhost, as the lecturer asked ([deployed, not localhost](../knowledge/capstone-must-be-fully-functional-and-deployed.md)). One VM runs Caddy, the API, the SMS worker and PostgreSQL 16 with Docker Compose, as [the hosting decision](../decisions/2026-11-24-dev-tunnel-and-an-always-on-free-demo-host.md) says. Nobody opened Oracle by 30 Nov, so its fallback applies: an Azure for Students VM.
+The final demo runs on a public HTTPS address, not localhost, as the lecturer asked (deployed, not localhost). One VM runs Caddy, the API, the SMS worker and PostgreSQL 16 with Docker Compose, as [the hosting decision](../decisions/2026-11-24-dev-tunnel-and-an-always-on-free-demo-host.md) says. Nobody opened Oracle by 30 Nov, so its fallback applies: an Azure for Students VM.
 
 ## Done when
 

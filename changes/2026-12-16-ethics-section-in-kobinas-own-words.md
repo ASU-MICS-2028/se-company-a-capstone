@@ -17,7 +17,7 @@ ai_used: yes
 
 ## Why
 
-The course rule says the paper's text must be the students' own words ([knowledge note](../knowledge/the-paper-must-be-written-by-the-students.md)). The #142 draft was source material only.
+The course rule says the paper's text must be the students' own words. The #142 draft was source material only.
 
 ## Who did what
 

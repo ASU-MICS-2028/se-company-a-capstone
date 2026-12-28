@@ -2,7 +2,7 @@
 
 **Owner:** Liza Aikins (#6). **Used by:** the user stories (#5), the wireframes and Figma prototype (#6), the usability tests (#30), the diagrams (#7) and the talk.
 
-A **persona** is a made-up but realistic user we design for, built from evidence, not stereotypes ([personas from evidence](../../knowledge/personas-from-evidence.md)). All three are fictional. Every goal, frustration and device below cites where it comes from:
+A **persona** is a made-up but realistic user we design for, built from evidence, not stereotypes (personas from evidence). All three are fictional. Every goal, frustration and device below cites where it comes from:
 
 - **F1–F15, A1–A14, B1–B9, C1–C3:** our [research findings](research/findings.md) and survey questions.
 - **P01, S01:** our two [interviews](research/interviews/).
@@ -15,7 +15,7 @@ A **persona** is a made-up but realistic user we design for, built from evidence
 | [Kwame Owusu and Maame Akosua](#kwame-owusu-29-bank-teller-accra-with-his-mother-maame-akosua-67) | Son with a smartphone; mother with low vision | Web, SMS, desk | Companions, and the accessibility need |
 | [Nurse Comfort Asante](#nurse-comfort-asante-46-opd-nurse-in-charge-district-hospital) | OPD nurse-in-charge | Staff board | The staff who run the queue |
 
-Images go in the team Figma file (02 Define), each with a note of where it came from ([ground personas in the local context](../../knowledge/ground-personas-in-the-local-context.md)).
+Images go in the team Figma file (02 Define), each with a note of where it came from (ground personas in the local context).
 
 ---
 

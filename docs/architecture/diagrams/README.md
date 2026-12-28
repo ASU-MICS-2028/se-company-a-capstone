@@ -2,7 +2,7 @@
 
 **Status:** draft for [#85](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/85) and [#48](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/48), part of [#7](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/7). Every figure is Mermaid source in markdown, so GitHub draws it and anyone can edit it.
 
-Each view answers one question about Twɛn ([several views of one system](../../../knowledge/multiple-diagram-perspectives.md)): who uses it, what happens in what order, what states a ticket goes through, where data goes, and where each part runs. Every figure has an ID, numbered steps or arrows, a key, and a **Covers:** line naming the requirements it shows (IDs from the [requirements matrix](../../requirements/requirements-matrix.md)).
+Each view answers one question about Twɛn (several views of one system): who uses it, what happens in what order, what states a ticket goes through, where data goes, and where each part runs. Every figure has an ID, numbered steps or arrows, a key, and a **Covers:** line naming the requirements it shows (IDs from the [requirements matrix](../../requirements/requirements-matrix.md)).
 
 ## The figures
 

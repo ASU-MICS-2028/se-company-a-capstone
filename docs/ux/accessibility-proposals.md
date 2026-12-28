@@ -58,6 +58,6 @@ These five came out of the [accessibility list](accessibility.md) and the screen
 
 ## 5. Voice call that reads "come now" in Twi
 
-**Problem.** Text in any language doesn't reach someone who speaks Twi but can't read it ([note](../../knowledge/design-for-languages-that-are-spoken-not-written.md)). Today the front desk is their route.
+**Problem.** Text in any language doesn't reach someone who speaks Twi but can't read it. Today the front desk is their route.
 
 **Proposal.** Don't build it this term: it needs a voice provider and recorded Twi, and Twi is on hold ([decision](../../decisions/2026-12-06-adwoa-reads-short-english-menus.md)). Name it as future work in the paper's ethics and inclusion section.

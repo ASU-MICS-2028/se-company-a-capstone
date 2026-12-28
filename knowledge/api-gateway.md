@@ -17,7 +17,7 @@ An **API gateway** is the single entry point in front of backend services. It ha
 - metering and usage data collection
 - routing (dispatching) requests to the right service
 
-It is the [Facade pattern](facade-pattern.md) at system level.
+It is the Facade pattern at system level.
 
 Trade-off: one more hop, and a single point of failure unless replicated.
 
@@ -28,5 +28,3 @@ We probably don't need a separate gateway product. Our API framework's middlewar
 ## Related
 
 - [System design blueprint](system-design-blueprint.md)
-- [Load balancing](load-balancing.md)
-- [Privacy vs security](privacy-vs-security.md)

@@ -16,7 +16,7 @@ New `mobile/` folder: a Capacitor iOS app that opens the live demo site (https:/
 
 ## Why
 
-For the 17 Dec presentation we want to hand Dr Ebo a phone with Twɛn on it, not only a browser tab. The app is a shell around the web pages, so there is one codebase to keep right. We are not putting it on the App Store, and patients without a smartphone still use USSD and SMS.
+For the 17 Dec presentation we want to hand the instructor a phone with Twɛn on it, not only a browser tab. The app is a shell around the web pages, so there is one codebase to keep right. We are not putting it on the App Store, and patients without a smartphone still use USSD and SMS.
 
 ## Who did what
 

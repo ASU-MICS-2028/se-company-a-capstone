@@ -8,11 +8,11 @@ source: "MSc Computing Science dissertation, Newcastle University: an animated t
 
 An MSc dissertation by the course instructor. These notes cover only the ideas relevant to ICS 530.
 
-**Aim.** Build a teaching tool for Java and C++ students that **visualises and animates** multithreaded behaviour. It runs synchronised and unsynchronised solutions to the [producer-consumer](producer-consumer-bounded-buffer.md) and [readers-writers](readers-writers-problem.md) problems side by side, so learners can *see* interference.
+**Aim.** Build a teaching tool for Java and C++ students that **visualises and animates** multithreaded behaviour. It runs synchronised and unsynchronised solutions to the producer-consumer and [readers-writers](readers-writers-problem.md) problems side by side, so learners can *see* interference.
 
 **Method.** [Evolutionary prototyping](evolutionary-vs-throwaway-prototyping.md) in three prototypes: (1) console logic for both problems, synchronised and not; (2) a GUI layout attempt with sections for notes, animation and controls; (3) the final animated Java Swing GUI. Background research covered concurrency hazards (race conditions, deadlock, livelock), [monitors](monitors.md), Java threading, animation technology, and HCI (Nielsen's heuristics, cognitive theory of learning with media).
 
-**Testing.** Unit, integration and system checks by inspection, guided by a [use case diagram](use-case-diagram.md). For example: the GUI displays correctly from 800×600 to 1200×800, and each button works.
+**Testing.** Unit, integration and system checks by inspection, guided by a use case diagram. For example: the GUI displays correctly from 800×600 to 1200×800, and each button works.
 
 **Results and honest limits.** All objectives were met, but there was **no user evaluation** (a planned questionnaire was dropped for lack of time and participants). PAUSE was not finished, it was not tested on Mac, and some values were not shown in the animation. A terminal view was added to show what the animation hid.
 

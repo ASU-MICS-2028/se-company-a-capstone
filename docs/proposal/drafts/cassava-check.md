@@ -78,7 +78,7 @@ Each result is saved on the phone with a unique ID and a village-level location,
                                              +--------------------------+
 ```
 
-**Programming model.** The phone writes each report to a local outbox, and a background worker sends it: our [transactional outbox](../../../knowledge/transactional-outbox.md) pattern ([learning](../../../learnings/order-notifications-must-be-async-transactional-outbox.md)) moved onto the device. Each report carries a client-made UUID as an [idempotency key](../../../knowledge/idempotency-keys.md), as in our [payments learning](../../../learnings/payments-need-an-idempotency-key.md), enforced by a unique database constraint. Trade-offs follow our [trade-off reasoning note](../../../knowledge/architectural-trade-off-reasoning.md).
+**Programming model.** The phone writes each report to a local outbox, and a background worker sends it: our transactional outbox pattern ([learning](../../../learnings/order-notifications-must-be-async-transactional-outbox.md)) moved onto the device. Each report carries a client-made UUID as an idempotency key, as in our [payments learning](../../../learnings/payments-need-an-idempotency-key.md), enforced by a unique database constraint. Trade-offs follow our trade-off reasoning note.
 
 **Stack.** FastAPI: Python matches the ML work. PostgreSQL + PostGIS: one boring database that also answers "cases within 5 km". React PWA: installable and offline-cached. Keras transfer learning (MobileNet/EfficientNet-Lite) exported to TF.js: the standard on-device path.
 

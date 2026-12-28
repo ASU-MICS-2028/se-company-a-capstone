@@ -26,4 +26,3 @@ While writing the screen-reader notes for the hi-fi screens (#6), we went throug
 ## Related
 
 - [Twɛn accessibility and inclusion](../docs/ux/accessibility.md)
-- [Designing for screen-reader users](../knowledge/designing-for-screen-reader-users.md)

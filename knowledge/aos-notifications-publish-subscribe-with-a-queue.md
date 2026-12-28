@@ -29,4 +29,3 @@ Any capstone feature that sends messages after a user action should publish an e
 - [Coalescing restaurant alerts with a throttle window](coalescing-restaurant-alerts-with-a-throttle-window.md)
 - [Order notifications must be async (transactional outbox)](../learnings/order-notifications-must-be-async-transactional-outbox.md)
 - [Akornor box-and-line subsystem diagram](akornor-box-and-line-subsystem-diagram.md)
-- [Publish-subscribe with queued workers](publish-subscribe-with-queued-workers.md)

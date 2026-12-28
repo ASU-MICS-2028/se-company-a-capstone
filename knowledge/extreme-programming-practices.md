@@ -28,6 +28,4 @@ Adopt CI (GitHub Actions running tests on every pull request), pair programming 
 
 ## Related
 
-- [Agile Manifesto](agile-manifesto.md)
-- [Agile practices catalogue](agile-practices-catalogue.md)
 - [Other Agile methods: FDD, ASD, DSDM](other-agile-methods-fdd-asd-dsdm.md)

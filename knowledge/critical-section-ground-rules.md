@@ -21,6 +21,5 @@ Use safety and liveness as language for reliability NFRs. "Two users can never b
 
 ## Related
 
-- [Race condition](race-condition.md)
 - [Deadlock](deadlock.md)
 - [Monitors](monitors.md)

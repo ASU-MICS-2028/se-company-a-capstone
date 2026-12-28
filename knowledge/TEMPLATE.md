@@ -1,7 +1,7 @@
 ---
 title: <One idea, named plainly, e.g. "Availability from MTBF and MTTR">
 tags: [<topic first: se-overview | ux | agile | architecture | patterns | quality | data | ethics | research | course | prior-work>, <more tags>]
-source: <where it came from, e.g. "Lecture 9; Sommerville ch. 11">
+source: <where it came from, e.g. "Sommerville ch. 11">
 ---
 
 # <Same title>

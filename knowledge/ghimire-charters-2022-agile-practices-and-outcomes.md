@@ -24,9 +24,3 @@ source: "Ghimire D. and Charters S. (2022), The Impact of Agile Development Prac
 ## Use it in the capstone
 
 Cite it to justify using a *bundle* of practices (stand-ups, backlog, user stories, retros, CI, unit tests, burndown) rather than Scrum in name only. Mirror its honest limitations section in our own paper.
-
-## Related
-
-- [Correlation is not causation](correlation-is-not-causation.md)
-- [Agile practices catalogue](agile-practices-catalogue.md)
-- [Scrum lecture deck summary](scrum-lecture-deck-summary.md)

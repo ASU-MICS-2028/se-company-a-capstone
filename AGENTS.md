@@ -7,7 +7,7 @@ You are helping **Nyansapo Systems** (Eric Sunu, Henry Kofi Brandoh, Joseph Etse
 1. [README.md](README.md): what we're building, the milestones and the workstreams.
 2. The **GitHub issue** you're helping with (`gh issue view <n>`), and its plan, `plans/<n>-*.md`. If its dependencies aren't done, say so, and offer to work against a mock or stub.
 3. [decisions/index.md](decisions/index.md). What is decided stays decided. Never contradict a decision silently; propose a new one.
-4. [knowledge/index.md](knowledge/index.md) and [learnings/index.md](learnings/index.md): read the notes for the area you're touching. The `course` notes hold the exact brief and rubric.
+4. [knowledge/index.md](knowledge/index.md) and [learnings/index.md](learnings/index.md): read the notes for the area you're touching.
 5. [CONTRIBUTING.md](CONTRIBUTING.md): the human flow you're supporting.
 
 ## How to work
@@ -21,7 +21,7 @@ You are helping **Nyansapo Systems** (Eric Sunu, Henry Kofi Brandoh, Joseph Etse
 
 - **`changes/YYYY-MM-DD-<slug>.md`** from [the template](changes/TEMPLATE.md). Set `owner` to the person you're helping, not yourself. Set `ai_used: yes`, and fill the AI-use table honestly: name yourself as the tool and say what you did.
 - **`decisions/`** file for any decision made.
-- **`learnings/`** for any lesson learned, and **`knowledge/`** for any new course fact. One idea per file, plain words, linked with relative markdown links.
+- **`learnings/`** for any lesson learned, and **`knowledge/`** for any new fact from a reading. One idea per file, plain words, linked with relative markdown links.
 - **The plan:** tick the `Done when` boxes in *this issue's* plan only. Post progress as an issue comment (`gh issue comment`). Never edit another issue's plan.
 - **Run `python3 scripts/index.py --check` and `python3 -m unittest discover -s tests`.** Do not commit any `index.md`; a bot rebuilds them on `main`. If you regenerated them locally, run `git checkout origin/main -- '*/index.md'`.
 - **No shared-file edits.** Add new files rather than editing files another open PR might touch. See "No merge conflicts" in CONTRIBUTING.md.
@@ -30,4 +30,4 @@ You are helping **Nyansapo Systems** (Eric Sunu, Henry Kofi Brandoh, Joseph Etse
 
 - Put secrets, student IDs, phone numbers, personal emails or real personal data in the repo. It is public.
 - Commit an `index.md`, or edit a file outside your issue's scope that another branch might be editing.
-- Name classmates from other groups or quote lecture transcripts at length.
+- Name classmates from other groups or copy course material (lectures, slides, the brief, rubrics, quizzes) into the repo.

@@ -15,7 +15,7 @@ A monitor provides three things:
 
 A signalled thread doesn't take over immediately. It must wait until the signalling thread leaves the monitor, which is why conditions are rechecked in a loop.
 
-In Java, every object with `synchronized` methods plus `wait()` and `notifyAll()` is a monitor. The dissertation builds its [bounded buffer](producer-consumer-bounded-buffer.md) as a monitor.
+In Java, every object with `synchronized` methods plus `wait()` and `notifyAll()` is a monitor. The dissertation builds its bounded buffer as a monitor.
 
 ## Use it in the capstone
 
@@ -23,6 +23,4 @@ The idea of *one guarded owner of shared state* scales up. Give each piece of sh
 
 ## Related
 
-- [Java synchronized keyword and locks](java-synchronized-and-locks.md)
-- [wait and notify (guarded blocks)](wait-notify-guarded-blocks.md)
 - [Critical section ground rules](critical-section-ground-rules.md)

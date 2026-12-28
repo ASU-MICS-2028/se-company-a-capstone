@@ -14,7 +14,7 @@ ai_used: yes
 ## Context
 
 - Africa's Talking calls our USSD and delivery-report endpoints over the internet, so even development needs a public address, not just a laptop.
-- The lecturer wants the system on free cloud hosting, not localhost, and the demo must not fail ([deployed, not localhost](../knowledge/capstone-must-be-fully-functional-and-deployed.md), [staging server](../knowledge/deploy-demos-to-a-staging-server.md)).
+- The lecturer wants the system on free cloud hosting, not localhost, and the demo must not fail (deployed, not localhost, staging server).
 - A USSD session waits for our reply while the patient looks at the screen. The Africa's Talking USSD docs say: "Please note that the expected response time from your application is at most 10 seconds." A host that sleeps and takes longer than that to wake fails the first dial.
 - We run two processes, the API and the [outbox worker](2026-11-24-outbox-worker-is-a-separate-polling-process.md), plus PostgreSQL. The worker polls the database every 1 to 2 s, all day. The same host serves the staff board and, since web booking came back ([#58](https://github.com/ASU-MICS-2028/se-company-a-capstone/pull/58)), the public patient page.
 - The proposal left hosting to Sprint 4. Choosing now avoids discovering in December that our host can't run the worker.

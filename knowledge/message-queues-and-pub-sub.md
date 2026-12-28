@@ -12,9 +12,9 @@ Why: slow or failure-prone work (media processing, ML inference, notifications) 
 
 Metrics from the blueprint: message count, consumption rate, in-transit (waiting for acknowledgement), queue limit.
 
-Reliability details: **acknowledgements** (delete a message only after successful processing), retries with backoff, **dead-letter queues** for poison messages, and idempotent consumers (see [idempotency keys](idempotency-keys.md)), because messages can arrive twice.
+Reliability details: **acknowledgements** (delete a message only after successful processing), retries with backoff, **dead-letter queues** for poison messages, and idempotent consumers (see idempotency keys), because messages can arrive twice.
 
-This is the [Observer pattern](observer-pattern.md) and the [producer-consumer](producer-consumer-bounded-buffer.md) problem at system scale.
+This is the Observer pattern and the producer-consumer problem at system scale.
 
 ## Use it in the capstone
 
@@ -22,8 +22,4 @@ If inference takes more than a second, use a background task queue (Celery, RQ o
 
 ## Related
 
-- [Stacks and queues](stacks-and-queues.md)
-- [Producer-consumer and the bounded buffer](producer-consumer-bounded-buffer.md)
 - [System design blueprint](system-design-blueprint.md)
-- [Publish-subscribe with queued workers](publish-subscribe-with-queued-workers.md)
-- [Kafka and message queues](kafka-and-message-queues.md)

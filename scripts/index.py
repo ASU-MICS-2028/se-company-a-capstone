@@ -21,7 +21,7 @@ FOLDERS = {
                 ["date", "title", "owner", "issue", "ai_used"], ["date", "title", "owner", "ai_used"], "date", False),
     "decisions": ("Decisions", "One file per decision (ADR). To reverse one, write a new file that supersedes it.",
                   ["date", "title", "status", "issue"], ["date", "title", "status"], "date", False),
-    "knowledge": ("Knowledge", "One idea per file, from lectures, readings, labs and Prosits.",
+    "knowledge": ("Knowledge", "One idea per file, from readings and our own Prosit work.",
                   ["title", "source"], ["title", "tags", "source"], "title", True),
     "learnings": ("Learnings", "One thing we learned by doing, per file.",
                   ["date", "title", "owner"], ["date", "title", "owner", "tags"], "date", True),

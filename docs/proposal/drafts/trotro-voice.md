@@ -32,7 +32,7 @@ Trotro Voice is an installable web app (PWA). The rider speaks or picks a destin
 
 **What is intelligent, stated honestly.** *Algorithmic decision support* and *adaptive UX*, both accepted by the brief; no deep-learning claim.
 
-1. **Multi-criteria, profile-aware routing.** Dijkstra runs over a stop graph ([notes](../../../knowledge/graphs-bfs-dfs-dijkstra.md)). Each edge costs time + λ₁·transfers + λ₂·fare + λ₃·walking. Kofi's profile weights transfers and walking heavily, because each transfer means finding a new bus by ear. The same query gives Kofi and Efua different, defensible routes: that contrast is the demo.
+1. **Multi-criteria, profile-aware routing.** Dijkstra runs over a stop graph. Each edge costs time + λ₁·transfers + λ₂·fare + λ₃·walking. Kofi's profile weights transfers and walking heavily, because each transfer means finding a new bus by ear. The same query gives Kofi and Efua different, defensible routes: that contrast is the demo.
 2. **Crowd fare estimation.** A distance-band table seeded from the published union fare schedule [8] (to be transcribed) is replaced, segment by segment, by the median of recent reports once at least *k* exist. The app always states its confidence ("about 8 cedis, from 12 reports").
 3. **Alight state machine.** Rules over GPS distance, speed and accuracy warn one stop early, and say "location unclear" instead of guessing when the fix is poor.
 4. *Should:* a scikit-learn travel-time correction (linear regression on segment length and time of day), trained on trips we log ourselves. We claim it only if we collect enough trips.
@@ -57,11 +57,11 @@ Kofi travels from Madina to Kaneshie on a Monday at 7:00.
 - **Screen reader first.** Every control is labelled, the speaking order is logical, and status is never shown by colour alone ([learning](../../../learnings/status-shown-only-by-colour-fails-screen-reader-users.md)). We test with TalkBack on a low-end Android phone.
 - **Voice is a convenience, not a dependency.** Browser speech recognition normally sends audio to a server and "won't work offline". On-device recognition needs a language-pack download [9]. A type-ahead list picker always works. Stop names such as "Okponglo" may be misheard, so we match against the feed's 1,646 station names [4] and read the result back.
 - **Privacy in public.** Prompts go to the earphones by default. The home stop is never spoken aloud ([learning](../../../learnings/speak-private-details-only-through-earphones.md)).
-- **Low-end phones and costly data.** The graph downloads once and is cached ([notes](../../../knowledge/caching-and-pwa-for-poor-connectivity.md)). Without route shapes it should be well under 1 MB (estimate; to measure).
+- **Low-end phones and costly data.** The graph downloads once and is cached. Without route shapes it should be well under 1 MB (estimate; to measure).
 
 ## 6. Architecture and programming model
 
-**Style: an offline-first client–server system with a thin server.** The server runs a pipe-and-filter pipeline (GTFS → validate → graph and fare medians) and publishes versioned graph snapshots. The routing engine lives only on the client, so online and offline use the same code. We rejected server-side routing because it fails exactly when riders lose signal. Crowd reports reuse our Visual Access patterns: an on-device outbox ([transactional outbox](../../../knowledge/transactional-outbox.md)) plus [idempotency keys](../../../knowledge/idempotency-keys.md).
+**Style: an offline-first client–server system with a thin server.** The server runs a pipe-and-filter pipeline (GTFS → validate → graph and fare medians) and publishes versioned graph snapshots. The routing engine lives only on the client, so online and offline use the same code. We rejected server-side routing because it fails exactly when riders lose signal. Crowd reports reuse our Visual Access patterns: an on-device outbox (transactional outbox) plus idempotency keys.
 
 ```
 PHONE (React PWA)                         SERVER (FastAPI + PostgreSQL)
@@ -79,7 +79,7 @@ PHONE (React PWA)                         SERVER (FastAPI + PostgreSQL)
 - With the offline path in parallel: A_d·[1 − (1 − A_n·A_api·A_db)(1 − A_c)] = 0.99 × (1 − 0.0557 × 0.02) ≈ **0.989**, about 8 h per month. Now the phone itself is the limit.
 - Alight prompts: A_d × A_gps (0.97, ASSUMED) ≈ 0.960. This is why the failure path hands control back to the mate.
 
-The paper will keep *availability* (can I plan a route?) separate from *reliability* (is the route right?). Stale data hurts reliability, not availability ([graceful failure](../../../knowledge/no-single-point-of-failure.md)).
+The paper will keep *availability* (can I plan a route?) separate from *reliability* (is the route right?). Stale data hurts reliability, not availability (graceful failure).
 
 ## 7. Data requirements
 

@@ -2,7 +2,7 @@
 
 **Status:** drafted by Joseph Etse; reviewed and extended by Liza Aikins on 3 Dec. Liza agreed with most of the draft, changed it where she disagreed, and added FR31, US15, US16, CON15 and the scenarios (see [what was resolved](#resolved-on-3-dec-by-liza)).
 
-One row per requirement ID in the [matrix](requirements-matrix.md), following the [design traceability chain](../../knowledge/design-traceability-chain.md): need → requirement → screen or channel → API operation → test → diagram. The source codes are explained in the matrix's source key.
+One row per requirement ID in the [matrix](requirements-matrix.md), following the design traceability chain: need → requirement → screen or channel → API operation → test → diagram. The source codes are explained in the matrix's source key.
 
 **Columns.**
 - **Story:** the [user story](user-stories.md) that covers it.

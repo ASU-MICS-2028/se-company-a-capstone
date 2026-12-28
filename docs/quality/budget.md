@@ -39,7 +39,7 @@
 | 12 | Clinic data bundle | GHS 150 a month × 12 | 1,800 | 150 | **A:** the board polls small JSON. Check against a week of real use. |
 | 13 | Training | Two half-day sessions for about 10 OPD staff: trainer's travel, refreshments, printed one-page guide | 4,000 | 333 | **A** |
 | 14 | Patient information | Posters with the USSD code and the web address, and chit pads for desk codes (F13) | 1,500 | 125 | **A** |
-| 15 | Support staff time | 0.2 of a support officer (phone and on-site help, monitoring, cost alerts), at GHS 10,000 a month gross | 24,000 | 2,000 | **A:** salary to confirm. Monitoring belongs in the contract ([monitoring and maintenance](../../knowledge/monitoring-and-maintenance.md)). |
+| 15 | Support staff time | 0.2 of a support officer (phone and on-site help, monitoring, cost alerts), at GHS 10,000 a month gross | 24,000 | 2,000 | **A:** salary to confirm. Monitoring belongs in the contract (monitoring and maintenance). |
 | 16 | Maintenance | 0.1 of a developer (security updates, fixes, the six-day certificate check, backups tested), at GHS 12,000 a month gross | 14,400 | 1,200 | **A:** salary to confirm |
 | | **Subtotal** | | **76,251** | **6,354** | **D** |
 | 17 | Contingency | 15 % of the subtotal: exchange rate, telco price changes, a replacement device | 11,438 | 953 | **A** |

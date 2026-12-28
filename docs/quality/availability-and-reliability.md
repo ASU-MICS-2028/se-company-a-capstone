@@ -2,7 +2,7 @@
 
 **Owner:** Joseph Etse. **Status:** first full calculation, 3 Dec 2026. Every number below comes from [`availability.py`](availability.py) (`python3 docs/quality/availability.py`), which checks its own formulas with asserts before it prints. Change an input there, re-run it, and paste the new tables here.
 
-**What "available" means.** Patients can join and get their "come now" text. Staff can issue desk tickets and call the next patient. This follows the lecturer's order: availability first, then performance, then reliability ([order for assessing quality attributes](../../knowledge/order-for-assessing-quality-attributes.md), [performance versus reliability](../../knowledge/performance-versus-reliability.md)).
+**What "available" means.** Patients can join and get their "come now" text. Staff can issue desk tickets and call the next patient. This follows the lecturer's order: availability first, then performance, then reliability (order for assessing quality attributes, performance versus reliability).
 
 ## Formulas
 

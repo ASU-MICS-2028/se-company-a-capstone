@@ -2,7 +2,7 @@
 
 **Status:** draft for [#85](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/85), part of [#7](https://github.com/ASU-MICS-2028/se-company-a-capstone/issues/7). See the [diagram list](README.md) for the other figures and the key to "built" and "designed".
 
-An activity diagram is a flowchart of one piece of work: the steps, who does each, and the decisions that branch it ([flowchart with exception paths](../../../knowledge/flowchart-with-exception-paths.md)). This one follows a single patient through a day, including the unhappy paths: a failed text, a late patient, a missed call, a recall, a cancel and the midnight close. Where the state diagram ([Figure ST-1](ticket-states.md)) lists the allowed moves, this shows when and why each one happens.
+An activity diagram is a flowchart of one piece of work: the steps, who does each, and the decisions that branch it (flowchart with exception paths). This one follows a single patient through a day, including the unhappy paths: a failed text, a late patient, a missed call, a recall, a cancel and the midnight close. Where the state diagram ([Figure ST-1](ticket-states.md)) lists the allowed moves, this shows when and why each one happens.
 
 ## Figure AD-1: one patient's visit
 
@@ -117,4 +117,4 @@ flowchart TD
 - **The `anytime` box is an interruption.** Cancel and the midnight close can end the visit at any step, so drawing them from every step would hide the main path under crossing lines. The midnight close has no timer: the first read or write after midnight runs it.
 - **Moving a patient ahead** (FR16) can also happen at any step while the ticket is in line. It changes the place, not the path, so it is not drawn.
 - **Update texts** (FR31, a Should) would go out from the "Not yet" loop when the expected time moves 15 minutes or more. Not drawn.
-- **Where the extend conditions live:** the three diamonds marked with a star match the three «extend» conditions in [UC-1 and UC-2](use-cases.md) (UC3, UC6 and UC14), as the team's rule asks ([include versus extend](../../../knowledge/include-versus-extend.md)).
+- **Where the extend conditions live:** the three diamonds marked with a star match the three «extend» conditions in [UC-1 and UC-2](use-cases.md) (UC3, UC6 and UC14), as the team's rule asks (include versus extend).

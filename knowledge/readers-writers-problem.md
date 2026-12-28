@@ -23,6 +23,5 @@ Most of our traffic will likely be reads (dashboards) with occasional writes (ne
 
 ## Related
 
-- [Producer-consumer and the bounded buffer](producer-consumer-bounded-buffer.md)
 - [Critical section ground rules](critical-section-ground-rules.md)
 - [Caching strategies and eviction](caching-strategies-and-eviction.md)

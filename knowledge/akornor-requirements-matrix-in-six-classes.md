@@ -29,7 +29,5 @@ Reuse this format and the ID scheme for the capstone requirements; every later m
 
 ## Related
 
-- [Labelling requirements with IDs](labelling-requirements-with-ids.md)
-- [MoSCoW prioritisation](moscow-prioritisation.md)
 - [Visual Access accessibility requirements](visual-access-accessibility-requirements.md)
 - [Akornor stakeholders in three tiers](akornor-stakeholders-in-three-tiers.md)
